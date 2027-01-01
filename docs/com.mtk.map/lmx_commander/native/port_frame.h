@@ -29,7 +29,8 @@ typedef struct {
     NcPaneRect panes[2],dialog;
     NcScrollTrack scroll[3];
     unsigned dialogPills,dialogList,dialogInput;
-    int paneCount;
+    int paneCount,captionCount;
+    struct { int x,y,w; char *name; size_t room; } captions[2];
     NcPill *pills;
     unsigned pillCount,pillRoom;
     NcItemBox *items;
@@ -55,6 +56,7 @@ static void nc_frame_close(void) {
 #if defined(NC_GUI) || defined(NC_MIRROR)
     free(nc_frame.pills);
     free(nc_frame.items);
+    for (int i=0;i<2;i++) free(nc_frame.captions[i].name);
 #endif
     free(nc_frame.cells);
     free(nc_frame.text);
@@ -73,7 +75,7 @@ static void nc_frame_begin(int w,int h,int light) {
     }
 #if defined(NC_GUI) || defined(NC_MIRROR)
     memset(f->scroll,0,sizeof f->scroll);
-    f->imageWidth=f->imageHeight=f->keypad=f->paneCount=0;
+    f->imageWidth=f->imageHeight=f->keypad=f->paneCount=f->captionCount=0;
     f->pillCount=f->itemCount=f->dialog.w=f->dialogList=f->dialogInput=0;
     ++f->serial;
 #endif
@@ -168,6 +170,21 @@ static inline int nc_frame_trail_at(int x,int y) {
 #define nc_app_graphics 1
 int nc_item_cells(int width);
 int nc_item_tail(int width,const char *info);
+static inline void nc_frame_caption(int y,int x,int w,const char *name) {
+    NcFrame *f=&nc_frame;
+    int i=f->captionCount;
+    if (f->failed || i>=2 || x<0 || w<=0 || w>f->cols-x || y<0 || y>=f->rows || !name) return;
+    size_t n=strlen(name)+1;
+    if (n>f->captions[i].room) {
+        char *next=realloc(f->captions[i].name,n);
+        if (!next) return;
+        f->captions[i].name=next;
+        f->captions[i].room=n;
+    }
+    memcpy(f->captions[i].name,name,n);
+    f->captions[i].x=x; f->captions[i].y=y; f->captions[i].w=w;
+    f->captionCount++;
+}
 static inline void nc_frame_item(int y,int x,int w,int side,int lines,int number,const char *info) {
     NcFrame *f=&nc_frame;
     if (f->failed || x<0 || y<0 || side<1 || w<=3*side || w>f->cols-x || y>=f->rows-1) return;
@@ -214,6 +231,7 @@ static inline void nc_file_icon(int y,int x,int width,const char *path,int folde
 }
 #else
 #define nc_app_graphics 0
+#define nc_frame_caption(y,x,w,name) ((void)0)
 #define nc_item_cells(width) 0
 #define nc_item_tail(width,info) (width)
 #define nc_frame_item(y,x,w,side,lines,number,info) ((void)0)

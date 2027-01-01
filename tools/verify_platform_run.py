@@ -28,8 +28,8 @@ def producer(workflow, name):
             jobs.append(f'test ({platform})')
         return jobs
     if workflow == 'platforms':
-        if platform == 'freedos-x86' and product in (None, 'Terminal-', 'Loader-', 'Loader-Terminal-', 'Compact-', 'Compact-Terminal-'):
-            return ['packages (freedos)']
+        if platform in ('freedos-x86','windows-nt4-x86') and product in (None, 'Terminal-', 'Loader-', 'Loader-Terminal-', 'Compact-', 'Compact-Terminal-'):
+            return ['packages (freedos)' if platform == 'freedos-x86' else 'packages (nt4)']
         osname = {'windows-x64':'windows', 'linux-x86_64':'linux'}[platform]
         if product == 'Embedded-':
             osname += '-sdk'

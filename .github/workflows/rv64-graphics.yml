@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      NAME: LMX-Graphics-233-r18-linux-riscv64-musl
+      NAME: LMX-Graphics-233-r30-linux-riscv64-musl
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -50,7 +50,7 @@ jobs:
           cat > LMX/PACKAGE.LMX <<EOF
           package:
               name: "lmx-graphics"
-              version: "233-r18"
+              version: "233-r30"
               platform: "linux-riscv64-musl"
               entry: "LMX/lmx"
           EOF

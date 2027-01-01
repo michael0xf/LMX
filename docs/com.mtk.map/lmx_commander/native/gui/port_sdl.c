@@ -631,6 +631,7 @@ static void nc_present_dialog(const NcFrame *f) {
     for (unsigned id=f->dialogPills+1;id<=f->pillCount;id++) nc_pill_draw(f,id);
 }
 #include "damage.h"
+#include "motion.h"
 static void nc_paint_scene(const NcFrame *f) {
     int lo=ui.anchor<ui.extent?ui.anchor:ui.extent;
     int hi=ui.anchor>ui.extent?ui.anchor:ui.extent;
@@ -721,6 +722,7 @@ static void nc_paint_scene(const NcFrame *f) {
         if (p->attrs&NC_STRIKE) nc_fill(x,y+ui.ch/2,w,1,nc_pixel(ink.fg));
     }
     if (!ui.select) nc_draw_items(f,0);
+    nc_caption_draw(f);
     if (brush.active) nc_blit_paint(f);
     else nc_blit_picture(f);
     nc_math_blit();
@@ -846,6 +848,8 @@ void nc_present(const NcFrame *f) {
     }
     nc_preview_schedule(f);
     nc_damage_collect(f);
+    nc_follow(f,SDL_GetTicks());
+    nc_caption_update(f,SDL_GetTicks());
     if (!nc_damage_n && nc_seen.valid && !ui.canvas_fresh) {
         if (ui.window_dirty) nc_blit_window(dest,NULL,0);
         ui.window_dirty=0;
@@ -1232,6 +1236,7 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     if (getenv("LMX_SDL_EDITOR")) nc_test_shared();
     else nc_test_drive();
 #endif
+    nc_motion_tick(&wait);
     nc_fling_wait(&wait);
     if (!SDL_WaitEventTimeout(&e,wait)) return nc_fling_tick(x,y);
     switch (e.type) {

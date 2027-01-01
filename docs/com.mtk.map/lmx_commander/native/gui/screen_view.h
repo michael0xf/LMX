@@ -63,12 +63,14 @@ static int nc_fullscreen_touch(void) {
 #endif
     return direct;
 }
+static struct { int from,to,active,last,keyboard; Uint64 start; } glide;
 static int nc_size(void) {
     int w,h,lw,lh;
     if (!SDL_GetWindowSize(ui.window,&lw,&lh) || !SDL_GetWindowSizeInPixels(ui.window,&w,&h) ||
         w<=0 || h<=0 || w>33554432/h || lw<=0 || lh<=0 || ui.cw<1 || ui.ch<1) return 0;
     if (!ui.view.columns) nc_gui_columns(80);
-    int width=ui.view.columns*ui.cw;
+    int columns=SDL_min(ui.view.columns,SDL_max(1,(int)((int64_t)w*19/(10*ui.cw))));
+    int width=SDL_min(columns*ui.cw,(int)((int64_t)w*19/10));
     int bar=width>w && !nc_fullscreen_touch()?SDL_min(h/3,SDL_max(10,ui.ch*7/10)):0;
     int height=h-bar;
     if (height<1 || width>33554432/height) return 0;
@@ -86,7 +88,9 @@ static int nc_size(void) {
     int limit=nc_view_limit();
     ui.view.scroll=oldLimit && ui.view.scroll==oldLimit?limit:SDL_min(ui.view.scroll,limit);
     ui.view.drag=0;
-    ui.cols=ui.view.columns;
+    ui.cols=columns;
+    glide.active=0;
+    glide.last=-1;
     ui.rows=SDL_max(1,height/ui.ch);
     ui.press=ui.select=0;
     ui.window_dirty=1;
@@ -145,7 +149,7 @@ static void nc_view_draw(SDL_Surface *surface) {
         SDL_FillSurfaceRect(surface,&notch,rail);
     }
 }
-static void nc_view_scroll(int position,int refresh) {
+static void nc_view_move(int position,int refresh) {
     int next=SDL_clamp(position,0,nc_view_limit());
     if (next==ui.view.scroll && !refresh) return;
     ui.view.scroll=next;
@@ -153,6 +157,11 @@ static void nc_view_scroll(int position,int refresh) {
     SDL_Surface *dest=SDL_GetWindowSurface(ui.window);
     if (!dest || dest!=ui.window_surface || ui.canvas_fresh) ui.window_dirty=1;
     else nc_blit_window(dest,NULL,0);
+}
+
+static void nc_view_scroll(int position,int refresh) {
+    glide.active=0;
+    nc_view_move(position,refresh);
 }
 
 /* Mouse and touch use the same thumb, with capture across the track edges.

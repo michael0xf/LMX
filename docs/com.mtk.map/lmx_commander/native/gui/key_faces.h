@@ -48,7 +48,7 @@ int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int slot_y) {
             *w=first;
         }
     }
-    pad.x=left*ui.cw; pad.w=width*ui.cw;
+    pad.x=left*ui.cw; pad.w=SDL_min(width*ui.cw,SDL_max(1,ui.view.width-2*ui.cw));
     pad.y=top*ui.ch; pad.h=height*ui.ch;
     int request[]={pad.x,pad.y,pad.w,pad.h};
     if (!memcmp(view,request,sizeof view)) return 1;

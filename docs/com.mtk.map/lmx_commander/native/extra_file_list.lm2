@@ -448,9 +448,9 @@ NcFileList:
                 if: width + 8 > p\w
                     width := 0
                 left :int 1 + 2 * c.nc_app_graphics
-                # Never squeeze or truncate a duplicate of the name. If the
-                # status line is too short, use it for the details alone.
-                if: NcConsole.measure\length(name) <= p\w - left - width - 2
+                if: c.nc_app_graphics
+                    c.nc_frame_caption(y (p\x + left) (p\w - left - width - 2) name)
+                if: c.nc_app_graphics = 0 && NcConsole.measure\length(name) <= p\w - left - width - 2
                     NcConsole.line\put(y (p\x + left) (p\w - left - width - 2) 40 name)
                 if: width
                     NcConsole.line\put(y (p\x + p\w - width - 1) width 40 detail)

@@ -12,6 +12,7 @@ import subprocess
 import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import full_libraries
+from kit_launcher import launcher
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/embedded"))
@@ -111,6 +112,7 @@ def package(target, src, compact, work, out):
                 if path.name == "core":
                     (shutil.copytree if path.is_dir() else shutil.copy2)(path, tree/path.name)
             full_libraries.deliver(tree, "wasm-wasi-node")
+    replacements = launcher(src)
     expected = {}
     with ZipFile(src) as old, ZipFile(dest, "x") as new:
         names = old.namelist()
@@ -127,12 +129,19 @@ def package(target, src, compact, work, out):
                 rel = name[len(abi):]
                 if wasi or sdk_source(rel) or rel == "ABI.md":
                     continue
-            data = old.read(item)
+            data = replacements[name] if name in replacements else old.read(item)
             if not full and not sdk and name == root + "README.md":
-                data = (data.split(b"\n")[0] + b"\n\n" +
-                        b"Keep the LMX graphs with the native files. See core/README.md and LMX-Tool/README.md.\n"
-                        b"Use the loader with install list --online --yes to refresh the signed module list.\n"
-                        b"Language bindings and host examples are in the separate Embedded SDK.\n")
+                cli = ("lmx" if target.startswith("android-") else "compact/lmx"
+                       if target == "linux-riscv64-musl" else "lmx-cli.exe"
+                       if target == "windows-x64" else "lmx-cli")
+                command = (".\\" if target == "windows-x64" else "./") + cli
+                data = (data.split(b"\n")[0] + ("\n\n"
+                        f"Обновите список модулей командой `{command} install list --online --yes`.\n"
+                        "Сохраняйте графы LMX вместе с программами. См. core/README.md и LMX-Tool/README.md.\n"
+                        "Адаптеры других языков и примеры доступны в отдельном SDK.\n\n"
+                        f"Run `{command} install list --online --yes` to refresh the module list.\n"
+                        "Keep the LMX graphs with their programs. See core/README.md and LMX-Tool/README.md.\n"
+                        "Language bindings and host examples are in the separate Embedded SDK.\n").encode())
             if name == "LMX/PACKAGE.LMX" and src.name.startswith("LMX-Preview-"):
                 version = re.search(r"-(\d+-r\d+)-", src.name)[1].encode()
                 data = re.sub(rb'(version: ")[0-9]+-r[0-9]+(")', lambda m: m[1]+version+m[2], data)

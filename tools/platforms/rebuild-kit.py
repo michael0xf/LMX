@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Verify a desktop LMX Full kit with Python 3.10+.
+"""Exercise the shipped LMX self-builder in a temporary CI profile.
 
-Run python3 rebuild-kit.py FULL_ROOT, where FULL_ROOT contains LMX-Tool,
-core and abi. By default the signed LMX catalogue supplies GCC on Linux
-and Windows, Clang on macOS. --cc PATH selects an existing compiler instead.
-The temporary module profile, compiler and build products are discarded.
+Select a compiler from the signed catalogue, or use --cc PATH.
+The end-user command is LMX-Tool/rebuild PATH. It needs no Python.
 """
 
 import argparse
@@ -12,6 +10,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -64,22 +63,21 @@ def install(cli, root, env, source):
 def rebuild(kit, cc, root, env):
     core = kit / "core"
     original = kit / "LMX-Tool"
-    tool = original / ("lmx" + EXE)
     graph = (original / "lmx.lmx").read_bytes()
-    if graph == (Path(__file__).resolve().parents[2] / "seed/linux/lmx.lmx").read_bytes():
-        src = core / "src"
-        recipe, components, program = src / "tool/recipe.lm2", src / "kernel", src / "tool/tool-program.lm2"
-    else:
-        src = core / "lmx-dev/kernel-3"
-        recipe, components, program = src / "recipe.lm2", src, src / "tool-program.lm2"
-
     env = dict(env, PATH=str(cc.parent) + os.pathsep + env["PATH"])
     run([cc, "--version"], root, env)
-    product = root / "tool"
-    product.mkdir()
-    run([tool, recipe, components, program, product], root, env)
-    if (product / "lmx.lmx").read_bytes() != graph:
-        raise RuntimeError("Rebuilt Tool graph differs from the shipped graph")
+    # Do not write products into a user's working tree.
+    for relative in ("LMX-Tool", "core/src", "core/lmx-dev/kernel-3"):
+        shutil.copytree(kit / relative, root / relative)
+    run([root / "LMX-Tool" / ("rebuild" + EXE), cc], root, env)
+    product = root / "rebuilt"
+    rebuilt = product / ("lmx" + EXE)
+    for folder in (product, product / "replay"):
+        if (folder / "lmx.lmx").read_bytes() != graph:
+            raise RuntimeError(f"Fresh release kit did not reproduce the shipped graph in {folder}")
+    if not (core / "lmx-dev/libraries/toy/toy.lm2").is_file():
+        print("PASS: Compact Tool rebuilt its own graph twice")
+        return
 
     # Use the generated target settings. Keep GCC and Clang version-specific
     # warnings visible without treating newer diagnostics as syntax errors.
@@ -96,16 +94,6 @@ def rebuild(kit, cc, root, env):
         run([cc, "-std=gnu11", "-O0", *flags, folder / "lmx.c", "-o", binary, *libs], root, env)
         return binary
 
-    rebuilt = compile_c(product)
-    # Start the newly built translator and reproduce the original graph.
-    replay = root / "replay"
-    replay.mkdir()
-    run([rebuilt, recipe, components, program, replay], root, env)
-    if (replay / "lmx.lmx").read_bytes() != graph:
-        raise RuntimeError("Restarted Tool produced a different graph")
-    if not (core / "lmx-dev/libraries/toy/toy.lm2").is_file():
-        print("PASS: Compact Tool rebuilt its own graph twice")
-        return
     # Execute a fresh program with a module supplied by Full.
     recipe = root / "recipe.lm2"
     recipe.write_bytes(b'recipe:\n    start: compact\n    packages: toy\n    product: "lmx.c"\n    checks:\n')
@@ -120,12 +108,12 @@ def rebuild(kit, cc, root, env):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("full_root", type=Path)
+    parser.add_argument("kit_root", type=Path)
     opts = parser.add_mutually_exclusive_group()
     opts.add_argument("--cc", type=Path, help="path to a local C compiler")
     opts.add_argument("--from", dest="mirror", type=Path, help="local signed catalogue and archive mirror")
     args = parser.parse_args()
-    kit = args.full_root.resolve(strict=True)
+    kit = args.kit_root.resolve(strict=True)
     abi = kit / "abi" if (kit / "abi").is_dir() else kit
     cli = (abi / ("lmx-cli" + EXE)).resolve(strict=True)
     library = (abi / LIB).resolve(strict=True)

@@ -127,6 +127,7 @@ jobs:
           set -euo pipefail
           sh "$INSTALL/https/release-ca.sh" "$RUNNER_TEMP/ca"
           export INSTALL_CA_FILE="$RUNNER_TEMP/ca/mozilla.pem" INSTALL_CA_NOTICE="$RUNNER_TEMP/ca/ca-roots.txt"
+          export JOBS="$(sysctl -n hw.ncpu)" LMX_DB_JOBS="$(sysctl -n hw.ncpu)"
           sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$RUNNER_TEMP/full"
           bash tools/platforms/desktop-abi.sh "$TOOL" mac "$RUNNER_TEMP/full" "$RUNNER_TEMP"/full/*.zip
           cd "$RUNNER_TEMP/full"

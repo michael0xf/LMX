@@ -130,6 +130,8 @@ NcKeyPanel:
                 return: control\close()
             return: 0
         reconnect:
+            if: NcWindow\State\inputMode
+                return: 0
             if: State\page = 0
                 return: 0
             # Both pages stay in their slots. From the split view expand

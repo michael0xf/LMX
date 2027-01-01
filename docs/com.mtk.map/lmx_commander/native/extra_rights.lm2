@@ -473,22 +473,18 @@ NcRights:
             else:
                 NcColumns.item\draw(x y width 40 value)
     dialog:
-        left :int
-        w :int
-        height :int
-        title :@char
+        top :int
+        available :int
         return: int
         paint:
             lines :int 7
             if: State\form = 1
                 lines := State\count
-            buttons :int NcDialog.geometry\buttonRows()
-            h :int lines + 4 + buttons
-            if: h > height
-                h := height
-            top :int (height - h) / 2
-            State\y := top + 1
-            State\visible := h - 4 - buttons
+            hints :int NcControls.paragraph\draw(hint\text() -1 0 NcDialog\State\w (available - 1) 4)
+            State\y := top
+            State\visible := available - hints
+            if: State\visible > lines
+                State\visible := lines
             State\labelWidth := 14
             if: NcDialog\State\w < 34
                 State\labelWidth := NcDialog\State\w / 3
@@ -502,9 +498,7 @@ NcRights:
                     State\top := row
                 if: row >= State\top + State\visible
                     State\top := row - State\visible + 1
-            NcDialog.frame\paint(left top w h title)
             c.nc_dialog_list()
-            NcDialog\State\y := top + h - 1 - buttons
             NcDialog\State\focus := State\focus - State\count
             NcDialog.controls\place(-1 -1)
             State\caretY := -1
@@ -512,7 +506,7 @@ NcRights:
             while: i < State\visible
                 line\draw((State\top + i) (State\y + i))
                 i += 1
-            NcColumns.item\draw(NcDialog\State\x (NcDialog\State\y - 1) NcDialog\State\w (4 + (State\warning != 0)) hint\text())
+            NcControls.paragraph\draw(hint\text() NcDialog\State\x (NcDialog\State\y - hints) NcDialog\State\w hints (4 + (State\warning != 0)))
             NcConsole.cursor\finish(State\caretY State\caretX)
             return: 1
     event:

@@ -394,6 +394,10 @@ static int nc_preedit(int x,int y,int right) {
 static int nc_nav_extra(const NcFrame *f,int i) {
     return i>=f->cols && f->cells[i-f->cols].role==NC_NAV_TOP ? ui.ch : 0;
 }
+static int nc_dialog_contains(const NcFrame *f,int col,int row) {
+    const NcPaneRect *d=&f->dialog;
+    return col>=d->x && col<d->x+d->w && row>=d->y && row<d->y+d->h;
+}
 static void nc_caret(const NcFrame *f) {
     if (f->y<0 || f->x<0) return;
     int x=f->x*ui.cw,y=f->y*ui.ch;
@@ -402,7 +406,8 @@ static void nc_caret(const NcFrame *f) {
     if (ui.editing && *ui.editing) {
         int right=f->cols;
         const NcCell *row=f->cells+f->y*f->cols;
-        if (row[f->x].role==NC_VT) {
+        if (f->dialog.w && f->dialogInput) right=f->dialog.x+f->dialog.w-1;
+        else if (row[f->x].role==NC_VT) {
             right=f->x;
             while (right<f->cols && row[right].role==NC_VT) ++right;
         }
@@ -723,7 +728,7 @@ static void nc_paint_scene(const NcFrame *f) {
     nc_workspace_outline(f);
     nc_grip_draw();
     if (f->dialog.w) nc_present_dialog(f);
-    else nc_caret(f);
+    if (!f->dialog.w || (f->dialogInput && nc_dialog_contains(f,f->x,f->y))) nc_caret(f);
     nc_view_pages(f);
 }
 /* Draw on the presentation surface only. The cached scene and its damage
@@ -1092,8 +1097,12 @@ static int nc_finger_pixel(float value,int size) {
     return (int)(value*(size-1)+0.5f);
 }
 int nc_gui_key_at(int x,int y) {
-    if (!ui.frame || ui.frame->failed || ui.frame->dialog.w ||
+    const NcFrame *f=ui.frame;
+    if (!f || f->failed || ui.cw<1 || ui.ch<1 ||
         x<0 || y<0 || x>=ui.px || y>=ui.py) return 0;
+    /* Touch-down, held-key repeat and mouse clicks all see the same
+       canvas pixels. Only exposed keys can type into a modal field. */
+    if (f->dialog.w && (!f->dialogInput || nc_dialog_contains(f,x/ui.cw,y/ui.ch))) return 0;
     return nc_key_hit(x,y);
 }
 static int nc_direct_at(int x,int y) {
@@ -1265,11 +1274,18 @@ static int nc_dispatch(SDL_Event e,char *out,int *x,int *y) {
             e.type==SDL_EVENT_MOUSE_WHEEL || e.type==SDL_EVENT_MOUSE_BUTTON_DOWN) {
             ui.select=ui.press=0;
             if (e.type==SDL_EVENT_MOUSE_WHEEL && e.wheel.y) {
+                if (modal->dialogInput && (!nc_hit(e.wheel.mouse_x,e.wheel.mouse_y,x,y) ||
+                    !nc_dialog_contains(modal,*x,*y))) return 0;
                 float dy=e.wheel.direction==SDL_MOUSEWHEEL_FLIPPED?-e.wheel.y:e.wheel.y;
                 return nc_wheel_key((dy>0)-(dy<0));
             }
             if (e.type!=SDL_EVENT_MOUSE_BUTTON_DOWN || e.button.button!=SDL_BUTTON_LEFT ||
                 !nc_hit(e.button.x,e.button.y,x,y) || *x>=modal->cols || *y>=modal->rows) return 0;
+            if (modal->dialogInput) {
+                if (nc_dialog_contains(modal,*x,*y)) return 1202;
+                int key=nc_gui_key_at((int)e.button.x,(int)e.button.y);
+                return key>0?key:0;
+            }
             if (modal->dialogList) return 1202;
             unsigned id=modal->cells[*y*modal->cols+*x].pill;
             if (id<=modal->dialogPills || id>modal->pillCount) return 0;

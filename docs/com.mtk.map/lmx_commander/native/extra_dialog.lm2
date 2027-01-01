@@ -20,11 +20,14 @@ NcDialog:
         y :int 0
         w :int 0
         stacked :int 0
+        level :int 0
+        current :int 0
     ---
     message:
         text :@char
         return: int
         open:
+            State\level := 0
             State\notice := text
             return: 1
     profile:
@@ -105,33 +108,17 @@ NcDialog:
     # width controls scrolling, contiguous review and the resize guard.
     geometry:
         return: int
-        width:
-            w :int NcConsole.device\width() - 4
-            limit :int 60
-            db :@NcWindow.Page NcWindow.side\get(NcWindow\State\side)
-            if: db != 0 && db\database != 0 && db\dbMode = 3
-                limit := 120
-            if: State\about
-                limit := 104
-            if: w > limit
-                w := limit
-            if: NcWindow\State\phase
-                n :int NcConsole.measure\length(NcWindow\State\source)
-                other :int NcConsole.measure\length(NcWindow\State\target)
-                if: other > n
-                    n := other
-                if: n + 4 > w
-                    w := n + 4
-                if: w > NcConsole.device\width()
-                    w := NcConsole.device\width()
-            return: w
+        region:
+            State\current := NcBox.region\set(State\current)
+            State\x := NcBox\State\x + 1
+            State\w := NcBox\State\w - 2
+            return: NcBox\State\h - NcControls.button\height() - 1
         buttonRows:
             return: NcControls.button\height() * (1 + State\stacked * (State\count - 1))
         paths:
-            span :int width() - 4
             if: NcConsole.device\width() < 32 && NcWindow\State\agent
                 return: NcConsole.device\width()
-            return: span
+            return: State\w
     item:
         index :int
         return: @KernelLmx
@@ -167,7 +154,7 @@ NcDialog:
             i :int 0
             while: i < State\count
                 span :int State\w / State\count
-                if: NcConsole.measure\length(row\caption(i)) + 2 > span * NcControls.button\height()
+                if: NcConsole.measure\length(row\caption(i)) > (span - 1) * NcControls.button\height()
                     State\stacked := 1
                 i += 1
             return: State\count
@@ -259,6 +246,8 @@ NcDialog:
         reset:
             State\document := 0
             State\buttons := 0
+            State\level := 0
+            State\current := 0
             return: 0
         paint:
             name :@char profile\name()
@@ -272,16 +261,7 @@ NcDialog:
                 reset()
                 State\document := doc
             phase :int NcWindow\State\phase
-            w :int geometry\width()
-            left :int (NcConsole.device\width() - w) / 2
-            height :int NcConsole.device\height()
-            State\x := left + 2
-            State\w := w - 4
-            if: actions\prepare(root NcWindow.literal\read(doc "actions")) = 0
-                return: reset()
             title :@char NcWindow.literal\read(doc "title")
-            if: NcRights\State\form
-                return: NcRights.dialog\paint(left w height title)
             body :@char NcWindow.literal\read(doc "message")
             titleBuffer :[512]char
             status :[512]char
@@ -304,8 +284,6 @@ NcDialog:
                         body := "A Save as"
                     if: NcWindow\State\group
                         body := "Up/Down Inspect"
-                    if: NcConsole.measure\length(NcWindow\State\source) > geometry\paths() || NcConsole.measure\length(NcWindow\State\target) > geometry\paths()
-                        body := "Left/Right Scroll"
                 if: phase = 2
                     c.snprintf(@status[0] 512U "%lld files   %lld bytes" CmdFiles.progress\files() CmdFiles.progress\bytes())
                     if: NcWindow\State\group
@@ -358,41 +336,71 @@ NcDialog:
                         body := NcGpsUi\State\line
                         if: body[0] = 0
                             body := "track.gpx"
-            if: phase = 0 && State\about && State\notice = 0
+            # Keep the requested size independent of temporary window limits.
+            # Reserve the title bar and the exact button rows before wrapping.
+            State\current := State\level
+            header :int NcControls.button\height()
+            available :int 0
+            lines :int 0
+            about :int phase = 0 && State\about && State\notice = 0 && NcRights\State\form = 0
+            while: 1
+                available := geometry\region()
+                if: actions\prepare(root NcWindow.literal\read(doc "actions")) = 0
+                    return: reset()
+                available -= geometry\buttonRows()
+                if: State\current >= 2
+                    break
+                needed :int paths + 1
+                if: about
+                    needed := 4
+                else:
+                    if: NcRights\State\form
+                        needed := 8
+                        if: NcRights\State\form = 1
+                            needed := NcRights\State\count + 1
+                    else:
+                        lines := paragraph\draw(body -1 0 (available + 1))
+                        if: lines > 1
+                            needed += lines - 1
+                margin :int 4 + 4 * (State\current = 1)
+                if: State\w >= 22 && available >= needed && NcConsole.measure\length(title) + margin <= State\w
+                    if: paths = 0 || NcWindow\State\agent = 0 || (NcConsole.measure\length(NcWindow\State\source) <= State\w && NcConsole.measure\length(NcWindow\State\target) <= State\w)
+                        break
+                State\current += 1
+            NcBox.chrome\place(State\current title -1 -1)
+            top :int NcBox\State\y + header
+            bottom :int NcBox\State\y + NcBox\State\h - 1
+            State\y := bottom - geometry\buttonRows()
+            if: NcRights\State\form
+                return: NcRights.dialog\paint(top available)
+            if: about
                 page :@NcWindow.Page (cast: (@NcWindow.Page) NcWindow\State\overlay)
-                high :int height - 2
-                if: high > 34
-                    high := 34
-                y :int (height - high) / 2
-                frame\paint(left y w high title)
                 page\x := State\x
-                page\y := y
+                page\y := top - 1
                 page\w := State\w
-                page\h := high - 1 - geometry\buttonRows()
+                page\h := available + 1
                 NcWindow.about\paint(page)
-                State\y := y + page\h
                 controls\place(-1 -1)
                 NcConsole.cursor\finish(-1 0)
                 return: 1
-            rows :int geometry\buttonRows()
-            lines :int paragraph\draw(body -1 0 (height - 3 - paths - rows))
-            if: lines < 1 && (paths = 0 || NcWindow\State\agent)
-                lines := 1
-            h :int paths + lines + rows + 3
-            top :int (height - h) / 2
-            frame\paint(left top w h title)
             if: paths
-                NcWindow.reviewPaths\paint(top + 1 geometry\paths() height)
+                NcWindow.reviewPaths\paint(top geometry\paths() NcConsole.device\height())
                 if: phase = 1
+                    if: NcConsole.measure\length(NcWindow\State\source) > geometry\paths() || NcConsole.measure\length(NcWindow\State\target) > geometry\paths()
+                        body := "Left/Right Scroll"
                     pending :@char NcWindow.reviewHint\pending()
                     if: pending != 0
                         body := pending
                         actions\prepare(root "cancel")
+                        State\y := bottom - geometry\buttonRows()
+                top += paths
+            lines := paragraph\draw(body -1 0 (State\y - top))
+            if: lines > 0
+                top += (State\y - top - lines) / 2
             if: paths = 0 && lines = 1 && NcConsole.measure\length(body) <= State\w
-                NcControls.tile\place(State\x top + 1 State\w 1 3 body -1 -1)
+                NcControls.tile\place(State\x top State\w 1 3 body -1 -1)
             else:
-                paragraph\draw(body State\x top + 1 + paths lines)
-            State\y := top + h - 1 - geometry\buttonRows()
+                paragraph\draw(body State\x top lines)
             controls\place(-1 -1)
             NcConsole.cursor\finish(-1 0)
             return: 1
@@ -400,6 +408,14 @@ NcDialog:
         k :int
         return: int
         press:
+            if: k = 1202 && State\document != 0 && profile\name() != 0
+                NcBox.region\set(State\current)
+                change :int NcBox.chrome\place(State\current "" NcConsole.device\mouseX() NcConsole.device\mouseY())
+                if: change != 0
+                    State\level := State\current + change
+                    if: NcWindow\State\agent && NcWindow\State\phase = 1
+                        NcWindow\State\pathWidth := 0
+                    return: 1
             if: NcRights\State\form && k != 1201
                 return: NcRights.event\press(k)
             if: k <= 0 || k = 1201 || State\document = 0 || profile\name() = 0

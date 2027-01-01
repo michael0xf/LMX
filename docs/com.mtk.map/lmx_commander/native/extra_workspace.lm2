@@ -561,12 +561,14 @@ NcDesk:
         place:
             if: NcFileList.view\pin(p) = 0
                 return: 0
-            return: NcControls.pill\place((frame\left(p) - 4) p\outerY 4 NcControls.button\height() 32 "[..]" x y)
+            return: NcControls.pill\place((frame\left(p) - 4 - 4 * expand\both(p -1 -1)) p\outerY 4 NcControls.button\height() 32 "[..]" x y)
     expand:
         p :@NcWindow.Page
         x :int
         y :int
         return: int
+        both:
+            return: NcWindow\State\full = 0 && p\halfWindow = 0 && p\w >= 20 && p\outerH >= 14
         place:
             height :int NcControls.button\height()
             if: p\w < 12 || p\outerH < height
@@ -574,10 +576,19 @@ NcDesk:
             ink :int 32
             if: State\focus = 11 && p = pane\current()
                 ink += 100
-            title :@char "[+]"
+            level :int both()
             if: NcWindow\State\full
-                title := "[−]"
-            return: NcControls.pill\place(frame\left(p) p\outerY 4 height ink title x y)
+                level := 2
+            return: NcBox.zoom\place(level (frame\left(p) + 4) p\outerY ink x y)
+        change:
+            step :int place()
+            if: step = 0
+                return: 0
+            if: step < 0 && NcWindow\State\full = 0
+                p\halfWindow := 1
+            else:
+                target\activate(p 11)
+            return: 1
     pane:
         return: @NcWindow.Page
         current:
@@ -691,6 +702,10 @@ NcDesk:
             if: id <= 10
                 return: tool\key(p id - 1)
             if: id = 11
+                if: p\halfWindow && NcWindow\State\full = 0
+                    p\halfWindow := 0
+                    return: 0
+                p\halfWindow := 0
                 NcWindow\State\full := 1 - NcWindow\State\full
                 return: 0
             if: id = 12
@@ -783,9 +798,9 @@ NcDesk:
                         else:
                             NcWindow.parent\up(p)
                         return: 0
-                    if: expand\place(p x y)
+                    if: expand\change(p x y)
                         focus\select(i)
-                        return: target\activate(p 11)
+                        return: 0
                     hit :int strip\place(p x y)
                     if: hit
                         focus\select(i)
@@ -805,8 +820,8 @@ NcDesk:
                     return: k
             if: k = 1202
                 if: NcWindow\State\popup >= 3
-                    if: expand\place(p NcConsole\device\mouseX() NcConsole\device\mouseY())
-                        return: target\activate(p 11)
+                    if: expand\change(p NcConsole\device\mouseX() NcConsole\device\mouseY())
+                        return: 0
                     return: k
                 return: pointer\key(NcConsole\device\mouseX() NcConsole\device\mouseY())
             if: NcWindow\State\popup >= 3 && k != 9 && k != 1111 && State\focus = 0
@@ -896,3 +911,194 @@ NcDesk:
             if: pos >= 0 && pos < p\trailAt
                 return: NcWindow.browse\move(p pos - p\trailAt)
             return: 1
+
+# All windows use the same three sizes. Keep the page rectangle and the
+# dialog rectangle separate: resizing a prompt must never switch its owner.
+NcBox:
+    State:
+        x :int 0
+        y :int 0
+        w :int 0
+        h :int 0
+        mode :int 0
+        level :int 0
+        field :int 0
+    ---
+    region:
+        level :int
+        return: int
+        set:
+            State\x := 0
+            State\y := 0
+            State\w := NcConsole.device\width()
+            State\h := NcConsole.device\height()
+            if: level >= 2 || NcWindow\State\shown = 0
+                return: 2
+            owner :@NcWindow.Page NcWindow.side\get(NcWindow\State\side)
+            if: owner = 0
+                return: 2
+            State\y := 1 + NcControls.button\height()
+            State\w := NcDesk\State\paneW
+            State\h := NcDesk\State\paneH
+            if: NcWindow\State\side
+                State\x := NcDesk\State\peerX
+                State\y := NcDesk\State\peerY
+                State\w := NcDesk\State\peerW
+                State\h := NcDesk\State\peerH
+            if: level = 0
+                State\h := (State\h + 1) / 2
+                if: NcKeyPanel\State\page = owner && NcKeyPanel\State\visible
+                    available :int owner\y + owner\h - State\y
+                    if: available > 0 && available < State\h
+                        State\h := available
+                    if: owner\w < State\w
+                        State\w := owner\w
+            return: level
+    zoom:
+        level :int
+        edge :int
+        top :int
+        ink :int
+        mx :int
+        my :int
+        return: int
+        place:
+            size :int NcControls.button\height()
+            if: level < 2
+                edge -= 4
+                if: NcControls.pill\place(edge top 4 size ink "[+]" mx my)
+                    return: 1
+            if: level > 0
+                if: NcControls.pill\place((edge - 4) top 4 size ink "[−]" mx my)
+                    return: -1
+            return: 0
+    chrome:
+        level :int
+        title :@char
+        mx :int
+        my :int
+        return: int
+        place:
+            right :int State\x + State\w - 1
+            if: mx < 0
+                NcDialog.frame\paint(State\x State\y State\w State\h "")
+                room :int State\w - 6 - 4 * (level = 1)
+                width :int NcConsole.measure\length(title)
+                if: width > room
+                    width := room
+                if: width > 0
+                    NcConsole.line\put(State\y (State\x + 1 + (room - width) / 2) width 1 title)
+            return: zoom\place(level right State\y 32 mx my)
+    editor:
+        return: int
+        active:
+            mode :int NcWindow\State\inputMode
+            if: mode = 12 && NcWindow\Names\shown
+                return: 0
+            return: (mode >= 3 && mode <= 7) || mode = 11 || mode = 12 || mode = 15 || mode = 16
+        paint:
+            if: active() = 0
+                State\mode := 0
+                return: 0
+            mode :int NcWindow\State\inputMode
+            if: State\mode != mode
+                State\level := 0
+                State\mode := mode
+            NcDialog.screen\reset()
+            size :int NcControls.button\height()
+            level :int region\set(State\level)
+            while: level < 2 && (State\h < 2 * size + 2 || State\w < 16)
+                level := region\set(level + 1)
+            State\level := level
+            chrome\place(level caption\title() -1 -1)
+            c.nc_dialog_input()
+            start :int State\y + size
+            end :int State\y + State\h - 1 - size
+            State\field := start + (end - start - 1) / 2
+            if: end - start >= 3
+                State\field -= 1
+            x :int State\x + 2
+            width :int State\w - 4
+            NcConsole.line\put(State\field x 2 4 "? ")
+            caret :int NcControls.field\place(NcWindow\State\line NcWindow\State\suffix (x + 2) State\field (width - 2) 3 -1)
+            if: State\field + 1 < end
+                hint :@char caption\hint()
+                if: NcWindow\State\note != 0
+                    hint := NcWindow\State\note
+                NcControls.paragraph\draw(hint x (State\field + 1) width (end - State\field - 1) 6)
+            action\place(-1 -1)
+            NcConsole.cursor\finish(State\field caret)
+            return: 1
+    caption:
+        return: @char
+        title:
+            mode :int NcWindow\State\inputMode
+            if: mode = 3
+                return: "Find text"
+            if: mode = 4
+                return: "Save as"
+            if: mode = 5 || mode = 16
+                return: "Copy"
+            if: mode = 6
+                return: "Move"
+            if: mode = 7
+                return: "New folder"
+            if: mode = 11
+                return: "Блокнот"
+            if: mode = 12
+                if: NcWindow\Names\files
+                    return: "Find names"
+                return: "Find rows"
+            return: "Rename"
+        hint:
+            mode :int NcWindow\State\inputMode
+            if: mode = 11
+                return: "Enter Save    Esc Cancel"
+            if: mode = 12 && NcWindow\Names\files
+                return: "Enter List    Tab Both panels"
+            if: mode = 3 || mode = 12
+                return: "Enter Next    Up Previous    Tab All"
+            if: mode = 7
+                return: "Folder name"
+            return: "Destination name"
+    action:
+        mx :int
+        my :int
+        return: int
+        place:
+            count :int 2 + (NcKeyPanel.control\available() && NcWindow\State\shown)
+            size :int NcControls.button\height()
+            y :int State\y + State\h - size - 1
+            w :int (State\w - 2) / count
+            x :int State\x + (State\w - w * count) / 2
+            if: NcControls.pill\place(x y (w - 1) size 134 "OK" mx my)
+                return: 13
+            if: count = 3
+                if: NcControls.pill\place((x + w) y (w - 1) size 34 "[Kbd]" mx my)
+                    return: 1407
+            if: NcControls.pill\place((x + w * (count - 1)) y (w - 1) size 34 "Cancel" mx my)
+                return: 27
+            return: 0
+    input:
+        key :int
+        return: int
+        route:
+            if: State\mode = 0 || editor\active() = 0
+                return: key
+            if: key = 1407
+                State\level := 0
+            if: key != 1202
+                return: key
+            mx :int NcConsole.device\mouseX()
+            my :int NcConsole.device\mouseY()
+            step :int chrome\place(State\level "" mx my)
+            if: step
+                State\level += step
+                return: 0
+            if: my = State\field && mx > State\x && mx < State\x + State\w - 1
+                NcWindow\State\suffix := NcControls.field\place(NcWindow\State\line NcWindow\State\suffix (State\x + 4) State\field (State\w - 6) 3 mx)
+                return: 0
+            code :int action\place(mx my)
+            if: code = 1407
+                State\level := 0
+            return: code

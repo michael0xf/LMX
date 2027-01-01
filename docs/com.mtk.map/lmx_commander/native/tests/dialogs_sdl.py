@@ -7,17 +7,36 @@ sys.dont_write_bytecode = True
 from keyboard_sdl import Sdl, cell_row, tap
 
 
-def centered(ui, message):
+def bounds(ui, message):
     ui.wait(message, 8)
     lines = (ui.tmp / 'sdl.frame').read_text(encoding='utf-8').splitlines()
     top, = [i for i, line in enumerate(lines) if '╔' in line]
     bottom, = [i for i, line in enumerate(lines) if '╚' in line]
-    left = lines[top].index('╔')
-    right = lines[top].index('╗')
-    assert abs(left + right + 1 - len(lines[top])) <= 1, lines
-    assert abs(top + bottom + 1 - len(lines)) <= 1, lines
-    assert any(message in line[left:right+1] for line in lines[top:bottom+1]), lines
-    return lines
+    left = cell_row(lines[top]).index('╔')
+    right = cell_row(lines[top]).index('╗')
+    assert '╚' == cell_row(lines[bottom])[left] and '╝' == cell_row(lines[bottom])[right], lines
+    assert any(message in cell_row(line)[left:right+1] for line in lines[top:bottom+1]), lines
+    return left, top, right + 1 - left, bottom + 1 - top
+
+
+def sizes(ui):
+    small = bounds(ui, 'Y Confirm')
+    x, y, w, h = small
+    assert x == 0 and y > 0 and w > 20, small
+    # The two header rows are one hit target, for both size controls.
+    ui.event(f'tap {x+w-3} {y}')
+    panel = bounds(ui, 'Y Confirm')
+    assert panel[:3] == small[:3] and panel[3] in (2*h-1, 2*h), (small, panel)
+    ui.event(f'tap {x+w-3} {y+1}')
+    full = bounds(ui, 'Y Confirm')
+    assert full[:2] == (0, 0) and full[2] > w and full[3] > panel[3], full
+    ui.event(f'tap {full[2]-3} 1')
+    assert bounds(ui, 'Y Confirm') == panel
+    ui.event(f'tap {x+w-7} {y}')
+    assert bounds(ui, 'Y Confirm') == small
+    ui.event(f'tap {x+w-3} {y}')
+    assert bounds(ui, 'Y Confirm') == panel
+    return small
 
 
 def answer(ui, caption, half):
@@ -38,23 +57,25 @@ def check(exe, root):
     ui = Sdl(str(exe), root)
     try:
         ui.wait(src.name, 30)
+        ui.event('resize 1280 960')
         ui.event('Down')
         ui.event('F5')
-        centered(ui, 'Y Confirm')
+        small = sizes(ui)
         ui.event('tap 0 0')
-        centered(ui, 'Esc Cancel')
+        bounds(ui, 'Esc Cancel')
         ui.event('Return')  # No implicit confirmation of a file operation.
         ui.wait('Cancelled', 5)
         assert not dst.exists()
         ui.event('F5')
+        assert bounds(ui, 'Y Confirm') == small  # New document returns to half a panel.
         ui.event('portrait')
-        centered(ui, 'Y Confirm')
+        bounds(ui, 'Y Confirm')
         answer(ui, 'Esc Cancel', 0)
         ui.wait('Cancelled', 5)
         assert not dst.exists()
         ui.event('resize 1024 720')
         ui.event('F5')
-        centered(ui, 'Y Confirm')
+        bounds(ui, 'Y Confirm')
         ui.event('Tab')
         ui.event('Shift+Tab')
         ui.event('Tab')
@@ -65,7 +86,7 @@ def check(exe, root):
         ui.wait('contents', 5)
         ui.event('text X')
         ui.event('F2')
-        centered(ui, 'Y Confirm')
+        bounds(ui, 'Y Confirm')
         answer(ui, 'Y Confirm', 1)
         ui.wait('Saved', 5)
         assert src.read_bytes() == b'Xcontents'
@@ -73,12 +94,12 @@ def check(exe, root):
         ui.wait(src.name, 5)
         tap(ui, 'Options')
         tap(ui, 'Служба')
-        centered(ui, 'Служба устройства не подключена.')
+        bounds(ui, 'Служба устройства не подключена.')
         answer(ui, 'Enter OK', 0)
         assert 'Информация' not in ui.frame()
         tap(ui, 'Options')
         tap(ui, 'About')
-        centered(ui, 'MIT License')
+        bounds(ui, 'MIT License')
         ui.event('End')
         ui.wait('SOFTWARE.', 5)
         answer(ui, 'Esc Close', 1)
@@ -90,4 +111,4 @@ def check(exe, root):
 if __name__ == '__main__':
     with TemporaryDirectory() as tmp:
         check(Path(sys.argv[1]).resolve(), Path(tmp))
-    print('PASS SDL centered information, About, confirmation, focus, resize and pointer capture')
+    print('PASS SDL dialog size changes, reset, information, About, confirmation, focus, resize and pointer capture')

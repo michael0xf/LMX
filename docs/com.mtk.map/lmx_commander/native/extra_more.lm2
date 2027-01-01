@@ -15,6 +15,9 @@ NcMore:
         actions :@@char 0
         count :int 0
         focus :int 0
+        level :int 0
+        top :int 0
+        arrows :int 0
         x :int 0
         y :int 0
         w :int 0
@@ -77,6 +80,8 @@ NcMore:
             State\target[0] := 0
             State\owner := p
             State\focus := 0
+            State\top := 0
+            State\level := 0
             State\count := 0
             if: State\profile
                 State\count := NcDatabase.more\count(p)
@@ -299,37 +304,73 @@ NcMore:
                 NcWindow\State\suffix := 0
                 return: 1
             return: NcWindow.proposal\offer(op path to 0)
+    # The viewport follows keyboard focus. Wheel and touch controls scroll
+    # the content itself, retaining the selected action while it stays visible.
+    viewport:
+        return: int
+        fit:
+            rows :int NcControls.button\height()
+            level :int NcBox.region\set(State\level)
+            while: level < 2 && (NcBox\State\h < rows + 3 || NcBox\State\w < 12)
+                level := NcBox.region\set(level + 1)
+            State\level := level
+            State\x := NcBox\State\x + 1
+            State\y := NcBox\State\y + rows
+            State\w := NcBox\State\w - 2
+            State\h := NcBox\State\h - rows - 1
+            State\arrows := 0
+            size :int NcColumns.layout\capacity(State\w State\h State\count)
+            if: size < 1
+                return: 0
+            if: State\count > size && State\w >= 8
+                State\arrows := 3
+                if: State\h = 1
+                    State\arrows := 6
+                State\w -= State\arrows
+                size := NcColumns.layout\capacity(State\w State\h State\count)
+            State\top := NcCells.track\follow(State\focus State\top size)
+            if: State\top + size > State\count
+                State\top := State\count - size
+            if: State\top < 0
+                State\top := 0
+            return: size
+    controls:
+        mx :int
+        my :int
+        return: int
+        place:
+            if: State\arrows = 0
+                return: 0
+            x :int State\x + State\w
+            rows :int NcControls.button\height()
+            if: State\h < 2 * rows
+                rows := 1
+            if: NcControls.pill\place(x State\y 3 rows 32 "▲" mx my)
+                return: 1203
+            if: State\h = 1
+                x += 3
+            if: NcControls.pill\place(x (State\y + State\h - rows) 3 rows 32 "▼" mx my)
+                return: 1204
+            return: 0
     screen:
         return: int
         paint:
             if: State\owner = 0
                 return: 0
             p :@NcWindow.Page (cast: (@NcWindow.Page) State\owner)
-            w :int NcConsole.device\width() - 6
-            if: w > 68
-                w := 68
-            cols :int NcColumns.layout\columns(w NcConsole.device\height() State\count)
-            h :int (State\count + cols - 1) / cols
-            if: h > NcConsole.device\height() - 4
-                h := NcConsole.device\height() - 4
-            x :int (NcConsole.device\width() - w) / 2
-            y :int (NcConsole.device\height() - h) / 2
-            State\x := x
-            State\y := y
-            State\w := w
-            State\h := h
-            NcDialog.frame\paint(x - 2 y - 1 w + 4 h + 2 NcWindow.literal\read(State\doc "title"))
+            size :int viewport\fit()
+            NcBox.chrome\place(State\level NcWindow.literal\read(State\doc "title") -1 -1)
             c.nc_dialog_list()
-            NcColumns.box\rule(x y w h)
-            first :int NcColumns.page\first(w h State\count State\focus)
-            i :int first
-            while: i < State\count && i - first < NcColumns.layout\capacity(w h State\count)
+            controls\place(-1 -1)
+            NcColumns.box\rule(State\x State\y State\w State\h)
+            i :int State\top
+            while: i < State\count && i - State\top < size
                 text :@char ""
                 if: State\profile
                     text := NcDatabase.moreLabel\text(p i)
                 else:
                     text := NcWindow.literal\read(State\doc State\actions[i])
-                NcColumns.row\draw(x y w h State\count (i - first) (40 + 4 * (i = State\focus)) text)
+                NcColumns.row\draw(State\x State\y State\w State\h State\count (i - State\top) (40 + 4 * (i = State\focus)) text)
                 i += 1
             NcConsole.cursor\finish(-1 0)
             return: 1
@@ -364,16 +405,37 @@ NcMore:
                         return: row\open(p)
                 return: 0
             p :@NcWindow.Page (cast: (@NcWindow.Page) State\owner)
-            if: k = 27 || k = 1513
+            if: k = 27 || k = 1513 || State\count < 1
                 State\owner := 0
                 return: 1
+            size :int viewport\fit()
             if: k = 1202
-                next :int NcColumns.pointer\select(State\x State\y State\w State\h State\count State\focus)
-                if: next < 0
+                mx :int NcConsole.device\mouseX()
+                my :int NcConsole.device\mouseY()
+                change :int NcBox.chrome\place(State\level "" mx my)
+                if: change != 0
+                    State\level += change
+                    return: 1
+                if: mx < NcBox\State\x || mx >= NcBox\State\x + NcBox\State\w || my < NcBox\State\y || my >= NcBox\State\y + NcBox\State\h
                     State\owner := 0
                     return: 1
-                State\focus := next
-                k := 13
+                k := controls\place(mx my)
+                if: k = 0
+                    pos :int NcColumns.hit\index(State\w State\h State\count (mx - State\x) (my - State\y))
+                    if: pos < 0 || State\top + pos >= State\count
+                        return: 1
+                    State\focus := State\top + pos
+                    k := 13
+            if: (k = 1203 || k = 1204) && size > 0 && State\count > size
+                if: k = 1203 && State\top > 0
+                    State\top -= 1
+                if: k = 1204 && State\top + size < State\count
+                    State\top += 1
+                if: State\focus < State\top
+                    State\focus := State\top
+                if: State\focus >= State\top + size
+                    State\focus := State\top + size - 1
+                return: 1
             if: k = 13
                 State\owner := 0
                 row\invoke(p)

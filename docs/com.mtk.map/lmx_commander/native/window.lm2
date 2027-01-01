@@ -67,6 +67,7 @@ NcWindow:
         appRoots :int 0
         outerY :int 0
         outerH :int 0
+        halfWindow :int 0
         toolRows :int 0
         padY :int 0
         splitId :int 2
@@ -556,6 +557,8 @@ NcWindow:
             room :int p\w - 2 * inset
             if: p\w >= 12
                 room -= 4
+                if: NcDesk.expand\both(p -1 -1)
+                    room -= 4
                 if: NcFileList.view\pin(p)
                     room -= 4
                 if: p\y = p\outerY + NcControls.button\height() - 1 && State\phase = 0 && NcKeyPanel\control\available()
@@ -873,8 +876,6 @@ NcWindow:
         k :int
         return: int
         edit:
-            if: State\inputMode != 0 && State\inputMode != 11 && State\inputMode != 12 && State\inputMode != 14
-                State\suffix := 0
             State\suffix := inputLine\edit(State\line State\suffix k)
             return: 1
     inputLine:
@@ -2242,7 +2243,9 @@ NcWindow:
                 State\sourceSeen := 0
                 State\targetSeen := 0
                 State\pathPan := 0
-            x :int (NcConsole.device\width() - w) / 2
+            x :int 0
+            if: w < NcConsole.device\width()
+                x := NcDialog\State\x
             State\sourceSeen := NcConsole.pathAt\show(y x w State\source State\pathPan State\sourceSeen)
             State\targetSeen := NcConsole.pathAt\show(y + 1 x w State\target State\pathPan State\targetSeen)
     reviewHint:
@@ -3957,6 +3960,8 @@ NcWindow:
                         if: c.nc_app_graphics = 0 && (NcPair\State\kind || p\tables != 0 || p\database != 0)
                             p\h -= 2
                             prompt := h - 2
+                    if: p\halfWindow && State\full = 0 && p\h >= 14 && NcKeyPanel\State\page != p
+                        p\h := (p\h + 1) / 2
                     p\outerY := p\y
                     p\outerH := p\h
                     if: (State\popup = 0 || i != State\side) && (State\full = 0 || i = State\side)
@@ -4003,6 +4008,8 @@ NcWindow:
                 if: console\paint()
                     return: 0
             if: NcMore.screen\paint()
+                return: 1
+            if: NcBox.editor\paint()
                 return: 1
             if: State\inputMode = 14
                 if: NcDialog.screen\paint()
@@ -4631,6 +4638,13 @@ NcWindow:
                 k := NcKeyPanel.route\input(k)
                 if: k = 0
                     return: 1
+            if: NcBox.editor\active() && NcBox\State\mode
+                k := NcBox.input\route(k)
+                if: k = 0
+                    return: 1
+                if: k = 1407
+                    NcKeyPanel.pane\open(State\side)
+                    return: 1
             if: NcDialog.event\press(k) || NcMore.event\press(k)
                 return: 1
             if: NcDesk.sizing\handle(k)
@@ -4796,6 +4810,7 @@ NcWindow:
                     c.strcpy(State\line "")
                     return: 1
                 if: k = 13
+                    State\suffix := 0
                     typed :int State\inputMode
                     State\inputMode := 0
                     owner :@Page side\get(State\side)
@@ -4833,8 +4848,9 @@ NcWindow:
                         c.strcpy(State\line "")
                         return: 1
                     return: files\prepare(owner typed)
-                if: k != 8 && k != 2000
-                    return: 1
+                if: k = 8 || k = 2000 || k = 1110 || (k >= 1105 && k <= 1108)
+                    return: commandLine\edit(k)
+                return: 1
             nested :@Page side\get(State\side)
             if: nested\mode = 6 && State\shown && State\inputMode = 0 && k != 2 && k != 6
                 if: NcEmbed\owner\active(nested\sample) || k = 13 || k = 27 || (k >= 1101 && k <= 1108)

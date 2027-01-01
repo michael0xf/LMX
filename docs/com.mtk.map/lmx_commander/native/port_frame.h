@@ -28,7 +28,7 @@ typedef struct {
 #if defined(NC_GUI) || defined(NC_MIRROR)
     NcPaneRect panes[2],dialog;
     NcScrollTrack scroll[3];
-    unsigned dialogPills,dialogList;
+    unsigned dialogPills,dialogList,dialogInput;
     int paneCount;
     NcPill *pills;
     unsigned pillCount,pillRoom;
@@ -74,7 +74,7 @@ static void nc_frame_begin(int w,int h,int light) {
 #if defined(NC_GUI) || defined(NC_MIRROR)
     memset(f->scroll,0,sizeof f->scroll);
     f->imageWidth=f->imageHeight=f->keypad=f->paneCount=0;
-    f->pillCount=f->itemCount=f->dialog.w=f->dialogList=0;
+    f->pillCount=f->itemCount=f->dialog.w=f->dialogList=f->dialogInput=0;
     ++f->serial;
 #endif
     f->cols=w; f->rows=h; f->light=light;
@@ -101,8 +101,10 @@ static inline void nc_frame_dialog(int x,int y,int w,int h) {
     if (f->failed || x<0 || y<0 || w<=0 || h<=0 || w>f->cols-x || h>f->rows-y) return;
     f->dialog=(NcPaneRect){x,y,w,h};
     f->dialogPills=f->pillCount;
+    f->dialogInput=0;
 }
 static inline void nc_dialog_list(void) { nc_frame.dialogList=1; }
+static inline void nc_dialog_input(void) { nc_frame.dialogInput=1; }
 static inline void nc_frame_pill(int x,int y,int w,int h,int first,int lines,int widest,int ink) {
     NcFrame *f=&nc_frame;
     if (f->failed || x<0 || y<0 || w<=0 || h<=0 || w>f->cols-x || h>f->rows-y) return;
@@ -121,6 +123,7 @@ static inline void nc_frame_pill(int x,int y,int w,int h,int first,int lines,int
 #else
 #define nc_scroll_track(index,x,y,h,top,visible,count,kind) ((void)0)
 #define nc_dialog_list() ((void)0)
+#define nc_dialog_input() ((void)0)
 #define nc_frame_dialog(x,y,w,h) ((void)0)
 #define nc_frame_pill(x,y,w,h,first,lines,widest,ink) ((void)0)
 #endif

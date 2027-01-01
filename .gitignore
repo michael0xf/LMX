@@ -50,8 +50,7 @@ fable_chat/profiles/
 # Only the active checksum lists are tracked under html/downloads.
 /html/downloads/**
 !/html/downloads/**/
-!/html/downloads/233-r17/SHA256SUMS
-!/html/downloads/233-abi1-r5/SHA256SUMS
+!/html/downloads/*/SHA256SUMS
 /dev/commander/releases/**/*.[zZ][iI][pP]
 /dev/commander/releases/**/*.[aA][pP][kK]
 /dev/commander/releases/**/*.[sS][iI][gG]

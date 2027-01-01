@@ -2,6 +2,16 @@
 
 [Русский](README.md)
 
+## Package contents
+
+LMX is a persistent language. The kernel builds a minimal graph. The graphs of the installed modules and applications, including their inline `test` declarations, extend it at runtime. The interpreter and SLJIT can operate on user changes. Preserve saved graphs across restarts and upgrades. Signatures and archive checksums identify the original delivery.
+
+Compact starts with a small set of modules. Full is Compact with every module installed. Commander is the shell. Both editions use the same loader. Deliver each module’s graph together with its native code for the target. Include modules even when the shell has no direct calls to them. Port reports document build failures independently of package selection.
+
+Ship prebuilt C libraries. Their sources remain in Git. Install a C compiler and Python separately. Use `LMX-Tool/rebuild` to rebuild the translator with the C compiler. On NT x86 and FreeDOS use `GET GCC`, `GET PYTHON` and `REBUILD`.
+
+## GitHub Actions
+
 In the Actions tab of your fork, enable workflows and select
 [LMX platform preparation and test packages](../../.github/workflows/platforms.yml).
 Choose Run workflow or use `gh workflow run platforms.yml --ref main -f target=prepare`
@@ -30,8 +40,8 @@ a test build. A release filename alone does not guarantee identical bytes.
 - [macOS](../../.github/workflows/embedded-desktop.yml) with `architecture=both` builds Full and Embedded on Intel and Apple silicon runners.
 - [Windows and Mac Terminal](../../.github/workflows/terminal-desktop.yml) uses a verified Full ZIP. Set `build` in [terminal-inputs.json](../../.github/terminal-inputs.json) and specify the source ZIP name, run ID and SHA-256. For an existing site release the job checks the published SHA256SUMS instead. Each native test runs without SDL or the window files.
 - [Android and RV64 Terminal](../../.github/workflows/terminal-cross.yml) and [Android and RV64 Embedded](../../.github/workflows/embedded-cross.yml) run separately. Full provides Commander. Android Compact ships the same `liblmx.so` in its APK and [terminal client](../embedded/android/COMPACT.md). The Android SDK also includes the signed Compact APK.
-- [Release kits](../../.github/workflows/release-kits.yml) verifies the pinned inputs from [kit-inputs.json](../../.github/kit-inputs.json). It copies both complete kernel trees into each edition, adds Tool, scripts and modules to Full and tests a clean rebuild with a separately installed compiler on the desktop. Publish these ZIPs through [kit-publication.json](../../.github/kit-publication.json). NT x86 and FreeDOS use their own packaging process.
-- For a combined release, update only [kit-publication.json](../../.github/kit-publication.json). Review every entry before publishing an individual platform through [platform-publication.json](../../.github/platform-publication.json), which may contain older packages. The [publisher](../../.github/workflows/publish-platforms.yml) checks the specific job on main, the checksum and archive contents. Windows and Mac Terminal require both a successful build and a successful native test.
+- [Release kits](../../.github/workflows/release-kits.yml) verifies the pinned inputs from [kit-inputs.json](../../.github/kit-inputs.json). It packages the kernel graphs, loader and Tool in both editions and tests a clean rebuild with a separately installed compiler on desktop systems. Full adds the other module graphs, applications and target libraries.
+- Publish the NT x86 and FreeDOS ZIPs through [platform-publication.json](../../.github/platform-publication.json) and the other ZIPs through [kit-publication.json](../../.github/kit-publication.json). Commit each file separately. Use [android-publication.json](../../.github/android-publication.json) for the two signed APKs. The [publisher](../../.github/workflows/publish-platforms.yml) checks the specific job on main, the checksum and archive contents. Windows and Mac Terminal require both a successful build and a successful native test.
 - When all packages are published, update the registry, pages and SHA256SUMS in one commit. Pages invokes catalogue signing and checks the signed list against the release before retiring old downloads. The bundled list predates the package itself. Refresh it with `./lmx-cli install list --online --yes` in desktop Compact or `./lmx install: list online yes` in Full. [Installer tests](../../.github/workflows/test-installed-tools.yml) check the downloaded list and embed CPython from separate packages.
 
 ## Local checkout

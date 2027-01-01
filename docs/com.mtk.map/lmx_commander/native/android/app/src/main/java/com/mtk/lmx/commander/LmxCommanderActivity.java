@@ -61,6 +61,10 @@ public class LmxCommanderActivity extends SDLActivity {
         if (action == 0) return SystemOpen.open(this, value);
         String pack = new String(value, java.nio.charset.StandardCharsets.UTF_8);
         try {
+            if (action == 3) {
+                openOwnPermissions();
+                return true;
+            }
             if (getPackageManager().getLaunchIntentForPackage(pack) == null) return false;
             if (action == 1) {
                 startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
@@ -259,6 +263,10 @@ public class LmxCommanderActivity extends SDLActivity {
         if (!AppPermissionsActivity.hasDeniedPermissionsForSelf(this)) {
             return;
         }
+        openOwnPermissions();
+    }
+
+    private void openOwnPermissions() {
         Intent intent = new Intent(this, AppPermissionsActivity.class);
         intent.putExtra(AppPermissionsActivity.EXTRA_PACKAGE_NAME, getPackageName());
         startActivity(intent);

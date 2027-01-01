@@ -18,7 +18,7 @@
 static struct {
     SDL_Thread *worker;
     NcRaster running,queued,shown;
-    int active,waiting,obsolete,actual,dx,dy;
+    int active,waiting,obsolete,actual,dx,dy,pendingPages;
     char message[112];
 } photo;
 
@@ -36,7 +36,7 @@ void nc_picture_close(void) {
         free(photo.queued.memory);
     }
     photo.obsolete=1;
-    photo.active=photo.waiting=photo.actual=photo.dx=photo.dy=0;
+    photo.active=photo.waiting=photo.actual=photo.dx=photo.dy=photo.pendingPages=0;
 }
 static int SDLCALL nc_decode_task(void *ptr) {
     NcRaster *r=ptr;
@@ -97,6 +97,12 @@ static int nc_collect_picture(void) {
         free(photo.running.memory);
     } else {
         photo.shown=photo.running;
+        int step=photo.pendingPages;
+        photo.pendingPages=0;
+        if (step && photo.shown.pages>1) {
+            int target=SDL_clamp(photo.shown.page+step,0,photo.shown.pages-1);
+            if (target!=photo.shown.page) return nc_picture_page(step);
+        }
         if (ok==1) photo.message[0]=0;
         else if (ok==-1 && photo.shown.pages>1)
             snprintf(photo.message,sizeof photo.message,"Page %d/%d   No single supported raster   PgUp/PgDn",
@@ -145,10 +151,14 @@ void nc_picture_load(int fd,long long size) {
 }
 int nc_picture_page(int step) {
     const NcRaster *r=&photo.shown;
-    if (photo.worker || photo.waiting) return 1;
+    if (photo.worker || photo.waiting) {
+        /* The decoder owns running. Queue input without reading its fields. */
+        photo.pendingPages=SDL_clamp(photo.pendingPages+step,-65535,65535);
+        return 1;
+    }
     if (r->pages<=1 || !r->memory) return 0;
-    int page=r->page+step;
-    if (page<0 || page>=r->pages) return 1;
+    int page=SDL_clamp(r->page+step,0,r->pages-1);
+    if (page==r->page) return 1;
     photo.queued=(NcRaster){.fd=-1,.bytes=r->bytes,.page=page,.pages=r->pages,.memory=r->memory};
     nc_image_free(r->pixels);
     nc_image_release(r->original.data);

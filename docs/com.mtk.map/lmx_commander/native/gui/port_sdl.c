@@ -731,7 +731,7 @@ static void nc_paint_scene(const NcFrame *f) {
     nc_workspace_outline(f);
     nc_grip_draw();
     if (f->dialog.w) nc_present_dialog(f);
-    if (!f->dialog.w || (f->dialogInput && nc_dialog_contains(f,f->x,f->y))) nc_caret(f);
+    if (!nc_dialog_contains(f,f->x,f->y) || f->dialogInput) nc_caret(f);
     nc_view_pages(f);
 }
 /* Draw on the presentation surface only. The cached scene and its damage
@@ -1112,12 +1112,12 @@ int nc_gui_key_at(int x,int y) {
         x<0 || y<0 || x>=ui.px || y>=ui.py) return 0;
     /* Touch-down, held-key repeat and mouse clicks all see the same
        canvas pixels. Only exposed keys can type into a modal field. */
-    if (f->dialog.w && (!f->dialogInput || nc_dialog_contains(f,x/ui.cw,y/ui.ch))) return 0;
+    if (f->dialog.w && nc_dialog_contains(f,x/ui.cw,y/ui.ch)) return 0;
     return nc_key_hit(x,y);
 }
 static int nc_direct_at(int x,int y) {
     const NcFrame *f=ui.frame;
-    if (fling.stopping || !f || f->failed || f->dialog.w) return 0;
+    if (fling.stopping || !f || f->failed || (f->dialog.w && nc_dialog_contains(f,x/ui.cw,y/ui.ch))) return 0;
     if (nc_window_chrome && nc_grip_at(x,y)) return 1;
     if (brush.active && f->imageHeight && x>=f->imageX*ui.cw && y>=f->imageY*ui.ch &&
         x<(f->imageX+f->imageWidth)*ui.cw && y<(f->imageY+f->imageHeight)*ui.ch) return 1;
@@ -1180,12 +1180,12 @@ int nc_gui_pointer(int action,int px,int py,int *x,int *y) {
        request, including unsaved work and SSH guards. Some phone screens
        leave a fraction of a grid cell after the bottom or right edge. */
     const NcFrame *f=ui.frame;
-    if (action==1 && f && !f->failed && !f->dialog.w && !ui.keyboard &&
+    if (action==1 && f && !f->failed &&
         f->cols==ui.cols && f->rows==ui.rows && ui.cw>0 && ui.ch>0 &&
         px>=0 && px<ui.px && py>=0 && py<ui.py) {
         int col=SDL_min(px/ui.cw,f->cols-1);
         int row=SDL_min(py/ui.ch,f->rows-1);
-        if (f->cells[row*f->cols+col].quit) {
+        if (!nc_dialog_contains(f,col,row) && f->cells[row*f->cols+col].quit) {
             ui.press=ui.select=0;
             *x=col; *y=row;
             return 1521;
@@ -1297,27 +1297,27 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     return nc_dispatch(e,out,x,y);
 }
 static int nc_dispatch(SDL_Event e,char *out,int *x,int *y) {
-    /* A dialog owns pointer input, even if a calculator key or a
-       draggable splitter lies under it. Outside clicks are inert. */
+    /* Only the painted rectangle occludes the controls below it. */
     const NcFrame *modal=ui.frame;
     if (modal && !modal->failed && modal->dialog.w) {
-        if (e.type==SDL_EVENT_MOUSE_MOTION || e.type==SDL_EVENT_MOUSE_BUTTON_UP ||
-            e.type==SDL_EVENT_MOUSE_WHEEL || e.type==SDL_EVENT_MOUSE_BUTTON_DOWN) {
+        float px0=0, py0=0;
+        int pointer=1;
+        switch (e.type) {
+        case SDL_EVENT_MOUSE_MOTION: px0=e.motion.x; py0=e.motion.y; break;
+        case SDL_EVENT_MOUSE_BUTTON_UP: case SDL_EVENT_MOUSE_BUTTON_DOWN:
+            px0=e.button.x; py0=e.button.y; break;
+        case SDL_EVENT_MOUSE_WHEEL: px0=e.wheel.mouse_x; py0=e.wheel.mouse_y; break;
+        default: pointer=0;
+        }
+        if (pointer && nc_hit(px0,py0,x,y) && nc_dialog_contains(modal,*x,*y)) {
             ui.select=ui.press=0;
             if (e.type==SDL_EVENT_MOUSE_WHEEL && e.wheel.y) {
-                if (modal->dialogInput && (!nc_hit(e.wheel.mouse_x,e.wheel.mouse_y,x,y) ||
-                    !nc_dialog_contains(modal,*x,*y))) return 0;
                 float dy=e.wheel.direction==SDL_MOUSEWHEEL_FLIPPED?-e.wheel.y:e.wheel.y;
                 return nc_wheel_key((dy>0)-(dy<0));
             }
             if (e.type!=SDL_EVENT_MOUSE_BUTTON_DOWN || e.button.button!=SDL_BUTTON_LEFT ||
                 !nc_hit(e.button.x,e.button.y,x,y) || *x>=modal->cols || *y>=modal->rows) return 0;
-            if (modal->dialogInput) {
-                if (nc_dialog_contains(modal,*x,*y)) return 1202;
-                int key=nc_gui_key_at((int)e.button.x,(int)e.button.y);
-                return key>0?key:0;
-            }
-            if (modal->dialogList) return 1202;
+            if (modal->dialogInput || modal->dialogList) return 1202;
             unsigned id=modal->cells[*y*modal->cols+*x].pill;
             if (id<=modal->dialogPills || id>modal->pillCount) return 0;
             int px=(int)e.button.x;

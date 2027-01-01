@@ -44,8 +44,9 @@ def markdown(ui):
     tap(ui, 'Markdown')
     for half in (0, 1):
         frame = ui.wait('F3 Размер', 5).splitlines()
-        assert 'Исходник' in ''.join(frame) and 'F3 Размер' in frame[-1], frame
-        press(ui, frame[-1].index('F3') + 1, len(frame) - 2 + half)
+        assert 'Исходник' in ''.join(frame) and 'Quit' in frame[-1], frame
+        label = next(i for i, row in enumerate(frame) if 'F3 Размер' in row)
+        press(ui, frame[label].index('F3') + 1, label - 1 + half)
         ui.wait('[−]', 5)
         tap(ui, '[−]')
         ui.wait('[+]', 5, occurrences=2)

@@ -21,6 +21,8 @@
         press:
             if: k = 1004
                 return: NcPaint.start\edit(0)
+            if: (k = 1203 || k = 1204 || k = 21 || k = 4) && c.nc_picture_ready() = 0
+                return: c.nc_picture_page(1 - 2 * (k = 1203 || k = 21))
             if: k != 1103 && k != 1104
                 c.nc_picture_move(k)
                 return: 1

@@ -480,7 +480,7 @@ NcMore:
                     return: 1
                 if: mx < NcBox\State\x || mx >= NcBox\State\x + NcBox\State\w || my < NcBox\State\y || my >= NcBox\State\y + NcBox\State\h
                     State\owner := 0
-                    return: 1
+                    return: 0
                 k := controls\place(mx my)
                 if: k = 0
                     pos :int NcColumns.hit\index(State\w State\h State\count (mx - State\x) (my - State\y))

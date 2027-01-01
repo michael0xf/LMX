@@ -3976,7 +3976,9 @@ NcWindow:
     softPrompt:
         return: int
         shown:
-            if: State\full = 0 || State\shown = 0 || State\popup || State\phase || State\inputMode
+            return: State\full && accepts()
+        accepts:
+            if: State\shown = 0 || State\inputMode || State\results || NcIde\State\prompt || NcDbEditor\State\prompt || NcNav\State\editing
                 return: 0
             p :@Page side\get(State\side)
             if: p\terminalId || p\mode = 13 || p\chat || p\tables || p\database
@@ -4172,7 +4174,7 @@ NcWindow:
             if: State\popup = 0 && State\shown && focused\mode = 6 && NcEmbed\owner\active(focused\sample)
                 NcConsole\cursor\finish(State\caretY State\caretX)
                 return: 1
-            if: focused = State\reader && State\inputMode = 0 && State\shown && focused\terminalId = 0 && reserve = 0
+            if: focused = State\reader && State\inputMode = 0 && State\shown && focused\terminalId = 0 && reserve = 0 && NcDesk\State\focus != 50 && softPrompt\accepts() = 0
                 NcConsole\cursor\finish(State\caretY State\caretX)
                 return: 1
             n :int (cast: (int) c.strlen(State\line))
@@ -4224,6 +4226,8 @@ NcWindow:
             State\popup := 2
             return: 1
         notice:
+            if: c.strcmp(key "SYSTEM") = 0 && c.nc_item_action("self" 3)
+                return: 1
             message :@char support\text(key)
             if: message = 0
                 c.snprintf(State\details 1024U "Команда %s недоступна в этом окне" key)
@@ -4242,7 +4246,7 @@ NcWindow:
             if: c.strcmp(key "ACCESS") = 0
                 return: "Для проверки пароля нужен локальный поставщик Mix."
             if: c.strcmp(key "SYSTEM") = 0
-                return: "Управление разрешениями приложений на этом устройстве недоступно."
+                return: "Не удалось открыть разрешения LMX. Проверьте настройки приложения в системе."
             if: c.strcmp(key "SERVICE") = 0
                 return: "Служба устройства не подключена."
             if: c.strcmp(key "STARTUP") = 0
@@ -4750,6 +4754,48 @@ NcWindow:
             (State\left State\right) := (State\right State\left)
             State\side := 1 - State\side
             return: 1
+    # Hit-test against the painted box before a change of focus can
+    # resize it. Dismiss with Cancel, then dispatch the original action.
+    frameInput:
+        k :int
+        return: int
+        route:
+            outside :int 0
+            if: k = 1202 || k = 1526 || (k > c.NC_NAV_TAP && k <= c.NC_NAV_TAP + 8)
+                mx :int NcConsole.device\mouseX()
+                my :int NcConsole.device\mouseY()
+                covered :int NcMore\State\owner != 0 || (NcDialog\State\document != 0 && NcDialog.profile\name() != 0) || (NcBox.editor\active() && NcBox\State\mode)
+                outside := covered && (mx < NcBox\State\x || mx >= NcBox\State\x + NcBox\State\w || my < NcBox\State\y || my >= NcBox\State\y + NcBox\State\h)
+                if: k = 1202 && State\full = 0 && State\shown && (outside || covered = 0)
+                    if: buttons\draw(State\bottom 1 mx my) = 10
+                        k := 1521
+            closing :int k = 1010 || k = 1521
+            if: outside || closing
+                if: NcMore\State\owner != 0
+                    NcMore.event\press(27)
+                else:
+                    if: NcDialog\State\document != 0 && NcDialog.profile\name() != 0
+                        NcDialog.event\press(27)
+                    else:
+                        if: NcBox.editor\active() && NcBox\State\mode && (closing || k = 1202)
+                            event\press(27)
+                if: closing
+                    if: State\popup < 3
+                        State\popup := 0
+                    if: State\reader != 0 && State\reader != side\get(State\side) && State\popup = 0 && NcPair\State\kind = 0
+                        NcDesk.focus\select(1 - State\side)
+            # A read-only view does not consume characters. Selecting the
+            # prompt explicitly only changes ownership of navigation keys.
+            if: (k = 2000 || (k = 8 && State\line[0] != 0)) && softPrompt\accepts() && State\phase = 0 && State\popup < 3
+                if: NcDialog\State\notice != 0 || NcDialog\State\about || NcDialog.profile\name() = 0
+                    NcDialog\State\notice := 0
+                    NcDialog\State\about := 0
+                    if: NcMore\State\owner != 0
+                        NcMore.event\press(27)
+                    State\note := 0
+                    commandLine\edit(k)
+                    return: 0
+            return: k
     event:
         k :int
         return: int
@@ -4764,6 +4810,9 @@ NcWindow:
                 k := NcKeyPanel.route\input(k)
                 if: k = 0
                     return: 1
+            k := frameInput\route(k)
+            if: k = 0
+                return: 1
             if: NcBox.editor\active() && NcBox\State\mode
                 k := NcBox.input\route(k)
                 if: k = 0
@@ -4999,11 +5048,8 @@ NcWindow:
             if: k = 1398 && State\shown && State\inputMode = 0 && c.nm_viewing() = 0
                 return: terminals\save(side\get(State\side))
             if: State\reader != 0 && current = State\reader && State\inputMode = 0
-                if: softPrompt\shown()
-                    if: k = 2000 || k = 8
-                        return: commandLine\edit(k)
-                    if: k = 13 && State\line[0] != 0 && c.nc_image_viewing() = 0
-                        return: console\submit()
+                if: softPrompt\accepts() && k = 13 && State\line[0] != 0
+                    return: console\submit()
                 if: NcIde\State\owner = 0
                     return: editing\press(k)
                 if: current = State\reader

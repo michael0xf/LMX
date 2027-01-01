@@ -62,10 +62,11 @@ def check(exe, root):
         ui.event('F5')
         small = sizes(ui)
         ui.event('tap 0 0')
-        bounds(ui, 'Esc Cancel')
-        ui.event('Return')  # No implicit confirmation of a file operation.
-        ui.wait('Cancelled', 5)
-        assert not dst.exists()
+        # The original click opens Panel and never confirms the copy.
+        ui.wait('Панель', 5)
+        assert 'Y Confirm' not in ui.frame() and not dst.exists()
+        ui.event('Escape')
+        ui.wait(src.name, 5)
         ui.event('F5')
         assert bounds(ui, 'Y Confirm') == small  # New document returns to half a panel.
         ui.event('portrait')
@@ -104,6 +105,18 @@ def check(exe, root):
         ui.wait('SOFTWARE.', 5)
         answer(ui, 'Esc Close', 1)
         assert 'MIT License' not in ui.frame()
+        tap(ui, 'Options')
+        tap(ui, 'Служба')
+        bounds(ui, 'Служба устройства не подключена.')
+        ui.send('аб')
+        ui.wait('> аб', 5)
+        assert 'Информация' not in ui.frame()
+        ui.event('Escape')
+        tap(ui, 'Options')
+        tap(ui, 'Служба')
+        bounds(ui, 'Служба устройства не подключена.')
+        tap(ui, 'Quit')
+        assert ui.app.wait(timeout=5) == 0
     finally:
         ui.close()
 

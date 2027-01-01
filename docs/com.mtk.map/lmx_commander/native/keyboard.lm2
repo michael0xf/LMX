@@ -476,12 +476,12 @@ NcKeyPanel:
         k :int
         return: int
         input:
-            if: NcWindow\State\popup != 0
+            if: NcWindow\State\popup != 0 && (k < 1600 || k >= 1712)
                 return: k
             if: NcWindow\State\shown = 0
                 return: k
             if: k >= 1600 && k < 1712
-                if: State\page != 0 && State\visible && NcWindow\State\phase = 0
+                if: State\page != 0 && State\visible
                     NcKeyboard\State\repeatable := 0
                     sent :int key\show((k - 1600) / 16 (k - 1600) % 16 1)
                     # A software chord bypasses the second hardware routing pass.

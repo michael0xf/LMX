@@ -606,6 +606,8 @@ NcDesk:
         allows:
             if: bottom = 0
                 return: 1
+            if: i = 9
+                return: 1
             owner :@NcWindow.Page pane\current()
             if: owner != 0 && (owner\mode = 17 || owner\mode = 18)
                 return: i = 9

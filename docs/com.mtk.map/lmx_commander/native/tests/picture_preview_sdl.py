@@ -10,7 +10,7 @@ from unittest import TestCase, main
 from zlib import compress, crc32
 
 from file_columns_sdl import selected
-from keyboard_sdl import Sdl, keycaps, tap
+from keyboard_sdl import Sdl, cell_row, keycaps, press as type_keys, tap
 
 
 IMAGES = (('a.png', 100, 60, b'\xd5\x27\x47'), ('b.png', 90, 80, b'\x37\xb4\x58'))
@@ -90,6 +90,49 @@ def press(ui, side, action):
 
 
 class PicturePreview(TestCase):
+    def test_paged_view_with_keyboard(self):
+        # A vector page has no extractable raster. Page navigation, input
+        # and Quit must still work with Klava beside the preview.
+        objects = ['<< /Type /Catalog /Pages 2 0 R >>',
+                   '<< /Type /Pages /Count 28 /Kids [ ' +
+                   ' '.join(f'{i} 0 R' for i in range(3, 31)) + ' ] >>']
+        objects += ['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] '
+                    '/Resources << >> /Contents 31 0 R >>'] * 28
+        stream = '0 0 5 5 re f\n'
+        objects.append(f'<< /Length {len(stream)} >>\nstream\n{stream}endstream')
+        pdf = '%PDF-1.4\n'
+        offsets = []
+        for i, obj in enumerate(objects, 1):
+            offsets.append(len(pdf))
+            pdf += f'{i} 0 obj\n{obj}\nendobj\n'
+        start = len(pdf)
+        pdf += 'xref\n0 32\n0000000000 65535 f \n'
+        pdf += ''.join(f'{offset:010d} 00000 n \n' for offset in offsets)
+        pdf += f'trailer\n<< /Root 1 0 R /Size 32 >>\nstartxref\n{start}\n%%EOF\n'
+        with TemporaryDirectory() as d:
+            folder = Path(d)
+            for pane in ('Left', 'Right'):
+                (folder / pane).mkdir()
+            (folder / 'Left/book.pdf').write_bytes(pdf.encode('ascii'))
+            ui = Sdl(exe, d)
+            try:
+                ui.wait('book.pdf', 10)
+                for event in ('Down', 'F3', 'Alt+K'):
+                    ui.event(event)
+                ui.wait('Page 1/28', 6)
+                type_keys(ui, 'US', 'a', 'b')
+                rows = ui.wait('> ab', 5).splitlines()
+                y, x = next((i, cell_row(row).rindex('⎘')) for i, row in enumerate(rows) if '⎘' in row)
+                ui.event(f'tap {x} {y}')
+                ui.wait('Page 2/28', 5)
+                ui.event('tap 3 2')
+                type_keys(ui, '←', 'x')
+                ui.wait('> axb', 5)
+                tap(ui, 'Quit')
+                self.assertEqual(ui.app.wait(timeout=5), 0)
+            finally:
+                ui.close()
+
     def test_portrait_touch(self):
         with TemporaryDirectory() as d:
             root = Path(d)

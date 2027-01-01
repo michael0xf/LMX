@@ -14,7 +14,6 @@ registry = Path(__file__).with_suffix('.json')
 catalog = json.loads(registry.read_text(encoding='utf8'))
 sizes = catalog.get('sizes')
 targets, adapters = catalog['targets'], catalog['adapters']
-libraries = catalog.get('libraries')
 views = ('window', 'terminal')
 words = {
     'window': ('графика', 'graphics'), 'terminal': ('терминал', 'terminal'),
@@ -88,9 +87,6 @@ def validate():
                 loader = t['standalone'][view]
                 check(loader == file.replace('LMX-', 'LMX-Loader-', 1), loader)
                 files.add(loader)
-    if libraries:
-        check(re.fullmatch(r'LMX-Libraries-\d+-r\d+\.tar\.gz', libraries), libraries)
-        files.add(libraries)
     if sizes is not None:
         check(isinstance(sizes, dict), 'Expected sizes keyed by archive filename')
         check(set(sizes) == files, f'Check archive sizes for {sorted(files ^ sizes.keys())}')
@@ -126,26 +122,19 @@ def size_label(file, lang):
     return (f' ({download} для скачивания, {unpacked} после распаковки)' if lang == 'ru'
             else f' ({download} download, {unpacked} unpacked)')
 
-def library_note(lang):
-    package = sizes[libraries]
-    extra = amount(package['unpacked'], lang)
-    delta = amount(package['unpacked'] - package['size'], lang)
+def full_note(lang):
     if lang == 'ru':
-        return ('Размер после распаковки — сумма размеров файлов без раскрытия вложенных архивов '
-                '(1 МБ = 1 000 000 байт). Для APK это размер содержимого пакета. '
-                'В каждый Full, включая Terminal и Preview, уже входит общий архив библиотек. '
-                f'Если распаковать и его, файлы займут ещё {extra}. '
-                f'Если затем удалить вложенный архив, прибавка составит {delta}.')
-    return ('Unpacked size counts files after one extraction, with nested archives intact '
-            '(1 MB = 1,000,000 bytes). For APKs this measures the package contents. '
-            'Every Full build, including Terminal and Preview, contains the same library archive. '
-            f'Extracting it adds {extra}. If you then delete the nested archive, the net increase is {delta}.')
+        return ('Full — полностью загруженный Compact. Вместе с графами ядра, библиотек и приложений поставляется двоичный код для выбранной платформы. '
+                'Заголовки и примеры для других языков доступны в SDK и репозитории.')
+    return ('Full is Compact with all modules. It includes the kernel, library and application graphs with native code built '
+            'for the selected platform. Get headers and examples for other languages from the SDK or repository.')
 
-def libraries_link(lang, fallback=False):
-    title = 'Библиотеки для всех платформ, исходники и адаптеры' if lang == 'ru' else 'Libraries for all platforms, sources and adapters'
-    label = version(libraries) + ' · ' + title + ' (tar.gz)'
-    return (f'<a download href="{BASE}{libraries}">{label}</a>' if fallback
-            else f'[{label}]({BASE}{libraries})') + size_label(libraries, lang)
+
+def size_note(lang):
+    return ('Размер после распаковки — сумма размеров файлов в ZIP или APK (1 МБ = 1 000 000 байт).'
+            if lang == 'ru' else
+            'Unpacked size is the sum of file sizes inside the ZIP or APK (1 MB = 1,000,000 bytes).')
+
 
 def rows(lang, compact, fallback=False, *, interface=None):
     ru = lang == 'ru'
@@ -188,10 +177,9 @@ def groups(lang, compact):
         yield view, ('compact' if compact else 'full') + '-' + view, title
 
 def download_list(lang, compact, indent=''):
-    if libraries and not compact:
-        yield f'{indent}- {libraries_link(lang)}'
-        if sizes:
-            yield f'{indent}- {library_note(lang)}'
+    if sizes and not compact:
+        yield f'{indent}- {full_note(lang)}'
+        yield f'{indent}- {size_note(lang)}'
     for view, anchor, title in groups(lang, compact):
         yield f'{indent}- <a id="{anchor}"></a>**{title}**'
         for item in rows(lang, compact, interface=view):
@@ -242,10 +230,9 @@ def render(path, text):
     if path.suffix == '.html':
         prefix = 'html/' if path.parent == ROOT else ''
         lines = ['      <h3 id="downloads">Full</h3>']
-        if libraries:
-            lines.append(f'      <p>{libraries_link("en", True)}</p>')
-            if sizes:
-                lines.append(f'      <p>{library_note("en")}</p>')
+        if sizes:
+            lines.append(f'      <p>{full_note("en")}</p>')
+            lines.append(f'      <p>{size_note("en")}</p>')
         for view, anchor, title in groups('en', False):
             lines.append(f'      <h4 id="{anchor}">{title}</h4>')
             lines.append('      <ul>')
@@ -287,8 +274,6 @@ def render(path, text):
              if ru else 'Compact is the LMX language library with ABI 1 and the module loader. Both clients use the same library, `lmx.dll` on Windows NT x86 and `LIBLMX.A` on FreeDOS. To embed LMX in a program, choose the SDK with headers, adapters and examples.')
     compact = [f'<a id="compact"></a>{heading} · {info} · [SHA-256](verify-downloads.{lang}.md#commander)',
                '', intro, ''] + list(download_list(lang,True))
-    if libraries:
-        compact.extend(['', libraries_link(lang)])
     sdk_title = 'SDK для встраивания' if ru else 'SDKs for embedding'
     compact.extend(['', f'<a id="compact-sdk"></a>**{sdk_title}**', ''])
     for file in dict.fromkeys(t['sdk'] for t in targets if 'sdk' in t):

@@ -7,10 +7,8 @@ in order to text.split('\\n'), then join with '\\n'. Null blob IDs denote missin
 files. Verify both blob IDs before publishing any of the changes.
 """
 import difflib
-import io
 import json
 import os
-from contextlib import redirect_stdout
 from pathlib import Path
 import re
 import subprocess
@@ -45,7 +43,7 @@ def generate(*args):
     subprocess.run([sys.executable, '-B', 'tools/platforms/catalog.py', *args], check=True)
 
 
-def pins(names, version, bundle):
+def pins(names, version):
     expected = {}
 
     def add(name, digest):
@@ -61,17 +59,13 @@ def pins(names, version, bundle):
     require(android['version'] == version, 'APK version mismatch')
     for name in (f'LMX-{version}-android.apk', f'LMX-Compact-{version}-android.apk'):
         add(name, android['sha256'][name])
-    payload = load('.github/library-payload.json')
-    require(payload['name'] == bundle, 'Shared library archive name mismatch')
-    add(bundle, payload['sha256'])
     require(set(expected) == names, f'Check approvals for {sorted(names ^ expected.keys())}')
     return expected
 
 
-def measure_all(folder, digests, bundle):
+def measure_all(folder, digests):
     sizes = {}
-    # Discard each file before fetching the next. A Full ZIP contains a
-    # second copy of the common archive, which is hashed without extraction.
+    # Discard each verified file before fetching the next.
     for i, (name, digest) in enumerate(sorted(digests.items()), 1):
         print(f'Verifying {i}/{len(digests)} {name}')
         path = folder / name
@@ -81,14 +75,7 @@ def measure_all(folder, digests, bundle):
                         '--output', path, BASE + name], check=True)
         require(subprocess.check_output(['sha256sum', path], text=True).split()[0] == digest,
                 f'Published SHA-256 differs from approval for {name}')
-        report = io.StringIO()
-        with redirect_stdout(report):
-            sizes[name] = measure(path)
-        included = [line.split()[-1] for line in report.getvalue().splitlines()
-                    if line.startswith('INCLUDED ')]
-        full = name != bundle and not name.startswith(('LMX-Compact-', 'LMX-Embedded-'))
-        require(included == ([digests[bundle]] if full else []),
-                f'Check shared archive inside {name}: {included}')
+        sizes[name] = measure(path)
         path.unlink()
     return sizes
 
@@ -142,7 +129,6 @@ def main():
     version, sdk = request['version'], request['sdk']
     require(re.fullmatch(r'\d+-r\d+', version) and sdk == version.replace('-r', '-abi1-r'),
             'Check version and sdk in site-release.json')
-    bundle = f'LMX-Libraries-{version}.tar.gz'
     linux = next(t for t in catalog.targets if 'linux-x86_64-gnu' in t['loader'])
     previous, old_sdk = catalog.version(linux['window']), catalog.version(linux['sdk'])
     require(version != previous, 'Site already points to this release')
@@ -151,21 +137,18 @@ def main():
     manifests = {f'html/downloads/{v}/SHA256SUMS' for v in (previous, old_sdk)}
     require(set(git('ls-files', '--', 'html/downloads/*/SHA256SUMS').splitlines()) == manifests,
             'Unexpected existing checksum manifest')
-    names = {f.replace(old_sdk, sdk).replace(previous, version) for f in old_files} | {bundle}
-    digests = pins(names, version, bundle)
+    names = {f.replace(old_sdk, sdk).replace(previous, version) for f in old_files}
+    digests = pins(names, version)
     allowed = PAGES | {REGISTRY} | manifests | {f'html/downloads/{v}/SHA256SUMS' for v in (version, sdk)}
     require(not any(Path(f).is_symlink() or Path(f).resolve() != Path.cwd() / f for f in allowed),
             'Unexpected symlink in site output')
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        sizes = measure_all(folder, digests, bundle)
+        sizes = measure_all(folder, digests)
         data = folder / 'sizes.json'
         data.write_text(json.dumps(sizes), encoding='utf8')
         registry = Path(REGISTRY)
         text = registry.read_text(encoding='utf8').replace(old_sdk, sdk).replace(previous, version)
-        if not catalog.libraries:
-            text = text.replace('{', '{\n  "libraries": "' + bundle + '",', 1)
-        require(json.loads(text)['libraries'] == bundle, 'Check libraries in catalog.json')
         registry.write_text(text, encoding='utf8')
         render_guides(previous, old_sdk, version, sdk)
         for name in manifests:

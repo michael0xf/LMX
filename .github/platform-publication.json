@@ -1,86 +1,34 @@
 {
-  "LMX-233-r17-freedos-x86.zip": {
-    "run": 52957654184,
-    "sha256": "6e3231d9ef76113e8f028bb960ec330cf067f053cbd2e4886d8aed8cdef1e1a6"
+  "LMX-Terminal-233-r30-freedos-x86.zip": {
+    "run": 53102662910,
+    "sha256": "54c59e336924e1c870ecc98c6b29f352db6c70200a78c805c3fb37a4b70c0f8d"
   },
-  "LMX-233-r17-linux-x86_64.zip": {
-    "run": 52958232592,
-    "sha256": "a31b903a7ec9971c625cc32031d73d9113de64924e6c2e8b9ea4082351f26569"
+  "LMX-Compact-233-r30-freedos-x86.zip": {
+    "run": 53102662910,
+    "sha256": "5016a39edd4abbffc6cc89462fdf74c3649c60ae03e3d005f7181538a8a19aa7"
   },
-  "LMX-233-r17-macos-arm64.zip": {
-    "run": 52956170118,
-    "sha256": "f66549c463a4d9386a47243e9efcd00563553613d6835b909b27b925001b9796"
+  "LMX-Compact-Terminal-233-r30-freedos-x86.zip": {
+    "run": 53102662910,
+    "sha256": "70cd0d7c728ba17c354d0a9530876f31ad0db03023287100c92ef7f917f791be"
   },
-  "LMX-233-r17-macos-x86_64.zip": {
-    "run": 52956170118,
-    "sha256": "196b65bdbdf4c8e8aba5ce3d7e2e7b92303e926b532d16db14042fe550d4b956"
+  "LMX-233-r30-freedos-x86.zip": {
+    "run": 53102662910,
+    "sha256": "7564ea67b85415dd0ce15039bae49263ede27fdf37a8895ec9aaa10cd4309b49"
   },
-  "LMX-233-r17-windows-x64.zip": {
-    "run": 52956170223,
-    "sha256": "209939528aa9def956b4ed37c5b6b6faa7f41134e86161fdac21d2819a8a8139"
+  "LMX-Compact-233-r30-windows-nt4-x86.zip": {
+    "run": 53102794308,
+    "sha256": "529bea007b0275e3ddcd635a2b0b4db4e026c5996d5237a0041f3dcd76b2536f"
   },
-  "LMX-Compact-233-r17-freedos-x86.zip": {
-    "run": 52957654184,
-    "sha256": "89efccfa8a3f15917254e9742c5caf2322c871e5b2f68cccbfde1c6b0a305764"
+  "LMX-Compact-Terminal-233-r30-windows-nt4-x86.zip": {
+    "run": 53102794308,
+    "sha256": "11bae1157225b4fbb93d641fae2f2711229aa3a73694193add702f17d36cf8ac"
   },
-  "LMX-Compact-Terminal-233-r17-freedos-x86.zip": {
-    "run": 52957654184,
-    "sha256": "b21fd2c011760fc111ae74b09bc58683d032ff8607cb8d4ed22484541f002d6b"
+  "LMX-Terminal-233-r30-windows-nt4-x86.zip": {
+    "run": 53102794308,
+    "sha256": "c7a32884912ddab19b99d069a4277438385b91a3f696f5358b07997eda482213"
   },
-  "LMX-Embedded-233-abi1-r5-android.zip": {
-    "run": 52957122626,
-    "sha256": "6329b2502ffb50832452041147b9b35715938b4031152b2c9a738cc2a84525fe"
-  },
-  "LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip": {
-    "run": 52957122626,
-    "sha256": "864e5efecc01a81caf4bf5bbdb330046b8a5fc5f1a2db89ea705608ad6fb2ea1"
-  },
-  "LMX-Embedded-233-abi1-r5-linux-x86_64.zip": {
-    "run": 52956170223,
-    "sha256": "4ceba0c8e2edfcefa46100ee2d1128bbedcad9e7d5369783a358ebe7b52c1f7a"
-  },
-  "LMX-Embedded-233-abi1-r5-macos-arm64.zip": {
-    "run": 52956170118,
-    "sha256": "476649ed0af3f0513f2e0f480718c9433abcf80a887b0a8fb0b6bd482a8338cf"
-  },
-  "LMX-Embedded-233-abi1-r5-macos-x86_64.zip": {
-    "run": 52956170118,
-    "sha256": "b174a8f94ef37bc55b9fac688157ac81b1602a32596a89fda9af9d65eeed15ab"
-  },
-  "LMX-Embedded-233-abi1-r5-windows-x64.zip": {
-    "run": 52956170223,
-    "sha256": "6fc8cff9b8751b3f79c98516bb83e58ffeb2f9a6e16575b1942770acf836c485"
-  },
-  "LMX-Terminal-233-r17-android-arm64.zip": {
-    "run": 52956170172,
-    "sha256": "06854ea614dd3b333211aeccae43b3b9d506ee5347b560c2587f60b0037bac90"
-  },
-  "LMX-Terminal-233-r17-android-x86_64.zip": {
-    "run": 52956170172,
-    "sha256": "6f7bf2e6b2291c1a2d4faa1321c18ce4df27190b35222ca6b137b7572372e045"
-  },
-  "LMX-Terminal-233-r17-freedos-x86.zip": {
-    "run": 52957654184,
-    "sha256": "fbff07b7a44c0e5f83a6e9231c9ca9f31c6f0bd53819eba9c5ea6de303965c3b"
-  },
-  "LMX-Terminal-233-r17-linux-riscv64-musl.zip": {
-    "run": 52956170172,
-    "sha256": "f4699171da1b829b1656bd85ca368604d4b57c7b0332d104d1cc8b02b1a66ffc"
-  },
-  "LMX-Terminal-233-r17-linux-x86_64.zip": {
-    "run": 52958232592,
-    "sha256": "599b561005738df7d290a6062a59ca6c562a811d6ad527ca3d126f07584df171"
-  },
-  "LMX-Terminal-233-r17-macos-arm64.zip": {
-    "run": 52958746887,
-    "sha256": "080732f9a7201534b7da64bbe47bc671544a687b6d57b35493418b206ee1a5ea"
-  },
-  "LMX-Terminal-233-r17-macos-x86_64.zip": {
-    "run": 52960105063,
-    "sha256": "72215d7d99cb295183baef11ae7fbfc6ca229b0a418882e99f442d21dad0bcf2"
-  },
-  "LMX-Terminal-233-r17-windows-x64.zip": {
-    "run": 52958746887,
-    "sha256": "8dc35cd1ba4bdbc866439c1585f7468631700284654a8da88997941b11b11f04"
+  "LMX-233-r30-windows-nt4-x86.zip": {
+    "run": 53102794308,
+    "sha256": "c67387b08f5dedb2d7e81d97a527f0461f5360e2ce4ce5f65cd52c4f0d76427f"
   }
 }

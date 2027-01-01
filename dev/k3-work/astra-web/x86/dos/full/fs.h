@@ -20,6 +20,17 @@
 #include <dpmi.h>
 #include <sys/movedata.h>
 #include <go32.h>
+#include <utime.h>
+
+/* ZIP timestamps have second precision. DJGPP records the absolute
+   path on the descriptor even when extraction uses a directory fd. */
+static inline int dos_file_times(int fd,time_t access_time,time_t write_time) {
+    const char *path=fd>=0?__get_fd_name(fd):NULL;
+    if (!path) { errno=EBADF; return -1; }
+    struct utimbuf stamp={access_time,write_time};
+    return utime(path,&stamp);
+}
+#define futimens(fd,t) dos_file_times((fd),(t)[0].tv_sec,(t)[1].tv_sec)
 
 /* DJGPP exposes a directory as an open descriptor and keeps its DOS
    path, including the drive. Never change the process cwd to open a file. */

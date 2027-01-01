@@ -1,0 +1,68 @@
+name: Full library inventory
+on:
+  push:
+    branches: [main]
+    paths: ['tools/full/**', '.github/workflows/full-inventory.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[native]')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {target: linux-x86_64, runner: ubuntu-24.04}
+          - {target: linux-arm64, runner: ubuntu-24.04-arm}
+          - {target: macos-arm64, runner: macos-15}
+          - {target: macos-x86_64, runner: macos-15-intel}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/full
+            third_party/lmx_c99_compact
+            lmx-dev/libraries
+      - name: Linux prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ninja-build libopenmpi-dev openmpi-bin \
+            libgl1-mesa-dev libx11-dev libxext-dev libxcursor-dev libxrandr-dev libxfixes-dev \
+            libxss-dev libxtst-dev libxi-dev libxkbcommon-dev libasound2-dev libfreetype-dev \
+            libfontconfig1-dev libexpat1-dev libssl-dev libzstd-dev zlib1g-dev libxml2-dev \
+            libxslt1-dev libbz2-dev liblzma-dev autoconf automake libtool pkg-config m4 flex bison perl
+      - name: macOS prerequisites
+        if: runner.os == 'macOS'
+        run: |
+          brew install open-mpi ninja autoconf automake libtool pkgconf bison flex m4
+          for p in bison flex m4; do echo "$(brew --prefix "$p")/bin" >> "$GITHUB_PATH"; done
+      - name: Build every archive and compare mapped objects, symbols and stripped image
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tools/full/build.sh "$RUNNER_TEMP/full" > full.log 2>&1 || {
+            grep -Ei 'FAILED:|error:|CMake Error|undefined reference|fatal error' full.log | cut -c1-300 | head -100 || true
+            tail -40 full.log
+            exit 1
+          }
+          tail -10 full.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: check-${{ matrix.target }}
+          path: |
+            full.log
+            ${{ runner.temp }}/full/native/*.txt
+            ${{ runner.temp }}/full/native/*.map
+            ${{ runner.temp }}/full/native/*.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: libraries-${{ matrix.target }}
+          path: ${{ runner.temp }}/full/native/package
+          if-no-files-found: error

@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arch: ${{ fromJSON(github.event_name == 'push' && '["x86_64","arm64"]' || inputs.architecture == 'x86_64' && '["x86_64"]' || inputs.architecture == 'both' && '["arm64","x86_64"]' || '["arm64"]') }}
+        arch: ${{ fromJSON(contains(github.event.head_commit.message, '[mac-arm64]') && '["arm64"]' || github.event_name == 'push' && '["x86_64","arm64"]' || inputs.architecture == 'x86_64' && '["x86_64"]' || inputs.architecture == 'both' && '["arm64","x86_64"]' || '["arm64"]') }}
         product: ${{ fromJSON(contains(github.event.head_commit.message, '[mac-sdk]') && '["libraries"]' || contains(github.event.head_commit.message, '[mac-full]') && '["commander"]' || '["commander","libraries"]') }}
     runs-on: ${{ matrix.arch == 'arm64' && 'macos-latest' || 'macos-15-intel' }}
     timeout-minutes: 100
@@ -28,7 +28,9 @@ jobs:
         shell: bash
     env:
       MAC_ARCH: ${{ matrix.arch }}
-      LMX_VERSION: 233-abi1-r6
+      LMX_VERSION: ${{ matrix.arch == 'arm64' && '233-abi1-r7' || '233-abi1-r6' }}
+      EMBEDDED_VERSION: ${{ matrix.arch == 'arm64' && '233-abi1-r7' || '233-abi1-r6' }}
+      COMMANDER_VERSION: ${{ matrix.arch == 'arm64' && '233-r27' || '233-r18' }}
       LMX_PRODUCT: embedded
       INSTALL: lmx-dev/libraries/install
       MACOSX_DEPLOYMENT_TARGET: "11.0"
@@ -114,7 +116,7 @@ jobs:
       - name: Build and check the native Commander package
         if: matrix.product == 'commander'
         env:
-          LMX_VERSION: 233-r18
+          LMX_VERSION: ${{ env.COMMANDER_VERSION }}
           RELEASE_TARGET: mac
           LMX_KIT_WINDOW: "1"
           LMX_DB_CLIENTS: "1"
@@ -123,6 +125,8 @@ jobs:
           PLATFORM_CC: clang
         run: |
           set -euo pipefail
+          sh "$INSTALL/https/release-ca.sh" "$RUNNER_TEMP/ca"
+          export INSTALL_CA_FILE="$RUNNER_TEMP/ca/mozilla.pem" INSTALL_CA_NOTICE="$RUNNER_TEMP/ca/ca-roots.txt"
           sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$RUNNER_TEMP/full"
           bash tools/platforms/desktop-abi.sh "$TOOL" mac "$RUNNER_TEMP/full" "$RUNNER_TEMP"/full/*.zip
           cd "$RUNNER_TEMP/full"
@@ -144,7 +148,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: matrix.product == 'commander'
         with:
-          name: LMX-233-r18-macos-${{ env.MAC_ARCH }}
+          name: LMX-${{ env.COMMANDER_VERSION }}-macos-${{ env.MAC_ARCH }}
           path: ${{ runner.temp }}/full/
           if-no-files-found: error
           compression-level: 0

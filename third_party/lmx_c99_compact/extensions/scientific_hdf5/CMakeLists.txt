@@ -26,7 +26,7 @@ if(TARGET LMX::zlib)
     set(_hdf5_zreal LMX::zlib)
   endif()
   list(APPEND _hdf5_deps ${_hdf5_zreal})
-  find_path(_hdf5_zinc zlib.h PATHS "${LMX_VENDOR_DIR}/zlib" "${CMAKE_CURRENT_LIST_DIR}/../../vendor/zlib" NO_DEFAULT_PATH REQUIRED)
+  find_path(_hdf5_zinc zlib.h PATHS "${LMX_VENDOR_DIR}/zlib" "${CMAKE_CURRENT_LIST_DIR}/../../vendor/zlib" NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH REQUIRED)
   # Existing compact zlib includes its portable zconf.h in the same source tree.
   list(APPEND _hdf5_zargs "-DZLIB_LIBRARY=$<TARGET_FILE:LMX::zlib>" "-DZLIB_INCLUDE_DIR=${_hdf5_zinc}")
 else()
@@ -45,7 +45,9 @@ if(LMX_HDF5_PARALLEL)
   list(APPEND _hdf5_mpi_args "-DMPI_C_COMPILER=${MPI_C_COMPILER}" "-DMPIEXEC_EXECUTABLE=${MPIEXEC_EXECUTABLE}")
 endif()
 set(_hdf5_flags "${CMAKE_C_FLAGS}")
-if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+if(CMAKE_CROSSCOMPILING)
+  string(APPEND _hdf5_flags " -D_DEFAULT_SOURCE=1")
+elseif(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
   string(APPEND _hdf5_flags " -pedantic-errors")
 endif()
 set(_hdf5_core "${LMX_HDF5_INSTALL_PREFIX}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}hdf5${CMAKE_STATIC_LIBRARY_SUFFIX}")
@@ -55,7 +57,7 @@ ExternalProject_Add(lmx_hdf5_build
   DEPENDS ${_hdf5_deps}
   SOURCE_DIR "${_hdf5_view}" BINARY_DIR "${CMAKE_CURRENT_BINARY_DIR}/hdf5-build"
   DOWNLOAD_COMMAND "" UPDATE_COMMAND "" PATCH_COMMAND ""
-  CMAKE_ARGS
+  CMAKE_ARGS ${LMX_SCIENCE_TOOLCHAIN}
     "-DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}" "-DCMAKE_C_FLAGS=${_hdf5_flags}"
     -DCMAKE_C_STANDARD=99 -DCMAKE_C_EXTENSIONS=OFF -DCMAKE_BUILD_TYPE=MinSizeRel
     -DCMAKE_EXPORT_COMPILE_COMMANDS=ON "-DCMAKE_INSTALL_PREFIX=${LMX_HDF5_INSTALL_PREFIX}"

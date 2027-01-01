@@ -1,6 +1,6 @@
 # APR runs selected probes on native builds. Scope the cross answers to the
 # RV64 musl and API 30 Bionic builds with their respective cross drivers.
-if(NOT LMX_PORT_DIAGNOSTIC OR NOT CMAKE_CROSSCOMPILING)
+if(NOT CMAKE_CROSSCOMPILING)
     return()
 endif()
 if(ANDROID)

@@ -1,4 +1,4 @@
-# Android NDK and Zig musl cross diagnostics only. Clang's -pedantic-errors
+# Android NDK and Zig musl cross builds. Clang's -pedantic-errors
 # rejects vendor C99 declarations, JNI callback tables and Bionic's inline
 # libc headers. Preserve -std=c99 and print those warnings on affected targets.
 if(CMAKE_C_COMPILER_ID MATCHES "Clang")
@@ -20,8 +20,6 @@ if(CMAKE_C_COMPILER_ID MATCHES "Clang")
         endif()
     endforeach()
 endif()
-
-include("${CMAKE_CURRENT_LIST_DIR}/cross-xml.cmake")
 
 # The native Sodium.cmake rejects cross compilation before configuring.
 # Supply the target triplet and toolchain explicitly to the same offline
@@ -70,7 +68,7 @@ function(full_cross_sodium)
 endfunction()
 full_cross_sodium()
 
-# Build a diagnostic shared image only after ports.py has created partial.o.
+# Combine every archive with the runtime objects, without linker GC.
 # Reuse the same storage, clock and header implementation objects as native.
 get_target_property(_compact lmx_c99_all SOURCE_DIR)
 add_library(lmx_partial_ports OBJECT EXCLUDE_FROM_ALL
@@ -83,6 +81,10 @@ target_compile_definitions(lmx_partial_ports PRIVATE _DEFAULT_SOURCE=1)
 target_link_libraries(lmx_partial_ports PRIVATE LMX::fatfs LMX::sodium
     LMX::mint LMX::utensil LMX::stb_headers)
 
+if(ANDROID AND TARGET LMX::mysql AND TARGET LMX::pq)
+    include("${CMAKE_CURRENT_LIST_DIR}/../android-clients.cmake")
+endif()
+
 set(_partial "${CMAKE_BINARY_DIR}/partial.o")
 set_source_files_properties("${_partial}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
 add_library(lmx_partial SHARED EXCLUDE_FROM_ALL "${_partial}" $<TARGET_OBJECTS:lmx_partial_ports>)
@@ -90,7 +92,12 @@ if(LMX_GRAPHICS_SOKOL_BACKEND STREQUAL "VULKAN")
     find_package(Vulkan REQUIRED)
     target_link_libraries(lmx_partial PRIVATE Vulkan::Vulkan)
 endif()
-set_target_properties(lmx_partial PROPERTIES LINKER_LANGUAGE C)
+set_target_properties(lmx_partial PROPERTIES LINKER_LANGUAGE C OUTPUT_NAME lmx_full
+    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/unstripped")
+if(TARGET LMX::pnetcdf)
+    find_package(MPI REQUIRED COMPONENTS C)
+    target_link_libraries(lmx_partial PRIVATE MPI::MPI_C)
+endif()
 # Zig otherwise strips local names during a MinSizeRel shared link.
 target_link_options(lmx_partial PRIVATE -g -Wl,--no-gc-sections -Wl,-z,defs)
 file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/partial-ports.txt"

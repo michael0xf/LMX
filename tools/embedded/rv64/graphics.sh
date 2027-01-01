@@ -35,7 +35,6 @@ done
 exec "$RV_CC" "${args[@]}" -Os -g0 -fno-sanitize=all
 CC
 chmod +x "$work/cc"
-export LMX_NO_GRAPHICS=0 LMX_NO_AUDIO=0 LMX_DB_CLIENTS=1
 PLATFORM_CC="$work/cc" NC_SYSTEM_RENDERERS=0 IMAGE_TARGET=Linux \
     sh "$native/gui/build_image.sh" "$bin"
 sh "$native/gui/embed_font.sh" /usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf "$bin/nc_font_ttf.inc"

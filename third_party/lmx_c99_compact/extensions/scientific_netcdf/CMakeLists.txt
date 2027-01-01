@@ -20,11 +20,20 @@ set(LMX_NETCDF_INSTALL_PREFIX "${CMAKE_CURRENT_BINARY_DIR}/netcdf-install" CACHE
 if(NOT TARGET LMX::hdf5)
   add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../scientific_hdf5" "${CMAKE_CURRENT_BINARY_DIR}/hdf5")
 endif()
-if(NOT TARGET LMX::pnetcdf)
+if(NOT TARGET LMX::pnetcdf AND NOT CMAKE_CROSSCOMPILING)
   add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../scientific_pnetcdf" "${CMAKE_CURRENT_BINARY_DIR}/pnetcdf")
 endif()
 find_package(Threads REQUIRED)
-find_package(MPI REQUIRED COMPONENTS C)
+set(_parallel OFF)
+if(TARGET LMX::pnetcdf)
+  find_package(MPI REQUIRED COMPONENTS C)
+  set(_parallel ON)
+  set(_parallel_build lmx_pnetcdf_build)
+  set(_parallel_link LMX::pnetcdf)
+  set(_parallel_args "-DPNETCDF_INCLUDE_DIR=${LMX_PNETCDF_INSTALL_PREFIX}/include"
+    "-DPNETCDF_LIBRARY=${LMX_PNETCDF_INSTALL_PREFIX}/lib/libpnetcdf.a"
+    "-DMPI_C_COMPILER=${MPI_C_COMPILER}" "-DMPIEXEC_EXECUTABLE=${MPIEXEC_EXECUTABLE}")
+endif()
 set(_deps)
 set(_zargs)
 if(TARGET LMX::zlib)
@@ -34,7 +43,7 @@ if(TARGET LMX::zlib)
     set(_zreal LMX::zlib)
   endif()
   list(APPEND _deps ${_zreal})
-  find_path(_zinc zlib.h PATHS "${CMAKE_CURRENT_LIST_DIR}/../../vendor/zlib" NO_DEFAULT_PATH REQUIRED)
+  find_path(_zinc zlib.h PATHS "${CMAKE_CURRENT_LIST_DIR}/../../vendor/zlib" NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH REQUIRED)
   list(APPEND _zargs "-DZLIB_LIBRARY=$<TARGET_FILE:LMX::zlib>" "-DZLIB_INCLUDE_DIR=${_zinc}")
 else()
   find_package(ZLIB REQUIRED)
@@ -49,9 +58,12 @@ if(TARGET LMX::curl)
     set(_creal LMX::curl)
   endif()
   list(APPEND _deps ${_creal})
-  find_path(_cinc curl/curl.h PATHS "${CMAKE_CURRENT_LIST_DIR}/../../vendor/curl/include" NO_DEFAULT_PATH REQUIRED)
+  find_path(_cinc curl/curl.h PATHS "${CMAKE_CURRENT_LIST_DIR}/../../vendor/curl/include" NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH REQUIRED)
   list(APPEND _curlargs "-DCURL_LIBRARY=$<TARGET_FILE:LMX::curl>" "-DCURL_LIBRARY_RELEASE=$<TARGET_FILE:LMX::curl>"
     "-DCURL_INCLUDE_DIR=${_cinc}" -DCURL_USE_STATIC_LIBS=ON)
+elseif(CMAKE_CROSSCOMPILING)
+  # Keep local netCDF formats when the target has no usable HTTP transport.
+  set(_curlargs -DNETCDF_ENABLE_DAP=OFF -DNETCDF_ENABLE_BYTERANGE=OFF)
 else()
   find_package(CURL REQUIRED)
   set(_curl CURL::libcurl)
@@ -59,19 +71,35 @@ else()
 endif()
 set(_flags "${CMAKE_C_FLAGS}")
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
-  string(APPEND _flags " -pedantic-errors")
+  if(NOT CMAKE_CROSSCOMPILING)
+    string(APPEND _flags " -pedantic-errors")
+  endif()
   if(UNIX)
     string(APPEND _flags " -D_DEFAULT_SOURCE=1")
   endif()
 endif()
-set(_toolchain_args)
-if(CMAKE_TOOLCHAIN_FILE)
+set(_toolchain_args ${LMX_SCIENCE_TOOLCHAIN})
+if(CMAKE_TOOLCHAIN_FILE AND NOT CMAKE_CROSSCOMPILING)
   list(APPEND _toolchain_args "-DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}")
 endif()
 set(_common_args "-DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}" "-DCMAKE_C_FLAGS=${_flags}"
   -DCMAKE_C_STANDARD=99 -DCMAKE_C_STANDARD_REQUIRED=ON -DCMAKE_C_EXTENSIONS=OFF
   -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=OFF
   -DCMAKE_EXPORT_COMPILE_COMMANDS=ON ${_toolchain_args})
+if(CMAKE_CROSSCOMPILING)
+  # Reuse the already selected target libxml2. Point the nested configure
+  # directly at this ABI's binary and matching generated headers.
+  include("${CMAKE_CURRENT_LIST_DIR}/../../../../tools/full/native/cross-xml.cmake")
+  add_library(LMX::libxml2 ALIAS LibXml2)
+  add_custom_target(lmx_libxml2_build DEPENDS LibXml2)
+  set(_xml_archive "$<TARGET_FILE:LibXml2>")
+  get_target_property(_xml_src LibXml2 SOURCE_DIR)
+  get_target_property(_xml_bin LibXml2 BINARY_DIR)
+  file(COPY "${_xml_src}/include/libxml" DESTINATION "${LMX_LIBXML2_INSTALL_PREFIX}/include/libxml2")
+  if(EXISTS "${_xml_bin}/libxml")
+    file(COPY "${_xml_bin}/libxml" DESTINATION "${LMX_LIBXML2_INSTALL_PREFIX}/include/libxml2")
+  endif()
+else()
 set(LIBXML_VENDOR "${LMX_LIBXML2_VENDOR_DIR}")
 set(LIBXML_VIEW "${CMAKE_CURRENT_BINARY_DIR}/libxml2-source")
 include("${CMAKE_CURRENT_LIST_DIR}/prepare_libxml2.cmake")
@@ -99,6 +127,7 @@ set_target_properties(lmx_libxml2 PROPERTIES IMPORTED_LOCATION "${_xml_archive}"
   INTERFACE_LINK_LIBRARIES "${_xml_links}")
 add_dependencies(lmx_libxml2 lmx_libxml2_build)
 add_library(LMX::libxml2 ALIAS lmx_libxml2)
+endif()
 
 set(NETCDF_VENDOR "${LMX_NETCDF_VENDOR_DIR}")
 set(NETCDF_VIEW "${CMAKE_CURRENT_BINARY_DIR}/netcdf-source")
@@ -106,17 +135,15 @@ include("${CMAKE_CURRENT_LIST_DIR}/prepare_netcdf.cmake")
 set(_nc_archive "${LMX_NETCDF_INSTALL_PREFIX}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}netcdf${CMAKE_STATIC_LIBRARY_SUFFIX}")
 file(MAKE_DIRECTORY "${LMX_NETCDF_INSTALL_PREFIX}/include")
 ExternalProject_Add(lmx_netcdf_build
-  DEPENDS lmx_libxml2_build lmx_hdf5_build lmx_pnetcdf_build ${_deps}
+  DEPENDS lmx_libxml2_build lmx_hdf5_build ${_parallel_build} ${_deps}
   SOURCE_DIR "${NETCDF_VIEW}" BINARY_DIR "${CMAKE_CURRENT_BINARY_DIR}/netcdf-build"
   DOWNLOAD_COMMAND "" UPDATE_COMMAND "" PATCH_COMMAND ""
   CMAKE_ARGS ${_common_args} "-DCMAKE_INSTALL_PREFIX=${LMX_NETCDF_INSTALL_PREFIX}"
     -DNETCDF_ENABLE_HDF5=ON "-DHDF5_ROOT=${LMX_HDF5_INSTALL_PREFIX}" -DHDF5_USE_STATIC_LIBRARIES=ON
-    -DNETCDF_ENABLE_PNETCDF=ON "-DPNETCDF_INCLUDE_DIR=${LMX_PNETCDF_INSTALL_PREFIX}/include"
-    "-DPNETCDF_LIBRARY=${LMX_PNETCDF_INSTALL_PREFIX}/lib/libpnetcdf.a"
-    "-DMPI_C_COMPILER=${MPI_C_COMPILER}" "-DMPIEXEC_EXECUTABLE=${MPIEXEC_EXECUTABLE}"
+    "-DNETCDF_ENABLE_PNETCDF=${_parallel}" ${_parallel_args}
     -DNETCDF_ENABLE_LIBXML2=ON "-DLIBXML2_LIBRARY=${_xml_archive}"
     "-DLIBXML2_INCLUDE_DIR=${LMX_LIBXML2_INSTALL_PREFIX}/include/libxml2"
-    -DNETCDF_ENABLE_CDF5=ON -DNETCDF_ENABLE_PARALLEL4=ON
+    -DNETCDF_ENABLE_CDF5=ON "-DNETCDF_ENABLE_PARALLEL4=${_parallel}"
     -DNETCDF_ENABLE_DAP=ON -DNETCDF_ENABLE_BYTERANGE=ON
     -DNETCDF_ENABLE_NCZARR=ON -DNETCDF_ENABLE_NCZARR_ZIP=OFF
     -DNETCDF_ENABLE_S3_AWS=OFF -DNETCDF_ENABLE_S3_INTERNAL=OFF
@@ -131,7 +158,7 @@ ExternalProject_Add(lmx_netcdf_build
 add_library(lmx_netcdf STATIC IMPORTED GLOBAL)
 set_target_properties(lmx_netcdf PROPERTIES IMPORTED_LOCATION "${_nc_archive}"
   INTERFACE_INCLUDE_DIRECTORIES "${LMX_NETCDF_INSTALL_PREFIX}/include"
-  INTERFACE_LINK_LIBRARIES "LMX::hdf5_hl;LMX::pnetcdf;LMX::libxml2;${_curl};${_zlib};Threads::Threads;${CMAKE_DL_LIBS}")
+  INTERFACE_LINK_LIBRARIES "LMX::hdf5_hl;${_parallel_link};LMX::libxml2;${_curl};${_zlib};Threads::Threads;${CMAKE_DL_LIBS}")
 add_dependencies(lmx_netcdf lmx_netcdf_build)
 add_library(LMX::netcdf ALIAS lmx_netcdf)
 add_library(lmx_scientific_netcdf INTERFACE)

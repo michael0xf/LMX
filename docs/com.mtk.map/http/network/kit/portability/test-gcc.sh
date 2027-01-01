@@ -10,7 +10,7 @@ trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 tool=$(realpath "$1")
 export HOSTCC=${HOSTCC:-gcc} LMX_VERSION=compiler-test
-unset LMX_DB_CLIENTS LMX_DB_CC LMX_KIT_WINDOW RELEASE_TARGET LMX_NO_GRAPHICS SDL_RUNTIME
+unset LMX_DB_CC LMX_KIT_WINDOW RELEASE_TARGET LMX_NO_GRAPHICS SDL_RUNTIME
 require_release_gcc "$HOSTCC"
 # Reuse GCC as a fixture to simulate the compatibility macros of other frontends.
 printf '%s\n' '#!/bin/sh' 'exec gcc -D__TINYC__=927 "$@"' >"$work/frontend"
@@ -31,7 +31,7 @@ if [ "$(uname -s)" = Linux ] && [ "$(uname -m)" != x86_64 ]; then
     reject_release 'require GCC' LMX_KIT_WINDOW=1 SDL_CC="$work/frontend"
 fi
 if [ "$(uname -m)" = x86_64 ]; then
-    reject_release 'LMX_DB_CLIENTS=0 explicitly' RELEASE_TARGET=arm64
+    reject_release 'require GCC' RELEASE_TARGET=arm64 ARM64_CC="$work/frontend"
     reject_release 'require GCC' RELEASE_TARGET=linux MUSL_CC="$work/frontend"
     reject_release 'requires musl-gcc' RELEASE_TARGET=linux MUSL_CC="$HOSTCC"
     reject_release 'require GCC' RELEASE_TARGET=win WINDOWS_CC="$work/frontend"
@@ -41,7 +41,7 @@ if [ "$(uname -m)" = x86_64 ]; then
         'exec gcc "$@"' >"$work/mingw"
     chmod +x "$work/mingw"
     reject_release 'Set SDL_RUNTIME' RELEASE_TARGET=win LMX_KIT_WINDOW=1 WINDOWS_CC="$work/mingw"
-    reject_release 'require GCC' RELEASE_TARGET=win LMX_DB_CLIENTS=0 WINDOWS_CC="$work/frontend"
+    reject_release 'require GCC' RELEASE_TARGET=win WINDOWS_CC="$work/frontend"
 fi
 sh "$here/build.sh" "$tool" "$work/guard"
 cat >"$work/readelf" <<'OBJECT'

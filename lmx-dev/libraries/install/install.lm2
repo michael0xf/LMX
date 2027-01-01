@@ -44,6 +44,7 @@ loader:
             name :@char 0
             version :@char 0
             dest :@char 0
+            target :@char 0
     ---
     word:
         s :@char
@@ -297,6 +298,40 @@ loader:
             if: c.strcmp(r\kind "tool") = 0 && c.strncmp(r\platform "windows-" 8U) = 0 && c.strcmp(r\name "python") != 0
                 return: c.li_ucrt()
             return: 1
+    # NAME@PLATFORM is accepted by both the CLI and the embedded API.
+    # Parse into caller-owned storage. A host may pass a read-only string.
+    selector:
+        req :@Request
+        base :@char
+        return: int
+        parse:
+            if: req\name = 0
+                return: 1
+            at :@char c.strchr(req\name 64)
+            if: at != 0
+                req\target := at + 1
+                if: at - req\name > 96 || word\valid(req\target) = 0
+                    return: 0
+                c.memcpy(base req\name (cast: size_t (at - req\name)))
+                base[at - req\name] := 0
+                req\name := base
+            return: word\valid(req\name) && word\valid(req\version)
+    # Separate targets may have an identical module name and version.
+    # Share the catalogue and lock, never the installed executable paths.
+    storage:
+        req :@Request
+        path :@char
+        create :int
+        return: int
+        choose:
+            if: req\target = 0 || c.strcmp(req\target c.LI_PLATFORM) = 0 || c.strcmp(req\target "any") = 0
+                return: 1
+            label :[112]char
+            c.snprintf(@label[0] 112U ".target-%s" req\target)
+            if: c.li_join(path req\root @label[0]) = 0 || (create = 0 && c.li_folder(path) = 0) || (create >= 0 && c.li_private(path) = 0)
+                return: 0
+            req\root := path
+            return: 1
     # Read-only lookups never create data directories. Both the command
     # line and embedded applications use the same portable module layout.
     directory:
@@ -343,6 +378,7 @@ loader:
         moduleName :@char
         revision :@char
         book :@Index
+        target :@char
         return: @Row
         find:
             i :int 0
@@ -350,14 +386,21 @@ loader:
             items :@@ book\rows
             while: i < book\count
                 r :@Row (cast: (@Row) items[i])
-                if: eligible\here(r)
-                    if: moduleName = 0
+                i += 1
+                local :int c.strcmp(r\platform c.LI_PLATFORM) = 0 || c.strcmp(r\platform "any") = 0
+                if: moduleName = 0
+                    if: local
                         c.printf("%s %s  %s  %s  %d bytes  %s\n" r\name r\version r\kind r\platform (cast: int r\bytes) r\license)
                     else:
-                        if: c.strcmp(moduleName r\name) = 0 && c.strcmp(revision r\version) = 0
-                            if: match = 0 || c.strcmp(r\platform "any") != 0
+                        c.printf("%s@%s %s  %s  %s  %d bytes  %s\n" r\name r\platform r\version r\kind r\platform (cast: int r\bytes) r\license)
+                else:
+                    if: c.strcmp(moduleName r\name) = 0 && c.strcmp(revision r\version) = 0
+                        if: target != 0
+                            if: c.strcmp(target r\platform) = 0
+                                return: r
+                        else:
+                            if: local && (match = 0 || c.strcmp(r\platform "any") != 0)
                                 match := r
-                i += 1
             return: match
     # Hash exactly the bytes copied from an offline file, or read a private
     # transfer that has already finished. A short/long copy is never published.
@@ -538,7 +581,7 @@ loader:
         return: int
         add:
             r :@Row wanted
-            if: c.strcmp(wanted\name "gcc") = 0 && c.strcmp(wanted\kind "tool") = 0
+            if: req\target = 0 && c.strcmp(wanted\name "gcc") = 0 && c.strcmp(wanted\kind "tool") = 0
                 dependency :[200]char
                 c.snprintf(@dependency[0] 200U "gcc@%s" wanted\version)
                 items :@@ book\rows
@@ -547,7 +590,7 @@ loader:
                     item :@Row (cast: (@Row) items[i])
                     i += 1
                     if: c.strcmp(item\name "lmx-tool") = 0 && c.strcmp(item\kind "app") = 0 && c.strcmp(item\needs @dependency[0]) = 0 && eligible\here(item)
-                        if: select\find(item\name item\version book) = item
+                        if: select\find(item\name item\version book 0) = item
                             if: r != wanted
                                 c.fputs("Multiple LMX Tool versions use this GCC. Choose install add lmx-tool VERSION from install list.\n" c.stderr)
                                 return: 0
@@ -565,7 +608,7 @@ loader:
                 version :@char r\needs + 4
                 if: word\valid(version) = 0 || c.li_join(@gccDest[0] req\root r\needs) = 0
                     return: 0
-                compiler := select\find("gcc" version book)
+                compiler := select\find("gcc" version book req\target)
                 if: compiler = 0 || c.strcmp(compiler\kind "tool") != 0
                     c.fprintf(c.stderr "No compatible GCC %s for %s. Use a separate LMX Tool archive with your system GCC.\n" version c.LI_PLATFORM)
                     return: 0
@@ -614,12 +657,13 @@ loader:
         req :@Request
         return: int
         perform:
+            scoped :[4096]char
             if: req\name != 0
                 label :[200]char
                 c.snprintf(@label[0] 200U "%s@%s" req\name req\version)
-                if: c.li_join(req\dest req\root @label[0]) = 0
-                    return: 0
                 if: c.strcmp(req\command "remove") = 0
+                    if: storage\choose(req @scoped[0] 0) = 0 || c.li_join(req\dest req\root @label[0]) = 0
+                        return: 0
                     if: owned\check(req\dest) = 0
                         c.fputs("No installation owned by this loader at the requested path.\n" c.stderr)
                         return: 0
@@ -635,14 +679,22 @@ loader:
             book :@Index lists\choose(req)
             if: book = 0
                 return: 0
-            r :@Row select\find(req\name req\version book)
+            r :@Row select\find(req\name req\version book req\target)
             ok :int 1
             if: req\name != 0
                 if: r = 0
-                    c.fprintf(c.stderr "No matching %s %s for %s. Run install list.\n" req\name req\version c.LI_PLATFORM)
+                    target :@char req\target
+                    if: target = 0
+                        target := c.LI_PLATFORM
+                    c.fprintf(c.stderr "No matching %s %s for %s. Run install list and use NAME@PLATFORM.\n" req\name req\version target)
                     ok := 0
                 else:
-                    ok := publish\add(req book r)
+                    label :[200]char
+                    c.snprintf(@label[0] 200U "%s@%s" req\name req\version)
+                    create :int -1
+                    if: req\yes
+                        create := 1
+                    ok := storage\choose(req @scoped[0] create) && c.li_join(req\dest req\root @label[0]) && publish\add(req book r)
             dispose\clear(book)
             return: ok
     options:
@@ -660,8 +712,6 @@ loader:
                     return: 0
                 req\name := (cast: (@char) words[3])
                 req\version := (cast: (@char) words[4])
-                if: word\valid(req\name) = 0 || word\valid(req\version) = 0
-                    return: 0
                 i := 5U
             else:
                 if: c.strcmp(req\command "list") != 0
@@ -686,6 +736,7 @@ loader:
         show:
             c.puts("lmx install list [--online] [--from DIR] [--yes]")
             c.puts("lmx install add NAME VERSION [--online] [--from DIR] [--yes]")
+            c.puts("List shows all targets. Use NAME@PLATFORM to select any signed variant for add or remove.")
             c.puts("A matching lmx-tool and gcc form one install plan. Select lmx-tool VERSION if several match.")
             c.puts("lmx install run NAME VERSION [ARG ...]")
             c.puts("lmx install remove NAME VERSION [--yes]")
@@ -721,7 +772,8 @@ loader:
         req :@Request
         return: int
         apply:
-            if: crypto.sodium\start\init() < 0 || loader\session\doWork(req) = 0
+            base :[97]char
+            if: selector\parse(req @base[0]) = 0 || crypto.sodium\start\init() < 0 || loader\session\doWork(req) = 0
                 return: 2
             return: 0
     embedded:
@@ -739,7 +791,7 @@ loader:
                 if: moduleName != 0 || revision != 0
                     return: 2
             else:
-                if: (c.strcmp(cmd "add") != 0 && c.strcmp(cmd "remove") != 0) || word\valid(moduleName) = 0 || word\valid(revision) = 0
+                if: (c.strcmp(cmd "add") != 0 && c.strcmp(cmd "remove") != 0) || moduleName = 0 || revision = 0
                     return: 2
             req :@Request (merge(@Request ()))
             if: req = 0
@@ -832,15 +884,23 @@ location:
     version :@char
     return: @char
     find:
-        if: loader\word\valid(moduleName) = 0 || loader\word\valid(version) = 0
+        req :@loader\independent\Request (merge(@loader\independent\Request ()))
+        if: req = 0 || moduleName = 0
+            return: 0
+        req\name := moduleName
+        req\version := version
+        base :[97]char
+        scoped :[4096]char
+        if: loader\selector\parse(req @base[0]) = 0
             return: 0
         root :[4096]char
         path :[4096]char
         tag :[200]char
-        c.snprintf(@tag[0] 200U "%s@%s" moduleName version)
-        if: loader\directory\resolve(@root[0] 0) = 0
+        c.snprintf(@tag[0] 200U "%s@%s" req\name version)
+        req\root := @root[0]
+        if: loader\directory\resolve(@root[0] 0) = 0 || loader\storage\choose(req @scoped[0] 0) = 0
             return: 0
-        if: c.li_join(@path[0] @root[0] @tag[0]) = 0 || loader\owned\check(@path[0]) = 0
+        if: c.li_join(@path[0] req\root @tag[0]) = 0 || loader\owned\check(@path[0]) = 0
             return: 0
         return: c.strdup(@path[0])
 application:

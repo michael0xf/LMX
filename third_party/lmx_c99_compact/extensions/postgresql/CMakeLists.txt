@@ -63,7 +63,7 @@ if(LMX_DB_POSIX_HOST)
 endif()
 set(_pq_platform_build_args)
 if(LMX_DB_OPENSSL)
-  if(LMX_PORT_DIAGNOSTIC AND TARGET lmx_ssl AND TARGET lmx_crypto)
+  if(CMAKE_CROSSCOMPILING AND TARGET lmx_ssl AND TARGET lmx_crypto)
     # configure needs the actual target archives and a single header root.
     get_target_property(_pq_ssl_libdir lmx_ssl BINARY_DIR)
     set(_pq_ssl_include "${_pq_root}/tls-include")
@@ -123,7 +123,7 @@ configure_file("${_pq_source}/src/include/libpq/libpq-fs.h"
   "${_pq_stage}/include/postgresql/libpq/libpq-fs.h" COPYONLY)
 
 set(_pq_cc "${CMAKE_C_COMPILER}")
-if(LMX_PORT_DIAGNOSTIC AND LMX_PQ_TARGET_CC)
+if(CMAKE_CROSSCOMPILING AND LMX_PQ_TARGET_CC)
   set(_pq_cc "${LMX_PQ_TARGET_CC}")
 elseif(CMAKE_C_COMPILER_ARG1)
   string(APPEND _pq_cc " ${CMAKE_C_COMPILER_ARG1}")
@@ -182,7 +182,7 @@ ExternalProject_Add(lmx_pq_build
   INSTALL_COMMAND ""
   BUILD_BYPRODUCTS ${_pq_byproducts}
   LOG_CONFIGURE ON LOG_BUILD ON LOG_OUTPUT_ON_FAILURE ON)
-if(LMX_PORT_DIAGNOSTIC AND TARGET lmx_ssl AND TARGET lmx_crypto)
+if(CMAKE_CROSSCOMPILING AND TARGET lmx_ssl AND TARGET lmx_crypto)
   ExternalProject_Add_StepDependencies(lmx_pq_build configure lmx_ssl lmx_crypto)
 endif()
 if(WIN32)

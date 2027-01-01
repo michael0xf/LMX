@@ -27,7 +27,7 @@ cp seed/linux/lmx.{c,lmx,build} "$work/tool/"
 lmx_target "$TOOL.build" ""
 gcc $CFLAGS -o "$TOOL" "$TOOL.c" $LIBS
 export FULL_STAGE="$work/full/stage"
-NC_SDL=1 LMX_START=full LMX_DB_CLIENTS=0 sh "$here/translate.sh" "$work/full"
+NC_SDL=1 LMX_START=full sh "$here/translate.sh" "$work/full"
 
 
 # Build the same SDL revision as the bundled Java activity, without an old APK.
@@ -46,6 +46,7 @@ sh "$here/build-native.sh" compact "$abi" "$work/native"
 bash tools/embedded/android/pack-compact.sh "$abi" "$work/native/compact-$abi" "$RUNNER_TEMP/cli"
 cd "$here/app/src"
 mkdir -p "$RUNNER_TEMP/native"
+cp --parents full/assets/full/"$abi"/inventory.json "$RUNNER_TEMP/native/"
 cp --parents full/jniLibs/"$abi"/*.so compact/jniLibs/"$abi"/*.so "$RUNNER_TEMP/native/"
 cp "compact/jniLibs/$abi/liblmx.so" "$RUNNER_TEMP/native/full/jniLibs/$abi/"
 if [ "$abi" = arm64-v8a ]; then

@@ -17,15 +17,15 @@ if [[ -z "$tool" ]]; then
 fi
 case $target in
     windows-x64)
-        image=$build/dll/diagnostic.dll
+        image=$build/dll/unstripped/lmx_full.dll
         export NM=x86_64-w64-mingw32-nm OBJDUMP=x86_64-w64-mingw32-objdump
         ;;
     linux-riscv64-musl)
-        image=$build/liblmx_partial.so
+        image=$build/unstripped/liblmx_full.so
         export NM=llvm-nm
         ;;
     android-arm64|android-x86_64)
-        image=$build/liblmx_partial.so
+        image=$build/unstripped/liblmx_full.so
         ndkbin=$ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64/bin
         export NM=$ndkbin/llvm-nm
         ;;
@@ -46,8 +46,8 @@ case $target in
     windows-x64)
         cc=x86_64-w64-mingw32-gcc-posix
         "$cc" "${flags[@]}" -std=gnu11 -Wl,-stack,67108864 -o lmx.exe lmx.c \
-            "$build/dll/libdiagnostic.dll.a" -static -lm
-        cp "$build/dll/stripped.dll" diagnostic.dll
+            "$build/dll/liblmx_full.dll.a" -static -lm
+        cp "$build/dll/lmx_full.dll" lmx_full.dll
         for dep in libgcc_s_seh-1.dll libwinpthread-1.dll; do
             cp "$("$cc" -print-file-name="$dep")" .
         done
@@ -57,7 +57,7 @@ case $target in
         done
         ;;
     linux-riscv64-musl)
-        "$build/rv-cc" "${flags[@]}" -std=c99 -D_GNU_SOURCE -pthread -o lmx lmx.c -L"$build" -llmx_partial -lm -ldl
+        "$build/rv-cc" "${flags[@]}" -std=c99 -D_GNU_SOURCE -pthread -o lmx lmx.c -L"$build" -llmx_full -lm -ldl
         if [[ -z ${RV_SYSROOT:-} ]]; then
             RV_SYSROOT=$build/rv-root
             mkdir -p "$RV_SYSROOT/lib"
@@ -74,7 +74,7 @@ case $target in
         [[ $target != android-arm64 ]] || cpu=aarch64
         triplet=$cpu-linux-android
         "$ndkbin/${triplet}30-clang" "${flags[@]}" -std=gnu11 -D_GNU_SOURCE -fPIE -pie \
-            -Wl,-z,max-page-size=16384 -o lmx lmx.c -L"$build" -llmx_partial -lm -ldl -latomic
-        cp "$image" "$ndkbin/../sysroot/usr/lib/$triplet/libc++_shared.so" .
+            -Wl,-z,max-page-size=16384 -o lmx lmx.c -L"$build" -llmx_full -lm -ldl -latomic
+        cp "$build/liblmx_full.so" "$ndkbin/../sysroot/usr/lib/$triplet/libc++_shared.so" .
         ;;
 esac

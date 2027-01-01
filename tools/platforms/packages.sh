@@ -75,7 +75,7 @@ else
 fi
 kit=docs/com.mtk.map/http/network/kit
 if [[ $target != *-sdk ]]; then
-    export LMX_VERSION="$version" LMX_KIT_WINDOW=1 LMX_DB_CLIENTS=1 LMX_DB_JOBS=3
+    export LMX_VERSION="$version" LMX_KIT_WINDOW=1 LMX_DB_JOBS=3
     export LMX_DB_BUILD="$work/db" SDL_RUNTIME="$work/runtime"
     case $target in
         linux)

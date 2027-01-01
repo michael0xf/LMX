@@ -77,13 +77,16 @@ fi
 stage=${FULL_STAGE:-/tmp/lmx-android-full/stage}
 [ -s "$stage/product/lmx.c" ] && [ -s "$stage/product/lmx.lmx" ] || { echo "translate Commander first" >&2; exit 2; }
 
+full=$out/collection
+ANDROID_NDK="$ndk" bash "$root/tools/full/android.sh" "$abi" "$full"
+
 CC="$cc" TARGET=linux LMX_CHAT=1 sh "$lib/install/https/build.sh" "$out/https"
 CC="$cc" sh "$here/ssh_build.sh" "$vendor" "$out/ssh" linux "$lib/install/https"
 CC="$cc" sh "$here/tables/build.sh" "$vendor" "$out/tables" linux
 PLATFORM_CC="$cc" IMAGE_TARGET=Linux IMAGE_CFLAGS="-D_GNU_SOURCE -include sys/random.h" sh "$here/gui/build_image.sh" "$out"
 
-vf="-fPIC -Os -D_GNU_SOURCE -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES -DNC_GUI -DNC_AUDIO -DNC_PHOTO_WEBP -DMA_NO_AAUDIO -DMA_NO_RUNTIME_LINKING -DLIBSSH2_STATIC -DBUILD_XLSXIO_STATIC -DXML_STATIC -DDECNUMDIGITS=34 -Dkiss_fft_scalar=double -DCURL_STATICLIB -DCONFIGURED=1 -DHAVE_MMAP=1 -DHAVE_MPROTECT=1 -DHAVE_MLOCK=1 -DHAVE_SYS_MMAN_H=1 -DHAVE_POSIX_MEMALIGN=1 -DHAVE_SYSCONF=1 -DHAVE_PTHREAD=1 -DHAVE_MADVISE=1"
-inc="-I$stage -I$android -I$out/https -I$out/prepared/dyad -I$here -I$here/gui -I$here/tables -I$here/panels -I$here/photo -I$here/pdf -I$here/qr -I$here/gps -I$here/audio_edit -I$android/generated -I$lib/db -I$lib/install -I$lib/install/https -I$lib/crypto/include -I$lib/crypto/include/sodium -I$vendor/libsodium/src/libsodium/include -I$vendor/libsodium/src/libsodium/include/sodium -I$vendor/cjson -I$vendor/miniz -I$vendor/decnumber -I$vendor/sqlite3 -I$vendor/mbedtls/include -I$vendor/curl/include -I$vendor/xlsxio/include -I$vendor/miniaudio -I$vendor/dr_libs -I$vendor/kissfft -I$vendor/geodesic/src -I$vendor/expat/lib -I$vendor/xxhash -I$vendor/md4c/src -I$vendor/jsmn -I$vendor/qrcodegen/c -I$vendor/quirc/lib -I$vendor/stb -I$vendor/libvterm/include -I$vendor/libvterm/src -I$vendor/sdl3/include -I$vendor/llhttp/include -I$vendor/dyad/src -I$out/ssh/include -I$out/tables -I$root/docs/com.mtk.map/http/app"
+vf="-DLMX_NAV_SERVERS -fPIC -Os -D_GNU_SOURCE -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES -DNC_GUI -DNC_AUDIO -DNC_PHOTO_WEBP -DMA_NO_AAUDIO -DMA_NO_RUNTIME_LINKING -DLIBSSH2_STATIC -DBUILD_XLSXIO_STATIC -DXML_STATIC -DDECNUMDIGITS=34 -Dkiss_fft_scalar=double -DCURL_STATICLIB -DCONFIGURED=1 -DHAVE_MMAP=1 -DHAVE_MPROTECT=1 -DHAVE_MLOCK=1 -DHAVE_SYS_MMAN_H=1 -DHAVE_POSIX_MEMALIGN=1 -DHAVE_SYSCONF=1 -DHAVE_PTHREAD=1 -DHAVE_MADVISE=1"
+inc="-I$stage -I$android -I$out/https -I$out/prepared/dyad -I$here -I$here/gui -I$here/tables -I$here/panels -I$here/photo -I$here/pdf -I$here/qr -I$here/gps -I$here/audio_edit -I$android/generated -I$lib/db -I$lib/db/clients -I$lib/install -I$lib/install/https -I$lib/crypto/include -I$lib/crypto/include/sodium -I$vendor/libsodium/src/libsodium/include -I$vendor/libsodium/src/libsodium/include/sodium -I$vendor/cjson -I$vendor/miniz -I$vendor/decnumber -I$vendor/sqlite3 -I$vendor/mbedtls/include -I$vendor/curl/include -I$vendor/xlsxio/include -I$vendor/miniaudio -I$vendor/dr_libs -I$vendor/kissfft -I$vendor/geodesic/src -I$vendor/expat/lib -I$vendor/xxhash -I$vendor/md4c/src -I$vendor/jsmn -I$vendor/qrcodegen/c -I$vendor/quirc/lib -I$vendor/stb -I$vendor/libvterm/include -I$vendor/libvterm/src -I$vendor/sdl3/include -I$vendor/llhttp/include -I$vendor/dyad/src -I$out/ssh/include -I$out/tables -I$root/docs/com.mtk.map/http/app"
 
 mkdir -p "$out/prepared"
 : > "$out/rows"
@@ -142,11 +145,14 @@ done
     "$out/audio_edit.o" "$out/kiss_fft.o" "$out/kiss_fftr.o" "$out/geodesic.o" \
     "$out/port_photo.o" "$out/port_photo_job.o" \
     "$out"/obj/*.o "$out"/ssh/*.o "$out"/tables/*.o -Wl,--whole-archive "$out/https/https.a" -Wl,--no-whole-archive \
-    -L"$out" -L"$android/app/src/main/jniLibs/$abi" -lSDL3 -lnc_image -landroid -llog -lOpenSLES -lm -ldl
+    -L"$out" -L"$android/app/src/main/jniLibs/$abi" -lSDL3 -lnc_image -L"$full" -llmx_full -landroid -llog -lOpenSLES -lm -ldl
 
 jni=$android/app/src/full/jniLibs/$abi
 assets=$android/app/src/full/assets
-mkdir -p "$jni" "$assets"
+readelf -d "$out/libmain.so" | grep -F '(NEEDED)' | grep -F '[liblmx_full.so]' || exit 1
+mkdir -p "$jni" "$assets/full/$abi"
+cp "$full/liblmx_full.so" "$jni/"
+cp "$full/inventory.json" "$assets/full/$abi/"
 cp "$out/libmain.so" "$jni/libmain.so"
 cp "$out/libnc_image.so" "$jni/libnc_image.so"
 cp "$android/app/src/main/jniLibs/$abi/libSDL3.so" "$jni/libSDL3.so"

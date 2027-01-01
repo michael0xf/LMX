@@ -81,7 +81,7 @@ android {
         jniLibs {
             useLegacyPackaging true
             // The SDK build already stripped and verified this exact library.
-            keepDebugSymbols += ["**/liblmx.so"]
+            keepDebugSymbols += ["**/liblmx.so", "**/liblmx_full.so"]
         }
     }
 }

@@ -15,7 +15,7 @@ ulimit -s 65536
 build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 # Do not pass MIR's private Linux include tree or database build options to GCC.
-unset C_INCLUDE_PATH LMX_DB_CLIENTS LMX_DB_CC LMX_DB_BUILD LMX_DB_CARES LMX_DB_JOBS
+unset C_INCLUDE_PATH LMX_DB_CC LMX_DB_BUILD LMX_DB_CARES LMX_DB_JOBS
 CC=gcc HOSTCC=gcc TARGET=linux sh lmx-dev/libraries/install/build.sh "$tool" "$build/sdk" compact-sdk
 sdk=$build/sdk/product
 strip --strip-unneeded "$sdk/liblmx.so"

@@ -25,7 +25,6 @@ jobs:
       IMAGE_CC: x86_64-w64-mingw32-gcc-win32
       RELEASE_TARGET: win
       LMX_KIT_WINDOW: '1'
-      LMX_DB_CLIENTS: '1'
       LMX_DB_JOBS: '3'
       LMX_START: full
       CCACHE_DIR: /home/runner/.cache/ccache

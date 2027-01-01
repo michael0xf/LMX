@@ -9,7 +9,15 @@ out=$(realpath -m "${1:?usage: terminal.sh OUTPUT_DIRECTORY}")
 source "$here/prepare.sh"
 
 native=$PWD/docs/com.mtk.map/lmx_commander/native
-CC="$RV_CC" TARGET=linux LMX_START=full LMX_DB_CLIENTS=0 LMX_NO_GRAPHICS=1 LMX_NO_AUDIO=1 \
+cat > "$work/rv64.cmake" <<EOF
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR riscv64)
+set(CMAKE_C_COMPILER "$RV_CC")
+set(CMAKE_CROSSCOMPILING_EMULATOR "$QEMU_RV")
+EOF
+CMAKE_TOOLCHAIN_FILE="$work/rv64.cmake" LMX_DB_CC="$RV_CC" LMX_DB_BUILD="$work/db" \
+    LMX_DB_CARES=ON LMX_DB_JOBS="${LMX_DB_JOBS:-3}" \
+    CC="$RV_CC" TARGET=linux LMX_START=full \
     sh "$native/build.sh" "$TOOL" "$work/terminal"
 dest=$work/LMX
 mkdir "$dest"

@@ -2,6 +2,17 @@
 # Only the final link flags go to stdout. Build the vendored clients with
 # the native toolchain even when the generated application uses TinyCC.
 set -eu
+if [ "${LMX_DB_TARGET:-}" = android ]; then
+    # The terminal and Activity use the same NDK client ABI. Include the
+    # C++ runtime directly so the executable's RUNPATH locates both files.
+    full=${LMX_ANDROID_FULL:?set the Android ABI directory}
+    case "$full" in *" "*) echo "Database library paths must not contain spaces" >&2; exit 2 ;; esac
+    test -s "$full/liblmx_full.so"
+    test -s "$full/libc++_shared.so"
+    printf '%s\n' "-L$full -llmx_full -Wl,--no-as-needed -lc++_shared -Wl,--as-needed" \
+        '-Wl,-rpath,$ORIGIN/abi/full'
+    exit 0
+fi
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../../.." && pwd)
 dest=${LMX_DB_BUILD:-"$root/build/db-clients-$(uname -s)-$(uname -m)"}

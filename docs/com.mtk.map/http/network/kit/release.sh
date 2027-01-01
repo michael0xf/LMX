@@ -65,26 +65,14 @@ require_windows_gcc() {
     [ "$("$1" -dumpmachine)" = x86_64-w64-mingw32 ] || {
         echo "Expected MinGW-w64 x64 GCC: $1" >&2; return 2; }
 }
-export LMX_DB_CLIENTS=${LMX_DB_CLIENTS:-1}
-case "$LMX_DB_CLIENTS" in
-    1)
-        case "$targets" in
-            win)
-                export LMX_DB_CC=${LMX_DB_CC:-$WINDOWS_CC}
-                require_windows_gcc "$LMX_DB_CC" || exit 2 ;;
-            linux)
-                export LMX_DB_CC=${LMX_DB_CC:-$MUSL_CC}
-                require_release_gcc "$LMX_DB_CC" || exit 2 ;;
-            arm64)
-                echo "Server clients are unavailable for $targets. Choose LMX_DB_CLIENTS=0 explicitly for a SQLite-only $targets kit." >&2
-                exit 2 ;;
-            *)
-                export LMX_DB_CC=${LMX_DB_CC:-$hostcc}
-                require_release_gcc "$LMX_DB_CC" || exit 2 ;;
-        esac ;;
-    0) ;;
-    *) echo 'LMX_DB_CLIENTS must be 0 or 1' >&2; exit 2 ;;
+case "$targets" in
+    win) export LMX_DB_CC=${LMX_DB_CC:-$WINDOWS_CC}
+         require_windows_gcc "$LMX_DB_CC" || exit 2 ;;
+    linux) export LMX_DB_CC=${LMX_DB_CC:-$MUSL_CC} ;;
+    arm64) export LMX_DB_CC=${LMX_DB_CC:-$ARM64_CC} ;;
+    *) export LMX_DB_CC=${LMX_DB_CC:-$hostcc} ;;
 esac
+require_release_gcc "$LMX_DB_CC" || exit 2
 case "$targets" in
     linux|win)
         if [ "$targets" = win ]; then
@@ -103,9 +91,6 @@ esac
 case ${LMX_KIT_WINDOW:-0} in
     0) ;;
     1)
-        if [ "${LMX_NO_GRAPHICS:-0}" = 1 ]; then
-            LMX_KIT_WINDOW=0
-        else
             case $targets in
                 linux)
                     [ -n "${SDL_RUNTIME:-}" ] && [ -x "$SDL_RUNTIME/ld-musl-x86_64.so.1" ] || {
@@ -122,8 +107,7 @@ case ${LMX_KIT_WINDOW:-0} in
                     export SDL_CC=${SDL_CC:-cc} FONT_CC=${FONT_CC:-clang} PLATFORM_CC=${PLATFORM_CC:-cc} ;;
                 win) [ -n "${SDL_RUNTIME:-}" ] || { echo 'Set SDL_RUNTIME to the Windows runtime.' >&2; exit 2; } ;;
                 *) echo 'Select one desktop RELEASE_TARGET for LMX_KIT_WINDOW=1.' >&2; exit 2 ;;
-            esac
-        fi ;;
+            esac ;;
     *) echo 'LMX_KIT_WINDOW must be 0 or 1.' >&2; exit 2 ;;
 esac
 case "$targets" in
@@ -144,10 +128,10 @@ stage=$(mktemp -d "$parent/.commander.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 trap 'exit 1' HUP INT TERM
 mkdir "$stage/out"
-if [ "$targets" = win ] && [ "$LMX_DB_CLIENTS" = 1 ]; then
+if [ "$targets" = win ]; then
     # Keep cross-built SDKs separate from the native database cache.
     export LMX_DB_BUILD=${LMX_DB_BUILD:-"$stage/db-win"}
-elif [ "$targets" = linux ] && [ "$LMX_DB_CLIENTS" = 1 ]; then
+elif [ "$targets" = linux ]; then
     export LMX_DB_BUILD=${LMX_DB_BUILD:-"$stage/db-musl"}
 fi
 check_windows_clients() {
@@ -219,11 +203,11 @@ CHECK_ARM64
     LMX_KIT_CC="$cc" LMX_KIT_TARGET="$policy" TARGET="$platform" CC="$here/release-cc.sh" \
         sh "$here/build.sh" -- "$@"
     sh "$here/portability/inspect.sh" "$stage/guard/driver/product/lmx" "$policy" "$dir"
-    if [ "$LMX_DB_CLIENTS" = 1 ]; then
-        if [ "$target" = win ]; then check_windows_clients "$dir"
-        else sh "$here/check-db.sh" "$dir"
-        fi
-    fi
+    case "$target" in
+        win) check_windows_clients "$dir" ;;
+        arm64) readelf -h "$dir/terminal/lmx" | grep -q AArch64 ;;
+        *) sh "$here/check-db.sh" "$dir" ;;
+    esac
     if [ "$target" != win ] && [ "$target" != arm64 ]; then sh "$here/check-scripts.sh" "$dir"; fi
     (
         cd "$stage/$target"

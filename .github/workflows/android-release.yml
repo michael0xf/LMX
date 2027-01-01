@@ -61,6 +61,8 @@ jobs:
           if [[ ! -d "$ANDROID_NDK" ]]; then
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION"
           fi
+          sudo apt-get update -qq
+          sudo apt-get install -y ninja-build m4 flex bison autoconf automake libtool
           bash "$APP/ci-native.sh" "${{ matrix.abi }}"
       - name: Check the v2 catalogue and public key in both native loaders
         run: |
@@ -161,7 +163,7 @@ jobs:
             libs=(libmain.so)
             if [[ $flavor == full ]]; then
               pkg=com.mtk.lmx.commander
-              libs+=(libSDL3.so libnc_image.so libc++_shared.so)
+              libs+=(libSDL3.so libnc_image.so libc++_shared.so liblmx_full.so liblmx.so)
               unzip -Z1 "$apk" | grep -Fx 'assets/lmx.lmx'
             else
               libs+=(liblmx.so)

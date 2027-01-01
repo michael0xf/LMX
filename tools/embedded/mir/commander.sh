@@ -46,7 +46,7 @@ native=$PWD/docs/com.mtk.map/lmx_commander/native
 cp seed/linux/lmx.{build,c,lmx} "$work/tool/"
 gcc -std=c99 -D_GNU_SOURCE -pthread "$work/tool/lmx.c" -o "$work/tool/lmx" -latomic -lm
 
-export TARGET=linux HOSTCC=gcc LMX_START=full LMX_DB_CLIENTS=1 LMX_NO_AUDIO=${LMX_NO_AUDIO:-0}
+export TARGET=linux HOSTCC=gcc LMX_START=full
 export LMX_DB_CC="$MUSL_CC" LMX_DB_BUILD=$work/db LMX_DB_JOBS=${JOBS:-2} LMX_DB_CARES=ON
 export MIR_TEST_PORT=$work/test-sdl.bmir
 python3 -B "$here/runtime.py" "$work/runtime" "$mode"

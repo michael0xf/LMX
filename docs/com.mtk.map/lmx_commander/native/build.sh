@@ -54,7 +54,7 @@ for name in keyboard correction typo; do cp "$here/$name.lm2" "$dir/src/modules/
 # Select the playback port before translating. The terminal includes
 # offline audio editing without a device or sound driver lookup.
 sound=disabled
-if [ "${LMX_NO_AUDIO:-0}" != 1 ] && { [ "${NC_SDL:-0}" = 1 ] || [ "${LMX_TEST_AUDIO:-0}" = 1 ]; }; then
+if [ "${NC_SDL:-0}" = 1 ] || [ "${LMX_TEST_AUDIO:-0}" = 1 ]; then
     sound=enabled
 fi
 cat "$here/audio/$sound.lm2" >> "$dir/src/modules/tools_ui.lm2"
@@ -80,11 +80,6 @@ cat "$here/ssh_ui.lm2" >> "$dir/src/modules/window.lm2"
 if [ "${NC_SDL:-0}" != 1 ]; then sh "$here/terminal_nav.sh" "$dir/src/modules"; fi
 if [ "${NC_SDL:-0}" = 1 ]; then
     sh "$here/gui/assemble.sh" "$dir/src/modules"
-elif [ "${LMX_NO_AUDIO:-0}" = 1 ]; then
-    # Keep the noaudio marker in the graph when repacking the terminal.
-    sed "s/Audio playback requires the window edition/$silent_window_note/" \
-        "$dir/src/modules/window.lm2" > "$dir/src/modules/window.new"
-    mv "$dir/src/modules/window.new" "$dir/src/modules/window.lm2"
 fi
 # Keep the original UTF-8 bytes. The LMX Reader interprets these on startup.
 for name in layout menus example calculator; do
@@ -123,20 +118,9 @@ mkdir "$dir/src/install"
 } >"$dir/src/install/install.lm2"
 sh "$lib/install/embed.sh" "$dir/install_list.h" "${INSTALL_LIST:-$lib/install/modules.v2.lmx}" "${INSTALL_PUB:-$lib/install/modules.v2.pub}"
 LMX_CHAT=1 CC="${CC:-tcc}" TARGET="$target" sh "$lib/install/https/build.sh" "$dir/https"
-case $target in
-    linux|mac) with_db=${LMX_DB_CLIENTS:-1} ;;
-    *) with_db=${LMX_DB_CLIENTS:-0} ;;
-esac
-case $with_db in
-    1)
-        if [ "$target" = win ]; then
-            export LMX_DB_TARGET=win
-        fi
-        cp "$lib/db/clients/check.lm2" "$here/db_command.lm2" "$dir/src/modules/"
-        printf '%s\n' 'NcDbCommand.app\run()' > "$dir/src/program.lm2" ;;
-    0) printf '%s\n' 'NcWindow.app\run()' > "$dir/src/program.lm2" ;;
-    *) echo 'LMX_DB_CLIENTS must be 0 or 1' >&2; exit 2 ;;
-esac
+if [ "$target" = win ]; then export LMX_DB_TARGET=win; fi
+cp "$lib/db/clients/check.lm2" "$here/db_command.lm2" "$dir/src/modules/"
+printf '%s\n' 'NcDbCommand.app\run()' > "$dir/src/program.lm2"
 printf '%s\n' 'recipe:' '    start: full' '    packages: modules door mcp db crypto install' '    product: "lmx.c"' \
     '    catalogue: "lmx.rows"' '    checks:' > "$dir/src/recipe.lm2"
 "$tool" "$dir/src/recipe.lm2" "$dir/src" "$dir/src/program.lm2" "$dir/product"
@@ -171,7 +155,7 @@ for pkg in db crypto install; do
     packages_write "$lib/$pkg" "$pkg" "$dir/rows" || exit 2
 done
 CFLAGS="$CFLAGS -I$lib/db"
-if [ "$with_db" = 1 ]; then CFLAGS="$CFLAGS -DLMX_NAV_SERVERS"; fi
+CFLAGS="$CFLAGS -DLMX_NAV_SERVERS"
 LMX_CSOURCES=
 if [ "$target" = mac ]; then LMX_CSOURCES="$here/mac/strchrnul.c"; fi
 sh "$app/prepare.sh" "$LMX_LIBRARIES" "$dir/prepared/dyad" "$dir/rows" || exit 2
@@ -192,7 +176,6 @@ objects=$(echo "$dir"/ssh/*.o "$dir"/tables/*.o)
 # dr_libs and the processing-only miniaudio configuration are private
 # to this unit. Playback builds share the player's device implementation.
 sound_flags=-DMA_NO_RUNTIME_LINKING
-if [ "${LMX_NO_AUDIO:-0}" = 1 ]; then sound_flags=-DNC_NO_AUDIO; fi
 if [ "$sound" = enabled ]; then sound_flags="-I$vendor/miniaudio -DNC_AUDIO"; fi
 if [ "${LMX_TEST_AUDIO:-0}" = 1 ]; then sound_flags="$sound_flags -DLMX_TEST_AUDIO"; fi
 "${CC:-tcc}" $vf $sound_flags -std=c99 -I"$vendor/miniaudio" -I"$vendor/dr_libs" \

@@ -6,15 +6,21 @@
 каталог с правами на запись и исполнение и переменная `LMX_APP_DIR`
 с абсолютным путём к этому каталогу.
 
-Включены панели Commander, интерпретатор LMX и загрузчик модулей.
-В этой сборке отключены список приложений через SDL Activity,
-воспроизведение звука и внешние клиенты баз данных. Для команд
+В комплект входят Commander, интерпретатор LMX, загрузчик модулей и клиенты
+SQLite, MySQL, PostgreSQL и MongoDB. Исполняемый файл загружает библиотеку
+из `abi/full/`. Состав сборки для выбранной архитектуры записан в
+`abi/full/inventory.json`. В терминале отсутствует SDL Activity со списком
+приложений, воспроизведение звука недоступно. Для команд
 оболочки используется `/system/bin/sh`. Список доступных файлов
 и устройств зависит от разрешений запустившего процесс пользователя.
 
 ## Сборка на Ubuntu x86-64
 
-Нужны GCC, binutils и Android NDK r28c. В корне исходников LMX укажите
+Нужны GCC, binutils, Android NDK r28c, CMake от 3.26, Ninja, Python 3,
+GNU Make, Autotools, m4, flex, bison, Perl и curl. Для генерации заголовков
+OpenSSL сборщик скачивает архив с закреплённой контрольной суммой. Для
+локальной сборки укажите путь к тому же архиву в `LMX_ANDROID_TLS_ARCHIVE`.
+В корне исходников LMX укажите
 архитектуру устройства и новый каталог результата.
 
 ```sh
@@ -24,7 +30,7 @@ bash tools/embedded/android/terminal.sh arm64-v8a android-terminal
 
 Для эмулятора x86-64 вместо `arm64-v8a` укажите `x86_64`. Сценарий
 сверяет архитектуру ELF, системный загрузчик, выравнивание сегментов
-и список динамических зависимостей. Сохраните `lmx_commander.lmx`,
+и список динамических зависимостей. Сохраните каталог `abi/`, `lmx_commander.lmx`,
 `lmx.sqlite` и `lmx_commander.sqlite` рядом с `lmx_commander`.
 
 ## Проверка с помощью adb
@@ -43,6 +49,7 @@ dir=$(adb shell mktemp -d /data/local/tmp/lmx.XXXXXXXX | tr -d '\r')
 [[ $dir =~ ^/data/local/tmp/lmx\.[A-Za-z0-9]+$ ]] || exit 1
 adb push "$app/." "$dir/"
 adb shell "cd '$dir' && chmod 755 lmx_commander && LMX_APP_DIR='$dir' ./lmx_commander about" | cmp "$app/licenses/LMX.txt" -
+adb shell "cd '$dir' && LMX_APP_DIR='$dir' ./lmx_commander --db-clients"
 adb shell "cd '$dir' && LMX_APP_DIR='$dir' ./lmx_commander --run help"
 adb shell -tt "cd '$dir' && TERM=xterm-256color LMX_APP_DIR='$dir' ./lmx_commander"
 ```

@@ -11,7 +11,7 @@ mkdir -p "$2"
 out=$(cd "$2" && pwd)
 dir=$out/work
 mkdir "$dir"
-export TARGET=win LMX_START=full LMX_DB_CLIENTS=0 LMX_NO_AUDIO=1
+export TARGET=win LMX_START=full
 unset NC_SDL NC_MIRROR_RUNTIME LMX_TEST_AUDIO
 export CC="$full/cc.sh" HOSTCC=gcc WINDOWS_AR=i686-w64-mingw32-ar
 ulimit -s 65536

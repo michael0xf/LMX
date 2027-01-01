@@ -34,10 +34,12 @@ jobs:
           out="$RUNNER_TEMP/term"
           if [[ $PLATFORM = linux-riscv64-musl ]]; then
             sudo apt-get update -qq
-            sudo apt-get install -y qemu-user binutils-riscv64-linux-gnu
+            sudo apt-get install -y qemu-user binutils-riscv64-linux-gnu libtool automake autoconf flex bison m4 ninja-build
             bash tools/embedded/rv64/terminal.sh "$out"
             test -s "$out/LMX/abi/liblmx.so"
           else
+            sudo apt-get update -qq
+            sudo apt-get install -y ninja-build m4 flex bison autoconf automake libtool
             gradle=docs/com.mtk.map/lmx_commander/native/android/app/build.gradle
             test "$VERSION" = "$(awk -F'"' '/^ *versionName / {print $2}' "$gradle")"
             export ANDROID_NDK="$ANDROID_HOME/ndk/28.2.13676358"

@@ -74,6 +74,7 @@ signed() {
         printf 'catalogue:\n    format: %s\n    serial: %s\n    date: "2026-12-27"\n' "$2" "$1"
         row toy 1 any "$path" 225
         row elsewhere 1 unknown-platform "$path" 225
+        row toy 1 unknown-platform toy2.lm2 225 | sed 's/kind: "lmx"/kind: "app"/'
         row newkernel 1 any "$path" 999999
         # A newer catalogue need not include the legacy lmx field.
         if [ "$1" != 1 ]; then row toy "$1" any toy2.lm2 225 | sed '/^        lmx:/d'; fi

@@ -83,8 +83,6 @@ foreach(unit IN ITEMS string/memset.c string/memmove.c stdlib/rand.c)
 endforeach()
 set_property(TARGET lmx_ea_libc PROPERTY SOURCES "${_ea_sources}")
 
-include("${CMAKE_CURRENT_LIST_DIR}/cross-xml.cmake")
-
 # MinGW's POSIX flavor provides both the native Win32 thread API and
 # Winpthreads. Test the exact ABI and compiler operations used by kthread.
 include(CheckCSourceCompiles)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Diagnostic DLL, never a package. Run after ports.sh windows-x64."""
+"""Build and audit the Windows Full DLL. Run after ports.sh windows-x64."""
 import argparse
 import hashlib
 import json
@@ -66,8 +66,8 @@ def probe(root, result):
         run(cc, '-std=c99', '-Os', '-DSODIUM_STATIC', '-Icollection/libsodium-stage/include',
             '-Icollection/extensions/storage_extra/fatfs_profile', '-c', HERE / (port+'.c'), '-o', obj)
         objects.append(obj)
-    binary = 'dll/diagnostic.dll'
-    implib = 'dll/libdiagnostic.dll.a'
+    binary = 'dll/unstripped/lmx_full.dll'
+    implib = 'dll/liblmx_full.dll.a'
     run(cc, '-shared', *objects, '-Wl,--whole-archive', *selected.values(),
         '-Wl,--no-whole-archive', '-Wl,--no-gc-sections', '-Wl,--export-all-symbols',
         '-Wl,-Map,dll/link.map', '-Wl,--out-implib,'+implib, '-o', binary, *system)
@@ -95,7 +95,7 @@ def probe(root, result):
         if not declared or exported != declared:
             raise ValueError('Prebuilt libpq ABI mismatch')
         break
-    run(strip, '--strip-unneeded', '-o', 'dll/stripped.dll', binary)
+    run(strip, '--strip-unneeded', '-o', 'dll/lmx_full.dll', binary)
     required = CALLS | {'bson_new', 'XML_ParserCreate', 'sodium_init', 'zlibVersion', 'lmx_ea_memset'}
     for name, symbol in [('libxml2.a', 'xmlReadMemory'), ('libssl.a', 'SSL_new'),
                          ('libcrypto.a', 'OpenSSL_version'), ('liblmx_klib_threads.a', 'kt_for'),
@@ -105,7 +105,7 @@ def probe(root, result):
     (output / 'api.txt').write_text(''.join(s+'\n' for s in sorted(required)))
     (output / 'inputs.txt').write_text(''.join(s+'\n' for s in [*selected.values(), *objects]))
     run(sys.executable, '-B', HERE.parent / 'audit.py', '--binary', binary, '--after',
-        'dll/stripped.dll', '--map', 'dll/link.map', '--inputs', 'dll/inputs.txt',
+        'dll/lmx_full.dll', '--map', 'dll/link.map', '--inputs', 'dll/inputs.txt',
         '--output', 'dll/audit.json', '--required-exports', 'dll/api.txt',
         '--nm', nm, '--objdump', objdump, '--ar', ar)
     audit = json.loads((output / 'audit.json').read_text())
@@ -115,7 +115,7 @@ def probe(root, result):
     (output / 'client.c').write_text(CLIENT)
     run(cc, '-std=c99', '-I'+str(VENDOR), 'dll/client.c', implib, '-o', 'dll/client.exe')
     dlls, text = imports('dll/client.exe')
-    if 'diagnostic.dll' not in dlls or not all(re.search(r'\b'+name+r'\b', text) for name in CALLS):
+    if 'lmx_full.dll' not in dlls or not all(re.search(r'\b'+name+r'\b', text) for name in CALLS):
         raise ValueError('Missing linked client imports')
     with zipfile.ZipFile(output / 'sample.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
         archive.writestr('sample.txt', b'LMX Full native import check.')
@@ -127,14 +127,23 @@ def main():
     parser.add_argument('build', type=Path)
     root = parser.parse_args().build.resolve(strict=True)
     output = root / 'dll'
-    output.mkdir(exist_ok=True)
-    for name in ('build.log', 'audit.json', 'diagnostic.dll', 'stripped.dll', 'client.exe'):
+    (output / 'unstripped').mkdir(parents=True, exist_ok=True)
+    for name in ('build.log', 'audit.json', 'unstripped/lmx_full.dll', 'lmx_full.dll', 'client.exe'):
         (output / name).unlink(missing_ok=True)
-    result = dict(full=False, ok=False, linked=False, executed=False)
+    result = dict(ok=False, linked=False, executed=False)
     try:
         probe(root, result)
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         result['error'] = str(exc)[:300]
+    inventory = root / 'inventory.json'
+    report = json.loads(inventory.read_text())
+    if result['ok']:
+        result['image'] = 'lmx_full.dll'
+        result['sha256'] = hashlib.sha256((output / result['image']).read_bytes()).hexdigest()
+        report.update(binary=result['image'], sha256=result['sha256'])
+    result['full'] = bool(result['ok'] and not result['missing'] and not result['missingStrong'])
+    report.update(full=result['full'], shared=result)
+    inventory.write_text(json.dumps(report, indent=2)+'\n')
     (output / 'report.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result))
     return 0 if result['ok'] else 1

@@ -1,4 +1,4 @@
-"""Record explicitly incomplete cross builds, including errors and symbol losses."""
+"""Inventory the archives produced by the target compiler and their retained symbols."""
 from pathlib import Path
 import os
 import json
@@ -12,11 +12,14 @@ manifest = Path(__file__).with_name('archives.txt').read_text().splitlines()
 root = Path(directory).resolve()
 os.chdir(root)
 reasons = {}
+config = Path('config.log').read_text(errors='replace').splitlines()
+mpi = next((line.removeprefix('-- ') for line in config if 'LMX target MPI-IO unavailable:' in line), '')
+if mpi:
+    reasons['libpnetcdf.a'] = mpi
 if target == 'windows-nt4-x86':
     reasons['libcurl.a'] = 'curl 8.23 requires Windows Vista+ (freeaddrinfo, getaddrinfo, if_nametoindex)'
 for group, reason in [
         ('libapr-1 libaprutil-1', 'APR / APR-util need a target configure profile'),
-        ('libhdf5 libhdf5_hl libpnetcdf libnetcdf', 'MPI C compiler and target MPI runtime required'),
         ('libxml2', 'built by the netCDF external project, no standalone target in this profile'),
         ('liblmx_db_trilogy libssl libcrypto', 'Trilogy and bundled OpenSSL need a matching target profile'),
         ('libsodium', 'Sodium.cmake requires upstream --host for this cross toolchain'),
@@ -36,7 +39,7 @@ def diagnostic(log):
 def collect():
     # Only count archives on the actual transitive link line. Intermediate
     # libraries and host files from nested builds cannot fill holes.
-    if not Path('build.ninja').is_file():
+    if not Path('build.ninja').is_file() or not Path('build.log').is_file():
         return {}, {}, diagnostic('config.log')
     import shlex
     image = 'full_inventory.exe' if target.startswith('windows-') else 'full_inventory'
@@ -64,6 +67,14 @@ def collect():
             if obj in errors:
                 missing[name] = errors[obj]
                 break
+    for package, names in [('hdf5', ['libhdf5.a', 'libhdf5_hl.a']), ('netcdf', ['libnetcdf.a']),
+                           ('pnetcdf', ['libpnetcdf.a'])]:
+        for unit, cause in errors.items():
+            if 'scientific_' + package + '/' in unit or 'lmx_' + package + '_build' in unit:
+                missing.update(dict.fromkeys(names, cause))
+                break
+    if 'libhdf5.a' in missing:
+        missing.setdefault('libnetcdf.a', 'HDF5 dependency failed: ' + missing['libhdf5.a'])
     return libs, missing, ''
 
 libs, errors, failure = collect()
@@ -82,11 +93,13 @@ for name in manifest:
             if not objects:
                 raise ValueError('empty archive')
             strong[name] = audit.symbols(os.environ['NM'], path, 'ELF', inputs=True)
-            row.update(members=len(objects), strong=len(strong[name]))
+            row.update(members=len(objects), strong=len(strong[name]), path=str(path.relative_to(root)))
+            if mpi and name in ('libhdf5.a', 'libhdf5_hl.a', 'libnetcdf.a'):
+                row.update(profile='serial', reasonParallel=mpi)
             inputs.append(str(path))
         except ValueError as exc:
             row['reason'] = str(exc)
-result = dict(target=target, libraries=rows, built=len(inputs), expected=len(manifest), full=False)
+result = dict(target=target, libraries=rows, built=len(inputs), expected=len(manifest), full=None)
 if inputs:
     cmd = [os.environ['LD'], '-r', '-Map=partial.map', '--whole-archive', *inputs,
            '--no-whole-archive', '-o', 'partial.o']
@@ -101,6 +114,9 @@ if inputs:
             if 'members' in row:
                 row['missing'] = sorted(strong[row['library']] - names)
 Path('inventory.json').write_text(json.dumps(result, indent=2)+'\n')
+for row in rows:
+    if 'reason' in row:
+        print(f"{target} {row['library']}: {row['reason']}")
 print(json.dumps({k:v for k,v in result.items() if k != 'libraries'}))
 if failure:
     raise SystemExit(failure)

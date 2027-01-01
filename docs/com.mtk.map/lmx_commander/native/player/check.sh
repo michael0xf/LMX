@@ -70,7 +70,7 @@ player_screen() {
     CHECK_EXE="$1" CHECK_WORK="$home" CHECK_PLAYER_MODE="$2" "$stage/pty/product/lmx"
 }
 player_screen "$stage/audio/lmx_player" direct
-LMX_DB_CLIENTS=0 INSTALL_LIST="$stage/modules.lmx" INSTALL_PUB="$stage/public.hex" \
+INSTALL_LIST="$stage/modules.lmx" INSTALL_PUB="$stage/public.hex" \
     sh "$native/build.sh" nographics "$tool" "$stage/commander"
 exe=$stage/commander/lmx_commander
 player_screen "$exe" missing

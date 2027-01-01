@@ -14,7 +14,7 @@ case $target in
   mac) export TARGET=mac CC="${HOSTCC:?}"; os=macos-$(uname -m); dll=liblmx.dylib ;;
   *) exit 2 ;;
 esac
-unset C_INCLUDE_PATH LMX_DB_CLIENTS LMX_KIT_WINDOW SDL_RUNTIME
+unset C_INCLUDE_PATH LMX_KIT_WINDOW SDL_RUNTIME
 install=$PWD/lmx-dev/libraries/install
 export INSTALL_LIST="$install/modules.v2.lmx" INSTALL_PUB="$install/modules.v2.pub"
 if [[ $(cat "$INSTALL_PUB") == 7e5b3fe7bde5a95d2900c316c40497a5b1a1be0325268bb8818bd366aa323e81 ]]; then exit 2; fi

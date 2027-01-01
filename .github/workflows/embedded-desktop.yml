@@ -119,7 +119,6 @@ jobs:
           LMX_VERSION: ${{ env.COMMANDER_VERSION }}
           RELEASE_TARGET: mac
           LMX_KIT_WINDOW: "1"
-          LMX_DB_CLIENTS: "1"
           SDL_CC: clang
           FONT_CC: clang
           PLATFORM_CC: clang

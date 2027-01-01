@@ -134,7 +134,7 @@ jobs:
             "$out/roots-android"
           fi
           CC=gcc sh "$n/tests/rename_journal.sh" "$out/tool/lmx"
-          CC=gcc LMX_DB_CLIENTS=0 sh "$n/build.sh" "$out/tool/lmx" "$out/bin"
+          CC=gcc sh "$n/build.sh" "$out/tool/lmx" "$out/bin"
           # The graph may call an operation which the UI never uses directly.
           # Compare the complete public surface for this build configuration,
           # including writers, archive validation and in-place updates.

@@ -77,14 +77,8 @@ mkdir "$dir/src/install"
     sed -e '/^include: "transport.lm2"$/d' -e 's/transport\.transport\\fetch/transport\\fetch/g' "$lib/install/install.lm2"
 } >"$dir/src/install/install.lm2"
 sh "$lib/install/embed.sh" "$dir/install_list.h" "${INSTALL_LIST:-$lib/install/modules.v2.lmx}" "${INSTALL_PUB:-$lib/install/modules.v2.pub}"
-with_db=${LMX_DB_CLIENTS:-1}
-case $with_db in
-    1)
-        cp "$lib/db/clients/check.lm2" "$here/db_command.lm2" "$dir/src/modules/"
-        printf '%s\n' 'NcDbCommand.app\run()' > "$dir/src/program.lm2" ;;
-    0) printf '%s\n' 'NcWindow.app\run()' > "$dir/src/program.lm2" ;;
-    *) echo 'LMX_DB_CLIENTS must be 0 or 1' >&2; exit 2 ;;
-esac
+cp "$lib/db/clients/check.lm2" "$here/db_command.lm2" "$dir/src/modules/"
+printf '%s\n' 'NcDbCommand.app\run()' > "$dir/src/program.lm2"
 printf '%s\n' 'recipe:' '    start: full' '    packages: modules door mcp db crypto install' '    product: "lmx.c"' \
     '    catalogue: "lmx.rows"' '    checks:' > "$dir/src/recipe.lm2"
 echo "translating $profile with $tool"

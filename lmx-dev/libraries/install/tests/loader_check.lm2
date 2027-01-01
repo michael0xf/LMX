@@ -114,6 +114,22 @@ LoaderCheck:
                 return: 5
             if: call\expect("add" "elsewhere" "1" 1 1 "local files" 2 0 0) = 0
                 return: 6
+            # Two targets can carry different files for the same name and version.
+            foreign :@char "toy@unknown-platform"
+            other :@char "loader/product/data/modules/.target-unknown-platform/toy@1/toy.lm2"
+            if: call\expect("list" 0 0 0 0 0 0 "toy@unknown-platform 1" "elsewhere@unknown-platform 1") = 0
+                return: 34
+            if: call\expect("add" "toy@../x" "1" 0 1 "local files" 2 0 0) = 0 || call\expect("add" "toy@absent" "1" 0 1 "local files" 2 0 0) = 0
+                return: 35
+            if: call\expect("add" foreign "1" 0 0 "local files" 0 "unknown-platform" "toy@1") = 0 || disk\check(other 0) = 0
+                return: 36
+            if: call\expect("add" foreign "1" 0 1 "local files" 0 "Installed toy 1" "unknown-platform") = 0 || disk\check(other updated) = 0 || disk\check(one original) = 0
+                return: 37
+            if: call\expect("run" foreign "1" 0 0 0 2 0 0) = 0 || call\expect("run" "toy" "1" 0 0 0 2 0 0) = 0
+                return: 38
+            if: call\expect("remove" foreign "1" 0 1 0 0 "Removed toy 1" 0) = 0 || disk\check(other 0) = 0 || disk\check(one original) = 0
+                return: 39
+            c.puts("PASS signed foreign package, independent paths and native execution guard.")
             # A legacy lmx tag must not hide a module for this platform.
             if: call\expect("list" 0 0 0 0 0 0 "newkernel 1" "toy 1") = 0
                 return: 31

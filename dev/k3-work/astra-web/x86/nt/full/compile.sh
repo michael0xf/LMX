@@ -12,16 +12,18 @@ for pkg in db crypto install; do
     packages_write "$lib/$pkg" "$pkg" "$dir/rows" || exit 2
 done
 sh "$app/prepare.sh" "$vendor" "$dir/prepared/dyad" "$dir/rows"
-CFLAGS="-DNDEBUG -DNC_TERM_KEYBOARD -I$dir/headers -I$full -I$here/win -I$lib/db"
+CFLAGS="-DLMX_NAV_SERVERS -DNDEBUG -DNC_TERM_KEYBOARD -I$dir/headers -I$full -I$here/win -I$lib/db"
 LIBS=
 LMX_CSOURCES=
-packages_apply "$dir/rows" "$dir/product/lmx.c" || exit 2
+packages_apply "$dir/rows" || exit 2
 objects=("$dir"/ssh/*.o)
 package_object() {
     local obj=$dir/package-${#objects[@]}.o
     "$CC" $CFLAGS -std=c99 -c "$1" -o "$obj"
     objects+=("$obj")
 }
+python3 "$full/db-provider.py" "$lib/db/clients" > "$dir/db-provider.c"
+package_object "$dir/db-provider.c"
 for file in $LMX_CSOURCES; do package_object "$file"; done
 . "$lib/commander/database.sh"
 compile_db_sources "$lib/db" package_object

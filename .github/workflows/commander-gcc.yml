@@ -10,7 +10,6 @@ env:
   LMX_VERSION: 226-r2
   HOSTCC: gcc
   CC: gcc
-  LMX_DB_CLIENTS: "1"
   LMX_DB_JOBS: "3"
   K: docs/com.mtk.map/http/network/kit
 jobs:

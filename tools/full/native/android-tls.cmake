@@ -1,6 +1,6 @@
-# Optional CI-only header refresh for the two 64-bit Android targets.
+# Generate ABI-specific headers for both Android targets.
 # The normal checkout, desktop and offline builds never fetch an archive.
-if(NOT ANDROID OR NOT LMX_PORT_DIAGNOSTIC OR NOT "$ENV{LMX_ANDROID_TLS_GENERATE}" STREQUAL "1")
+if(NOT ANDROID)
     return()
 endif()
 

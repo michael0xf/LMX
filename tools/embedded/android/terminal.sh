@@ -12,7 +12,8 @@ case $abi in
     x86_64) triple=x86_64-linux-android; machine='Advanced Micro Devices X86-64' ;;
     *) echo "Unknown ABI: $abi" >&2; exit 2 ;;
 esac
-bin=${ANDROID_NDK:-${ANDROID_NDK_HOME:?set ANDROID_NDK}}/toolchains/llvm/prebuilt/linux-x86_64/bin
+export ANDROID_NDK=${ANDROID_NDK:-${ANDROID_NDK_HOME:?set ANDROID_NDK}}
+bin=$ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64/bin
 bin=$(cd "$bin" && pwd -P)
 export ANDROID_REAL_CC="$bin/${triple}30-clang"
 cd "$(dirname "$0")/../../.."
@@ -46,7 +47,13 @@ grep -q '"/system/bin/sh"' "$src/$native/sessions.lm2"
 # Neither the app catalogue nor nc_item_action can use SDL/JNI in a terminal.
 "$ANDROID_REAL_CC" -std=c99 -x c -fsyntax-only "$src/$native/port_apps.h"
 
-export ATOMIC=-latomic HOSTCC=gcc TARGET=linux LMX_DB_CLIENTS=0
+bash tools/full/android.sh "$abi" "$work/collection"
+export LMX_DB_TARGET=android LMX_ANDROID_FULL="$out/abi/full"
+mkdir -p "$LMX_ANDROID_FULL"
+cp "$work/collection"/{liblmx_full.so,inventory.json} \
+   "$bin/../sysroot/usr/lib/$triple/libc++_shared.so" "$LMX_ANDROID_FULL/"
+
+export ATOMIC=-latomic HOSTCC=gcc TARGET=linux
 export CC=$work/android-cc
 cat > "$CC" <<'CC'
 #!/bin/sh
@@ -65,8 +72,15 @@ readelf -l "$exe" | grep -F '/system/bin/linker64'
 readelf -lW "$exe" | awk '
     $1 == "LOAD" { count++; if ($NF != "0x4000" && $NF != "0x10000") exit 1 }
     END { if (!count) exit 1 }'
+readelf -d "$exe" | grep -F '(RUNPATH)' | grep -F '[$ORIGIN/abi/full]'
 readelf -d "$exe" | awk '
-    /[(]NEEDED[)]/ { print; if ($NF !~ /^\[lib(c|dl|m)\.so\]$/) exit 1 }'
+    /[(]NEEDED[)]/ {
+        print
+        if ($NF == "[liblmx_full.so]") full=1
+        else if ($NF == "[libc++_shared.so]") runtime=1
+        else if ($NF !~ /^\[lib(c|dl|m)\.so\]$/) exit 1
+    }
+    END { if (!full || !runtime) exit 1 }'
 for file in lmx.sqlite lmx_commander.sqlite lmx_commander.lmx; do test -s "$out/$file"; done
 sh "$doc/http/network/kit/licenses.sh" "$out" linux
 cd "$root"

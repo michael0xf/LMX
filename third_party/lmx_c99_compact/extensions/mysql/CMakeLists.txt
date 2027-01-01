@@ -13,25 +13,11 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     endfunction()
 endif()
 
-# Direct consumers require the client unless they explicitly select AUTO or OFF.
-if(NOT DEFINED LMX_WITH_MYSQL)
-    set(LMX_WITH_MYSQL ON)
-endif()
-if(LMX_WITH_MYSQL STREQUAL "OFF")
-    return()
-elseif(NOT LMX_WITH_MYSQL MATCHES "^(AUTO|ON)$")
-    message(FATAL_ERROR "LMX_WITH_MYSQL must be AUTO, ON or OFF")
-endif()
-
-# AUTO must also skip targets for which the bundled kit has no ABI profile.
 string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" _mysql_cpu)
 if(NOT CMAKE_SYSTEM_NAME MATCHES "^(Linux|Darwin)$" OR (CMAKE_CROSSCOMPILING AND NOT LMX_DB_POSIX_HOST)
    OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8 OR NOT CMAKE_C_BYTE_ORDER STREQUAL "LITTLE_ENDIAN"
    OR (LINUX AND NOT _mysql_cpu MATCHES "^(x86_64|amd64|aarch64|arm64|riscv64)$"))
-    if(LMX_WITH_MYSQL STREQUAL "ON")
-        message(FATAL_ERROR "LMX::mysql requires a supported Linux or macOS OpenSSL profile")
-    endif()
-    message(STATUS "LMX::mysql skipped: no bundled TLS profile for this target")
+    message(STATUS "Trilogy requires a matching target TLS provider")
     return()
 endif()
 

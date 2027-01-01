@@ -12,7 +12,7 @@ printf 'Test OpenSSL notice\n' > "$tmp/other-LICENSE.txt"
 
 # A repacked binary may have been built with different options.
 printf '\000SQLite\000' > "$tmp/old/terminal/lmx_commander"
-LMX_DB_CLIENTS=1 sh "$here/licenses.sh" "$tmp/old" linux
+sh "$here/licenses.sh" "$tmp/old" linux
 cmp "$root/third_party/lmx_c99_compact/vendor/libssh2/COPYING" "$tmp/old/licenses/libssh2.txt"
 for name in qoi stb quirc dr_libs; do
     cmp "$root/third_party/lmx_c99_compact/vendor/$name/LICENSE" "$tmp/old/licenses/$name.txt"
@@ -37,7 +37,7 @@ cmp "$here/portability/musl-COPYRIGHT.txt" "$tmp/static/licenses/musl.txt"
 grep -Fq '"Trilogy ' "$root/lmx-dev/libraries/db/clients/clients.c"
 grep -Fq 'c-ares SRV/TXT lookup' "$root/third_party/lmx_c99_compact/extensions/databases/cmake/mongoc_cares.h"
 printf '\000Trilogy sample\000c-ares SRV/TXT lookup\000' > "$tmp/new/terminal/lmx"
-LMX_DB_CLIENTS=0 LMX_OPENSSL_NOTICE="$tmp/other-LICENSE.txt" \
+LMX_OPENSSL_NOTICE="$tmp/other-LICENSE.txt" \
     sh "$here/licenses.sh" "$tmp/new" linux
 db=$tmp/new/licenses/DB-NOTICES.txt
 for text in 'MySQL (Trilogy)' 'PostgreSQL Database Management System' 'MongoDB, Inc.' \

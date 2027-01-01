@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Collect per-archive diagnostics for ports that lack upstream profiles.
-# Relocatable outputs are never usable as the Full runtime.
+# Compile all archives with the target toolchain, then link their whole contents.
 set -euo pipefail
 target=${1:?target}
 build=${2:?absolute build directory}
@@ -30,13 +29,13 @@ case $target in
             "-DANDROID_ABI=$abi" -DANDROID_PLATFORM=android-30 -DLMX_ANDROID_API=30
             -DANDROID_STL=c++_shared -DLMX_GRAPHICS_SOKOL_BACKEND=GLES3)
         ndkbin=$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin
-        export NM=$ndkbin/llvm-nm AR=$ndkbin/llvm-ar LD=$ndkbin/ld.lld
+        export NM=$ndkbin/llvm-nm AR=$ndkbin/llvm-ar LD=$ndkbin/ld.lld STRIP=$ndkbin/llvm-strip
         ;;
     linux-riscv64-musl)
         : "${ZIG:?zig path}"
         printf '#!/bin/sh\nexec "%s" cc -target riscv64-linux-musl "$@"\n' "$ZIG" > "$build/rv-cc"
         chmod +x "$build/rv-cc"
-        export CC=$build/rv-cc NM=llvm-nm AR=llvm-ar LD=ld.lld
+        export CC=$build/rv-cc NM=llvm-nm AR=llvm-ar LD=ld.lld STRIP=llvm-strip
         # Sokol needs a real target loader. Use the collection’s own headers
         # and link to the Alpine riscv64 Vulkan ABI. Keep it out of the kit.
         loader=${RV_VULKAN_APK:-"$build/vulkan-loader.apk"}
@@ -49,7 +48,7 @@ case $target in
         # Let Ninja track archive dependencies. Zig rejects --dependency-file.
         flags+=(-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=riscv64
             -DCMAKE_LINK_DEPENDS_USE_LINKER=OFF
-            -DLMX_WITH_MYSQL=OFF -DLMX_HEADLESS=OFF -DLMX_GRAPHICS_SOKOL_BACKEND=VULKAN
+            -DLMX_GRAPHICS_SOKOL_BACKEND=VULKAN
             "-DVulkan_INCLUDE_DIR=$PWD/third_party/lmx_c99_compact/vendor/sdl3/src/video/khronos"
             "-DVulkan_LIBRARY=$build/vulkan/usr/lib/libvulkan.so.1" -DLMX_PLATFORM_SDL_X11=OFF
             -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY
@@ -57,11 +56,10 @@ case $target in
         ;;
     *) exit 2 ;;
 esac
-# Keep native source profiles separate from the diagnostic build. Report
-# configuration blockers even when no target could be compiled.
+# Do not reuse an image or inventory from a previous toolchain invocation.
+rm -f "$build/build.log" "$build/liblmx_full.so" "$build/inventory.json" "$build/partial.o"
 if cmake -S tools/full -G Ninja -B "$build" -DCMAKE_BUILD_TYPE=MinSizeRel \
-    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DLMX_PORT_DIAGNOSTIC=ON \
-    -DLMX_DB_OPENSSL=OFF "${flags[@]}" > "$build/config.log" 2>&1; then
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 "${flags[@]}" > "$build/config.log" 2>&1; then
     ninja -C "$build" -k 0 -j "${JOBS:-4}" full_inventory > "$build/build.log" 2>&1 || tail -5 "$build/build.log"
 else
     grep -A5 'CMake Error' "$build/config.log" | head -40 || true

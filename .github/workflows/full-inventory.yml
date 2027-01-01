@@ -139,7 +139,6 @@ jobs:
                 "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;28.2.13676358'
               fi
               echo "ANDROID_NDK=$ndk" >> "$GITHUB_ENV"
-              echo "LMX_ANDROID_TLS_GENERATE=1" >> "$GITHUB_ENV"
               ;;
             linux-*)
               deps="lld llvm qemu-user"

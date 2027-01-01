@@ -146,7 +146,7 @@ endfunction()
 
 # curl 8.23 requires Vista. For the NT4 inventory keep the independent
 # zlib, libssh2 and Mbed TLS targets, without pretending curl is available.
-if(LMX_PORT_DIAGNOSTIC AND LMX_PORT_NT4)
+if(LMX_PORT_NT4)
   return()
 endif()
 if(NOT TARGET LMX::curl)

@@ -12,7 +12,7 @@ trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 export TOOL=${TOOL:-/home/mtk/k3-tool/lmx}
 export FULL_STAGE="$work/full/stage"
-NC_SDL=1 LMX_START=full LMX_DB_CLIENTS=0 sh "$here/translate.sh" "$work/full"
+NC_SDL=1 LMX_START=full sh "$here/translate.sh" "$work/full"
 test -s "$FULL_STAGE/product/lmx.c"
 test -s "$FULL_STAGE/product/lmx.lmx"
 [ "${1:-}" != --translate-only ] || exit 0

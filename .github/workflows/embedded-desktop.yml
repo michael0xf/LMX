@@ -28,9 +28,9 @@ jobs:
         shell: bash
     env:
       MAC_ARCH: ${{ matrix.arch }}
-      LMX_VERSION: 233-abi1-r33
-      EMBEDDED_VERSION: 233-abi1-r33
-      COMMANDER_VERSION: 233-r33
+      LMX_VERSION: 233-abi1-r34
+      EMBEDDED_VERSION: 233-abi1-r34
+      COMMANDER_VERSION: 233-r34
       LMX_PRODUCT: embedded
       INSTALL: lmx-dev/libraries/install
       MACOSX_DEPLOYMENT_TARGET: "11.0"
@@ -50,7 +50,6 @@ jobs:
             /docs/com.mtk.map/
             /docs/core_catalog/tools/package_notation.py
             /lmx-dev/libraries/
-            /lmx-dev/kernel-3/
             /html/c-api/
             /html/commander-download.ru.md
             /html/commander-download.en.md
@@ -95,11 +94,11 @@ jobs:
           "$tool/lmx" about | cmp LICENSE -
           # As in x86/core.sh, generate the current kernel twice, using
           # the Darwin target row for each host compiler invocation.
-          src="$PWD/lmx-dev/kernel-3"
+          src="$PWD/src"
           for name in first host; do
             next="$RUNNER_TEMP/$name"
             mkdir "$next"
-            "$tool/lmx" "$src/recipe.lm2" "$src" "$src/tool-program.lm2" "$next"
+            "$tool/lmx" "$src/tool/recipe.lm2" "$src/kernel" "$src/tool/tool-program.lm2" "$next"
             lmx_target "$next/lmx.build" ""
             "$cc" $CFLAGS -O0 -Wl,-stack_size,0x4000000 "$next/lmx.c" -o "$next/lmx" $LIBS
             tool="$next"

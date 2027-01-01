@@ -5,35 +5,34 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-# Select the kernel, libraries, language interfaces and shipping applications
-# by source tree. A test declaration is part of the file and stays intact.
-ROOTS = (
-    "src/kernel", "src/tool", "lmx-dev/kernel-3/kernel",
-    "lmx-dev/kernel-3/recipe.lm2", "lmx-dev/kernel-3/tool-program.lm2",
-    "lmx-dev/libraries", "docs/core_catalog/bindings", "docs/core_catalog/bridge",
-    "docs/core_catalog/signature_adapters", "docs/core_catalog/signatures",
-    "docs/core_catalog/types", "include_languages/src",
-    "docs/com.mtk.map/lmx_commander", "docs/com.mtk.map/http",
-    "docs/com.mtk.map/src", "docs/com.mtk.map/rights", "docs/com.mtk.map/world",
-    "docs/runtime_server/native", "docs/runtime_server/src",
-    "tools/astra_mcp/native", "dev/k3-work/astra-web/x86",
+# Only the released kernel and its recipe. The remaining inputs are LMX
+# modules for the shipped applications, independent of the kernel build.
+KERNEL = ("src/kernel", "src/tool")
+LIBRARIES = ("api", "catalogue", "check", "crypto", "db", "door", "install",
+             "math", "mcp", "number", "process", "service", "wwm")
+ROOTS = KERNEL + tuple("lmx-dev/libraries/" + lib for lib in LIBRARIES) + (
+    "docs/com.mtk.map/lmx_commander", "docs/com.mtk.map/http/app",
+    "docs/com.mtk.map/http/shared", "docs/com.mtk.map/http/network",
+    "docs/com.mtk.map/http/address.lm2", "docs/com.mtk.map/rights",
+    "docs/com.mtk.map/src/native/pages.lm2",
+    *("docs/com.mtk.map/src/" + module + ".lmx" for module in
+      ("contracts", "collections", "storage", "cursor", "concurrency")),
+    "docs/runtime_server/native", "docs/runtime_server/src/text_api.lmx",
 )
 SUFFIXES = (".l1", ".lm1", ".lm2", ".lm2part", ".lm3", ".lmx")
 
 
 def is_source(name):
+    if not any(name == root or name.startswith(root + "/") for root in ROOTS):
+        return False
     path = Path(name.lower())
-    if path.suffix not in SUFFIXES:
+    if path.suffix not in SUFFIXES or path.name.endswith(".help.lm2"):
         return False
-    if name.startswith(("src/kernel/", "src/tool/", "lmx-dev/kernel-3/kernel/")):
-        return True
     if name.startswith("lmx-dev/libraries/check/"):
-        return True
-    if set(path.parts[:-1]) & {"tests", "fixtures", "drafts", "old", "snapshots"}:
+        return name in ("lmx-dev/libraries/check/check.lm2", "lmx-dev/libraries/check/pty/files.lm2")
+    if name == "lmx-dev/libraries/install/modules.lmx":
         return False
-    return (not path.name.endswith(".help.lm2")
-            and not name.startswith("docs/core_catalog/bindings/source/")
-            and path.name != "_help_index.lmx")
+    return not set(path.parts[:-1]) & {"tests", "fixtures", "drafts", "old", "snapshots", "examples"}
 
 
 def starter():
@@ -49,6 +48,8 @@ def starter():
 
 def tracked():
     """Yield repository-relative paths and blob IDs in Git order."""
+    if not (ROOT / ".git").exists():
+        raise ValueError("tracked() requires a repository")
     tree = subprocess.check_output(['git', 'ls-tree', '-rz', 'HEAD', '--', *ROOTS], cwd=ROOT)
     for row in tree.decode().split('\0'):
         if not row:
@@ -80,7 +81,19 @@ GUI = Path("docs/com.mtk.map/lmx_commander/native/gui")
 MATH = (GUI / "math_examples.lm2").as_posix()
 
 
-def sources():
+def archive_sources():
+    # The local Android builder stages a clean git archive without an index.
+    for name in ROOTS:
+        root = ROOT / name
+        for path in sorted(root.rglob("*") if root.is_dir() else [root]):
+            rel = path.relative_to(ROOT).as_posix()
+            if path.is_file() and is_source(rel):
+                if path.is_symlink():
+                    raise ValueError(f"Unexpected symlink: {rel}")
+                yield rel, path.read_bytes()
+
+
+def git_sources():
     """Yield (path, bytes) directly from Git, without line-ending conversion."""
     files = list(tracked())
     if not files:
@@ -103,6 +116,8 @@ def sources():
             raise RuntimeError('git cat-file failed')
 
 
+def sources():
+    yield from git_sources() if (ROOT / ".git").exists() else archive_sources()
     # math.lm2 imports a generated LMX module. Use the application's
     # normal generator and keep only that module next to its caller.
     with tempfile.TemporaryDirectory() as work:

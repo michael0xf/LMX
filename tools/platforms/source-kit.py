@@ -6,11 +6,7 @@ from pathlib import Path
 import subprocess
 import runpy
 
-K3 = "lmx-dev/kernel-3"
-KERNEL = (
-    "LICENSE", "src/README.md", "src/kernel", "src/tool", K3 + "/kernel",
-    K3 + "/recipe.lm2", K3 + "/tool-program.lm2",
-)
+KERNEL = ("LICENSE", "src/kernel", "src/tool")
 EXPORT = runpy.run_path(str(Path(__file__).with_name("lmx-sources.py")))
 STARTER = tuple(EXPORT["starter"]())
 TEXT = set(EXPORT["SUFFIXES"]) | {".md"}
@@ -40,13 +36,13 @@ def sources(roots):
 def check(paths, full):
     names = {p.as_posix() for p in paths}
     required = {s for s in KERNEL if Path(s).suffix or s == "LICENSE"}
-    if full:
-        required.discard("src/README.md")
+    extra = {name for name in names if name != "LICENSE" and not EXPORT["is_source"](name)}
+    if extra:
+        raise ValueError(f"Unexpected release sources: {sorted(extra)}")
     required.update(STARTER)
     required.update({"src/tool/recipe.lm2", "src/tool/tool-program.lm2"})
-    flat = {p.name for p in paths if p.parent == Path(K3, "kernel")}
     tree = {p.name for p in paths if p.parent.parent == Path("src/kernel")}
-    if "arena.lm2" not in tree or "tool.lm2" not in tree or not flat:
+    if "arena.lm2" not in tree or "tool.lm2" not in tree:
         raise ValueError("Missing kernel source tree")
     if full:
         required.update({
@@ -62,32 +58,23 @@ def check(paths, full):
         raise ValueError("Missing source files " + ", ".join(sorted(required - names)))
 
 
-def readme(full, mac):
+def readme(full):
     text = """# LMX
 
-В `src/kernel` лежат исходные тексты проверенной самосборки, в `src/tool`
-её рецепт и программа Tool. В `lmx-dev/kernel-3` сохранена рабочая версия
-ядра с собственным рецептом. В `FILES.TSV` указаны SHA-256 исходных файлов.
+Ядро для самосборки находится в `src/kernel`, рецепт и программа Tool — в
+`src/tool`. В `FILES.TSV` указаны SHA-256 файлов. Сохраняйте графы LMX
+вместе с исполняемыми файлами и библиотеками. Встроенные проверки `test`
+входят в тот же граф. Модули загрузчика находятся в `lmx-dev/libraries`.
 
-The verified kernel is in `src/kernel`, with its build recipe and Tool
-program in `src/tool`. The development tree in `lmx-dev/kernel-3` has
-its own recipe. Keep the two layouts separate. File hashes are in `FILES.TSV`.
+Rebuild the kernel from `src/kernel` with the recipe and Tool program in
+`src/tool`. File hashes are listed in `FILES.TSV`. Keep LMX graphs with
+their binaries and libraries, including inline `test` declarations.
+The loader modules are in `lmx-dev/libraries`.
 """
-    if mac:
+    if full:
         text += """
-Сборка macOS использует рабочую версию ядра из `lmx-dev/kernel-3`.
-The macOS build uses the development tree in `lmx-dev/kernel-3`.
-"""
-    text += """
-Файлы LMX задают граф программы. Оставляйте их вместе с исполняемыми
-файлами и библиотеками. Проверки `test` входят в тот же граф.
-Загрузчик и его модули лежат в `lmx-dev/libraries`. В Full там же
-находятся остальные модули, а в `docs` — приложения.
-
-LMX files describe the program graph. Keep them together with the native
-images. Inline `test` declarations are part of the same graph. Both kits
-provide the loader modules in `lmx-dev/libraries`. Full adds the other
-modules there and the applications under `docs`.
+В `docs` находятся модули приложений, включая Commander.
+Application modules, including Commander, are in `docs`.
 """
     return text.encode("utf-8")
 
@@ -96,7 +83,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--full", action="store_true")
-    parser.add_argument("--mac", action="store_true")
     args = parser.parse_args()
     out = args.output
     if out.is_symlink() or (out.exists() and any(out.iterdir())):
@@ -123,7 +109,7 @@ def main():
     for path in paths:
         rows.append(f"{sha256((out / path).read_bytes()).hexdigest()}\t{path.as_posix()}")
     (out / "FILES.TSV").write_bytes(("\n".join(rows) + "\n").encode("utf-8"))
-    (out / "README.md").write_bytes(readme(args.full, args.mac))
+    (out / "README.md").write_bytes(readme(args.full))
     print(f"LMX sources in {out}, {len(paths)} files")
 
 

@@ -12,8 +12,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 app=docs/com.mtk.map/lmx_commander/native/android
 inputs=(LICENSE src seed tools html/c-api third_party/sljit docs/com.mtk.map
-        docs/runtime_server lmx-dev/libraries lmx-dev/kernel-3/kernel
-        lmx-dev/kernel-3/recipe.lm2 lmx-dev/kernel-3/tool-program.lm2
+        docs/runtime_server lmx-dev/libraries
         third_party/lmx_c99_compact)
 if [[ -e .git ]]; then
     git archive HEAD "${inputs[@]}" | tar -x -C "$work"
@@ -29,6 +28,7 @@ done
 for abi in arm64-v8a x86_64; do
     cp -R "$work/$abi/native/." "$app/app/src/"
 done
+python3 -B tools/platforms/source-kit.py "$app/app/src/full/assets/core" --full
 cd "$app"
 sh gradlew --no-daemon -PunsignedForCI :app:assembleFullRelease :app:assembleCompactRelease
 for flavor in full compact; do

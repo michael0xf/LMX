@@ -50,14 +50,9 @@ Rebuild:
         run:
             args :@c.cJSON c.cJSON_CreateArray()
             argument\put(args tool)
-            if: c.strcmp(host\row() "mac") = 0
-                argument\put(args "core/lmx-dev/kernel-3/recipe.lm2")
-                argument\put(args "core/lmx-dev/kernel-3")
-                argument\put(args "core/lmx-dev/kernel-3/tool-program.lm2")
-            else:
-                argument\put(args "core/src/tool/recipe.lm2")
-                argument\put(args "core/src/kernel")
-                argument\put(args "core/src/tool/tool-program.lm2")
+            argument\put(args "core/src/tool/recipe.lm2")
+            argument\put(args "core/src/kernel")
+            argument\put(args "core/src/tool/tool-program.lm2")
             argument\put(args folder)
             return: command\execute(args)
     # Read the switches and libraries emitted by this translation.

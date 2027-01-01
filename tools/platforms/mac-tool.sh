@@ -13,11 +13,11 @@ CC
 chmod +x "$HOSTCC" "$work/sdk-gcc"
 "$HOSTCC" $CFLAGS -Wl,-stack_size,0x4000000 -I"$work/tool" -o "$tool" tools/lmx_dev/tool_main.c $LIBS
 "$tool" about | cmp LICENSE -
-src="$PWD/lmx-dev/kernel-3"
+src="$PWD/src"
 for name in first host; do
     next="$work/$name"
     mkdir "$next"
-    "$tool" "$src/recipe.lm2" "$src" "$src/tool-program.lm2" "$next"
+    "$tool" "$src/tool/recipe.lm2" "$src/kernel" "$src/tool/tool-program.lm2" "$next"
     lmx_target "$next/lmx.build" ""
     "$HOSTCC" $CFLAGS -O0 -Wl,-stack_size,0x4000000 "$next/lmx.c" -o "$next/lmx" $LIBS
     tool="$next/lmx"

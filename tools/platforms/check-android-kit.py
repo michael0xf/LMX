@@ -24,12 +24,12 @@ with ZipFile(apk) as package:
         if hashlib.sha256(package.read("assets/core/" + path)).hexdigest() != expected:
             raise SystemExit(f"Changed source file: {path}")
         paths.add(path)
+    if any(p.startswith(("lmx-dev/kernel-3/", "docs/core_catalog/", "dev/")) for p in paths):
+        raise SystemExit("Development files in APK")
     read("core/README.md")
     required = {
         "LICENSE", "src/kernel/arena/arena.lm2", "src/kernel/tool/tool.lm2",
         "src/tool/recipe.lm2", "src/tool/tool-program.lm2",
-        "lmx-dev/kernel-3/kernel/arena.lm2", "lmx-dev/kernel-3/recipe.lm2",
-        "lmx-dev/kernel-3/tool-program.lm2",
     }
     required.update({"lmx-dev/libraries/install/install.lm2",
                      "lmx-dev/libraries/install/compact/sdk.lm2",

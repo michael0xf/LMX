@@ -67,7 +67,7 @@ def rebuild(kit, cc, root, env):
     env = dict(env, PATH=str(cc.parent) + os.pathsep + env["PATH"])
     run([cc, "--version"], root, env)
     # Do not write products into a user's working tree.
-    for relative in ("LMX-Tool", "core/src", "core/lmx-dev/kernel-3"):
+    for relative in ("LMX-Tool", "core/src"):
         shutil.copytree(kit / relative, root / relative)
     run([root / "LMX-Tool" / ("rebuild" + EXE), cc], root, env)
     product = root / "rebuilt"

@@ -189,7 +189,7 @@ def package(target, src, compact, work, out):
         for item in archive.infolist():
             require((sha256(archive.read(item)).digest(), item.external_attr) == expected.pop(item.filename), item.filename)
         require(not expected, expected.keys())
-        paths = ("src/kernel", "src/tool", "lmx-dev/kernel-3/kernel", "lmx-dev/kernel-3/recipe.lm2", "lmx-dev/kernel-3/tool-program.lm2")
+        paths = ("src/kernel", "src/tool")
         tracked = subprocess.check_output(["git", "ls-files", "-z", "--", *paths]).decode().split("\0")
         for file in filter(None, tracked):
             require(archive.read(root + "core/" + file) == Path(file).read_bytes(), file)
@@ -306,7 +306,7 @@ def main():
         return outputs(inputs)
     compact, = [p for p in inputs if p.name.startswith("LMX-Compact-Terminal-")]
     for flavor in ("compact", "full"):
-        args = ["--mac"] if target.startswith("macos-") else []
+        args = []
         if flavor == "full":
             args.append("--full")
         subprocess.run([sys.executable, "-B", "tools/platforms/source-kit.py", work / flavor / "core", *args], check=True)

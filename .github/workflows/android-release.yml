@@ -51,7 +51,6 @@ jobs:
             docs/com.mtk.map
             docs/runtime_server
             lmx-dev/libraries
-            lmx-dev/kernel-3/kernel
             third_party/lmx_c99_compact
       - name: Compile Full and the shared Compact library and clients
         id: build

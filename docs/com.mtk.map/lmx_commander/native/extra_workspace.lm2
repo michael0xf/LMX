@@ -924,6 +924,13 @@ NcBox:
         level :int 0
         field :int 0
     ---
+    page:
+        p :@NcWindow.Page
+        fit:
+            if: p\halfWindow && NcWindow\State\full = 0 && p\h >= 14 && NcKeyPanel\State\page != p
+                p\h := (p\h + 1) / 2
+            p\outerY := p\y
+            p\outerH := p\h
     region:
         level :int
         return: int
@@ -995,7 +1002,7 @@ NcBox:
             mode :int NcWindow\State\inputMode
             if: mode = 12 && NcWindow\Names\shown
                 return: 0
-            return: (mode >= 3 && mode <= 7) || mode = 11 || mode = 12 || mode = 15 || mode = 16
+            return: (mode >= 3 && mode <= 7) || (mode >= 11 && mode <= 13) || mode = 15 || mode = 16
         paint:
             if: active() = 0
                 State\mode := 0
@@ -1017,11 +1024,15 @@ NcBox:
             State\field := start + (end - start - 1) / 2
             if: end - start >= 3
                 State\field -= 1
+            if: mode = 13
+                State\field := start
             x :int State\x + 2
             width :int State\w - 4
             NcConsole.line\put(State\field x 2 4 "? ")
             caret :int NcControls.field\place(NcWindow\State\line NcWindow\State\suffix (x + 2) State\field (width - 2) 3 -1)
-            if: State\field + 1 < end
+            if: mode = 13 && State\field + 1 < end
+                NcRemoteTerm.menu\paint(x (State\field + 1) width end)
+            if: mode != 13 && State\field + 1 < end
                 hint :@char caption\hint()
                 if: NcWindow\State\note != 0
                     hint := NcWindow\State\note
@@ -1049,6 +1060,8 @@ NcBox:
                 if: NcWindow\Names\files
                     return: "Find names"
                 return: "Find rows"
+            if: mode = 13
+                return: "Remote terminal"
             return: "Rename"
         hint:
             mode :int NcWindow\State\inputMode

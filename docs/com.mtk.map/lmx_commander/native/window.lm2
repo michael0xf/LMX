@@ -3960,10 +3960,12 @@ NcWindow:
                         if: c.nc_app_graphics = 0 && (NcPair\State\kind || p\tables != 0 || p\database != 0)
                             p\h -= 2
                             prompt := h - 2
-                    if: p\halfWindow && State\full = 0 && p\h >= 14 && NcKeyPanel\State\page != p
-                        p\h := (p\h + 1) / 2
-                    p\outerY := p\y
-                    p\outerH := p\h
+                    # Give a menu the original pane even if its owner was reduced.
+                    if: State\popup && i = State\side
+                        p\outerY := p\y
+                        p\outerH := p\h
+                    else:
+                        NcBox.page\fit(p)
                     if: (State\popup = 0 || i != State\side) && (State\full = 0 || i = State\side)
                         if: p\mode = 14 && NcStudio.sheet\pending(p)
                             NcStudio.document\open(p "Calculator.lmx" p\calcLine)
@@ -3990,9 +3992,8 @@ NcWindow:
                     q\x := owner\x
                     q\y := owner\outerY
                     q\w := owner\w
-                    q\outerY := owner\outerY
-                    q\outerH := owner\outerH
                     q\h := owner\outerH
+                    NcBox.page\fit(q)
                     NcDesk.frame\prepare(q)
                     NcNav\pane\prepare(q)
                     if: State\popup >= 3
@@ -4030,15 +4031,6 @@ NcWindow:
                 NcConsole\line\put(prompt 2 w - 2 3 State\line)
                 if: State\shown && State\full = 0 && State\inputMode = 0 && State\line[0] = 0 && State\phase = 0 && State\results = 0 && State\popup = 0 && NcIde\State\prompt = 0 && NcDbEditor\State\prompt = 0
                     NcConsole\line\put(prompt (w - 18) 17 6 "Ctrl+Tab Controls")
-            if: State\inputMode > 0
-                NcConsole\line\put(prompt 0 2 4 "? ")
-                NcConsole\line\put(prompt + 1 0 w 4 "Destination name    Enter Review    Esc Cancel")
-                if: State\inputMode = 3
-                    NcConsole\line\put(prompt + 1 0 w 4 "Find text   Enter Next   Up Previous   Tab All   Esc Cancel")
-                if: State\inputMode = 13
-                    NcRemoteTerm.menu\paint(prompt + 1 w h)
-                if: NcKeyPanel\control\available() && State\shown && State\inputMode != 13
-                    NcConsole\line\put(prompt + 1 (w - 5) 5 c.NC_KEY_BUTTON "[Kbd]")
             if: State\machineJob && State\phase = 2
                 NcConsole\line\put(prompt 0 w 1 c.nb_status())
                 NcConsole\cursor\finish(-1 0)
@@ -4122,6 +4114,7 @@ NcWindow:
             q\top := 0
             q\focus := 0
             State\shown := 1
+            q\halfWindow := 1
             State\popup := 2
             return: 1
         notice:
@@ -4318,11 +4311,14 @@ NcWindow:
                 if: menuOpen\show(q key) = 0
                     return: preferences\notice(key)
             State\shown := 1
+            q\halfWindow := 0
             State\popup := 1
             return: 1
         choose:
             if: c.strcmp(key "SHARED") = 0
                 State\shown := 1
+                sharedPage :@Page (cast: (@Page) State\overlay)
+                sharedPage\halfWindow := 0
                 State\popup := 3
                 return: NcShared\panel\open()
             if: shared\contains(key)
@@ -4904,6 +4900,8 @@ NcWindow:
                 State\note := "Detach the remote terminal with Alt+D first"
                 return: 1
             if: k = 1410 && State\shown && State\inputMode = 0
+                treePage :@Page (cast: (@Page) State\overlay)
+                treePage\halfWindow := 0
                 State\popup := 4
                 return: NcTree\panel\open()
             if: k = 1419 && State\shown && State\inputMode = 0

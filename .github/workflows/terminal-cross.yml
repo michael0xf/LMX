@@ -50,6 +50,8 @@ jobs:
             cd "$RUNNER_TEMP/android-terminal"
             mkdir -p "$out/LMX"
             cp -R abi licenses README.md lmx_commander lmx_commander.lmx lmx_commander.sqlite lmx.sqlite "$out/LMX/"
+            test -s "$out/LMX/lmx_commander.lmx"
+            test -s "$out/LMX/lmx_commander.sqlite"
           fi
           cd "$out"
           test -x LMX/lmx_commander

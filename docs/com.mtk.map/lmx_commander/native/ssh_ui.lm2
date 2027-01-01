@@ -3,6 +3,9 @@
     # 9 edit a context fragment, 10 review a proposal, 11 edit its copy.
     Ssh:
         dialog :int 0
+        boxMode :int 0
+        level :int 0
+        current :int 0
         count :int 0
         row :int 0
         field :int 0
@@ -85,6 +88,7 @@
             return: 1
         close:
             Ssh\dialog := 0
+            Ssh\boxMode := 0
             NcDesk\State\focus := 0
             State\inputMode := 0
             c.nc_ssh_discard()
@@ -149,10 +153,8 @@
             width :int p\w
             rows :int p\h
             if: m >= 4
-                x := 0
-                y := 2
-                width := w
-                rows := h - 3
+                return: sshBox\draw(m)
+            Ssh\boxMode := 0
             i :int 0
             while: i < rows
                 NcConsole\line\put(y + i x width 40 "")
@@ -206,59 +208,7 @@
                 NcConsole\line\put(y + 3 x + 9 width - 9 (40 + (Ssh\field = 2)) c.nc_ssh_tail(draft\key (width - 9)))
                 NcConsole\line\put(y + 4 x width 46 "Empty key path = password")
                 tip := "Tab Field   Enter Connect   F2 Save by name   Esc Back"
-            if: m = 4
-                NcConsole\line\put(y x width 5 "Remove this entry?")
-                NcConsole\line\put(y + 1 x width 40 draft\name)
-                NcConsole\line\put(y + 2 x width 40 draft\address)
-                tip := "F8 Remove   Esc Cancel"
-            if: m = 5
-                NcConsole\line\put(y x width 5 "Disconnect?")
-                NcConsole\line\put(y + 1 x width 40 NcSessions\text\name(Ssh\target))
-                tip := "F8 Disconnect   Esc Cancel"
-            if: m = 6
-                NcConsole\line\put(y x width 5 "Quit and close SSH connections?")
-                i := 0
-                j :int 1
-                while: i < NcSessions\tick\count()
-                    id :int NcSessions\index\id(i)
-                    s :@c.NcSsh NcSessions\connection\get(id)
-                    if: s != 0 && s\stage != 10
-                        if: j > Ssh\row && j - Ssh\row < rows
-                            NcConsole\line\put(y + j - Ssh\row x width 40 NcSessions\text\name(id))
-                        j += 1
-                    i += 1
-                tip := "Up/Down Scroll   Fα Quit   Esc Cancel"
-            if: m = 7
-                NcConsole\line\put(y x width 5 "Review paste   Each line break sends Enter")
-                view :@Page (cast: (@Page) State\overlay)
-                view\x := 0
-                view\w := width
-                Ssh\row := chatBody\draw(view (y + 1) (y + rows) c.nc_ssh_review() Ssh\row)
-                tip := "Up/Down Review   F2 Send   Esc Cancel"
-            if: m = 8
-                NcConsole\line\put(y x width 41 NcSessions\text\name(Ssh\target))
-                NcConsole\line\put(y + 1 x width 40 "Enter   Terminal input")
-                NcConsole\line\put(y + 2 x width 40 "F2      Send Ctrl+O")
-                NcConsole\line\put(y + 3 x width 40 "F3      Toggle full screen")
-                NcConsole\line\put(y + 4 x width 40 "F4      Hide session")
-                NcConsole\line\put(y + 5 x width 40 "F8      Disconnect")
-            if: m >= 9
-                remote :@c.NcSsh NcSessions\connection\get(Ssh\target)
-                if: remote = 0 || remote\stage != 9
-                    return: sshMenu\close()
-                label :@char "Selected text for MCP   Remove any secrets before sharing"
-                tip := "F2 Share   F8 Clear shared text   Esc Cancel"
-                if: m = 10
-                    label := "Agent proposal   Review only"
-                    tip := "F2 Keep in buffer   F8 Discard   Esc Back"
-                if: m = 11
-                    label := "Local draft   F5 inserts text without pressing Enter"
-                    tip := "F5 Insert   F8 Discard   Esc Back"
-                NcConsole\line\put(y x width 41 label)
-                viewPage :@Page (cast: (@Page) State\overlay)
-                viewPage\x := 0
-                viewPage\w := width
-                Ssh\row := chatBody\draw(viewPage (y + 1) (y + rows) remote\editing Ssh\row)
+            NcDesk.expand\place(p -1 -1)
             if: Ssh\hint != 0
                 tip := Ssh\hint
             if: m <= 3 && p\toolCount
@@ -268,17 +218,124 @@
                 NcConsole\line\put(h - 1 0 w 4 tip)
             NcConsole\cursor\finish(-1 0)
             return: 1
+    # Keep the warning and the key hints outside the scrolling review.
+    # Measure both before choosing the smallest usable panel size.
+    sshBox:
+        m :int
+        return: int
+        draw:
+            if: Ssh\boxMode != m
+                Ssh\level := 0
+                Ssh\boxMode := m
+            label :@char "Disconnect?"
+            tip :@char "F8 Disconnect   Esc Cancel"
+            ink :int 5
+            body :@char 0
+            if: m = 4
+                label := "Remove this entry?"
+                tip := "F8 Remove   Esc Cancel"
+            if: m = 6
+                label := "Quit and close SSH connections?"
+                tip := "Up/Down Scroll   Fα Quit   Esc Cancel"
+            if: m = 7
+                label := "Review paste   Each line break sends Enter"
+                tip := "Up/Down Review   F2 Send   Esc Cancel"
+                body := c.nc_ssh_review()
+            if: m = 8
+                label := NcSessions\text\name(Ssh\target)
+                ink := 41
+                tip := "Esc Cancel"
+            if: m >= 9
+                remote :@c.NcSsh NcSessions\connection\get(Ssh\target)
+                if: remote = 0 || remote\stage != 9
+                    return: sshMenu\close()
+                body := remote\editing
+                ink := 41
+                label := "Selected text for MCP   Remove any secrets before sharing"
+                tip := "F2 Share   F8 Clear shared text   Esc Cancel"
+                if: m = 10
+                    label := "Agent proposal   Review only"
+                    tip := "F2 Keep in buffer   F8 Discard   Esc Back"
+                if: m = 11
+                    label := "Local draft   F5 inserts text without pressing Enter"
+                    tip := "F5 Insert   F8 Discard   Esc Back"
+            if: Ssh\hint != 0
+                tip := Ssh\hint
+            size :int NcControls.button\height()
+            needed :int 1 + (m = 4) + 4 * (m = 8)
+            width :int 0
+            rows :int 0
+            header :int 0
+            footer :int 0
+            Ssh\current := Ssh\level
+            while: 1
+                Ssh\current := NcBox.region\set(Ssh\current)
+                width := NcBox\State\w - 2
+                rows := NcBox\State\h - size - 1
+                header := NcControls.paragraph\draw(label -1 0 width rows ink)
+                footer := NcControls.paragraph\draw(tip -1 0 width rows 4)
+                if: Ssh\current >= 2 || (width >= 22 && rows >= header + needed + footer)
+                    break
+                Ssh\current += 1
+            NcBox.chrome\place(Ssh\current "SSH" -1 -1)
+            x :int NcBox\State\x + 1
+            y :int NcBox\State\y + size
+            if: header + needed + footer > rows
+                header := rows - needed - footer
+            NcControls.paragraph\draw(label x y width header ink)
+            NcControls.paragraph\draw(tip x (y + rows - footer) width footer 4)
+            y += header
+            rows -= header + footer
+            if: m = 4
+                draft :@c.NcProfile c.nc_ssh_profile(0)
+                NcConsole\line\put(y x width 40 draft\name)
+                NcConsole\line\put(y + 1 x width 40 draft\address)
+            if: m = 5
+                NcControls.paragraph\draw(NcSessions\text\name(Ssh\target) x y width rows 40)
+            if: m = 6
+                i :int 0
+                j :int 0
+                used :int 0
+                while: i < NcSessions\tick\count() && used < rows
+                    id :int NcSessions\index\id(i)
+                    s :@c.NcSsh NcSessions\connection\get(id)
+                    if: s != 0 && s\stage != 10
+                        if: j >= Ssh\row
+                            used += NcControls.paragraph\draw(NcSessions\text\name(id) x (y + used) width (rows - used) 40)
+                        j += 1
+                    i += 1
+            if: m = 8
+                NcConsole\line\put(y x width 40 "Enter   Terminal input")
+                NcConsole\line\put(y + 1 x width 40 "F2      Send Ctrl+O")
+                NcConsole\line\put(y + 2 x width 40 "F3 Toggle full screen")
+                NcConsole\line\put(y + 3 x width 40 "F4      Hide session")
+                NcConsole\line\put(y + 4 x width 40 "F8      Disconnect")
+            if: body != 0
+                viewPage :@Page (cast: (@Page) State\overlay)
+                viewPage\x := x
+                viewPage\w := width
+                Ssh\row := chatBody\draw(viewPage y (y + rows) body Ssh\row)
+            NcConsole\cursor\finish(-1 0)
+            return: 1
     sshForm:
         k :int
         return: int
         press:
             m :int Ssh\dialog
+            if: m >= 4 && k = 1202
+                NcBox.region\set(Ssh\current)
+                change :int NcBox.chrome\place(Ssh\current "" NcConsole.device\mouseX() NcConsole.device\mouseY())
+                if: change != 0
+                    Ssh\level := Ssh\current + change
+                return: 1
             if: m <= 3 && (k = 1511 || k = 1512)
                 k := 9 + (k = 1512) * (1111 - 9)
             draft :@c.NcProfile c.nc_ssh_profile(0)
             Ssh\hint := 0
             p :@Page side\get(State\side)
             if: m >= 1 && m <= 3 && k = 1202
+                if: NcDesk.expand\change(p NcConsole.device\mouseX() NcConsole.device\mouseY())
+                    return: 1
                 hit :int NcDesk.strip\place(p NcConsole.device\mouseX() NcConsole.device\mouseY())
                 if: hit > 0
                     k := NcDesk.tool\key(p hit - 1)

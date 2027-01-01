@@ -61,32 +61,33 @@ NcRemoteTerm:
                 i += 1
             return: 0
     menu:
+        x :int
         y :int
         w :int
         h :int
         paint:
             list :@c.cJSON (cast: (@c.cJSON) State\choices)
             if: list = 0
-                NcConsole.line\put(y 0 w 4 "Terminal name   Enter Open (main)   Esc Cancel")
+                NcConsole.line\put(y x w 4 "Terminal name   Enter Open (main)   Esc Cancel")
                 return
-            NcConsole.line\put(y 0 w 4 "Program/session   Enter Open   Esc Cancel")
+            NcConsole.line\put(y x w 4 "Program/session   Enter Open   Esc Cancel")
             buf :[544]char
             line :@char @buf[0]
             line[0] := 0
             i :int 0
             y += 1
-            while: i < c.cJSON_GetArraySize(list) && y < h - 1
+            while: i < c.cJSON_GetArraySize(list) && y < h
                 label :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(list i))
                 if: line[0] != 0 && c.strlen(line) + c.strlen(label) + 2U > (cast: (size_t) w)
-                    NcConsole.line\put(y 0 w 4 line)
+                    NcConsole.line\put(y x w 4 line)
                     y += 1
                     line[0] := 0
                 if: line[0] != 0
                     c.strcat(line "  ")
                 c.strcat(line label)
                 i += 1
-            if: y < h - 1
-                NcConsole.line\put(y 0 w 4 line)
+            if: y < h
+                NcConsole.line\put(y x w 4 line)
     fit:
         rows :int
         cols :int

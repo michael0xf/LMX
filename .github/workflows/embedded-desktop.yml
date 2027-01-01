@@ -131,6 +131,7 @@ jobs:
           sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$RUNNER_TEMP/full"
           bash tools/platforms/desktop-abi.sh "$TOOL" mac "$RUNNER_TEMP/full" "$RUNNER_TEMP"/full/*.zip
           cd "$RUNNER_TEMP/full"
+          test -s "LMX-$LMX_VERSION-macos-$MAC_ARCH.zip"
           shasum -a 256 *.zip >SHA256SUMS
           python3 -B "$GITHUB_WORKSPACE/tools/platforms/check-desktop.py" *.zip
           shasum -a 256 -c SHA256SUMS

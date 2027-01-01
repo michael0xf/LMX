@@ -40,6 +40,7 @@ def markdown(ui):
     row, col = next((y, line.index('…')) for y, line in enumerate(frame)
                     if 'sample.md' in line and '…' in line)
     ui.event(f'tap {col} {row}')
+    ui.event('End')  # Reach the lower actions in the initial half-pane menu.
     tap(ui, 'Markdown')
     for half in (0, 1):
         frame = ui.wait('F3 Размер', 5).splitlines()

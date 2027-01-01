@@ -1,8 +1,8 @@
 {
   "packages": {
-    "LMX-233-r33-linux-x86_64.zip": {
-      "run": 53148533301,
-      "sha256": "c7b3a6a7f1d1a2ba99e612d324dd91d7fbb4136a7dbb555ab78c3a413a5c5a99"
+    "LMX-233-r34-linux-x86_64.zip": {
+      "run": 53164809028,
+      "sha256": "d3bc4489a2586001805ad1fd8629b6085a6e657b7cecc3121cb3f268202d5068"
     },
     "LMX-233-r33-macos-arm64.zip": {
       "run": 53148533301,
@@ -16,13 +16,13 @@
       "run": 53148533301,
       "sha256": "d1bd1ed3e16b44a449c6d6f89aa7f496ee3bdf1768cf286ddad1a816641b3f09"
     },
-    "LMX-Compact-233-r33-linux-riscv64-musl.zip": {
-      "run": 53148533301,
-      "sha256": "7af326caa9516598de4f0489bdc771412a0f0492ac941dce65b9948c93be00e0"
+    "LMX-Compact-233-r34-linux-riscv64-musl.zip": {
+      "run": 53164809028,
+      "sha256": "6bd7b1661857bb152e7e6385d472416727ad616309248092f3f3961f9a0d71a6"
     },
-    "LMX-Compact-233-r33-linux-x86_64.zip": {
-      "run": 53148533301,
-      "sha256": "f0a55d3678e840892538d0490edadb46e6580cd10858b3733eaea9597e649a61"
+    "LMX-Compact-233-r34-linux-x86_64.zip": {
+      "run": 53164809028,
+      "sha256": "9d0dd77ff3b09a033c4209d9f37a54f528b4758a08e11c412e404e3b0197e47e"
     },
     "LMX-Compact-233-r33-macos-arm64.zip": {
       "run": 53148533301,
@@ -44,13 +44,13 @@
       "run": 53160057192,
       "sha256": "b17b28c057807da8d72fb5fa8f82bcc359b4e49afcc6aaa35c37e673747ef985"
     },
-    "LMX-Compact-Terminal-233-r33-linux-riscv64-musl.zip": {
-      "run": 53148533301,
-      "sha256": "4c632cc419424ad3230b4d2bf663f9eccf0e532fb8b4afd73e1c23abf5f2bebd"
+    "LMX-Compact-Terminal-233-r34-linux-riscv64-musl.zip": {
+      "run": 53164809028,
+      "sha256": "12489969f1fb61628cb36e4964dafc9946a67bba25fc26ef780472e1fafd7263"
     },
-    "LMX-Compact-Terminal-233-r33-linux-x86_64.zip": {
-      "run": 53148533301,
-      "sha256": "839286af12d451373bab6835f85342b94a3ce361bdea0d70a04040e77d861be5"
+    "LMX-Compact-Terminal-233-r34-linux-x86_64.zip": {
+      "run": 53164809028,
+      "sha256": "0bc6f484d398e5a8aa29f3b572815b01be1d18d8629f5140287f3f3155a1fbb3"
     },
     "LMX-Compact-Terminal-233-r33-macos-arm64.zip": {
       "run": 53148533301,
@@ -68,13 +68,13 @@
       "run": 53161855557,
       "sha256": "c79ec11b0e7aff6f9bf1163e84d313ea21254870834982a2eea43ac910f62cae"
     },
-    "LMX-Embedded-233-abi1-r33-linux-riscv64-musl.zip": {
-      "run": 53148533301,
-      "sha256": "7a2a8301f5e7c1be01065c8df1036f178bccbf7dbf1eaeeac8af4b2ce663e977"
+    "LMX-Embedded-233-abi1-r34-linux-riscv64-musl.zip": {
+      "run": 53164809028,
+      "sha256": "a42344027aba6b1ac20bb3115591c0fab362bd2e343afe7bd4b544c4ad4aa631"
     },
-    "LMX-Embedded-233-abi1-r33-linux-x86_64.zip": {
-      "run": 53148533301,
-      "sha256": "3d14e5c78ea1132b0a038bcf862fa08b15734890adc40df089c39155e23c9afc"
+    "LMX-Embedded-233-abi1-r34-linux-x86_64.zip": {
+      "run": 53164809028,
+      "sha256": "b6d6365509f8edf0b96efe832b3697c17cec85f88e318e31fd0c3ff14d59420b"
     },
     "LMX-Embedded-233-abi1-r33-macos-arm64.zip": {
       "run": 53148533301,
@@ -96,13 +96,13 @@
       "run": 53160057295,
       "sha256": "fe1ce9c824fa5bc7e7e27213732fe5098c2f89f909e136bc9fb47f503e9075ec"
     },
-    "LMX-Terminal-233-r33-linux-riscv64-musl.zip": {
-      "run": 53144778830,
-      "sha256": "f89be4484d323fa964560a5823d9f22ec360eb026093240271db6a55a096727d"
+    "LMX-Terminal-233-r34-linux-riscv64-musl.zip": {
+      "run": 53160057295,
+      "sha256": "889a342b0edd6dec94598271c62a03463b0db5ac802578d07228178f43d4a28a"
     },
-    "LMX-Terminal-233-r33-linux-x86_64.zip": {
-      "run": 53148533301,
-      "sha256": "43b506fdfa64272163f7326e1e901251a22eced659bdf9b8757c52d54626a4bb"
+    "LMX-Terminal-233-r34-linux-x86_64.zip": {
+      "run": 53164809028,
+      "sha256": "4d7e85ebe753971682af291a1613ca17c5ae6a6cd979e5746dbe1826a851e81c"
     },
     "LMX-Terminal-233-r33-macos-arm64.zip": {
       "run": 53148765876,
@@ -149,37 +149,36 @@
       "sha256": "1d3a88eb69725bb0a65d28b74da8981c8daa6902b25d789ba13c506a2025006a"
     }
   },
-  "previewVersion": "233-r33",
-  "previewInput": "233-r33",
+  "previewVersion": "233-r34",
+  "previewInput": "233-r34",
   "ports": {
-    "wasm-wasi-node": {
-      "commit": "786e0f0227094b37a2034ffc2da9305c192df69a",
-      "run": 53144869631,
-      "artifact": 18403408442,
-      "input": "25e2b8550762bb762ed5546ee25f555041bd396c885801a791fa3a75670926c9"
+    "linux-riscv64-musl-graphics": {
+      "commit": "0b3c680be8b621a738247095855ff6a562f252e1",
+      "run": 53160057358,
+      "artifact": 18409463472,
+      "input": "85b332e759abe229d9e394950bacdbbdc5e827cc92bcc7dd1b50fe341fcd37a7"
     },
     "mir-linux-x86_64-graphics": {
-      "commit": "6150b84a0c3e5dcfd9b57ca78b6e76b64d6b573a",
-      "run": 53144778785,
-      "artifact": 18404740760,
-      "input": "4ae63558c8e02615af9f34f24d7378fb9ef4b813868f33c71648078133756cde"
+      "commit": "0b3c680be8b621a738247095855ff6a562f252e1",
+      "run": 53160057355,
+      "artifact": 18410228031,
+      "input": "dbca0532b161373509ae9a82b91595fc2e4f284ef5c9eff87f8cfa003f60faa7"
     },
     "mir-linux-x86_64-terminal": {
-      "commit": "6150b84a0c3e5dcfd9b57ca78b6e76b64d6b573a",
-      "run": 53144778785,
-      "artifact": 18403509969,
-      "input": "04e24f4ee7f2d2bfe0ad66637c1f32042a87498e86754eaa4f84d14d724cd12f"
+      "commit": "0b3c680be8b621a738247095855ff6a562f252e1",
+      "run": 53160057355,
+      "artifact": 18409929440,
+      "input": "03f5103cb70ac06b769c4286a0a72341dbfd13dd3a62df3c3f3aaac28ebc641b"
     },
-    "linux-riscv64-musl-graphics": {
-      "commit": "6150b84a0c3e5dcfd9b57ca78b6e76b64d6b573a",
-      "run": 53144778827,
-      "artifact": 18403882149,
-      "input": "a0e4fa0116cfa996ec5a0357d0253ea205c06f85869d7c2f42c4d5438795c65c"
+    "wasm-wasi-node": {
+      "commit": "0b3c680be8b621a738247095855ff6a562f252e1",
+      "run": 53160057384,
+      "artifact": 18408899314,
+      "input": "50dddfcd8d7c300f4e125838264a87fb33654d409e657d32da85c98ea245d09b"
     }
   },
   "build": [
-    "freedos-x86",
-    "android-arm64",
-    "android-x86_64"
+    "linux-x86_64",
+    "linux-riscv64-musl"
   ]
 }

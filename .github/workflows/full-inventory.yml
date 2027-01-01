@@ -24,6 +24,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             tools/full
+            tools/open-kits
             tools/lmx_dev
             seed/linux
             html/downloads/233-r31
@@ -62,6 +63,10 @@ jobs:
           gh release download lmx-downloads -p "$file"
           python3 -B tools/full/candidate.py "$file" html/downloads/233-r31/SHA256SUMS \
             "$RUNNER_TEMP/full" "$RUNNER_TEMP/candidate" "$TARGET"
+          sudo apt-get install -y --no-install-recommends xvfb xauth xdotool openbox wmctrl x11-utils python3-pil
+          mkdir kit evidence
+          unzip -q "$RUNNER_TEMP/candidate/$file" -d kit
+          xvfb-run -a -s '-screen 0 1600x1200x24' /usr/bin/python3 tools/open-kits/window.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: matrix.runner == 'ubuntu-24.04' && success()
         with:
@@ -74,6 +79,7 @@ jobs:
           name: check-${{ env.TARGET }}
           path: |
             full.log
+            evidence/
             ${{ runner.temp }}/full/native/*.txt
             ${{ runner.temp }}/full/native/*.map
             ${{ runner.temp }}/full/native/*.json
@@ -114,6 +120,7 @@ jobs:
                 "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;28.2.13676358'
               fi
               echo "ANDROID_NDK=$ndk" >> "$GITHUB_ENV"
+              echo "LMX_ANDROID_TLS_GENERATE=1" >> "$GITHUB_ENV"
               ;;
             linux-*)
               deps="lld llvm"

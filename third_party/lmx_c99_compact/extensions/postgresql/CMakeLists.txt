@@ -68,7 +68,10 @@ if(LMX_DB_OPENSSL)
     get_target_property(_pq_ssl_libdir lmx_ssl BINARY_DIR)
     set(_pq_ssl_include "${_pq_root}/tls-include")
     file(COPY "${LMX_VENDOR_DIR}/openssl/include/openssl" DESTINATION "${_pq_ssl_include}")
-    configure_file("${_pq_ssl_libdir}/include/openssl/configuration.h"
+    if(NOT LMX_PQ_TLS_INCLUDE)
+      set(LMX_PQ_TLS_INCLUDE "${_pq_ssl_libdir}/include")
+    endif()
+    configure_file("${LMX_PQ_TLS_INCLUDE}/openssl/configuration.h"
                    "${_pq_ssl_include}/openssl/configuration.h" COPYONLY)
   else()
     include("${CMAKE_CURRENT_LIST_DIR}/../../cmake/BundledOpenSSL.cmake")
@@ -120,7 +123,9 @@ configure_file("${_pq_source}/src/include/libpq/libpq-fs.h"
   "${_pq_stage}/include/postgresql/libpq/libpq-fs.h" COPYONLY)
 
 set(_pq_cc "${CMAKE_C_COMPILER}")
-if(CMAKE_C_COMPILER_ARG1)
+if(LMX_PORT_DIAGNOSTIC AND LMX_PQ_TARGET_CC)
+  set(_pq_cc "${LMX_PQ_TARGET_CC}")
+elseif(CMAKE_C_COMPILER_ARG1)
   string(APPEND _pq_cc " ${CMAKE_C_COMPILER_ARG1}")
 endif()
 set(_pq_cflags "-O2 -std=c99 -pedantic-errors")

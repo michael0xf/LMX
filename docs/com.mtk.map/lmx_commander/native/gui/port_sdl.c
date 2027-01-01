@@ -890,7 +890,7 @@ static void nc_copy(void) {
     int last=-1;
     for (int i=start;i<=end;++i) {
         const NcCell *p=f->cells+i;
-        if (ui.select && !nc_selection_contains(f,i)) continue;
+        if (ui.select && (p->padding || !nc_selection_contains(f,i))) continue;
         if (!ui.select && terminal && !nc_same_terminal(f,origin,i)) continue;
         int row=i/f->cols;
         if (last>=0 && row!=last) {
@@ -1013,7 +1013,10 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
         SDL_free(text);
         return code;
     }
-    if (k>=SDLK_F1 && k<=SDLK_F12) return (alt && k<=SDLK_F2?1501:1001)+(int)(k-SDLK_F1);
+    if (k>=SDLK_F1 && k<=SDLK_F12) {
+        int modified=alt && (k<=SDLK_F2 || k==SDLK_F5 || k==SDLK_F9);
+        return (modified?1501:1001)+(int)(k-SDLK_F1);
+    }
     if ((alt || ctrl) && event->scancode>=SDL_SCANCODE_A && event->scancode<=SDL_SCANCODE_Z)
         return (alt?1397:1)+(int)(event->scancode-SDL_SCANCODE_A);
     switch (k) {
@@ -1085,6 +1088,7 @@ static SDL_Cursor *nc_hover_cursor(int x,int y) {
 static void nc_repaint(void) {
     if (ui.frame && !ui.frame->failed) nc_present(ui.frame);
 }
+#include "inertia.h"
 #ifdef NC_SDL_TEST
 #include "../tests/sdl_drive.h"
 #include "editor_test.h"
@@ -1098,6 +1102,7 @@ static int nc_finger_pixel(float value,int size) {
 }
 int nc_gui_key_at(int x,int y) {
     const NcFrame *f=ui.frame;
+    if (fling.stopping && ui.contact==1) return 0;
     if (!f || f->failed || ui.cw<1 || ui.ch<1 ||
         x<0 || y<0 || x>=ui.px || y>=ui.py) return 0;
     /* Touch-down, held-key repeat and mouse clicks all see the same
@@ -1107,7 +1112,7 @@ int nc_gui_key_at(int x,int y) {
 }
 static int nc_direct_at(int x,int y) {
     const NcFrame *f=ui.frame;
-    if (!f || f->failed || f->dialog.w) return 0;
+    if (fling.stopping || !f || f->failed || f->dialog.w) return 0;
     if (nc_window_chrome && nc_grip_at(x,y)) return 1;
     if (brush.active && f->imageHeight && x>=f->imageX*ui.cw && y>=f->imageY*ui.ch &&
         x<(f->imageX+f->imageWidth)*ui.cw && y<(f->imageY+f->imageHeight)*ui.ch) return 1;
@@ -1149,9 +1154,15 @@ void nc_gui_feedback(int x,int y) {
 }
 static int nc_dispatch(SDL_Event e,char *out,int *x,int *y);
 int nc_gui_pointer(int action,int px,int py,int *x,int *y) {
+    if (action==1 && fling.stopping) return 0;
     if (action==8) {
+        fling.axis=1;
         nc_view_scroll(ui.view.scroll+px,0);
         return 0;
+    }
+    if (action==2 || action==3) {
+        fling.axis=2;
+        if (fling.kind>0) return nc_fling_vertical(action==2?-3:3,x,y);
     }
     if (action==7) {
         ui.press=ui.select=brush.stroke=brush.pan=0;
@@ -1221,7 +1232,8 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     if (getenv("LMX_SDL_EDITOR")) nc_test_shared();
     else nc_test_drive();
 #endif
-    if (!SDL_WaitEventTimeout(&e,wait)) return 0;
+    nc_fling_wait(&wait);
+    if (!SDL_WaitEventTimeout(&e,wait)) return nc_fling_tick(x,y);
     switch (e.type) {
     case SDL_EVENT_FINGER_DOWN: ui.contact=1; break;
     case SDL_EVENT_FINGER_MOTION: ui.contact=2; break;
@@ -1233,8 +1245,16 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
         ui.contact=5; break;
     }
     if (ui.contact==5) ui.view.drag=0;
+    if (ui.contact==5 || e.type==SDL_EVENT_KEY_DOWN || e.type==SDL_EVENT_TEXT_INPUT ||
+        e.type==SDL_EVENT_MOUSE_WHEEL || e.type==SDL_EVENT_MOUSE_BUTTON_DOWN ||
+        e.type==SDL_EVENT_WINDOW_HIDDEN || e.type==SDL_EVENT_DID_ENTER_BACKGROUND) {
+        int stopClick=fling.speed && e.type==SDL_EVENT_MOUSE_BUTTON_DOWN;
+        nc_fling_stop();
+        if (stopClick) { ui.press=ui.select=0; return 0; }
+    }
     int consumed=nc_view_mouse(&e,x,y);
     if (consumed) {
+        nc_fling_stop();
         ui.contact=5;
         return consumed==1?0:consumed;
     }
@@ -1254,13 +1274,18 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
         ui.finger=e.tfinger.fingerID;
         int px=nc_finger_pixel(e.tfinger.x,ui.view.width);
         int py=nc_finger_pixel(e.tfinger.y,ui.view.height);
-        consumed=nc_view_drag(ui.contact,px,py,2,ui.finger,x,y);
+        /* A braking press can become another drag, never an accidental
+           page jump, soft key, file selection or button activation. */
+        consumed=ui.contact==1 && fling.speed ? 0 :
+            nc_view_drag(ui.contact,px,py,2,ui.finger,x,y);
         if (consumed) {
+            nc_fling_stop();
             ui.contact=5;
             return consumed==1?0:consumed;
         }
         ui.contactX=px-nc_view_origin();
         ui.contactY=py;
+        nc_fling_sample(ui.contact,px,py,e.tfinger.timestamp);
         return 0;
     }
     return nc_dispatch(e,out,x,y);

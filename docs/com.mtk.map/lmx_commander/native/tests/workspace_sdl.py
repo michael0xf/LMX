@@ -52,7 +52,8 @@ def check(program, path):
         y, row = next((i, r) for i, r in enumerate(frame.splitlines()) if 'Привет!' in r)
         assert 'Alpha' in row and 'Test.txt' in frame, frame
         x = row.index('Привет!')
-        ui.event(f'select {x} {y} {x+2} {y+1}')
+        assert 'мир' in frame.splitlines()[y+2], frame
+        ui.event(f'select {x} {y} {x+2} {y+2}')
         assert clipboard(ui) == 'Привет!\nмир', clipboard(ui)
         ui.event('Escape')
         ui.wait('Два слова.txt', 4)

@@ -39,14 +39,14 @@ def same_row(ui, first, second):
     raise AssertionError(frame)
 
 
-def row_actions(ui, label, command):
+def row_actions(ui, label, command, half=0):
     for y, raw in enumerate(ui.frame().splitlines()):
         line = cell_row(raw)
         if label in line and '…' in line:
             start = line.index(label) + len(label)
             x = line.find('…', start)
             assert x >= 0, line
-            ui.event(f'tap {x} {y}')
+            ui.event(f'tap {x} {y + half}')
             left, top, width, height = bounds(ui, 'Действия')
             assert left == 0 and top > 0 and width == 54 and height > 5, ui.frame()
             # A caption like F4 Изменить is also visible in the toolbar
@@ -85,7 +85,7 @@ def databases(ui, root):
     ui.wait('remaining', 5)
     tap(ui, '⌫ Таблицы')
     ui.wait('sqlite_sequence', 5)
-    row_actions(ui, 'Books', 'F7 Схема')
+    row_actions(ui, 'Books', 'F7 Схема', 1)
     ui.wait('sqlite_schema', 5)
     ui.event('Backspace')
     same_row(ui, 'Books', 'Stock')
@@ -158,8 +158,13 @@ def ssh(ui, root):
     assert not store.exists()
     for half, name in enumerate(('Alpha', 'Beta')):
         create_button(ui, 18, half)
-        ui.wait('Address', 5)
-        ui.send('user@' + name.lower() + '\t' + name)
+        lines = ui.wait('Address', 5).splitlines()
+        start = next(i for i, line in enumerate(lines) if line.startswith('Address'))
+        assert lines[start + 2].startswith('Name') and lines[start + 4].startswith('PEM key'), lines
+        ui.send('user@' + name.lower())
+        ui.event(f'tap 10 {start + 2 + half}')
+        ui.send(name)
+        assert name in ui.frame().splitlines()[start + 2]
         tap(ui, 'F2 Сохранить')
         if name == 'Alpha':
             ui.wait('Задайте пароль root', 5)
@@ -179,7 +184,7 @@ def ssh(ui, root):
             ui.send('temp-1\r')
         ui.wait('SSH   Connections', 10)
     same_row(ui, 'Alpha', 'Beta')
-    row_actions(ui, 'Beta', 'F4 Изменить')
+    row_actions(ui, 'Beta', 'F4 Изменить', 1)
     frame = ui.wait('PEM key', 5)
     assert 'user@beta' in frame, frame
     ui.event('Escape')

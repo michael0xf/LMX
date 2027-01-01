@@ -17,8 +17,8 @@ export LC_ALL=C
 mkdir "$dir/obj"
 . "$1"
 # Keep codec and reader macros private to their translation units. Consumers
-# of the read-only miniz interfaces must not define the zlib aliases.
-miniz="-DMINIZ_NO_DEFLATE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES"
+# of the miniz interfaces must not define the zlib aliases.
+miniz="-DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES"
 cat > "$dir/cflags" <<FLAGS
 -I$vendor/libvterm/include -I$vendor/decnumber -DDECNUMDIGITS=34 -I$vendor/cjson -I$vendor/miniz $miniz -I$vendor/xlsxio/include -DBUILD_XLSXIO_STATIC -I$native/tables -I$native/panels -I$vendor/geodesic/src -I$vendor/expat/lib -DXML_STATIC -DXXH_NO_XXH3 -I$vendor/xxhash -I$vendor/md4c/src -I$vendor/jsmn -I$vendor/qrcodegen/c -I$vendor/quirc/lib -I$vendor/kissfft -Dkiss_fft_scalar=double $audio_flags
 FLAGS

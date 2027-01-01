@@ -416,7 +416,7 @@ NcQrUi:
                 height :int p\h / 2
                 first :int NcColumns.page\first(p\w height count at)
                 idx :int first
-                rows :int NcColumns.layout\rows(p\w height count)
+                rows :int NcColumns.layout\rows(p\w height count) * NcColumns.layout\height(p\w height count)
                 NcColumns.box\rule(p\x (p\y + 1) p\w rows)
                 while: idx < count && idx - first < NcColumns.layout\capacity(p\w height count)
                     c.snprintf(@line[0] 16384U "QR %d" (idx + 1))

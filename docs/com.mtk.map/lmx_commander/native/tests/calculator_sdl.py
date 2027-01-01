@@ -98,8 +98,9 @@ def exercise(exe):
             assert 'IDE Edit' in frame, frame
             caps = engineering(ui)
             press(ui, '⇄')
-            peer = ui.wait('[−]', 5)
-            assert 'Right.txt' in peer and 'Calculator.lmx' not in peer, peer
+            peer = ui.wait('Right.txt', 5)
+            assert 'Calculator.lmx' in peer and key(ui, 'US').x > caps['US'].x, peer
+            assert 'sin' not in {cap.label for cap in keycaps(ui)}
             press(ui, '⇄')
             frame = ui.wait('Calculator.lmx', 5)
             assert 'Right.txt' in frame and engineering(ui) == caps, frame

@@ -72,6 +72,12 @@ def scroll(ui, view, half):
     assert first() == expected, ui.frame()
     ui.event(f'mouse wheel {px} {py}')
     assert first() == next_label
+    # A short viewport shows five two-line actions at a time. Advance
+    # until the target is visible, without relying on a fixed row number.
+    while 'Копировать имя' not in ui.frame():
+        before = first()
+        ui.event(f'mouse wheel {px} {py}')
+        assert first() != before, ui.frame()
 
 
 def check(exe, density):

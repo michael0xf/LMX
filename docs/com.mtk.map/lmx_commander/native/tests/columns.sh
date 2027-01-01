@@ -12,6 +12,7 @@ trap 'exit 1' INT TERM HUP
 mkdir -p "$work/src/modules" "$work/bin"
 # Use the same fixed heights for drawing, paging and hit testing.
 cp "$here/columns.lm2" "$work/src/modules/check.lm2"
+sed -n '/^NcControls:$/,/^            return: 1 + c.nc_app_graphics$/p' "$here/../extra_controls.lm2" > "$work/src/modules/controls.lm2"
 sed '/^    box:$/,$d' "$here/../extra_columns.lm2" > "$work/src/modules/layout.lm2"
 {
     echo 'NcFileList:'

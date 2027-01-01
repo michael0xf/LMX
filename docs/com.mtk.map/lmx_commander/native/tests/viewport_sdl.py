@@ -3,6 +3,7 @@ from pathlib import Path
 from struct import unpack_from
 import sys
 from tempfile import TemporaryDirectory
+from time import sleep
 
 from keyboard_sdl import Sdl
 from orientation_sdl import viewport
@@ -67,6 +68,9 @@ def swipe(ui, view, start, end, expected):
     assert moved.offset == max(0, min(limit, view.offset + start - middle)), (view, moved)
     y -= 2 * view.ch
     ui.event(f'finger move {end} {y}')
+    # Hold at the target before lifting. This measures the exact drag
+    # distance, while inertia_sdl.py checks release at speed.
+    sleep(.12)
     ui.event(f'finger up {end} {y}')
     after = viewport(ui)
     assert ui.frame() == before, (before, ui.frame())

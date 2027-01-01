@@ -355,9 +355,10 @@ NcDialog:
                     needed := 4
                 else:
                     if: NcRights\State\form
-                        needed := 8
+                        needed := 7 * header
                         if: NcRights\State\form = 1
-                            needed := NcRights\State\count + 1
+                            needed := NcRights\State\count * header
+                        needed += NcControls.paragraph\draw(NcRights.hint\text() -1 0 State\w 4 4)
                     else:
                         lines := paragraph\draw(body -1 0 (available + 1))
                         if: lines > 1

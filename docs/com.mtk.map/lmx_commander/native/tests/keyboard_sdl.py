@@ -225,8 +225,8 @@ def launcher(ui):
 
 
 def reconnect(ui):
-    # Expanding either pane and opening its keyboard must give exactly the
-    # same result as reconnecting the keyboard from the opposite pane.
+    # Only the keyboard owner changes. Compare against manually opened
+    # keyboards in each pane and check that both layouts survive a round trip.
     def button(label, side):
         frame = ui.wait(label, 5)
         buttons = [(x, y) for y, line in enumerate(map(cell_row, frame.splitlines()))
@@ -250,24 +250,31 @@ def reconnect(ui):
         assert 'demo.txt' in frame and 'other.txt' in frame, frame
         return keycaps(ui)
 
+    expected = []
     for side in (0, 1):
-        button('[Kbd]', 1 - side)
-        original = split()
+        button('[Kbd]', side)
+        expected.append(split())
+        ui.event('Alt+K')
+    assert max(k.x for k in expected[0]) < min(k.x for k in expected[1])
+    for side in (0, 1):
+        button('[Kbd]', side)
+        press(ui, '⇄')
+        assert split() == expected[1 - side]
+        press(ui, '⇄')
+        assert split() == expected[side]
         ui.event('Alt+K')
         button('[+]', side)
         ui.wait('[−]', 5)
         tap(ui, '[Kbd]')
-        expected = expanded(side)
-        # Full screen opened independently, then reconnect to the peer.
+        original = expanded(side)
         press(ui, '⇄')
-        assert split() == original
-        # Reconnect twice from a split view, without losing either page.
+        assert expanded(1 - side) == original
         press(ui, '⇄')
-        assert expanded(side) == expected
-        press(ui, '⇄')
-        assert split() == original
+        assert expanded(side) == original
         ui.event('Alt+K')
         assert not keycaps(ui)
+        tap(ui, '[−]')
+        ui.wait('[+]', 5, occurrences=2)
 
 
 def button_color(ui, label):

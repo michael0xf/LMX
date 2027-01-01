@@ -116,6 +116,7 @@ def exercise(exe, scale, fullscreen):
             exercise_track(ui, device, 78, 'Line 001.', 'Line 230.', 'Esc Close')
             ui.event('Escape')
             tap(ui, 'Options')
+            ui.event('End')  # About may be on the second page of two-row choices.
             tap(ui, 'About')
             about_cols = exercise_about(ui, device)
             ui.event('Escape')

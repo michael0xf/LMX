@@ -252,22 +252,26 @@ NcDesk:
             return: NcColumns.layout\capacity(p\w (p\h - 2) p\count)
         draw:
             lines :int rows()
+            height :int NcColumns.layout\height(p\w (p\h - 2) p\count)
             w :int width()
             buf :[4128]char
             i :int 0
             NcColumns.box\rule(p\x (p\y + 1) p\w (p\h - 2))
             while: i < lines * columns()
                 x :int p\x + (i / lines) * (w + 1)
-                y :int p\y + 1 + i % lines
+                y :int p\y + 1 + height * (i % lines)
                 at :int p\top + i
                 if: at < p\count
                     role :int 40 + (at = p\focus && (p = NcWindow\side\get(NcWindow\State\side) || p = NcWindow\State\overlay))
                     if: p\mode = 15
                         c.nc_book_line(p\book at @buf[0])
-                        NcConsole\line\put(y x w role @buf[0])
+                        NcColumns.label\draw(x y w height role @buf[0])
                     else:
-                        NcWindow\representation\paint(p at @buf[0])
-                        NcColumns.entry\draw(p i role @buf[0])
+                        if: p\menu != 0
+                            NcFileList.menuItem\draw(p at x y w role)
+                        else:
+                            NcWindow\representation\paint(p at @buf[0])
+                            NcColumns.entry\draw(p i role @buf[0])
                 i += 1
             c.snprintf(@buf[0] 512U " %d / %d" (p\focus + (p\count > 0)) p\count)
             if: p\mode = 8
@@ -1002,7 +1006,7 @@ NcBox:
             mode :int NcWindow\State\inputMode
             if: mode = 12 && NcWindow\Names\shown
                 return: 0
-            return: (mode >= 3 && mode <= 7) || (mode >= 11 && mode <= 13) || mode = 15 || mode = 16
+            return: (mode >= 3 && mode <= 7) || (mode >= 11 && mode <= 13) || (mode >= 15 && mode <= 18)
         paint:
             if: active() = 0
                 State\mode := 0
@@ -1014,29 +1018,31 @@ NcBox:
             NcDialog.screen\reset()
             size :int NcControls.button\height()
             level :int region\set(State\level)
-            while: level < 2 && (State\h < 2 * size + 2 || State\w < 16)
+            while: level < 2 && (State\h < 3 * size + 2 || State\w < 16)
                 level := region\set(level + 1)
             State\level := level
             chrome\place(level caption\title() -1 -1)
             c.nc_dialog_input()
             start :int State\y + size
             end :int State\y + State\h - 1 - size
-            State\field := start + (end - start - 1) / 2
-            if: end - start >= 3
+            State\field := start + (end - start - size) / 2
+            if: State\field > start
                 State\field -= 1
             if: mode = 13
                 State\field := start
             x :int State\x + 2
             width :int State\w - 4
-            NcConsole.line\put(State\field x 2 4 "? ")
+            NcColumns.label\draw(x State\field 2 size 4 "? ")
+            if: size > 1
+                NcConsole.line\put(State\field + 1 x + 2 width - 2 3 "")
             caret :int NcControls.field\place(NcWindow\State\line NcWindow\State\suffix (x + 2) State\field (width - 2) 3 -1)
-            if: mode = 13 && State\field + 1 < end
-                NcRemoteTerm.menu\paint(x (State\field + 1) width end)
-            if: mode != 13 && State\field + 1 < end
+            if: mode = 13 && State\field + size < end
+                NcRemoteTerm.menu\paint(x (State\field + size) width end)
+            if: mode != 13 && State\field + size < end
                 hint :@char caption\hint()
                 if: NcWindow\State\note != 0
                     hint := NcWindow\State\note
-                NcControls.paragraph\draw(hint x (State\field + 1) width (end - State\field - 1) 6)
+                NcControls.paragraph\draw(hint x (State\field + size) width (end - State\field - size) 6)
             action\place(-1 -1)
             NcConsole.cursor\finish(State\field caret)
             return: 1
@@ -1062,6 +1068,10 @@ NcBox:
                 return: "Find rows"
             if: mode = 13
                 return: "Remote terminal"
+            if: mode = 17
+                return: "Упаковать в ZIP"
+            if: mode = 18
+                return: "Распаковать ZIP"
             return: "Rename"
         hint:
             mode :int NcWindow\State\inputMode
@@ -1073,6 +1083,13 @@ NcBox:
                 return: "Enter Next    Up Previous    Tab All"
             if: mode = 7
                 return: "Folder name"
+            if: mode = 17
+                return: "Новый архив в текущей папке"
+            if: mode = 18
+                peer :@NcWindow.Page NcWindow.side\get(1 - NcWindow\State\side)
+                if: peer\mode = 0 && peer\menu = 0 && NcOpen.page\active(peer) = 0 && peer\terminalId = 0
+                    return: "Новая папка на соседней панели"
+                return: "Новая папка на текущей панели"
             return: "Destination name"
     action:
         mx :int
@@ -1108,7 +1125,7 @@ NcBox:
             if: step
                 State\level += step
                 return: 0
-            if: my = State\field && mx > State\x && mx < State\x + State\w - 1
+            if: my >= State\field && my < State\field + NcControls.button\height() && mx > State\x && mx < State\x + State\w - 1
                 NcWindow\State\suffix := NcControls.field\place(NcWindow\State\line NcWindow\State\suffix (State\x + 4) State\field (State\w - 6) 3 mx)
                 return: 0
             code :int action\place(mx my)

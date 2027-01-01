@@ -47,7 +47,10 @@ NcMore:
                 if: NcQrUi.type\picture(leaf)
                     command\add("IMAGE_STATS")
                     command\add("HISTOGRAM")
-                if: c.strcasecmp(ext ".zip") = 0 || c.strcasecmp(ext ".apk") = 0 || c.strcasecmp(ext ".jar") = 0
+                if: c.nc_az_zip(leaf)
+                    command\add("ZIP_OPEN")
+                    command\add("ZIP_UNPACK")
+                if: c.nc_az_zip(leaf) || c.strcasecmp(ext ".apk") = 0 || c.strcasecmp(ext ".jar") = 0
                     command\add("ZIP_CHECK")
                 if: c.strcasecmp(ext ".md") = 0 || c.strcasecmp(ext ".markdown") = 0
                     command\add("MARKDOWN")
@@ -59,6 +62,45 @@ NcMore:
                     command\add("TEXT_STATS")
                 if: c.strcasecmp(ext ".wav") = 0 || c.strcasecmp(ext ".mp3") = 0 || c.strcasecmp(ext ".flac") = 0
                     command\add("EDIT_AUDIO")
+    # A submenu is itself the destination. Ordinary commands can also
+    # operate on a second, independent file pane or expose their label.
+    menu:
+        p :@NcWindow.Page
+        return: int
+        apply:
+            if: p = NcWindow\State\overlay
+                return: NcWindow.overlay\press(13)
+            return: NcWindow.entry\open(p)
+        choices:
+            at :int NcWindow.toolRow\menu(p p\focus)
+            if: at < 0
+                return: 0
+            row :@KernelLmx NcWindow.rows\at(p\menu at)
+            key :@char NcWindow.literal\read(row "key")
+            if: NcWindow.data\payload(NcWindow\State\menus key) != 0 || c.strcmp(key "BROWSE") = 0 || c.strcmp(key "TERMINALS") = 0 || c.strcmp(key "F1") = 0 || c.strcmp(key "KEYS") = 0
+                return: 0
+            command\add("apply")
+            peer :@NcWindow.Page NcWindow.side\get(1 - NcWindow\State\side)
+            if: p != NcWindow\State\overlay && NcWindow\State\full = 0 && NcFileList.view\scrollable(peer) && peer\mode = 0
+                if: c.strcmp(key "F3") = 0 || c.strcmp(key "F4") = 0 || c.strcmp(key "FIND") = 0 || c.strcmp(key "REFRESH") = 0 || (c.strncmp(key "SHELL_" 6U) = 0 && c.strcmp(key "SHELL_SWAP") != 0 && c.strcmp(key "SHELL_CLONE") != 0)
+                    command\add("otherPane")
+            command\add("copyTitle")
+            return: 1
+        invoke:
+            choice :@char State\actions[State\focus]
+            at :int NcWindow.toolRow\menu(p p\focus)
+            if: at < 0
+                return: 1
+            row :@KernelLmx NcWindow.rows\at(p\menu at)
+            if: c.strcmp(choice "copyTitle") = 0
+                return: NcClip.text\copy(NcWindow.label\text(row))
+            if: c.strcmp(choice "otherPane") = 0
+                peer :@NcWindow.Page NcWindow.side\get(1 - NcWindow\State\side)
+                if: NcFileList.view\scrollable(peer) && peer\mode = 0
+                    NcWindow\State\side := 1 - NcWindow\State\side
+                    return: NcWindow.action\choose(peer NcWindow.literal\read(row "key"))
+                return: 1
+            return: apply()
     row:
         p :@NcWindow.Page
         return: int
@@ -85,6 +127,11 @@ NcMore:
             State\count := 0
             if: State\profile
                 State\count := NcDatabase.more\count(p)
+                return: 1
+            if: p\menu != 0
+                if: menu\choices(p) = 0
+                    State\owner := 0
+                    return: menu\apply(p)
                 return: 1
             if: p\mode = 1
                 key :int NcPins.key\at(p\focus)
@@ -156,6 +203,7 @@ NcMore:
                 if: parent = 0
                     command\add("bookmark")
                     command\add("mark")
+                    command\add("ZIP_PACK")
                     if: NcOpen.page\active(peer) = 0 && peer\terminalId = 0 && peer\mode != 11
                         command\add("copy")
                         command\add("move")
@@ -183,6 +231,8 @@ NcMore:
         invoke:
             if: State\profile
                 return: NcDatabase.moreAction\run(p State\focus)
+            if: p\menu != 0
+                return: menu\invoke(p)
             action :@char State\actions[State\focus]
             if: p\mode = 1
                 if: c.strcmp(action "refresh") = 0
@@ -386,13 +436,25 @@ NcMore:
             if: k <= 0 || k = 1201
                 return: 0
             if: State\owner = 0
+                if: (k = 1513 || k = 1568) && NcWindow\State\popup = 1 && NcWindow\State\phase = 0
+                    overlay :@NcWindow.Page (cast: (@NcWindow.Page) NcWindow\State\overlay)
+                    if: k = 1568
+                        pos :int NcDesk.hit\index(overlay NcConsole.device\mouseX() NcConsole.device\mouseY())
+                        if: pos < 0 || pos >= overlay\count
+                            return: 1
+                        overlay\focus := pos
+                    return: row\open(overlay)
                 if: k = 1568
                     if: NcWindow\State\shown && NcWindow\State\popup = 0 && NcWindow\State\phase = 0 && NcWindow\State\results = 0 && NcWindow\State\inputMode = 0
                         i :int 0
                         while: i < 2
                             page :@NcWindow.Page NcWindow.side\get(i)
-                            if: (NcWindow\State\full = 0 || NcWindow\State\side = i) && NcFileList.view\enabled(page) && page\terminalId = 0 && page\database = 0 && page\tables = 0 && page\chat = 0 && NcChild.pair\hosted(page) = 0
-                                hit :int NcFileList.hit\index(page NcConsole.device\mouseX() NcConsole.device\mouseY())
+                            if: (NcWindow\State\full = 0 || NcWindow\State\side = i) && (NcFileList.view\enabled(page) || page\menu != 0) && page\terminalId = 0 && page\database = 0 && page\tables = 0 && page\chat = 0 && NcChild.pair\hosted(page) = 0
+                                hit :int -1
+                                if: page\menu != 0
+                                    hit := NcDesk.hit\index(page NcConsole.device\mouseX() NcConsole.device\mouseY())
+                                else:
+                                    hit := NcFileList.hit\index(page NcConsole.device\mouseX() NcConsole.device\mouseY())
                                 if: hit >= 0 && hit < page\count
                                     NcWindow\State\side := i
                                     page\focus := hit

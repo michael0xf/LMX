@@ -112,6 +112,10 @@ def opposite(ui, prefix):
     more = line.index('…', second.end())
     ui.event(f'tap {more + 3} {y + 1}')
     actions = ui.wait('Копировать имя', 5)
+    # The top half of this pane need not fit the whole action list.
+    # Check both ends and require that the last item scrolls into view.
+    ui.event('End')
+    actions += '\n' + ui.wait('Создать папку', 5)
     assert all(label in actions for label in ('Открыть в системе', 'Текстовый редактор',
                'Вставить путь', 'В закладки', 'Контрольные суммы', 'Байты файла')), actions
     assert any('│' in row and 'Копировать имя' in row for row in actions.splitlines()), actions

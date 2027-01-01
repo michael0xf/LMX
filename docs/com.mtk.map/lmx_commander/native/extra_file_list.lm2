@@ -1,4 +1,5 @@
 include: "<port_item.h>"
+include: "<port_builtin_icons.h>"
 
 # One snapshot and one cursor per pane. Number the items down each column,
 # using the same geometry for drawing, mouse hits and keyboard movement.
@@ -80,28 +81,29 @@ NcFileList:
                     return: local
                 return: name()
             return: NcDirectory.child\join(p\folder name())
-    label:
-        p :@NcWindow.Page
+    # File and command cards share the same square geometry, line breaking,
+    # number alignment and pointer regions. The caller supplies the icon.
+    face:
         index :int
         x :int
         y :int
+        w :int
         role :int
+        name :@char
+        info :@char
         return: int
         # Only the first row needs a word boundary. The last one is
         # clipped on a character boundary, without shrinking the name.
-        picture:
-            width :int view\width(p) - 2
+        draw:
+            width :int w - 2
             side :int c.nc_item_cells(width)
             text :int width - 3 * side
             left :int x + 1 + 2 * side
-            info :@char ""
-            if: p\mode = 0
-                info := c.nc_item_metadata(snapshot\get(p) index)
             number :[24]char
             c.snprintf(@number[0] 24U "%d" (index + 1))
             NcConsole.line\put(y (left - side) side role @number[0])
             NcConsole.line\put(y (left + text) side role "…")
-            rest :@char entry\name(p index)
+            rest :@char name
             first :@char rest
             NcConsole.line\put(y left text role "")
             NcConsole.span\words(@rest first text 1)
@@ -111,13 +113,44 @@ NcFileList:
                 NcConsole.line\put((y + 1) left c.nc_item_tail(text info) role rest)
             c.nc_frame_item(y (x + 1) width side rows (index + 1) info)
             return: rows
+    menuItem:
+        p :@NcWindow.Page
+        index :int
+        x :int
+        y :int
+        w :int
+        role :int
+        draw:
+            at :int NcWindow.toolRow\menu(p index)
+            name :@char ""
+            key :@char ""
+            if: at < 0
+                name := CommanderTools.entry\label(p\provider (index - p\slot))
+            else:
+                command :@KernelLmx NcWindow.rows\at(p\menu at)
+                key := NcWindow.literal\read(command "key")
+                name := NcWindow.label\text(command)
+            height :int NcColumns.layout\height(p\w (p\h - 2) p\count)
+            if: height = 2 && w >= 12
+                NcConsole.line\put(y x w role "")
+                NcConsole.line\put((y + 1) x w role "")
+                if: at < 0
+                    NcWindow.iconAt\draw(p (index - p\slot) y (x + 1))
+                else:
+                    c.nc_builtin_icon(y (x + 1) key)
+                face\draw(index x y w role name "")
+                return
+            line :[4128]char
+            c.snprintf(@line[0] 4128U "%s %d %s" c.nc_builtin_glyph(key) (index + 1) name)
+            NcColumns.label\draw(x y (w - 2) height role @line[0])
+            NcColumns.dots\draw((x + w - 2) y height role)
     card:
         p :@NcWindow.Page
         index :int
         return: int
         height:
             # The terminal reserves exactly one row even for long UTF-8 names.
-            return: 1 + c.nc_app_graphics
+            return: NcControls.button\height()
     extent:
         p :@NcWindow.Page
         first :int
@@ -372,7 +405,10 @@ NcFileList:
                 if: marked
                     NcConsole.line\put(y x 1 role "*")
                 icon\draw(p name path folder x y catalogue)
-                label\picture(p index x y role)
+                info :@char ""
+                if: p\mode = 0
+                    info := c.nc_item_metadata(snapshot\get(p) index)
+                face\draw(index x y w role name info)
                 return
             w -= NcColumns.more\space(p)
             # Only the mark or directory indicator precedes the terminal name.

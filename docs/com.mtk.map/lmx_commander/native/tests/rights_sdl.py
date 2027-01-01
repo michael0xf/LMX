@@ -43,12 +43,25 @@ def exercise(exe, home):
     ui = Sdl(str(exe), home)
     try:
         ui.wait('base.txt', 10)
+        # Two physical columns are needed for the horizontal navigation
+        # and the full labels on the three role switches.
+        ui.event('columns 144')
+        ui.event('resize 1480 920')
         tap(ui, 'Applications')
         ui.wait('Калькулятор', 5)
         choose(ui, 'Права')
         assert 'Нет назначенных ролей' in ui.wait('F7 Назначить роль', 5)
         tap(ui, 'F2 Пароль root')
-        ui.wait('Задайте пароль root', 5)
+        frame = ui.wait('Задайте пароль root', 5).splitlines()
+        key_row = next(i for i, line in enumerate(frame) if '║Новый' in line)
+        assert '║Повтор' in frame[key_row + 2], frame
+        # A tap in the lower half must focus that exact field.
+        ui.event(f'tap 17 {key_row + 3}')
+        ui.event('text X')
+        frame = ui.frame().splitlines()
+        assert '*' in frame[key_row + 2] and '*' not in frame[key_row], frame
+        ui.event('Ctrl+U')
+        ui.event(f'tap 17 {key_row}')
         # 64 four-byte characters exceed the field. Focus changes must
         # never silently turn a truncated prefix into the new password.
         ui.event('text ' + '🔒' * 64)
@@ -108,6 +121,10 @@ def exercise(exe, home):
     ui = Sdl(str(exe), home)
     try:
         ui.wait('base.txt', 10)
+        # Two physical columns are needed for the horizontal navigation
+        # and the full labels on the three role switches.
+        ui.event('columns 144')
+        ui.event('resize 1480 920')
         ui.send('application: "PERMISSIONS"\r')
         frame = ui.wait('reader', 6)
         assert 'editor' in frame and 'Введите пароль root' not in frame

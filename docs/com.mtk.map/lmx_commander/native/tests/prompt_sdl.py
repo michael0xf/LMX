@@ -21,6 +21,31 @@ def expanded(ui, text=''):
     assert '[−]' in rows[2] and not rows[-1].startswith('>'), frame
 
 
+def check_fields(ui):
+    ui.event('F7')
+    ui.send('aв')
+    lines = ui.wait('? aв', 5).splitlines()
+    row = next(i for i, line in enumerate(lines) if '? aв' in line)
+    assert 'Folder name' in lines[row + 2], lines
+    x = lines[row].index('aв') + 1
+    for half, char, expected in [(1, 'б', 'aбв'), (0, 'ю', 'aюбв')]:
+        ui.event(f'tap {x} {row + half}')
+        ui.send(char)
+        assert '? ' + expected in ui.frame().splitlines()[row]
+    ui.event('Escape')
+    for half in (0, 1):
+        tap(ui, 'Options')
+        tap(ui, 'Шрифт')
+        lines = ui.wait('monospace', 5).splitlines()
+        info = next(i for i, line in enumerate(lines) if 'Высота по документу' in line)
+        assert 'monospace' in lines[info + 2], lines
+        # Unused rows in this panel must not select the last option.
+        ui.event(f'tap 4 {info + 4}')
+        assert 'monospace' in ui.frame()
+        ui.event(f'tap 4 {info + 2 + half}')
+        assert 'monospace' not in ui.frame()
+
+
 def exercise(exe):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -31,6 +56,7 @@ def exercise(exe):
         ui = Sdl(str(exe), root)
         try:
             ui.wait('file00.txt', 6)
+            check_fields(ui)
             # Expanding a file panel keeps an empty, selectable prompt
             # even with no software keyboard. Collapsing it puts the
             # prompt below the two-row menu.
@@ -74,17 +100,20 @@ def exercise(exe):
         try:
             ui.wait('Roots', 6)
             ui.event('Alt+K')
+            left = bounds(ui)[0]
             press(ui, 'US', '⇄')
-            box, _, rows, _, ch = bounds(ui)
-            assert box[1] >= ch and box[1] + box[3] == rows * ch, box
-            expanded(ui)
+            box, cols, rows, cw, ch = bounds(ui)
+            assert left[0] == 0 and box[0] == cols // 2 * cw, (left, box)
+            assert box[1:] == left[1:] and box[1] + box[3] == (rows - 2) * ch, box
+            assert ui.frame().splitlines()[2].startswith('>')
             press(ui, 'a')
             assert bounds(ui)[0] == box
-            expanded(ui, 'a')
+            prompt(ui, 'a')
             ui.event('Home')
             ui.send('б')
             prompt(ui, 'aб')
             press(ui, '⇄', 'c')
+            assert bounds(ui)[0] == left
             prompt(ui, 'aбc')
             ui.event('Escape')
             ui.event('Tab')
@@ -101,6 +130,8 @@ def exercise(exe):
         try:
             ui.wait('Roots', 8)
             ui.event('portrait')
+            tap(ui, '[+]')
+            expanded(ui)
             ui.event('Alt+K')
             press(ui, 'US', '⇄')
             box, _, rows, _, ch = bounds(ui)
@@ -112,7 +143,8 @@ def exercise(exe):
             expanded(ui, 'axb')
             assert bounds(ui)[0] == box
             press(ui, '⇄')
-            assert ui.frame().splitlines()[2] == '> axb'
+            expanded(ui, 'axb')
+            assert bounds(ui)[0] == box
             press(ui, '⇄')
             ui.event('Alt+K')
             assert not keycaps(ui)

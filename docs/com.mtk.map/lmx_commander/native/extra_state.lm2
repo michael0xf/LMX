@@ -113,7 +113,7 @@ NcState:
             if: side
                 name := "right"
             field\put(panel "name" name)
-            field\put(panel "directory" NcDirectory\location\base(p\folder))
+            field\put(panel "directory" c.nc_az_visible(NcDirectory\location\base(p\folder)))
             mode :@char "files"
             if: p\mode = 11
                 mode := "roots"
@@ -168,7 +168,8 @@ NcState:
                 i += 1
             i := 0
             while: i < marks
-                field\put(panel "mark" b\rows[i])
+                if: c.nc_az_owner(b\rows[i] + 1) = 0
+                    field\put(panel "mark" b\rows[i])
                 i += 1
     current:
         p :@NcWindow.Page

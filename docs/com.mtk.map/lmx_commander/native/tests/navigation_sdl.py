@@ -89,20 +89,23 @@ def folder_actions(exe):
             tap(ui, 'Files')
             # At 80 columns the Files menu occupies one list. Widen the
             # live menu to exercise its divider and arrow navigation too.
-            narrow = ui.wait('По размеру', 5).splitlines()
+            narrow = ui.wait('Архивы ZIP', 5).splitlines()
             view, archive = (next(i for i, row in enumerate(narrow) if title in row)
                              for title in ('Просмотр', 'Архивы ZIP'))
             assert view < archive, narrow
-            ui.event('columns 110')
+            ui.event('End')
+            ui.wait('По размеру', 5)
+            ui.event('Home')
+            ui.event('columns 136')
             menu = ui.wait('По размеру', 5)
             y, row = next((i, row) for i, row in enumerate(menu.splitlines())
-                          if 'Просмотр' in row and 'Архивы ZIP' in row)
+                          if 'Просмотр' in row and 'Распаковать' in row)
             sep = row.index('│')
-            assert row.index('Просмотр') < sep < row.index('Архивы ZIP'), menu
+            assert row.index('Просмотр') < sep < row.index('Распаковать'), menu
             ui.event(f'tap {sep} {y}')
             assert 'По размеру' in ui.frame()
             ui.event('Right')
-            ui.wait('Архивы ZIP', 5, occurrences=2)
+            ui.wait('Распаковать', 5, occurrences=2)
             ui.event('Left')
             ui.wait('Просмотр', 5, occurrences=2)
             tap(ui, 'Files')

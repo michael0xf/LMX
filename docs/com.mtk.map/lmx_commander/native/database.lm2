@@ -373,11 +373,12 @@ NcDatabase:
             width :int NcColumns.layout\width(p\w height count)
             n :int NcColumns.layout\rows(p\w height count)
             x :int p\x + (pos / n) * (width + 1)
-            y += pos % n
+            step :int NcColumns.layout\height(p\w height count)
+            y += (pos % n) * step
             if: width >= 6
-                NcColumns.dots\draw((x + width - 2) y 1 ink)
+                NcColumns.dots\draw((x + width - 2) y step ink)
                 width -= 2
-            NcColumns.item\draw(x y width ink label)
+            NcColumns.label\draw(x y width step ink label)
     profileHit:
         p :@Page
         height :int

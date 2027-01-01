@@ -87,8 +87,7 @@ NcKeyboard:
             State\repeatable := 1
             return: 2000
 
-# The keyboard belongs to one page. Reconnect uses the same focus and
-# split as expanding the opposite panel and opening its keyboard.
+# Klava follows the focused page. Its transfer never changes the split.
 NcKeyPanel:
     import: @layout
     State:
@@ -134,11 +133,8 @@ NcKeyPanel:
                 return: 0
             if: State\page = 0
                 return: 0
-            # Both pages stay in their slots. From the split view expand
-            # the peer. From full screen restore both and type in the peer.
-            target :int 1 - NcWindow\State\side
-            NcWindow\State\full := 1 - NcWindow\State\full
-            return: pane\open(target)
+            # Keep both panel slots, the divider and the current zoom mode.
+            return: pane\open((1 - NcWindow\State\side))
     calculator:
         p :@NcWindow.Page
         return: int

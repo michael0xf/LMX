@@ -8,7 +8,7 @@
 
 /* One frame per Commander. Offsets survive arena growth. Empty cells are
    spaces, width zero belongs to the preceding double-width character. */
-typedef struct { unsigned off; unsigned short len; unsigned char width, role, start:1, quit:1;
+typedef struct { unsigned off; unsigned short len; unsigned char width, role, start:1, quit:1, padding:1;
     unsigned char attrs;
 #if defined(NC_GUI) || defined(NC_MIRROR)
     unsigned short appIcon;
@@ -145,6 +145,14 @@ static inline void nc_frame_quit(int y,int x,int width) {
     if (f->failed || x<0 || x>=f->cols || y<0 || y>=f->rows) return;
     if (width>f->cols-x) width=f->cols-x;
     for (int i=0;i<width;i++) f->cells[y*f->cols+x+i].quit=1;
+}
+/* A short label has a second hit row. It should not contribute an
+   extra newline to the clipboard. A real empty document line still does. */
+static inline void nc_frame_padding(int y,int x,int width) {
+    NcFrame *f=&nc_frame;
+    if (f->failed || x<0 || x>=f->cols || y<0 || y>=f->rows) return;
+    if (width>f->cols-x) width=f->cols-x;
+    for (int i=0;i<width;i++) f->cells[y*f->cols+x+i].padding=1;
 }
 static inline int nc_frame_trail_at(int x,int y) {
     const NcFrame *f=&nc_frame;

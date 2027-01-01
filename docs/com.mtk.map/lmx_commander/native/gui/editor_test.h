@@ -67,6 +67,12 @@ static void nc_test_shared(void) {
     nc_test_assert(n && n<sizeof command && !ferror(in) && fclose(in)==0,"read SDL event");
     command[n]=0;
     if (!strcmp(command,"frame")) nc_test_editor_frame();
+    else if (!strncmp(command,"fling-clock ",12)) {
+        unsigned long long ms;
+        nc_test_assert(sscanf(command+12,"%llu",&ms)==1 && ms>=nc_fling_clock,
+                       "monotonic test time for finger input");
+        nc_fling_clock=ms;
+    }
     else if (!strcmp(command,"busy")) nc_test_busy();
     else if (!strcmp(command,"busy-phase")) {
         FILE *out=fopen("sdl.busy","wb");

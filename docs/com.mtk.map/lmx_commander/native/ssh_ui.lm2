@@ -141,6 +141,18 @@
                 return: NcSessions\text\name(Ssh\target)
             draft :@c.NcProfile c.nc_ssh_profile(0)
             return: draft\name
+    sshFields:
+        rows :int
+        return: int
+        step:
+            return: NcColumns.layout\height(1 (rows - 2) 3)
+        visible:
+            n :int (rows - 2) / step()
+            if: n > 3
+                return: 3
+            return: n
+        first:
+            return: NcCells.track\follow(Ssh\field 0 visible())
     sshDialog:
         w :int
         h :int
@@ -200,13 +212,25 @@
                     i += 1
             if: m = 2
                 NcConsole\line\put(y x width 41 "SSH   user@host[:port]   Default 22")
-                NcConsole\line\put(y + 1 x 9 40 "Address")
-                NcConsole\line\put(y + 2 x 9 40 "Name")
-                NcConsole\line\put(y + 3 x 9 40 "PEM key")
-                NcConsole\line\put(y + 1 x + 9 width - 9 (40 + (Ssh\field = 0)) c.nc_ssh_tail(draft\address (width - 9)))
-                NcConsole\line\put(y + 2 x + 9 width - 9 (40 + (Ssh\field = 1)) c.nc_ssh_tail(draft\name (width - 9)))
-                NcConsole\line\put(y + 3 x + 9 width - 9 (40 + (Ssh\field = 2)) c.nc_ssh_tail(draft\key (width - 9)))
-                NcConsole\line\put(y + 4 x width 46 "Empty key path = password")
+                step :int sshFields\step(rows)
+                start :int sshFields\first(rows)
+                i := 0
+                while: i < sshFields\visible(rows)
+                    field :int start + i
+                    label :@char "Address"
+                    value :@char draft\address
+                    if: field = 1
+                        label := "Name"
+                        value := draft\name
+                    if: field = 2
+                        label := "PEM key"
+                        value := draft\key
+                    at :int y + 1 + i * step
+                    NcColumns.label\draw(x at 9 step 40 label)
+                    NcColumns.label\draw((x + 9) at (width - 9) step (40 + (Ssh\field = field)) c.nc_ssh_tail(value (width - 9)))
+                    i += 1
+                if: rows > 1 + 3 * step
+                    NcConsole\line\put(y + 1 + 3 * step x width 46 "Empty key path = password")
                 tip := "Tab Field   Enter Connect   F2 Save by name   Esc Back"
             NcDesk.expand\place(p -1 -1)
             if: Ssh\hint != 0
@@ -342,8 +366,9 @@
                 else:
                     if: m = 2
                         field :int NcConsole.device\mouseY() - p\y - 1
-                        if: field >= 0 && field < 3 && NcConsole.device\mouseX() >= p\x && NcConsole.device\mouseX() < p\x + p\w
-                            Ssh\field := field
+                        step :int sshFields\step(p\h)
+                        if: field >= 0 && field < step * sshFields\visible(p\h) && NcConsole.device\mouseX() >= p\x && NcConsole.device\mouseX() < p\x + p\w
+                            Ssh\field := sshFields\first(p\h) + field / step
                     else:
                         at :int NcColumns.pointer\select(p\x (p\y + 1) p\w (p\h - 2) Ssh\count Ssh\row)
                         if: at >= 0

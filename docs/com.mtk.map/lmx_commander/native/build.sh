@@ -252,6 +252,8 @@ if [ "$target" = win ] && "${CC:-tcc}" -dM -E -x c - </dev/null 2>/dev/null | gr
     done
     vt_sources=
 fi
+# The terminal PDF port already includes tdef. The GUI image library keeps it private.
+if [ -z "$photo_flags" ]; then objects="$objects $vendor/miniz/miniz_tdef.c"; fi
 entry=$dir/product/lmx.c
 set --
 if [ "${NC_SDL:-0}" = 1 ]; then
@@ -269,7 +271,7 @@ ${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 -DDECNUMDIGITS=34 \
     -I"$vendor/decnumber" \
     -I"$vendor/cjson" "$vendor/cjson/cJSON.c" \
     -I"$vendor/miniz" \
-    -DMINIZ_NO_DEFLATE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
+    -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
     "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/miniz_zip.c" \
     "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" \
     -I"$dir" -I"$dir/https" -I"$here" -o "$dir/lmx_commander$suffix" "$entry" $objects $vt_sources "$@" $(cat "$dir/https/libs") $LIBS

@@ -133,15 +133,11 @@ def exercise(exe, scale):
                 type_key(ui, 'x')
                 draft += 'x'
                 ui.wait('> ' + draft, 4)
-                # Swap expands the peer, then reconnects the original pane.
+                # The peer receives Klava without changing either pane's size.
                 type_key(ui, '⇄')
-                frame = ui.wait('[−]', 4)
-                peer, owner = ('Left', 'Right') if side else ('Right', 'Left')
-                assert peer in frame and owner not in frame, frame
-                # Klava still chooses its own bottom or side dock according
-                # to the available space inside the expanded page.
-                (x, y, w, h), _, rows, cw, ch = bounds(ui)
-                assert x + w == cols * cw and y + h == rows * ch, (x, y, w, h)
+                split(ui, cols)
+                other = keyboard(ui, 1 - side)
+                assert other[1:] == portrait[1:] and other[0] != portrait[0], (portrait, other)
                 type_key(ui, 'c')
                 draft += 'c'
                 ui.wait('> ' + draft, 4)

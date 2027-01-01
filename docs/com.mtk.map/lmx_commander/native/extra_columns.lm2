@@ -33,17 +33,24 @@ NcColumns:
             if: w < 1
                 return: 1
             return: (w + 1) / columns() - 1
+        # All list APIs receive a physical height. Rows, offsets and page
+        # capacities count whole choices. A final odd cell is not a target.
+        height:
+            if: h < 2
+                return: 1
+            return: NcControls.button\height()
         capacity:
             if: h <= 0 || w <= 0
                 return: 0
-            return: h * columns()
+            return: h / height() * columns()
         rows:
             if: h < 1
                 return: 1
             n :int columns()
-            if: n > 1 && count > 0 && count < h * n
+            slots :int h / height()
+            if: n > 1 && count > 0 && count < slots * n
                 return: (count + n - 1) / n
-            return: h
+            return: slots
     hit:
         w :int
         h :int
@@ -54,7 +61,10 @@ NcColumns:
         index:
             pitch :int layout\width(w h count) + 1
             rows :int layout\rows(w h count)
-            if: x < 0 || x >= w || y < 0 || y >= h || y >= rows || x % pitch = pitch - 1
+            if: x < 0 || x >= w || y < 0 || y >= h || x % pitch = pitch - 1
+                return: -1
+            y := y / layout\height(w h count)
+            if: y >= rows
                 return: -1
             pos :int y + (x / pitch) * rows
             if: pos >= count || x / pitch >= layout\columns(w h count)
@@ -84,6 +94,28 @@ NcColumns:
         label :@char
         draw:
             NcConsole.line\put(y x w role label)
+    # Keep both rows of a choice highlighted, including empty space.
+    # Single-line status bars and data cells still use item directly.
+    label:
+        x :int
+        y :int
+        w :int
+        height :int
+        role :int
+        text :@char
+        draw:
+            if: height = 1
+                item\draw(x y w role text)
+                return
+            rest :@char text
+            used :int NcConsole.span\words(@rest text w 0)
+            item\draw(x y w role "")
+            NcConsole.line\put(y x used role text)
+            while: rest != 0 && rest[0] = 32
+                rest += 1
+            item\draw(x (y + 1) w role rest)
+            if: rest = 0 || rest[0] = 0
+                c.nc_frame_padding((y + 1) x w)
     row:
         x :int
         y :int
@@ -96,7 +128,8 @@ NcColumns:
         draw:
             lines :int layout\rows(w h count)
             width :int layout\width(w h count)
-            item\draw((x + (pos / lines) * (width + 1)) (y + pos % lines) width role label)
+            step :int layout\height(w h count)
+            NcColumns.label\draw((x + (pos / lines) * (width + 1)) (y + (pos % lines) * step) width step role label)
     # Independent menus have no stored scroll offset. Keep a stable page
     # until the cursor leaves it so that a mouse hit never moves the page.
     page:
@@ -143,7 +176,7 @@ NcColumns:
         p :@NcWindow.Page
         return: int
         space:
-            if: p\menu != 0 || p\mode = 15
+            if: p\mode = 15
                 return: 0
             if: p\mode <= 2 || p\mode = 4 || p\mode = 5 || (p\mode >= 7 && p\mode <= 12)
                 return: 2
@@ -154,6 +187,8 @@ NcColumns:
         return: int
         hit:
             width :int layout\width(p\w (p\h - 2) p\count)
+            if: p\menu != 0 && width >= 12 && layout\height(p\w (p\h - 2) p\count) = 2
+                return: c.nc_item_part(x NcConsole.device\mouseY()) = 3
             local :int (x - p\x) % (width + 1)
             return: local >= width - more\space(p) && local < width
     dots:
@@ -180,11 +215,12 @@ NcColumns:
             lines :int layout\rows(p\w (p\h - 2) p\count)
             width :int layout\width(p\w (p\h - 2) p\count)
             x :int p\x + (pos / lines) * (width + 1)
-            y :int p\y + 1 + pos % lines
+            step :int layout\height(p\w (p\h - 2) p\count)
+            y :int p\y + 1 + (pos % lines) * step
             space :int more\space(p)
-            item\draw(x y (width - space) role label)
+            NcColumns.label\draw(x y (width - space) step role label)
             if: space
-                dots\draw((x + width - space) y 1 role)
+                dots\draw((x + width - space) y step role)
     # In-panel application menus have only a title above the choices.
     menu:
         p :@NcWindow.Page
@@ -230,7 +266,10 @@ NcColumns:
             lines :int layout\rows(p\w (p\h - 2) count)
             width :int layout\width(p\w (p\h - 2) count)
             x :int p\x + (pos / lines) * (width + 1)
-            y :int p\y + 1 + pos % lines
+            step :int layout\height(p\w (p\h - 2) count)
+            y :int p\y + 1 + (pos % lines) * step
             if: flag
                 NcConsole.line\put(y x 1 5 "*")
-            item\draw((x + flag) y (width - flag) (40 + selected) label)
+                if: step = 2
+                    NcConsole.line\put(y + 1 x 1 (40 + selected) "")
+            NcColumns.label\draw((x + flag) y (width - flag) step (40 + selected) label)

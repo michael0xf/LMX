@@ -129,14 +129,20 @@ def swipe_peer(exe, density):
             resize(100, 10)
             frame = ui.wait('L000.txt', 5)
             assert 'Name' not in frame and '[..]' not in frame, frame
+            # Only two tiles fit on the peer at this height. Compare
+            # the actual visible pane, including its pinned path.
+            peer = [row[50:] for row in frame.splitlines()]
+            assert any('Right' in line for line in peer)
             view = viewport(ui)
             for phase, row in (('down', 6), ('move', 3), ('up', 3)):
                 ui.event(f'finger {phase} {12 * view.cw} {row * view.ch}')
             frame = ui.wait('[..]', 5)
-            assert 'L000.txt' not in frame and 'Right.txt' in frame, frame
+            assert 'L000.txt' not in frame and peer == [row[50:] for row in frame.splitlines()], frame
             tap(ui, '[..]')
-            frame = ui.wait('Left.txt', 5)
-            assert 'Right.txt' in frame and '[..]' not in frame, frame
+            frame = ui.wait('sub > Left', 5)
+            assert '[..]' not in frame and 'sub > Right' in frame, frame
+            resize(100, 26)
+            assert 'Right.txt' in ui.wait('Left.txt', 5)
         finally:
             ui.close()
     print(f'PASS SDL {density}x swipe, pan, wheel and touch pinned parent')

@@ -30,7 +30,7 @@ jobs:
       MAC_ARCH: ${{ matrix.arch }}
       LMX_VERSION: ${{ matrix.arch == 'arm64' && '233-abi1-r7' || '233-abi1-r6' }}
       EMBEDDED_VERSION: ${{ matrix.arch == 'arm64' && '233-abi1-r7' || '233-abi1-r6' }}
-      COMMANDER_VERSION: ${{ matrix.arch == 'arm64' && '233-r28' || '233-r18' }}
+      COMMANDER_VERSION: ${{ matrix.arch == 'arm64' && '233-r29' || '233-r18' }}
       LMX_PRODUCT: embedded
       INSTALL: lmx-dev/libraries/install
       MACOSX_DEPLOYMENT_TARGET: "11.0"
@@ -128,6 +128,15 @@ jobs:
           sh "$INSTALL/https/release-ca.sh" "$RUNNER_TEMP/ca"
           export INSTALL_CA_FILE="$RUNNER_TEMP/ca/mozilla.pem" INSTALL_CA_NOTICE="$RUNNER_TEMP/ca/ca-roots.txt"
           export JOBS="$(sysctl -n hw.ncpu)" LMX_DB_JOBS="$(sysctl -n hw.ncpu)"
+          # Update the runner's private guide copies before the app is signed.
+          # Keep other platforms and the public download page on their own revisions.
+          if [[ "$MAC_ARCH" == arm64 ]]; then
+            for guide in html/commander-download.{ru,en}.md; do
+              sed -E "/Mac.*Apple [Ss]ilicon/s/[0-9]+-r[0-9]+/$LMX_VERSION/" "$guide" > "$RUNNER_TEMP/guide"
+              grep -F "$LMX_VERSION" "$RUNNER_TEMP/guide" | grep -E 'Mac.*Apple [Ss]ilicon'
+              mv "$RUNNER_TEMP/guide" "$guide"
+            done
+          fi
           sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$RUNNER_TEMP/full"
           bash tools/platforms/desktop-abi.sh "$TOOL" mac "$RUNNER_TEMP/full" "$RUNNER_TEMP"/full/*.zip
           cd "$RUNNER_TEMP/full"

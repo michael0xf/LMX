@@ -68,7 +68,8 @@ def geometry(exe):
             frame = ui.wait('Обновить   Ctrl+R', 5)
             assert '17  Обновить' in frame and 'Right > Панель' in frame, frame
             assert 'По расширению' in frame and 'Сортировка закладок' not in frame, frame
-            # Refresh now ends the menu. Select the terminal by its label.
+            # Refresh ends the menu. Return to its first page for Terminal.
+            ui.event('Home')
             tap(ui, 'Терминал   Ctrl+O')
             frame = ui.wait('Terminal   Ctrl+O', 5)
             assert 'Left.txt' in frame and 'Right.txt' not in frame
@@ -213,19 +214,27 @@ def exercise(exe):
             press(ui, 'F3')
             frame = ui.wait('beta', 5, occurrences=2)
             assert 'alpha' not in frame and key(ui, 'US').x < right.x, frame
+            press(ui, '⇄', 'f', 'u', 'l', 'l', '↵')
+            frame = ui.wait('full', 5, occurrences=2)
+            assert 'alpha' in frame and 'beta' not in frame and '[−]' in frame, frame
+            press(ui, '⇄')
+            frame = ui.wait('beta', 5, occurrences=2)
+            assert 'full' not in frame and '[−]' in frame, frame
             ui.event('Alt+Return')
             pair(ui, 'alpha', 'beta')
+            pair(ui, 'full', 'beta')
             assert key(ui, 'US') == right
             ui.event('Ctrl+U')
             pair(ui, 'beta', 'alpha')
             left = key(ui, 'US')
             assert left.x < right.x
-            press(ui, '⇄')
-            frame = ui.wait('[−]', 5)
-            assert 'alpha' in frame and 'beta' not in frame, frame
+            press(ui, '⇄', 'p', 'e', 'e', 'r', '↵')
+            pair(ui, 'beta', 'peer')
+            assert key(ui, 'US') == right
             press(ui, '⇄', 'o', 'n', 'e', '↵')
+            assert key(ui, 'US') == left
             tap(ui, '[Kbd]')
-            pair(ui, 'one', 'alpha')
+            pair(ui, 'one', 'peer')
 
             # A mouse click focuses a PTY without reopening it. Detaching
             # restores just that side's folder, with the child still alive.

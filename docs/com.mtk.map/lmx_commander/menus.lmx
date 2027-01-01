@@ -118,6 +118,15 @@ document:
                 key: "ARCHIVE"
                 caption: "Архивы ZIP"
             item:
+                key: "ZIP_PACK"
+                caption: "В архив ZIP   Alt+F5"
+            item:
+                key: "ZIP_UNPACK"
+                caption: "Распаковать   Alt+F9"
+            item:
+                key: "ZIP_OPEN"
+                caption: "Войти в ZIP"
+            item:
                 key: "SHARE"
                 caption: "Поделиться"
             item:

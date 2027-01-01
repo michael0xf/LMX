@@ -62,3 +62,23 @@ file(WRITE "${_win}/ttf.c" "${_body}")
 get_target_property(_pdf lmx_pdfio SOURCES)
 list(REMOVE_ITEM _pdf "${_ttf}")
 set_property(TARGET lmx_pdfio PROPERTY SOURCES "${_pdf};${_win}/ttf.c")
+
+# zlib uses a platform-specific 's' suffix on Windows. Only one static
+# implementation is present here, so keep the same archive ID as on Unix.
+set_property(TARGET zlibstatic PROPERTY ARCHIVE_OUTPUT_NAME z)
+
+# GNU COFF weak references cannot satisfy callers in different object files.
+# The EA functions are already namespaced. Their five fallback definitions
+# have no competing provider inside this image, so give them normal linkage.
+get_target_property(_ea_sources lmx_ea_libc SOURCES)
+foreach(unit IN ITEMS string/memset.c string/memmove.c stdlib/rand.c)
+    set(_file "${LMX_BUNDLES_VENDOR_DIR}/ea_libc/src/${unit}")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_file}")
+    file(READ "${_file}" _body)
+    string(REPLACE "__attribute__((weak))" "" _body "${_body}")
+    string(REPLACE "/" "_" _name "ea_${unit}")
+    file(WRITE "${_win}/${_name}" "#include \"ea_host_headers.h\"\n#include \"ea_namespace.h\"\n${_body}")
+    list(FILTER _ea_sources EXCLUDE REGEX "/${_name}$")
+    list(APPEND _ea_sources "${_win}/${_name}")
+endforeach()
+set_property(TARGET lmx_ea_libc PROPERTY SOURCES "${_ea_sources}")

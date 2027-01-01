@@ -6,6 +6,16 @@ From an unpacked Linux or macOS kit, run this in the folder containing LMX.
 bash LMX/abi/full/check/check.sh
 ```
 
+The native library is for programs compiled from LMX via the L2 adapters.
+The statically linked Commander launcher does not import the shared library
+at startup. Use the adjacent `bindings/*.lm2` files as the source catalogue.
+Some draft signatures still need implementation, type declarations or
+selection of a platform-specific method. The sample shows the build steps.
+When using Mbed TLS directly, pass `-I"$full/include"` and
+`-DMBEDTLS_USER_CONFIG_FILE='"lmx_full_mbedtls.h"'` with `full` set to
+the absolute path of this directory. The default Mbed TLS configuration
+has a different ECDH context layout.
+
 The kit needs Bash, a native C compiler named `cc` (or a path in `CC`)
 and the system libraries required by the Full image. Keep the kit layout
 intact. The example uses its own temporary directory and leaves the kit

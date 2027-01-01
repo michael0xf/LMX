@@ -178,6 +178,29 @@ def exports(args, path, fmt):
     return result
 
 
+def pe_duplicate_data(objdump, path, final):
+    """Match COFF link-once data by object, section and retained COMDAT name.
+
+    MinGW emits pointers, TLS descriptors and SDK GUIDs in many units. GNU
+    ld lists even required duplicate removal as discarded input. Never exempt
+    code, ordinary data, or a COMDAT whose definition vanished from the PE.
+    """
+    duplicates = Counter()
+    obj = ''
+    section = ''
+    for line in run(objdump, '-h', path):
+        header = re.match(r'^(.+):\s+file format ', line)
+        if header:
+            obj = header[1]
+        entry = re.match(r'^\s*\d+\s+(\.(?:rdata|data)\$\S+)\s+', line)
+        if section:
+            comdat = re.search(r'LINK_ONCE_\w+ \(COMDAT (\S+) \d+\)', line)
+            if comdat and comdat[1] in final and section.split('$', 1)[1] == comdat[1]:
+                duplicates[f'{obj} {section}'] += 1
+        section = entry[1] if entry else ''
+    return duplicates
+
+
 def image(path):
     """Read section offsets directly. A stripped image need not have any symbols."""
     data = Path(path).read_bytes()
@@ -267,12 +290,19 @@ def audit(args):
         expected = Counter((canonical(path), obj) for obj in objects)
         missing = [name or path for _, name in (expected-loaded).elements()]
         lost = [f'{name} {sec}' for (base, name), sec in discarded if base == canonical(path)]
+        coalesced = []
+        if fmt == 'PE' and lost and archive:
+            confirmed = Counter(lost) & pe_duplicate_data(args.objdump, path, final)
+            coalesced = list(confirmed.elements())
+            lost = list((Counter(lost) - confirmed).elements())
         strong = symbols(args.nm, path, fmt, inputs=True)
         absent = sorted(strong-final)
         row = dict(path=path, objects=len(objects), mapped=len(objects)-len(missing),
                    strong=len(strong), exported=len(strong & public),
                    missingObjects=missing, missingSymbols=absent, discarded=lost,
                    ok=bool(objects) and not (missing or absent or lost))
+        if coalesced:
+            row['coalescedData'] = coalesced
         report['objects'] += len(objects)
         report['mapped'] += row['mapped']
         report['libraries'].append(row)

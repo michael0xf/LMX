@@ -26,23 +26,12 @@ jobs:
             tools/full
             tools/lmx_dev
             seed/linux
+            html/downloads/233-r31
             docs/core_catalog/bindings
             third_party/lmx_c99_compact
             lmx-dev/libraries
-      - name: Linux prerequisites
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ninja-build libopenmpi-dev openmpi-bin \
-            libgl1-mesa-dev libx11-dev libxext-dev libxcursor-dev libxrandr-dev libxfixes-dev \
-            libxss-dev libxtst-dev libxi-dev libxkbcommon-dev libasound2-dev libfreetype-dev \
-            libfontconfig1-dev libexpat1-dev libssl-dev libzstd-dev zlib1g-dev libxml2-dev \
-            libxslt1-dev libbz2-dev liblzma-dev autoconf automake libtool pkg-config m4 flex libfl2 bison perl
-      - name: macOS prerequisites
-        if: runner.os == 'macOS'
-        run: |
-          brew install open-mpi ninja autoconf automake libtool pkgconf bison flex m4
-          for p in bison flex m4; do echo "$(brew --prefix "$p")/bin" >> "$GITHUB_PATH"; done
+      - name: Install native prerequisites
+        run: bash tools/full/deps.sh
       - name: Build every archive and compare mapped objects, symbols and stripped image
         shell: bash
         run: |
@@ -62,6 +51,23 @@ jobs:
           cc -std=c99 -D_GNU_SOURCE -pthread seed/linux/lmx.c -o seed/linux/lmx -latomic -lm
           python3 -B tools/full/adapters/check.py "$dir/liblmx_full.so" "$dir/adapters" --tool "$PWD/seed/linux/lmx" --sample "$dir/package/check"
           bash "$dir/package/check/check.sh" "$PWD/seed/linux/lmx" "$dir/package/liblmx_full.so" "$PWD/tools/lmx_dev/target_row.sh"
+      - name: Repack and open a pinned Linux Full kit for testing only
+        if: matrix.runner == 'ubuntu-24.04'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ulimit -s 65536
+          file=LMX-233-r31-linux-x86_64.zip
+          gh release download lmx-downloads -p "$file"
+          python3 -B tools/full/candidate.py "$file" html/downloads/233-r31/SHA256SUMS \
+            "$RUNNER_TEMP/full" "$RUNNER_TEMP/candidate" "$TARGET"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.runner == 'ubuntu-24.04' && success()
+        with:
+          name: Full-test-196-linux-x86_64
+          path: ${{ runner.temp }}/candidate/
+          if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -118,6 +124,9 @@ jobs:
           sudo apt-get install -y --no-install-recommends ninja-build m4 flex bison autoconf automake libtool $deps
       - name: Measure port coverage without packaging partial images
         run: bash tools/full/ports.sh "${{ matrix.target }}" "$RUNNER_TEMP/cross"
+      - name: Verify the Windows DLL exports and link an import client
+        if: matrix.target == 'windows-x64'
+        run: python3 -B tools/full/native/mingw.py "$RUNNER_TEMP/cross"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -125,6 +134,8 @@ jobs:
           path: |
             ${{ runner.temp }}/cross/*.log
             ${{ runner.temp }}/cross/inventory.json
+            ${{ runner.temp }}/cross/dll/*.json
+            ${{ runner.temp }}/cross/dll/build.log
 
   bare:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[bare]')
@@ -143,13 +154,7 @@ jobs:
             third_party/lmx_c99_compact
             lmx-dev/libraries
       - name: Install prerequisites for C99 source generation
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ninja-build libopenmpi-dev openmpi-bin \
-            libgl1-mesa-dev libx11-dev libxext-dev libxcursor-dev libxrandr-dev libxfixes-dev \
-            libxss-dev libxtst-dev libxi-dev libxkbcommon-dev libasound2-dev libfreetype-dev \
-            libfontconfig1-dev libexpat1-dev libssl-dev libzstd-dev zlib1g-dev libxml2-dev \
-            libxslt1-dev libbz2-dev liblzma-dev autoconf automake libtool pkg-config m4 flex libfl2 bison perl
+        run: bash tools/full/deps.sh
       - name: Cross-compile source units and audit target archives
         env:
           TARGET: ${{ matrix.target }}

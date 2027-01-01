@@ -30,3 +30,11 @@ python3 -B "$root/tools/full/audit.py" --binary "$binary" --map native/LINK.map 
     --inputs native/inputs.txt --output native/report.json --expect-archives 198 \
     --required-exports "$root/tools/full/required-exports.txt" \
     --after "native/package/${binary##*/}"
+# A nonempty ar table alone does not prove any implementation was compiled.
+python3 -B - "$root/tools/full" <<'PYTHON'
+import json, sys
+sys.path.insert(0, sys.argv[1])
+from verify import check_inventory
+with open('native/report.json') as report:
+    check_inventory(json.load(report))
+PYTHON

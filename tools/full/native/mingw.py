@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Diagnostic DLL, never a package. Run after ports.sh windows-x64."""
+import argparse
+import json
+from pathlib import Path
+import re
+import shlex
+import subprocess
+import sys
+
+from link import cache_entries
+
+HERE = Path(__file__).resolve().parent
+VENDOR = HERE.parents[2] / 'third_party/lmx_c99_compact/vendor'
+# The same native calls as the L2 smoke client. This probe checks actual
+# import-library linkage on a cross host, not runtime behavior.
+CLIENT = '''#include <sqlite3/sqlite3.h>
+#include <lz4/lib/lz4.h>
+#include <zstd/lib/zstd.h>
+#define MINIZ_NO_ZLIB_COMPATIBLE_NAMES
+#define MINIZ_NO_ZLIB_APIS
+#include <miniz/miniz.h>
+int main(void) {
+    return sqlite3_libversion_number() != SQLITE_VERSION_NUMBER ||
+           LZ4_versionNumber() != LZ4_VERSION_NUMBER ||
+           ZSTD_versionNumber() != ZSTD_VERSION_NUMBER ||
+           !mz_zip_validate_file_archive("sample.zip", 0, NULL);
+}
+'''
+CALLS = {'sqlite3_libversion_number', 'LZ4_versionNumber', 'ZSTD_versionNumber',
+         'mz_zip_validate_file_archive'}
+
+
+def probe(root, result):
+    output = root / 'dll'
+    cache = cache_entries(root)
+    cc, nm, ar, objdump, strip, ninja = [cache['CMAKE_'+name] for name in
+                                        ('C_COMPILER', 'NM', 'AR', 'OBJDUMP', 'STRIP', 'MAKE_PROGRAM')]
+    tokens = shlex.split(subprocess.check_output(
+        [ninja, '-t', 'commands', '-s', 'full_inventory.exe'], cwd=root, text=True))
+    manifest = (HERE.parent / 'archives.txt').read_text().splitlines()
+    selected = {}
+    for s in tokens:
+        if s.endswith('.a') and not s.startswith('-'):
+            lib = (root / s).resolve()
+            if root in lib.parents and lib.name in manifest and lib.is_file():
+                selected[lib.name] = s
+    result.update(archives=len(selected), missing=sorted(set(manifest) - selected.keys()))
+    if not selected:
+        raise ValueError('No target archives')
+    system = [s for s in tokens if s.startswith(('-l', '-L'))]
+
+    def run(*cmd):
+        with (output / 'build.log').open('a') as log:
+            print(shlex.join(map(str, cmd)), file=log, flush=True)
+            subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=root, check=True)
+
+    objects = []
+    for port in ('fatfs', 'lwip'):
+        obj = 'dll/'+port+'.o'
+        run(cc, '-std=c99', '-Os', '-DSODIUM_STATIC', '-Icollection/libsodium-stage/include',
+            '-Icollection/extensions/storage_extra/fatfs_profile', '-c', HERE / (port+'.c'), '-o', obj)
+        objects.append(obj)
+    binary = 'dll/diagnostic.dll'
+    implib = 'dll/libdiagnostic.dll.a'
+    run(cc, '-shared', *objects, '-Wl,--whole-archive', *selected.values(),
+        '-Wl,--no-whole-archive', '-Wl,--no-gc-sections', '-Wl,--export-all-symbols',
+        '-Wl,-Map,dll/link.map', '-Wl,--out-implib,'+implib, '-o', binary, *system)
+    result['linked'] = True
+
+    def imports(path):
+        rows = subprocess.check_output([objdump, '-p', path], cwd=root, text=True)
+        return sorted(set(re.findall(r'DLL Name:\s+(\S+)', rows))), rows
+
+    result['imports'], _ = imports(binary)
+    run(strip, '--strip-unneeded', '-o', 'dll/stripped.dll', binary)
+    required = CALLS | {'bson_new', 'XML_ParserCreate', 'sodium_init', 'zlibVersion', 'lmx_ea_memset'}
+    (output / 'api.txt').write_text(''.join(s+'\n' for s in sorted(required)))
+    (output / 'inputs.txt').write_text(''.join(s+'\n' for s in [*selected.values(), *objects]))
+    run(sys.executable, '-B', HERE.parent / 'audit.py', '--binary', binary, '--after',
+        'dll/stripped.dll', '--map', 'dll/link.map', '--inputs', 'dll/inputs.txt',
+        '--output', 'dll/audit.json', '--required-exports', 'dll/api.txt',
+        '--nm', nm, '--objdump', objdump, '--ar', ar)
+    audit = json.loads((output / 'audit.json').read_text())
+    for key in ('objects', 'mapped', 'strong', 'exports', 'missingExports', 'sectionsMatch', 'exportsMatch'):
+        result[key] = audit[key]
+    result['missingStrong'] = audit['missing']
+    (output / 'client.c').write_text(CLIENT)
+    run(cc, '-std=c99', '-I'+str(VENDOR), 'dll/client.c', implib, '-o', 'dll/client.exe')
+    dlls, text = imports('dll/client.exe')
+    if 'diagnostic.dll' not in dlls or not all(re.search(r'\b'+name+r'\b', text) for name in CALLS):
+        raise ValueError('Missing linked client imports')
+    result.update(linkedClientImports=sorted(CALLS), ok=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('build', type=Path)
+    root = parser.parse_args().build.resolve(strict=True)
+    output = root / 'dll'
+    output.mkdir(exist_ok=True)
+    for name in ('build.log', 'audit.json', 'diagnostic.dll', 'stripped.dll', 'client.exe'):
+        (output / name).unlink(missing_ok=True)
+    result = dict(full=False, ok=False, linked=False, executed=False)
+    try:
+        probe(root, result)
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        result['error'] = str(exc)[:300]
+    (output / 'report.json').write_text(json.dumps(result, indent=2)+'\n')
+    print(json.dumps(result))
+    return 0 if result['ok'] else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -24,8 +24,10 @@ case $target in
         ndk=${ANDROID_NDK:?set ANDROID_NDK}
         abi=x86_64
         [[ $target != android-arm64 ]] || abi=arm64-v8a
+        # Commander minSdk and ci-native.sh both target API 30. This exposes
+        # Bionic's iconv, getrandom and aligned_alloc without compatibility stubs.
         flags+=("-DCMAKE_TOOLCHAIN_FILE=$ndk/build/cmake/android.toolchain.cmake"
-            "-DANDROID_ABI=$abi" -DANDROID_PLATFORM=android-26 -DLMX_GRAPHICS_SOKOL_BACKEND=GLES3)
+            "-DANDROID_ABI=$abi" -DANDROID_PLATFORM=android-30 -DLMX_GRAPHICS_SOKOL_BACKEND=GLES3)
         ndkbin=$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin
         export NM=$ndkbin/llvm-nm AR=$ndkbin/llvm-ar LD=$ndkbin/ld.lld
         ;;
@@ -34,7 +36,9 @@ case $target in
         printf '#!/bin/sh\nexec "%s" cc -target riscv64-linux-musl "$@"\n' "$ZIG" > "$build/rv-cc"
         chmod +x "$build/rv-cc"
         export CC=$build/rv-cc NM=llvm-nm AR=llvm-ar LD=ld.lld
+        # Let Ninja track archive dependencies. Zig rejects --dependency-file.
         flags+=(-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=riscv64
+            -DCMAKE_LINK_DEPENDS_USE_LINKER=OFF
             -DLMX_WITH_MYSQL=OFF -DLMX_HEADLESS=ON -DLMX_PLATFORM_SDL_X11=OFF
             -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY
             -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY -DCMAKE_DISABLE_FIND_PACKAGE_PkgConfig=TRUE)

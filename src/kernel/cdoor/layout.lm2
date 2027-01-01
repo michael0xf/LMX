@@ -9,15 +9,15 @@ immutable:
         RunningWork_Call :: @(RunningWork\arguments)
         RunningWork_Bridge :: @(RunningWork\payload)
         ThreadMail_ReceiveAdmit :: @(ThreadMail\admission)
-        # the C types that <time.h> defines: a receiver prints the include and never a body (CORE §0.5); timespec names its
-        # fields, and time_t states its signed integer of eight bytes, which the C compiler checks
+        # The C header owns both the type and the fields. time_t can be signed or unsigned,
+        # and its width is independent of the pointer width. Keep the native type through
+        # the call and widen the clock reading before converting seconds to milliseconds.
         timespec:
             foreign: "<time.h>"
             tv_sec :c.time_t
             tv_nsec :long
         time_t:
             foreign: "<time.h>"
-            scalar: longlong
         KernelLmx:
             parent :@KernelLmx
             length :size_t

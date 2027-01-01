@@ -68,17 +68,20 @@ def verify(folder, dos):
             check(rows, index)
             for row in rows:
                 digest, shipped, original = row.split("\t")
-                check(hashlib.sha256(app[shipped]).hexdigest() == digest and
-                      app[shipped] == (HERE.parents[3]/original).read_bytes(), shipped)
+                check(hashlib.sha256(app[shipped]).hexdigest() == digest, shipped)
+                if index == "SRC/FILES.TSV":
+                    check(original.startswith(("src/kernel/", "src/tool/")), original)
+                if shipped != "SRC/recipe.lm2":
+                    check(app[shipped] == (HERE.parents[3]/original).read_bytes(), shipped)
         source_names = {row.split("\t")[2] for row in app["SRC/FILES.TSV"].decode().splitlines()[1:]}
-        for base in ("src/kernel", "src/tool", "lmx-dev/kernel-3/kernel"):
+        for base in ("src/kernel", "src/tool"):
             original = HERE.parents[3]
             for path in (original / base).rglob("*"):
                 if path.suffix in {".lm2", ".lm3", ".lmx"}:
                     check(path.relative_to(original).as_posix() in source_names, path)
-        for name, content in source_files(full=False, dos=dos,
-                                          recipe=kit["SRC/recipe.lm2"]).items():
-            check(kit.get(name) == content, name)
+        expected = source_files(full=False, dos=dos, recipe=kit["SRC/recipe.lm2"])
+        for tree in (kit, app):
+            check({k: v for k, v in tree.items() if k.startswith("SRC/")} == expected, full)
         with ZipFile(BytesIO(app["SOURCE.ZIP"])) as source:
             check(not source.testzip(), full)
             import runpy

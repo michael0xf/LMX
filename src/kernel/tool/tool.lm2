@@ -1725,6 +1725,12 @@ immutable:
                             platform := Static\platforms\win
                         if: Printer\arena_name_word\equals(arena name "mac") != 0
                             platform := Static\platforms\mac
+                        if: Printer\arena_name_word\equals(arena name "nt32") != 0
+                            platform := Static\platforms\nt32
+                        if: Printer\arena_name_word\equals(arena name "dos") != 0
+                            platform := Static\platforms\dos
+                        if: Printer\arena_name_word\equals(arena name "i386") != 0
+                            platform := Static\platforms\i386
                         named := named | platform
                     at := at + 1U
                 return: named

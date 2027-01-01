@@ -83,8 +83,8 @@ jobs:
           tool="$RUNNER_TEMP/tool"
           mkdir "$tool"
           # The 233 translator and its target rows must travel together.
-          echo "a272d96968b2e228cd4d4b105b212e7ab0f71c9083c38eb2016e97553dbd4056  seed/linux/lmx.c" | shasum -a 256 -c -
-          echo "052c208f6ad497bbe53267f36bf8f989931b79f192b393882db8e78b37dc0c4f  seed/linux/lmx.lmx" | shasum -a 256 -c -
+          echo "2d4080254d92cfcd6a29a2b73c85c727f677938be7ae2ebc9b197041792fc1a1  seed/linux/lmx.c" | shasum -a 256 -c -
+          echo "fe8eb25d5eab571c7e7b33c43827611eabd575531c242cac147164a91d36eeec  seed/linux/lmx.lmx" | shasum -a 256 -c -
           echo "556bb5a48174994f796b208a29421dbdcb024e72973313326fc935a8223e1a5b  seed/linux/lmx.build" | shasum -a 256 -c -
           cp seed/linux/lmx.{c,lmx,build} "$tool/"
           sh tools/lmx_dev/about.sh "$tool/lmx_about.h"

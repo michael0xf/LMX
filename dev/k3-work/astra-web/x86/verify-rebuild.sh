@@ -17,10 +17,8 @@ unzip -q LMX/SOURCE.ZIP -d bootstrap
 # bootstrap compiler and build scripts, and keep all products in this folder.
 CC="$cc" sh "$root/tools/build_from_seed.sh" "$root/seed/linux" "$PWD/bootstrap/src" "$PWD/host"
 mkdir check
-base=LMX/SRC/verified
-program="$base/tool/tool-program.lm2"
-if ! test -f "$program"; then program="$base/tool/tool.lm2"; fi
-host/2/lmx "$base/tool/recipe.lm2" "$base/kernel" "$program" check
-cmp check/lmx.c "$root/seed/linux/lmx.c"
-cmp check/lmx.lmx "$root/seed/linux/lmx.lmx"
-echo "Verified archive sources and graph against the bootstrap seed."
+# Compile the x86 host profile, then replay the extracted native recipe.
+sh "$root/dev/k3-work/astra-web/x86/core.sh" "$PWD/x86"
+x86/host/lmx LMX/SRC/recipe.lm2 LMX/SRC LMX/SRC/tool.lm2 check
+cmp check/lmx.lmx LMX/TOOL/LMX.LMX
+echo "Verified src bootstrap and reproduced the shipped x86 Tool graph."

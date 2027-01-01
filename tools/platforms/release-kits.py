@@ -189,16 +189,13 @@ def package(target, src, compact, work, out):
         for item in archive.infolist():
             require((sha256(archive.read(item)).digest(), item.external_attr) == expected.pop(item.filename), item.filename)
         require(not expected, expected.keys())
-        paths = ("src/kernel", "src/tool")
-        tracked = subprocess.check_output(["git", "ls-files", "-z", "--", *paths]).decode().split("\0")
-        for file in filter(None, tracked):
-            require(archive.read(root + "core/" + file) == Path(file).read_bytes(), file)
+        export = runpy.run_path(str(ROOT / "tools/platforms/lmx-sources.py"))
+        export["verify_src"](archive, root + "core/")
         if full:
             staged = archive.read(root + "core/FILES.TSV").decode().splitlines()[1:]
             names = {row.split("\t")[1] for row in staged}
             require(root+"abi/full/contents.json" in archive.namelist(), dest.name)
             print(dest.name, len(names)-1, "LMX sources", tree.name)
-        print(dest.name, len(tracked)-1, "kernel and recipe files checked")
     digest = sha256(dest.read_bytes()).hexdigest()
     line = f"{digest}  {dest.name}\n"
     (folder / "SHA256SUMS").write_text(line, encoding="ascii")
@@ -225,6 +222,11 @@ def legacy(inputs, work, target):
         extra["LMX/ABI/FULL/FILES.TXT"] = "".join(mapping).encode("ascii")
     # Preserve the same executable/graph pairs in both starting sets.
     export = runpy.run_path(str(ROOT / "tools/platforms/lmx-sources.py"))
+    compact_sources = BytesIO()
+    with ZipFile(BytesIO(sources)) as original, ZipFile(compact_sources, "w") as reduced:
+        for item in original.infolist():
+            if item.filename.startswith("src/"):
+                reduced.writestr(copy(item), original.read(item))
     initial = set(export["starter"]())
     if not dos:
         for group in ("api", "door", "db", "mcp", "door/json", "mcp/actions", "mcp/agent"):
@@ -240,6 +242,7 @@ def legacy(inputs, work, target):
         additions = {}
         with ZipFile(paired) as pair:
             if compact:
+                additions["LMX/SOURCE.ZIP"] = compact_sources.getvalue()
                 for name in pair.namelist():
                     if name.startswith(("LMX/TOOL/", "LMX/REBUILD.")):
                         additions[name] = pair.read(name)
@@ -275,12 +278,14 @@ def legacy(inputs, work, target):
                     if graph:
                         additions["LMX/LOADER.LMX"] = graph
                 if compact and name == "LMX/README.TXT":
-                    data += b"\r\nTOOL/LMX.EXE and TOOL/LMX.LMX translate the kernel. Run GET GCC, then REBUILD.\r\n"
+                    data += b"\r\nSOURCE.ZIP holds the complete src tree.\r\nTOOL/LMX.EXE and TOOL/LMX.LMX translate the kernel. Run GET GCC, then REBUILD.\r\n"
                 archive.writestr(copy(item), data, compresslevel=6)
             for name, data in additions.items():
                 write_file(archive, name, data)
         with ZipFile(dest) as archive:
             require(archive.testzip() is None, dest.name)
+            with ZipFile(BytesIO(archive.read("LMX/SOURCE.ZIP"))) as source:
+                export["verify_src"](source)
             for name, data in additions.items():
                 require(archive.read(name) == data, name)
         line = f"{full_libraries.digest(dest)}  {dest.name}\n"

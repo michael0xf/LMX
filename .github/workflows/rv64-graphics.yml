@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'seed/linux/**'
       - "docs/com.mtk.map/lmx_commander/native/gui/screen_view.h"
       - 'tools/embedded/rv64/abi.sh'
       - 'tools/platforms/attach-abi.sh'

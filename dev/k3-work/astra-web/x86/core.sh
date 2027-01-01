@@ -1,11 +1,10 @@
 #!/bin/sh
-# Produce a local Tool from the working kernel, leaving the accepted seed
+# Produce a local Tool from src for the x86 port, leaving the accepted seed
 # and src/ alone. The second translation updates the writer stamp for splicing.
 set -eu
 [ "$#" = 1 ] || { echo "usage: core.sh OUT_DIR" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../../.." && pwd)
-src=$root/lmx-dev/kernel-3
 mkdir -p "$1"
 out=$(cd "$1" && pwd)
 cd "$root"
@@ -17,13 +16,15 @@ compile() {
     "${HOSTCC:-gcc}" -std=c99 -D_GNU_SOURCE -pthread -Werror -O0 \
         "$1/lmx.c" -latomic -lm -o "$1/lmx"
 }
+src=$work/src
+python3 -B "$root/tools/platforms/lmx_sources.py" --host "$src"
 mkdir "$work/seed"
 cp seed/linux/lmx.c seed/linux/lmx.lmx "$work/seed/"
 compile "$work/seed"
 tool=$work/seed/lmx
 for name in first host; do
     mkdir "$work/$name"
-    "$tool" "$src/recipe.lm2" "$src" "$src/tool-program.lm2" "$work/$name"
+    "$tool" "$src/recipe.lm2" "$src" "$src/tool.lm2" "$work/$name"
     compile "$work/$name"
     tool=$work/$name/lmx
 done

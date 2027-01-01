@@ -15240,7 +15240,7 @@ immutable:
                 if: arena\platforms = 0 (return(1))
                 same :int 1
                 platform :int 1
-                while: same != 0 && platform < Static\platforms\every (if((arena\platforms & platform) != 0, (left\type := left_type, if(right != 0, (right\type := right_type)), arena\counting := platform, outcome :int Static\arena_sign_left_right_result_to_int\applied(arena, sign, left, right, trial), arena\counting := 0, if(outcome != Static\outcomes\known || trial\type != result\type || trial\negative != result\negative || trial\magnitude != result\magnitude, (same := 0)))), platform := platform * 2)
+                while: same != 0 && platform < Static\platforms\past (if((arena\platforms & platform) != 0, (left\type := left_type, if(right != 0, (right\type := right_type)), arena\counting := platform, outcome :int Static\arena_sign_left_right_result_to_int\applied(arena, sign, left, right, trial), arena\counting := 0, if(outcome != Static\outcomes\known || trial\type != result\type || trial\negative != result\negative || trial\magnitude != result\magnitude, (same := 0)))), platform := platform * 2)
                 return: same
         arena_value_to_ref_byte:
             arena :@KernelArena
@@ -20972,32 +20972,40 @@ immutable:
                 if: type = 0 || Types\arena_type_to_int\bigint_cell(arena, type) != 0 (return(0))
                 fields :@KernelTypeFields (cast((@KernelTypeFields), type\storage))
                 return: (cast((int), (Types\item_to_ref_lmx\numeric(type) != 0 || fields\family = Types\arena_to_ref_lmx\pointer(arena))))
-        # the platforms of `os:` that have a profile, a bit for each. `standard` is the row `default`: Linux, on x86 and on ARM. The two differ in the sign of `char`, which no decision of the walk
-        # asks today; on the day one does, `standard` is two profiles
+        # The original unnamed recipe selects the three desktop profiles. The x86
+        # profiles are opt-in targets. These are data models, independent of
+        # which OS doors in the emitted C are shared with another target.
         platforms:
             standard :int 1
             win :int 2
             mac :int 4
             every :int 7
+            nt32 :int 8
+            dos :int 16
+            i386 :int 32
+            ilp32 :int 56
+            past :int 64
         arena_to_platform:
             arena :@KernelArena
             return: int
             # the platform that gives a written number its TYPE, one for the product whatever machine the tool runs on: where long has 8 bytes if there is such a one, else the one there is; 0 where the
             # product is for this machine
-            foremost: if((arena\platforms & platforms\standard) != 0, (return(platforms\standard))) if((arena\platforms & platforms\mac) != 0, (return(platforms\mac))) return(arena\platforms)
+            foremost: if((arena\platforms & platforms\standard) != 0, (return(platforms\standard))) if((arena\platforms & platforms\mac) != 0, (return(platforms\mac))) if((arena\platforms & platforms\win) != 0, (return(platforms\win))) if((arena\platforms & platforms\nt32) != 0, (return(platforms\nt32))) if((arena\platforms & platforms\dos) != 0, (return(platforms\dos))) return(arena\platforms)
         arena_type_platform_to_size_t:
             arena :@KernelArena
             type :@KernelLmx
             platform :int
             return: size_t
-            # the bytes of a system TYPE on a platform, measured on each (dev/k3-work/mac-haiku/profile): four TYPEs differ, every other has the bytes it has here
+            # C99 widths of the product, even when the translator has another ABI.
             bytes:
                 if: platform = 0 (return(Types\item\bytes(type)))
-                # the TYPEs that most operations meet are none of the four: told by the address of the descriptor, before any of the four is spelled and searched for
-                if: type = Types\arena_to_ref_lmx\integer(arena) || type = Types\arena_to_ref_lmx\size(arena) || type = Types\arena_to_ref_lmx\unsigned_integer(arena) || type = Types\arena_to_ref_lmx\character(arena) (return(Types\item\bytes(type)))
-                if: type = Literal\arena_spelled\system(arena, "long") || type = Literal\arena_spelled\system(arena, "ulong") (if(platform = platforms\win, (return(4U))), return(8U))
-                if: type = Literal\arena_spelled\system(arena, "wchar_t") (if(platform = platforms\win, (return(2U))), return(4U))
-                if: type = Literal\arena_spelled\system(arena, "ldouble") (if(platform = platforms\standard, (return(16U))), return(8U))
+                if: type = Types\arena_to_ref_lmx\integer(arena) || type = Types\arena_to_ref_lmx\unsigned_integer(arena) || type = Types\arena_to_ref_lmx\character(arena) (return(Types\item\bytes(type)))
+                x86 :int (platform & platforms\ilp32)
+                fields :@KernelTypeFields (cast((@KernelTypeFields), type\storage))
+                if: type = Types\arena_to_ref_lmx\size(arena) || fields\family = Types\arena_to_ref_lmx\pointer(arena) || type = Literal\arena_spelled\system(arena, "ptrdiff_t") || type = Literal\arena_spelled\system(arena, "intptr_t") || type = Literal\arena_spelled\system(arena, "uintptr_t") (if(x86 != 0, (return(4U))), return(8U))
+                if: type = Literal\arena_spelled\system(arena, "long") || type = Literal\arena_spelled\system(arena, "ulong") (if(platform = platforms\win || x86 != 0, (return(4U))), return(8U))
+                if: type = Literal\arena_spelled\system(arena, "wchar_t") (if(platform = platforms\win || platform = platforms\nt32 || platform = platforms\dos, (return(2U))), return(4U))
+                if: type = Literal\arena_spelled\system(arena, "ldouble") (if(x86 != 0, (return(12U))), if(platform = platforms\standard, (return(16U))), return(8U))
                 return: Types\item\bytes(type)
         arena_type_other_to_int:
             arena :@KernelArena
@@ -21007,14 +21015,14 @@ immutable:
             as_wide:
                 if: arena\platforms = 0 (return((cast((int), (Types\item\bytes(type) = Types\item\bytes(other))))))
                 platform :int 1
-                while: platform < platforms\every (if((arena\platforms & platform) != 0 && arena_type_platform_to_size_t\bytes(arena, type, platform) != arena_type_platform_to_size_t\bytes(arena, other, platform), (return(0))), platform := platform * 2)
+                while: platform < platforms\past (if((arena\platforms & platform) != 0 && arena_type_platform_to_size_t\bytes(arena, type, platform) != arena_type_platform_to_size_t\bytes(arena, other, platform), (return(0))), platform := platform * 2)
                 return: 1
             # whether the usual arithmetic conversions of the two, promoted already, give one TYPE on one platform of the product and another on another
             parted:
                 if: arena\platforms = 0 || type = 0 || other = 0 (return(0))
                 first :@KernelLmx 0
                 platform :int 1
-                while: platform < platforms\every (if((arena\platforms & platform) != 0, (made :@KernelLmx Static\arena_left_right_platform_to_ref_lmx\arithmetic(arena, type, other, platform), if(made = 0, (return(0))), if(first = 0, (first := made)), if(made != first && (Types\item_to_ref_lmx\numeric(made) != Types\item_to_ref_lmx\numeric(first) || Static\arena_type_other_to_int\as_wide(arena, made, first) = 0), (return(1))))), platform := platform * 2)
+                while: platform < platforms\past (if((arena\platforms & platform) != 0, (made :@KernelLmx Static\arena_left_right_platform_to_ref_lmx\arithmetic(arena, type, other, platform), if(made = 0, (return(0))), if(first = 0, (first := made)), if(made != first && (Types\item_to_ref_lmx\numeric(made) != Types\item_to_ref_lmx\numeric(first) || Static\arena_type_other_to_int\as_wide(arena, made, first) = 0), (return(1))))), platform := platform * 2)
                 return: 0
         arena_type_magnitude_to_int:
             arena :@KernelArena
@@ -21022,7 +21030,7 @@ immutable:
             magnitude :ulonglong
             return: int
             # whether a written integer that is a long or a ulong here is a longlong or a ulonglong on another platform of the product, by its size (C99 6.4.4.1)
-            parted: if((arena\platforms & platforms\win) = 0 || arena\platforms = platforms\win, (return(0))) if(type = Literal\arena_spelled\system(arena, "long"), (return((cast((int), (magnitude > 2147483647ULL)))))) if(type = Literal\arena_spelled\system(arena, "ulong"), (return((cast((int), (magnitude > 4294967295ULL)))))) return(0)
+            parted: if((arena\platforms & (platforms\win | platforms\ilp32)) = 0 || (arena\platforms & (platforms\standard | platforms\mac)) = 0, (return(0))) if(type = Literal\arena_spelled\system(arena, "long"), (return((cast((int), (magnitude > 2147483647ULL)))))) if(type = Literal\arena_spelled\system(arena, "ulong"), (return((cast((int), (magnitude > 4294967295ULL)))))) return(0)
         arena_type_negative_magnitude_to_int:
             arena :@KernelArena
             type :@KernelLmx
@@ -26266,7 +26274,7 @@ immutable:
 immutable:
     UnitDeclarations:
         import: @layout
-        # the foreign scalar a record of a layout registry states, `foreign: "<time.h>"` with `scalar: longlong`: the include of its header and the form `scalar:` with the record's name and TYPE word; a
+        # the foreign scalar a record of a layout registry states, `foreign: "<stdint.h>"` with `scalar: longlong`: the include of its header and the form `scalar:` with the record's name and TYPE word; a
         # foreign record that states no scalar is left to its include; 0, or 1 where memory is short
         arena_record_out_to_int:
             arena :@KernelArena
@@ -35177,17 +35185,16 @@ immutable:
                 # the limits of the book (LMX_blog/2026-12-23-array-axes-and-size-limits.md), refused at translation, not at the run: at most
                 # sizeof(size_t) * CHAR_BIT - 1 axes; the written size extents multiply to at most SIZE_MAX / the width of an element, tested
                 # before each multiplication by division; a zero extent gives zero elements, and then nothing is multiplied
-                if: length(shape) > sizeof(size_t) * c.CHAR_BIT - 1U (LowerOut\text_to_int\release(element_text), return(Walk\state_rule_to_int\refuse(state, "an Array has more axes than a size can count: at most sizeof(size_t) * CHAR_BIT - 1")))
-                # the width of the element on the widest platform of the product: the count must hold on every platform, so the bound
-                # is the most restrictive one; the walk asks every platform where a platform decides (Static parted and as_wide), and a
-                # product that names none asks every one
                 limit_chosen :int arena\platforms
                 if: limit_chosen = 0 (limit_chosen := Static\platforms\every)
-                limit_width :size_t 0U
+                # A shape must be representable both on the translator and on
+                # each target. Divide each target's own SIZE_MAX by its own
+                # element width before intersecting the limits.
+                limit_axes :size_t (sizeof(size_t) * c.CHAR_BIT - 1U)
+                limit_bound :size_t (cast((size_t), -1))
                 limit_platform :int 1
-                while: limit_platform < Static\platforms\every (if((limit_chosen & limit_platform) != 0, (limit_bytes :size_t Static\arena_type_platform_to_size_t\bytes(arena, element, limit_platform), if(limit_bytes > limit_width, (limit_width := limit_bytes)))), limit_platform := limit_platform * 2)
-                if: limit_width = 0U (limit_width := 1U)
-                limit_bound :size_t (cast((size_t), -1)) / limit_width
+                while: limit_platform < Static\platforms\past (if((limit_chosen & limit_platform) != 0, (limit_bytes :size_t Static\arena_type_platform_to_size_t\bytes(arena, element, limit_platform), if(limit_bytes = 0U, (limit_bytes := 1U)), target_max :size_t (cast((size_t), -1)), target_size :size_t Static\arena_type_platform_to_size_t\bytes(arena, Types\arena_to_ref_lmx\size(arena), limit_platform), if(target_size < sizeof(size_t), (target_max := target_max >> ((sizeof(size_t) - target_size) * c.CHAR_BIT))), if(target_size * c.CHAR_BIT - 1U < limit_axes, (limit_axes := target_size * c.CHAR_BIT - 1U)), if(target_max / limit_bytes < limit_bound, (limit_bound := target_max / limit_bytes)))), limit_platform := limit_platform * 2)
+                if: length(shape) > limit_axes (LowerOut\text_to_int\release(element_text), return(Walk\state_rule_to_int\refuse(state, "an Array has more axes than a size can count: at most sizeof(size_t) * CHAR_BIT - 1")))
                 limit_count :size_t 1U
                 limit_zero :int 0
                 limit_axis :size_t 0U
@@ -70670,13 +70677,14 @@ immutable:
         RunningWork_Call :: @(RunningWork\arguments)
         RunningWork_Bridge :: @(RunningWork\payload)
         ThreadMail_ReceiveAdmit :: @(ThreadMail\admission)
-        # the C types that <time.h> defines: a receiver prints the include and never a body (CORE §0.5); timespec names its
-        # fields, and time_t states its signed integer of eight bytes, which the C compiler checks
+        # The C header owns both the type and the fields. time_t can be signed or unsigned,
+        # and its width is independent of the pointer width. Keep the native type through
+        # the call and widen the clock reading before converting seconds to milliseconds.
         timespec:
             foreign: "<time.h>"
             tv_sec :c.time_t
             tv_nsec :long
-        time_t: foreign("<time.h>") scalar(longlong)
+        time_t: foreign("<time.h>")
         KernelLmx:
             parent :@KernelLmx
             length :size_t
@@ -82382,7 +82390,7 @@ immutable:
                 if: targets = 0 || L1Graph\slots\count(targets) = 0U (return(Static\platforms\every))
                 named :int 0
                 at :size_t 0U
-                while: at < L1Graph\slots\count(targets) (name :@KernelLmx L1Graph\cell_name\lookup(arena, L1Graph\slot_at\address(targets, at)), if(name != 0, (platform :int Static\platforms\standard, if(Printer\arena_name_word\equals(arena, name, "win") != 0, (platform := Static\platforms\win)), if(Printer\arena_name_word\equals(arena, name, "mac") != 0, (platform := Static\platforms\mac)), named := named | platform)), at := at + 1U)
+                while: at < L1Graph\slots\count(targets) (name :@KernelLmx L1Graph\cell_name\lookup(arena, L1Graph\slot_at\address(targets, at)), if(name != 0, (platform :int Static\platforms\standard, if(Printer\arena_name_word\equals(arena, name, "win") != 0, (platform := Static\platforms\win)), if(Printer\arena_name_word\equals(arena, name, "mac") != 0, (platform := Static\platforms\mac)), if(Printer\arena_name_word\equals(arena, name, "nt32") != 0, (platform := Static\platforms\nt32)), if(Printer\arena_name_word\equals(arena, name, "dos") != 0, (platform := Static\platforms\dos)), if(Printer\arena_name_word\equals(arena, name, "i386") != 0, (platform := Static\platforms\i386)), named := named | platform)), at := at + 1U)
                 return: named
         # the lines of lmx.build: `row.field=values` for every field of every row of `targets`, in the recipe's order, the values of
         # a field spaced; 0 written, 1 where a row, a field or a value has another shape, or memory is short

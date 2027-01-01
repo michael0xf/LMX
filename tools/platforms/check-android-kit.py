@@ -1,7 +1,9 @@
 """Check source-kit files after Android asset filtering and before APK signing."""
 import hashlib
 import json
+import runpy
 import sys
+from pathlib import Path
 from zipfile import ZipFile
 
 flavor, apk = sys.argv[1:]
@@ -24,8 +26,8 @@ with ZipFile(apk) as package:
         if hashlib.sha256(package.read("assets/core/" + path)).hexdigest() != expected:
             raise SystemExit(f"Changed source file: {path}")
         paths.add(path)
-    if any(p.startswith(("lmx-dev/kernel-3/", "docs/core_catalog/", "dev/")) for p in paths):
-        raise SystemExit("Development files in APK")
+    export = runpy.run_path(str(Path(__file__).with_name("lmx-sources.py")))
+    export["verify_src"](package, "assets/core/")
     read("core/README.md")
     required = {
         "LICENSE", "src/kernel/arena/arena.lm2", "src/kernel/tool/tool.lm2",

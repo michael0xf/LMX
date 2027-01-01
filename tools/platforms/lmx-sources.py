@@ -5,11 +5,11 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-# Only the released kernel and its recipe. The remaining inputs are LMX
+# Ship src intact. The remaining inputs are active LMX
 # modules for the shipped applications, independent of the kernel build.
-KERNEL = ("src/kernel", "src/tool")
+KERNEL = ("src",)
 LIBRARIES = ("api", "catalogue", "check", "crypto", "db", "door", "install",
-             "math", "mcp", "number", "process", "service", "wwm")
+             "math", "mcp", "number", "process", "service", "toy", "wwm")
 ROOTS = KERNEL + tuple("lmx-dev/libraries/" + lib for lib in LIBRARIES) + (
     "docs/com.mtk.map/lmx_commander", "docs/com.mtk.map/http/app",
     "docs/com.mtk.map/http/shared", "docs/com.mtk.map/http/network",
@@ -23,6 +23,8 @@ SUFFIXES = (".l1", ".lm1", ".lm2", ".lm2part", ".lm3", ".lmx")
 
 
 def is_source(name):
+    if name.startswith("src/"):
+        return True
     if not any(name == root or name.startswith(root + "/") for root in ROOTS):
         return False
     path = Path(name.lower())
@@ -33,6 +35,26 @@ def is_source(name):
     if name == "lmx-dev/libraries/install/modules.lmx":
         return False
     return not set(path.parts[:-1]) & {"tests", "fixtures", "drafts", "old", "snapshots", "examples"}
+
+
+def verify_src(archive, prefix=""):
+    """Check the entire src tree, including tests, after packaging."""
+    if (ROOT / ".git").exists():
+        files = subprocess.check_output(["git", "ls-files", "-z", "--", "src"], cwd=ROOT)
+        expected = set(filter(None, files.decode().split("\0")))
+    else:
+        expected = {p.relative_to(ROOT).as_posix() for p in (ROOT / "src").rglob("*") if p.is_file()}
+    actual = [name[len(prefix):] for name in archive.namelist()
+              if name.startswith(prefix) and not name.endswith("/")]
+    if any(name.startswith(("lmx-dev/kernel-3/", "docs/core_catalog/", "dev/")) for name in actual):
+        raise ValueError("Development files in the release")
+    packed = [name for name in actual if name.startswith("src/")]
+    if not expected or len(packed) != len(expected) or set(packed) != expected:
+        raise ValueError(f"Unexpected src contents: {set(packed) ^ expected}")
+    for name in packed:
+        if archive.read(prefix + name) != (ROOT / name).read_bytes():
+            raise ValueError(f"Changed source in package: {name}")
+    print(len(packed), "src files checked")
 
 
 def starter():

@@ -5,7 +5,7 @@
 immutable:
     UnitDeclarations:
         import: @layout
-        # the foreign scalar a record of a layout registry states, `foreign: "<time.h>"` with `scalar: longlong`: the include of its header and the form `scalar:` with the record's name and TYPE word; a
+        # the foreign scalar a record of a layout registry states, `foreign: "<stdint.h>"` with `scalar: longlong`: the include of its header and the form `scalar:` with the record's name and TYPE word; a
         # foreign record that states no scalar is left to its include; 0, or 1 where memory is short
         arena_record_out_to_int:
             arena :@KernelArena

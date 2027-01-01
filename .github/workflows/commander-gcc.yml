@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 env:
-  LMX_VERSION: 233-r33
+  LMX_VERSION: 233-r34
   HOSTCC: gcc
   CC: gcc
   LMX_DB_JOBS: "3"
@@ -29,7 +29,7 @@ jobs:
           cmake --version
           tool="$RUNNER_TEMP/tool"
           mkdir "$tool"
-          echo "052c208f6ad497bbe53267f36bf8f989931b79f192b393882db8e78b37dc0c4f  seed/linux/lmx.lmx" | sha256sum -c -
+          echo "fe8eb25d5eab571c7e7b33c43827611eabd575531c242cac147164a91d36eeec  seed/linux/lmx.lmx" | sha256sum -c -
           cp seed/linux/lmx.{c,lmx,build} "$tool/"
           sh tools/lmx_dev/about.sh "$tool/lmx_about.h"
           . tools/lmx_dev/target_row.sh
@@ -55,7 +55,7 @@ jobs:
           grep -E '^MySQL .*PostgreSQL .*MongoDB ' "$RUNNER_TEMP/clients.txt"
       - uses: actions/upload-artifact@v4
         with:
-          name: commander-arm64-gnu-233-r33
+          name: commander-arm64-gnu-233-r34
           path: ${{ runner.temp }}/dist
           if-no-files-found: error
           compression-level: 0

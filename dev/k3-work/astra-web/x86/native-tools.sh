@@ -32,15 +32,11 @@ get() {
 
 # Generate the 32-bit Tool once on the host. Both guest compilers consume
 # its C translation and use the matching graph. This is not a cross-link.
-{
-    printf '%s\n' 'recipe:' '    components: kernel' '    product: "lmx.c"'
-    cat "$here/targets.lm2"
-    echo '    checks:'
-} >"$out/recipe.lm2"
-kernel=$root/lmx-dev/kernel-3
 mkdir "$out/product"
 ulimit -s 65536
-"$tool" "$out/recipe.lm2" "$kernel" "$kernel/tool-program.lm2" "$out/product"
+python3 -B "$root/tools/platforms/lmx_sources.py" "$out/src"
+cp "$out/src/recipe.lm2" "$out/recipe.lm2"
+"$tool" "$out/recipe.lm2" "$out/src" "$out/src/tool.lm2" "$out/product"
 cd "$out/guest"
 cp "$here/abi.h" .
 if [ "$1" = dos ]; then

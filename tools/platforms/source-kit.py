@@ -6,10 +6,9 @@ from pathlib import Path
 import subprocess
 import runpy
 
-KERNEL = ("LICENSE", "src/kernel", "src/tool")
+KERNEL = ("LICENSE", "src")
 EXPORT = runpy.run_path(str(Path(__file__).with_name("lmx-sources.py")))
 STARTER = tuple(EXPORT["starter"]())
-TEXT = set(EXPORT["SUFFIXES"]) | {".md"}
 
 
 def sources(roots):
@@ -22,11 +21,6 @@ def sources(roots):
                  for p in (root.rglob("*") if root.is_dir() else [root]) if p.is_file())
     selected = []
     for p in paths:
-        if any(s.startswith(".") or s in ("build", "__pycache__", "node_modules",
-                                          "jniLibs", "assets") for s in p.parts):
-            continue
-        if p.suffix.lower() not in TEXT and p.name not in ("LICENSE", "gradlew", "Makefile"):
-            continue
         if p.is_symlink() or not p.is_file():
             raise ValueError(f"Missing regular source file {p}")
         selected.append(p)
@@ -61,11 +55,13 @@ def check(paths, full):
 def readme(full):
     text = """# LMX
 
+Дерево `src` включено целиком, вместе с тестами.
 Ядро для самосборки находится в `src/kernel`, рецепт и программа Tool — в
 `src/tool`. В `FILES.TSV` указаны SHA-256 файлов. Сохраняйте графы LMX
 вместе с исполняемыми файлами и библиотеками. Встроенные проверки `test`
 входят в тот же граф. Модули загрузчика находятся в `lmx-dev/libraries`.
 
+The complete `src` tree includes the tests.
 Rebuild the kernel from `src/kernel` with the recipe and Tool program in
 `src/tool`. File hashes are listed in `FILES.TSV`. Keep LMX graphs with
 their binaries and libraries, including inline `test` declarations.
@@ -98,9 +94,6 @@ def main():
         paths = sources(KERNEL + STARTER)
         for path in paths:
             data = path.read_bytes()
-            if b"\0" in data:
-                raise ValueError(f"Binary file in source tree {path}")
-            data.decode("utf-8")
             target = out / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)

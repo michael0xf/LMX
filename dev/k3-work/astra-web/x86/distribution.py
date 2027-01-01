@@ -174,9 +174,8 @@ def include_kit(files, compact, *, dos=False):
 
 def guide(full, dos):
     lines = ["", "SRC contains the LMX kernel sources, recipe and Tool program.",
-             "SRC/verified holds the verified src/kernel and src/tool tree.",
-             "SRC/native.lm2 is the original development recipe for reference.",
-             "SRC/FILES.TSV maps the shipped names to the original source files.",
+             "SRC/kernel holds the src/kernel files in lexical order for Tool.",
+             "SRC/FILES.TSV lists local hashes and corresponding src paths.",
              "No C compiler or Python runtime is bundled. From this directory run",
              "GET GCC or GET PYTHON for on-demand installation using the signed list.",
              r"For an offline mirror, use GET GCC C:\MIRROR or GET PYTHON C:\MIRROR.",
@@ -193,8 +192,8 @@ def guide(full, dos):
                   "", r"  TOOL\LMX SRC\recipe.lm2 SRC SRC\tool.lm2 OUT", "",
                   "Alternatively, from TOOL run BUILD to call the same rebuild",
                   "and copy its results to LOCAL.EXE and LOCAL.LMX in TOOL.",
-                  "MODULES contains LMX library sources. SOURCE.ZIP contains all",
-                  "LMX sources under their original repository paths. Extract it",
+                  "MODULES contains LMX library sources. SOURCE.ZIP contains the",
+                  "original LMX files under their long names. Extract it",
                   "on a computer with long file names. Host build scripts and",
                   "other source languages are available in the Git repository."]
         if dos:

@@ -7,14 +7,10 @@ root=$(cd "$here/../../../.." && pwd)
 tool=$(realpath "$2")
 mkdir -p "$3/product"
 out=$(cd "$3" && pwd)
-src=$root/lmx-dev/kernel-3
 ulimit -s 65536
-{
-    printf '%s\n' 'recipe:' '    components: kernel' '    product: "lmx.c"'
-    cat "$here/targets.lm2"
-    echo '    checks:'
-} >"$out/recipe.lm2"
-"$tool" "$out/recipe.lm2" "$src" "$src/tool-program.lm2" "$out/product"
+python3 -B "$root/tools/platforms/lmx_sources.py" "$out/src"
+cp "$out/src/recipe.lm2" "$out/recipe.lm2"
+"$tool" "$out/recipe.lm2" "$out/src" "$out/src/tool.lm2" "$out/product"
 # Splice reads the kernel item count for component-free recipes from
 # neighboring C. Embed that metadata in the guest Tool built for the kit.
 python3 -B - "$out/product/lmx.c" <<'PYTHON'

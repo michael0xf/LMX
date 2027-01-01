@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [linux-x86_64, windows-x64, macos-arm64, macos-x86_64, linux-riscv64-musl]
+        platform: ${{ fromJSON(contains(github.event.head_commit.message, '[mac-arm64]') && '["macos-arm64"]' || '["linux-x86_64","windows-x64","macos-arm64","macos-x86_64","linux-riscv64-musl"]') }}
     runs-on: ubuntu-24.04
     env:
       TARGET: ${{ matrix.platform }}
@@ -32,8 +32,8 @@ jobs:
         run: |
           set -euo pipefail
           file=.github/compact-inputs.json
-          name=$(jq -er --arg target "$TARGET" '.sdk + "-" + $target' "$file")
-          version=$(jq -er .version "$file")
+          name=$(jq -er --arg target "$TARGET" '(.overrides[$target].sdk // .sdk) + "-" + $target' "$file")
+          version=$(jq -er --arg t "$TARGET" '.overrides[$t].version // .version' "$file")
           [[ $name =~ ^LMX-Embedded-[0-9]+-abi1-r[0-9]+-[a-z0-9_-]+$ ]]
           id=$(jq -er --arg name "$name.zip" '.packages[$name].run' "$file")
           hash=$(jq -er --arg name "$name.zip" '.packages[$name].sha256' "$file")
@@ -120,7 +120,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [windows-x64, macos-arm64, macos-x86_64]
+        platform: ${{ fromJSON(contains(github.event.head_commit.message, '[mac-arm64]') && '["macos-arm64"]' || '["windows-x64","macos-arm64","macos-x86_64"]') }}
     runs-on: ${{ matrix.platform == 'windows-x64' && 'windows-2025' || matrix.platform == 'macos-arm64' && 'macos-latest' || 'macos-15-intel' }}
     steps:
       - uses: actions/download-artifact@v4

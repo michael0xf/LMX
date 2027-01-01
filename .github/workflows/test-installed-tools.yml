@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: ${{ fromJSON(contains(github.event.head_commit.message, '[test-windows]') && '["windows-x64"]' || '["linux-x86_64","windows-x64","macos-arm64","macos-x86_64"]') }}
+        platform: ${{ fromJSON(contains(github.event.head_commit.message, '[mac-arm64]') && '["macos-arm64"]' || contains(github.event.head_commit.message, '[test-windows]') && '["windows-x64"]' || '["linux-x86_64","windows-x64","macos-arm64","macos-x86_64"]') }}
     runs-on: ${{ matrix.platform == 'windows-x64' && 'windows-2025' || matrix.platform == 'macos-arm64' && 'macos-15' || matrix.platform == 'macos-x86_64' && 'macos-15-intel' || 'ubuntu-24.04' }}
     timeout-minutes: 45
     env:
@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           source=.github/compact-inputs.json
-          name=$(jq -er --arg t "$TARGET" '.sdk+"-"+$t' "$source")
+          name=$(jq -er --arg t "$TARGET" '(.overrides[$t].sdk // .sdk) + "-" + $t' "$source")
           # Once published, test the exact download rather than a pre-assembly artifact.
           published=false
           if grep -hFq "  $name.zip" html/downloads/*-abi1-r*/SHA256SUMS; then

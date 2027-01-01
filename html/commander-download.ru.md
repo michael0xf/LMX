@@ -2,11 +2,13 @@
 
 Откройте две папки рядом, скопируйте файл или пригласите коллегу работать над одним документом. В нативных сборках Commander запускает файлы LMX без внешнего компилятора, Python, Node.js и браузера. Если для вашего проекта понадобится компилятор Си или Python, выберите доступную версию и подтвердите установку. Дальше всё сделает [автоматический установщик LMX](verify-downloads.ru.md#installer).
 
+В оконной сборке 233-r28 для Mac с Apple Silicon панели Commander остаются рядом. Если окно уже 80 символов, прокрутите рабочую область по горизонтали, чтобы увидеть вторую панель.
+
 ## Скачать и запустить
 
 Для Linux x86-64, Windows x64, macOS arm64 и Intel, Android и Linux RISC-V 64 есть четыре варианта. **Full** открывает Commander в окне, **Full Terminal** — в терминале. [Compact и Compact Terminal](read.html?doc=language&lang=ru#compact) содержат библиотеку языка с загрузчиком, libcurl, их зависимостями и адаптерами. Оконный клиент показывает результат проверки библиотеки, терминальный даёт доступ к командам загрузчика. Для разработки можно взять отдельный [SDK LMX Embedded](verify-downloads.ru.md#abi1).
 
-1. [Выберите полную сборку](https://michael0xf.github.io/LMX/html/index.html?lang=ru#downloads) для своей системы. На Linux x86-64, Windows x64 и macOS стандартный архив с окном поддерживает и терминал. Отдельный архив `LMX-Terminal-233-r18` запускает Commander в текущем терминале без оконных библиотек. Для [FreeDOS](#freedos) выберите графический или текстовый режим.
+1. [Выберите полную сборку](https://michael0xf.github.io/LMX/html/index.html?lang=ru#downloads) для своей системы. На Linux x86-64, Windows x64 и macOS стандартный архив с окном поддерживает и терминал. Отдельный архив `LMX-Terminal-*.zip` запускает Commander в текущем терминале без оконных библиотек. Для [FreeDOS](#freedos) выберите графический или текстовый режим.
 2. [Проверьте контрольную сумму ZIP или APK](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.ru.md&lang=ru#commander). Распакуйте каждый архив целиком в отдельную папку с правом записи.
 3. Для **Linux x86-64, Windows x64 и macOS** откройте терминал в папке `LMX`. В оконной сборке macOS откройте терминал рядом с `LMX Commander.app`.
 
@@ -37,7 +39,7 @@
 
 **Android и Linux RISC-V**
 
-- **Android с графикой.** Для Commander установите `LMX-233-r19-android.apk`. Для проверки библиотеки и просмотра списка модулей выберите `LMX-Compact-233-r19-android.apk`. В обоих APK есть `assets/adapters.zip` с исходниками и `liblmx.so` для arm64-v8a и x86_64.
+- **Android с графикой.** Для Commander установите `LMX-*-android.apk`. Для проверки библиотеки и просмотра списка модулей выберите `LMX-Compact-*-android.apk`. В обоих APK есть `assets/adapters.zip` с исходниками и `liblmx.so` для arm64-v8a и x86_64.
 - **Android Terminal.** Есть четыре ZIP для Android 11 и новее. Выберите Full или Compact и архитектуру arm64 или x86-64. Распакуйте ZIP в каталог с правами записи и исполнения. В папке `LMX` из Full выполните `chmod +x lmx_commander`, затем `LMX_APP_DIR="$PWD" ./lmx_commander`. Библиотека и адаптеры лежат в `abi/`. В Compact клиент `lmx` и `liblmx.so` лежат рядом. [Команды Compact](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md) · [Проверка Full через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
 - **Linux RISC-V 64 Terminal.** На RV64GC с ABI LP64D выполните `./lmx_commander` в папке `LMX`. Программа собрана статически с musl. [Проверка под QEMU](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 

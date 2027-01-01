@@ -1,19 +1,20 @@
 {
   "packages": {
-    "LMX-233-r33-windows-x64.zip": {
-      "run": 53148533301,
-      "sha256": "d1bd1ed3e16b44a449c6d6f89aa7f496ee3bdf1768cf286ddad1a816641b3f09"
+    "LMX-233-r34-windows-x64.zip": {
+      "run": 53164809028,
+      "sha256": "11221f5b46fb2cf0b66cc7bf93b7663edcee406ecc4d5381b7f7ffa868d6be11"
     },
-    "LMX-233-r33-macos-arm64.zip": {
-      "run": 53148533301,
-      "sha256": "f659e96dfc972dabb9e9cf9260eb322c1f79f48ee25734fe6a17ea220d6d9910"
+    "LMX-233-r34-macos-arm64.zip": {
+      "run": 53164809028,
+      "sha256": "f7678e34b29b16ec8a03a94ae6c1846c88fd7df59c691149b67fa34678527209"
     },
-    "LMX-233-r33-macos-x86_64.zip": {
-      "run": 53148533301,
-      "sha256": "9a7cd81ed5b84b129926e5b70bf1e23dfd7a22b3815d09ca9a963018c3f50383"
+    "LMX-233-r34-macos-x86_64.zip": {
+      "run": 53164809028,
+      "sha256": "47bd44dfd0e967772a4c4212406d0e0a86b9df83c818ffc431ad419312270a19"
     }
   },
   "build": [
-    "macos-arm64"
+    "windows-x64",
+    "macos-x86_64"
   ]
 }

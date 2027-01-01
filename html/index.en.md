@@ -30,29 +30,29 @@ For example, in a folder of drawings it helps to see the price of each part alon
 10. [Agent chat](read.html?doc=chat&lang=en). Ask the agent to compare two panes, locate a file and [propose a copy](read.html?doc=chat&lang=en#proposals). You confirm the operation.
 11. <a id="downloads"></a>**Download LMX · full builds** · [Verify downloads](verify-downloads.en.md#commander)
     - <a id="full-window"></a>**Graphical builds**
-        - [233-r18 · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r18-linux-x86_64.zip)
-        - [233-r18 · Windows x64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r18-windows-x64.zip)
-        - [233-r28 · macOS arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r28-macos-arm64.zip)
-        - [233-r18 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r18-macos-x86_64.zip)
-        - [233-r28 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r28-android.apk)
-        - [233-r28 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r28-android.apk)
-        - [233-r25 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r25-freedos-x86.zip)
-        - [233-r19 · Linux RISC-V 64 musl · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r19-linux-riscv64-musl-graphics.zip) · includes musl and SDL3
-        - [233-r25 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r25-windows-nt4-x86.zip) · XP SP3 and Windows 7 SP1 have not been tested in VMs
-        - [233-r19 · MIR · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r19-mir-linux-x86_64-graphics.zip) · bundled musl and libraries
-        - [233-r19 · WASM · WASI · Node.js · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r19-wasm-wasi-node.zip) · Commander panels · shared ZIP
+        - [233-r30 · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r30-linux-x86_64.zip)
+        - [233-r30 · Windows x64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r30-windows-x64.zip)
+        - [233-r30 · macOS arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r30-macos-arm64.zip)
+        - [233-r30 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r30-macos-x86_64.zip)
+        - [233-r30 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r30-android.apk)
+        - [233-r30 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r30-android.apk)
+        - [233-r30 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r30-freedos-x86.zip)
+        - [233-r30 · Linux RISC-V 64 musl · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r30-linux-riscv64-musl-graphics.zip) · includes musl and SDL3
+        - [233-r30 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r30-windows-nt4-x86.zip) · XP SP3 and Windows 7 SP1 have not been tested in VMs
+        - [233-r30 · MIR · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r30-mir-linux-x86_64-graphics.zip) · bundled musl and libraries
+        - [233-r30 · WASM · WASI · Node.js · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r30-wasm-wasi-node.zip) · Commander panels · shared ZIP
     - <a id="full-terminal"></a>**Terminal builds**
-        - [233-r18 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-linux-x86_64.zip)
-        - [233-r18 · Windows x64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-windows-x64.zip)
-        - [233-r28 · macOS arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r28-macos-arm64.zip)
-        - [233-r18 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-macos-x86_64.zip)
-        - [233-r28 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r28-android-arm64.zip) · requires a shell
-        - [233-r28 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r28-android-x86_64.zip) · requires a shell
-        - [233-r25 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r25-freedos-x86.zip)
-        - [233-r18 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-linux-riscv64-musl.zip)
-        - [233-r25 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r25-windows-nt4-x86.zip) · XP SP3 and Windows 7 SP1 have not been tested in VMs
-        - [233-r19 · MIR · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r19-mir-linux-x86_64-terminal.zip) · bundled musl and libraries
-        - [233-r19 · WASM · WASI · Node.js · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r19-wasm-wasi-node.zip) · Commander panels · shared ZIP
+        - [233-r30 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r30-linux-x86_64.zip)
+        - [233-r30 · Windows x64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r30-windows-x64.zip)
+        - [233-r30 · macOS arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r30-macos-arm64.zip)
+        - [233-r30 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r30-macos-x86_64.zip)
+        - [233-r30 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r30-android-arm64.zip) · requires a shell
+        - [233-r30 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r30-android-x86_64.zip) · requires a shell
+        - [233-r30 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r30-freedos-x86.zip)
+        - [233-r30 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r30-linux-riscv64-musl.zip)
+        - [233-r30 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r30-windows-nt4-x86.zip) · XP SP3 and Windows 7 SP1 have not been tested in VMs
+        - [233-r30 · MIR · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r30-mir-linux-x86_64-terminal.zip) · bundled musl and libraries
+        - [233-r30 · WASM · WASI · Node.js · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r30-wasm-wasi-node.zip) · Commander panels · shared ZIP
 12. <a id="compact"></a>[Download LMX Compact for embedding](read.html?doc=language&lang=en#compact)
 13. **Commander features**
     - [File manager](read.html?doc=commander&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [Microservice builder](read.html?doc=microservice&lang=en) · [Notepad](read.html?doc=notes&lang=en) · [Shared editing](read.html?doc=commander&lang=en#wwm)

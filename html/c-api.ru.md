@@ -19,9 +19,9 @@
 
 Тут мы с агентом впервые заглянули в одну и ту же [книжку](#catalog). Оказалось, что ведомость мы прочитали ещё в начале главы, а приёмную уже нашли. Не хватало штрихкода.
 
-Для начала скачаем [LMX Embedded для Linux x86-64](read.html?doc=language&lang=ru#compact). В комплекте 233-abi1-r6 откроем папку `LMX-Embedded` и выполним `./lmx-cli install list --online --yes`. Загрузчик покажет доступные модули.
+Для начала скачаем [LMX Embedded для Linux x86-64](read.html?doc=language&lang=ru#compact). В комплекте 233-abi1-r30 откроем папку `LMX-Embedded` и выполним `./lmx-cli install list --online --yes`. Загрузчик покажет доступные модули.
 
-В [полную сборку LMX с окном](index.html?lang=ru#downloads) 233-r18 для той же системы входят [электронные таблицы](operators/document-sheet.ru.md), [расчёт орбит искусственных спутников](operators/orbit.ru.md) и даже [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы Си и встраиваемый Python в архив не входят. Их по вашему желанию скачает и установит тот же [автоматический установщик](verify-downloads.ru.md#installer).
+В [полную сборку LMX с окном](index.html?lang=ru#downloads) 233-r30 для той же системы входят [электронные таблицы](operators/document-sheet.ru.md), [расчёт орбит искусственных спутников](operators/orbit.ru.md) и даже [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы Си и встраиваемый Python в архив не входят. Их по вашему желанию скачает и установит тот же [автоматический установщик](verify-downloads.ru.md#installer).
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>
@@ -150,7 +150,7 @@ if (!five) goto error;
 
 Для [примера на C](c-api/example.c) и [примера на Python](c-api/example.py) нужна одна и та же библиотека с функциями из [lmx.h](c-api/lmx.h). Соглашение о том, как программа вызывает эти функции и получает результаты, называется ABI. В этой статье описана версия 1. Для проверки версии служит [`lmx_abi`](#lmx_abi).
 
-Выберите [комплект для своей системы](read.html?doc=language&lang=ru#compact). В комплекты Embedded для macOS arm64 (233-abi1-r7), Linux x86-64, Windows x64 и macOS Intel (233-abi1-r6) входят [модуль Free Pascal](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) и [модуль Fortran 2008](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md). Состав конкретного архива смотрите в [списке адаптеров по платформам](read.html?doc=language&lang=ru#embedded). [Как проверить архив](verify-downloads.ru.md#abi1).
+Выберите [комплект для своей системы](read.html?doc=language&lang=ru#compact). В комплекты Embedded для macOS arm64, Linux x86-64, Windows x64 и macOS Intel (233-abi1-r30) входят [модуль Free Pascal](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) и [модуль Fortran 2008](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md). Состав конкретного архива смотрите в [списке адаптеров по платформам](read.html?doc=language&lang=ru#embedded). [Как проверить архив](verify-downloads.ru.md#abi1).
 
 Для счётчика достаточно библиотеки Compact. Примеры с `lmx_message` требуют приложения с обработчиком сообщений, например из [демонстрационной сборки SDK](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/README.md). В Compact без обработчика вызов с корректным сообщением возвращает `NULL` с кодом `LMX_UNAVAILABLE`.
 

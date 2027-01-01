@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/android-release.yml'
+      - '.github/library-payload.json'
       - 'docs/com.mtk.map/lmx_commander/native/android/**'
       - 'docs/com.mtk.map/lmx_commander/native/**.lm2'
       - 'docs/com.mtk.map/lmx_commander/native/**.h'
@@ -21,6 +22,7 @@ on:
       - 'seed/linux/**'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: android-release-${{ github.ref }}
   cancel-in-progress: false
@@ -30,8 +32,53 @@ env:
   BUILD_TOOLS: 35.0.0
 
 jobs:
-  native:
+  sources:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    outputs:
+      package: ${{ steps.inputs.outputs.package }}
+      native: ${{ steps.inputs.outputs.native }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Match previously built native code to the same source trees
+        id: inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=.github/library-payload.json
+          if [[ ! -f $file ]]; then
+            echo "Native build only until the shared library archive is published"
+            exit 0
+          fi
+          echo "package=yes" >> "$GITHUB_OUTPUT"
+          run=$(jq -r '.androidNative.run // empty' "$file")
+          rev=$(jq -r '.androidNative.commit // empty' "$file")
+          if [[ ! $run =~ ^[0-9]+$ || ! $rev =~ ^[a-f0-9]{40}$ ]]; then exit 0; fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > previous.json
+          jq -e --arg rev "$rev" '.head_sha==$rev and .head_branch=="main" and
+            .repository.id==.head_repository.id and .event=="push" and .conclusion=="success"
+            and .path==".github/workflows/android-release.yml"' previous.json
+          # Skip a redundant compile only if every native input is identical.
+          # The upload and the signed release are independently checked.
+          gh api "repos/$GITHUB_REPOSITORY/git/trees/$rev" > previous-tree.json
+          for path in src seed tools html third_party docs lmx-dev LICENSE; do
+            old=$(jq -er --arg p "$path" '.tree[]|select(.path==$p)|.sha' previous-tree.json)
+            if [[ "$old" != "$(git rev-parse "HEAD:$path")" ]]; then exit 0; fi
+          done
+          old=$(gh api "repos/$GITHUB_REPOSITORY/contents/.github/workflows/android-release.yml?ref=$rev" --jq .sha)
+          if [[ "$old" != "$(git rev-parse HEAD:.github/workflows/android-release.yml)" ]]; then exit 0; fi
+          if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" \
+            --jq '.artifacts[]|select(.expired==false)|.name' | sort > artifacts &&
+            grep -Fx 'native-x86_64' artifacts && grep -Fx 'native-arm64-v8a' artifacts; then
+            echo "native=$run" >> "$GITHUB_OUTPUT"
+          fi
+  native:
+    needs: sources
+    if: needs.sources.outputs.native == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -95,7 +142,10 @@ jobs:
           retention-days: 1
 
   package:
-    needs: native
+    needs: [sources, native]
+    if: >-
+      !cancelled() && needs.sources.result == 'success' && needs.sources.outputs.package == 'yes' &&
+      (needs.native.result == 'success' || needs.sources.outputs.native != '')
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -103,20 +153,30 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            .github
             docs/com.mtk.map/lmx_commander/native/android
             tools/platforms
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.sources.outputs.native || github.run_id }}
           pattern: native-*
           merge-multiple: true
           path: ${{ env.APP }}/app/src
+      - name: Include the common all-platform kit in Full
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B tools/platforms/universal.py deliver "$APP/app/src/full/assets"
       - name: Assemble unsigned release APKs without signing credentials
         run: |
           set -euo pipefail
           export JAVA_HOME="$JAVA_HOME_17_X64"
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+          payload=$(jq -er .name .github/library-payload.json)
+          hash=$(jq -er .sha256 .github/library-payload.json)
           cd "$APP"
           sh gradlew --no-daemon -PunsignedForCI :app:assembleFullRelease :app:assembleCompactRelease
+          unzip -p app/build/outputs/apk/full/release/app-full-release-unsigned.apk "assets/$payload" | sha256sum | grep -F "$hash"
           mkdir "$RUNNER_TEMP/unsigned"
           for flavor in full compact; do
             unzip -p "app/build/outputs/apk/$flavor/release/app-$flavor-release-unsigned.apk" assets/adapters.zip > "$RUNNER_TEMP/$flavor-adapters.zip"
@@ -135,7 +195,7 @@ jobs:
           retention-days: 1
 
   sign:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: "!cancelled() && needs.package.result == 'success' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')"
     needs: package
     runs-on: ubuntu-24.04
     environment: android-release

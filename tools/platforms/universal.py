@@ -77,6 +77,22 @@ def fetch_code(sources, dest):
             manifest = json.loads((folder/"contents.json").read_text())
             if manifest["target"] != target or set(manifest["files"]) != {p.name for p in folder.iterdir()} - {"contents.json"}:
                 raise ValueError(f"Inconsistent archive transfer for {target}")
+            # Older Win64 producers shipped the MinGW runtimes only with
+            # the tested L2 client. Match its DLL before reusing them.
+            if (target == "windows-x64" and (folder/"lmx_full.dll").is_file()
+                    and "diagnostic-win-client" in artifacts):
+                with tempfile.TemporaryDirectory() as tmp:
+                    tested = Path(tmp)
+                    run("gh", "run", "download", str(run_id), "-n", "diagnostic-win-client", "-D", tested)
+                    if digest(tested/"lmx_full.dll") != digest(folder/"lmx_full.dll"):
+                        raise ValueError("Windows client used a different Full DLL")
+                    for runtime in tested.glob("*.dll"):
+                        destination = folder / runtime.name
+                        if destination.exists():
+                            if digest(runtime) != digest(destination):
+                                raise ValueError(f"Conflicting Win64 runtime {runtime.name}")
+                        else:
+                            shutil.copy2(runtime, destination)
             for prefix in ("Full-test-196-", "libraries-"):
                 if prefix + target in artifacts:
                     native_examples(folder, target, prefix + target, run_id)

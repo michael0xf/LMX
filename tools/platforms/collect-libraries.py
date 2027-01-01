@@ -30,7 +30,9 @@ def collect(target, root, output):
             src = (root / token).resolve()
             if root in src.parents:
                 keep(src)
-    for pattern in ('native/package/liblmx_full.*', 'native/*.json', 'dll/*.dll',
+    # The L2 client runs beside the stripped DLL and its MinGW runtimes.
+    # Verify duplicate files via keep() and ship the same set together.
+    for pattern in ('native/package/liblmx_full.*', 'native/*.json', 'dll/*.dll', 'l2/*.dll',
                     'dll/*.dll.a', 'dll/*.json', 'liblmx_full.so', 'inventory.json',
                     'report.json', 'liblmx_partial.so'):
         for file in root.glob(pattern):

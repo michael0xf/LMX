@@ -63,7 +63,10 @@ def split(ui, cols):
                      for x, char in enumerate(cell_row(line)) if char == '↻')
     assert len(buttons) == 2 and buttons[0][0] < cols // 2 <= buttons[1][0], frame
     rows = frame.splitlines()
-    assert 'Panel' in rows[1] and rows[2].startswith('>'), frame
+    assert 'Panel' in rows[1] and rows[2].lstrip().startswith('>'), frame
+    # The prompt follows the active pane without shifting the grid.
+    start = rows[2].index(">") * view.cw
+    assert 0 <= start <= view.canvas_width-view.width+view.cw-1, (view, rows[2])
     title = rows[4]
     assert title.count('[+]') == 2 and 'Left' in title and 'Right' in title, frame
     assert title.index('Left') < title.index('Right'), frame

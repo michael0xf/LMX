@@ -25,3 +25,10 @@ _CRTIMP int __cdecl freopen_s(FILE **, const char *, const char *, FILE *);
 #ifndef IPV6_V6ONLY
 #define IPV6_V6ONLY 27
 #endif
+
+/* Win64 is little-endian. The complete curl archive includes the capsule
+   codec even when the current client makes no proxy requests. */
+#if defined(__MINGW64__) && defined(__GNUC__) && defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+#undef ntohl
+#define ntohl(x) __builtin_bswap32((unsigned int)(x))
+#endif

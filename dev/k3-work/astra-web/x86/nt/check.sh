@@ -1,10 +1,10 @@
 #!/bin/sh
 # Early detection of ABI regressions, not a substitute for an NT boot.
 set -eu
-[ "$#" = 2 ] || { echo 'usage: check.sh LMX_EXE gui|terminal|console' >&2; exit 2; }
+[ "$#" = 2 ] || { echo 'usage: check.sh LMX_EXE gui|terminal|console|adapter' >&2; exit 2; }
 case $2 in
     gui) subsystem=00000002 ;;
-    terminal|console) subsystem=00000003 ;;
+    terminal|console|adapter) subsystem=00000003 ;;
     *) exit 2 ;;
 esac
 export LC_ALL=C
@@ -27,7 +27,8 @@ $1=="DLL" && $2=="Name:" {
 }
 NF==0 {dll=""}
 dll!="" && $1~/^[0-9a-f]+$/ {
-    if (!reviewed[dll,$NF]) {
+    adapter_crt=(target=="adapter" && dll=="msvcrt.dll" && $NF~/^(fopen|fgets|feof|ferror|strstr)$/)
+    if (!reviewed[dll,$NF] && !adapter_crt) {
         print "unreviewed NT import: " dll " " $NF >"/dev/stderr"; bad=1
     }
     imports++
@@ -40,7 +41,12 @@ $NF=="ReadConsoleInputW" {input=1}
 $NF=="WriteConsoleOutputW" {output=1}
 $NF=="TextOutW" {text=1}
 END {
-    if (bad || !imports || !arch || !os || !osmin || !major || !minor || !kind || !stack || !carrier || !tls || !waiter || !wake) exit 1
+    if (bad || !imports || !arch || !os || !osmin || !major || !minor || !kind || !stack) exit 1
+    if (target=="adapter") {
+        print "PE32 x86 NT 4.0 console adapter, " imports " imports: OK"
+        exit 0
+    }
+    if (!carrier || !tls || !waiter || !wake) exit 1
     if (target=="terminal" && (!input || !output)) exit 1
     if (subsystem==2 && (!seen["user32.dll"] || !seen["gdi32.dll"] || !text)) exit 1
     print "PE32 x86, subsystem " subsystem ", NT 4.0 header, " imports " imports, Win32 threads/events/TLS: OK"

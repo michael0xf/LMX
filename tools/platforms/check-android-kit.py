@@ -20,7 +20,7 @@ with ZipFile(apk) as package:
     paths = set()
     for row in manifest[1:]:
         expected, path = row.split("\t")
-        # Empty files (including test fixtures) are part of the repository.
+        # Compare the original bytes, including any empty source files.
         if hashlib.sha256(package.read("assets/core/" + path)).hexdigest() != expected:
             raise SystemExit(f"Changed source file: {path}")
         paths.add(path)

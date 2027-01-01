@@ -5,8 +5,6 @@ from io import BytesIO
 from pathlib import Path
 import re
 import sys
-import subprocess
-from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from distribution import HERE, source_files
@@ -45,7 +43,7 @@ def verify(folder, dos):
         full = compact.with_name(compact.name.replace("LMX-Compact-", "LMX-", 1))
         kit, app = members(compact, dos), members(full, dos)
         check(not {"lmx.lmx", "lmx.sqlite", "lmx.db"} & {p.lower() for p in kit}, compact)
-        check({"TOOL/LMX.EXE", "TOOL/LMX.LMX", "TOOL/lmx.c", "MODULES/FILES.TSV",
+        check({"TOOL/LMX.EXE", "TOOL/LMX.LMX", "MODULES/FILES.TSV",
                "SOURCE.ZIP", exe} <= set(app), full)
         required = ({"ABI/LIBLMX.A", "ABI/CHECK.C", "ABI/CHECK.CPP", "ABI/MPY/LMXMP.C"}
                     if dos else {"lmx.dll", "check.exe", "python24/lmx24.c", "lmx/_api.py",
@@ -56,7 +54,8 @@ def verify(folder, dos):
             script = command + (".BAT" if dos else ".CMD")
             check(app[script] == kit[script], script)
         check(rebuild in app and b"TOOL\\LMX SRC\\recipe.lm2" in app[rebuild], rebuild)
-        check("TOOL/toolio.h" in app if dos else "TOOL/adapt.c" in app, full)
+        check("TOOL/lmx.c" not in app, full)
+        check("TOOL/THREADS.O" in app if dos else "TOOL/ADAPT.EXE" in app, full)
         for filename in app:
             binary = filename.split("/")[-1].lower()
             check(not re.fullmatch(r"(?:cc1|gcc|tcc|clang|python[0-9.]*|lmxmp|micropython)\.(?:dll|exe)", binary), filename)
@@ -82,22 +81,10 @@ def verify(folder, dos):
             check(kit.get(name) == content, name)
         with ZipFile(BytesIO(app["SOURCE.ZIP"])) as source:
             check(not source.testzip(), full)
-            for name in ("src/kernel/tool/tool.lm2", "seed/linux/lmx.c", "seed/linux/lmx.lmx",
-                         "tools/build_from_seed.sh", "lmx-dev/kernel-3/kernel/tool.lm2", "lmx-dev/libraries/install/install.lm2",
-                         "tools/platforms/lmx_sources.py", "dev/k3-work/astra-web/x86/guest-tool.sh"):
-                check(name in source.namelist(), name)
+            import runpy
+            exporter = runpy.run_path(str(HERE.parents[3] / "tools/platforms/lmx-sources.py"))
+            check(set(source.namelist()) == {name for name, _ in exporter["tracked"]()}, full)
         code = {k: v for k, v in kit.items() if k not in (exe, "PACKAGE.LMX", "README.TXT")}
-        if reference is None and not dos and len(sys.argv) == 4:
-            # Compile and test the in-guest adapter against the Python cross build.
-            peer = Path(sys.argv[3]) / full.name.replace("windows-nt4", "freedos")
-            check(peer.is_file(), peer)
-            with TemporaryDirectory() as tmp, ZipFile(peer) as other:
-                work = Path(tmp)
-                (work / "adapt.c").write_bytes(app["TOOL/adapt.c"])
-                (work / "lmx.c").write_bytes(other.read("LMX/TOOL/lmx.c"))
-                subprocess.run(["cc", "-O2", "-o", "adapt", "adapt.c"], cwd=work, check=True)
-                subprocess.run(["./adapt"], cwd=work, check=True)
-                check((work / "nt.c").read_bytes() == app["TOOL/lmx.c"], "Native NT adaptation")
         check(reference is None or code == reference, "Different platform libraries or adapters")
         reference = code
         print(f"{full.name}: {len(app)} files, {len(kit)} matching Compact files")

@@ -52,7 +52,6 @@ def check(paths, full):
     if "arena.lm2" not in tree or "tool.lm2" not in tree or not flat:
         raise ValueError("Missing kernel source tree")
     if full:
-        required.add("seed/linux/lmx.lmx")
         required.update({
             "lmx-dev/libraries/install/install.lm2",
             "lmx-dev/libraries/api/table.lm2",
@@ -86,18 +85,16 @@ The macOS build uses the development tree in `lmx-dev/kernel-3`.
         text += """
 ## Tool
 
-Все исходники LMX сохранены с путями из Git. Для перевода программы
-используйте готовый Tool из соседнего каталога `LMX-Tool`. В настольном
-комплекте проверку самосборки можно запустить из корня комплекта командой
-`python3 rebuild-kit.py . --cc /path/to/compiler`. Подставьте путь к GCC
-или Clang. На Windows используйте `python` и путь к `gcc.exe`.
+Исходники ядра, библиотек и приложений сохраняют пути из Git. Встроенные
+проверки `test` находятся в тех же файлах. Для пересборки настольного Tool
+запустите из корня репозитория `python3 tools/platforms/rebuild-kit.py /путь/к/комплекту`.
+В указанной папке должны находиться `LMX-Tool`, `abi` и `core`.
 
-All LMX sources use their original Git paths. Use the translator beside
-this folder in `LMX-Tool`. To verify a desktop kit, run
-`python3 rebuild-kit.py . --cc /path/to/compiler` from the kit root.
-Use the path to GCC or Clang. On Windows use `python` and `gcc.exe`.
-The translator generates its C output during the build. Other languages
-and build scripts are available in https://github.com/michael0xf/LMX.
+Kernel, library and application sources retain their Git paths and inline
+`test` declarations. To rebuild the desktop Tool from the packaged sources,
+run `python3 tools/platforms/rebuild-kit.py /path/to/kit` from the root of
+https://github.com/michael0xf/LMX. Choose the folder containing `LMX-Tool`,
+`abi` and `core`.
 """
     else:
         text += """

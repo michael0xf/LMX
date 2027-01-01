@@ -79,9 +79,8 @@ def source_files(*, full, dos=False, recipe=None):
     if full:
         rows = []
         # Keep every LMX module accessible even on a short-name FAT volume.
-        libraries = [(name, path) for name, path in tracked(LIBS)
-                     if path.suffix in (".lm2", ".lm3", ".lmx")
-                     and "tests" not in path.parts]
+        exporter = runpy.run_path(str(ROOT / "tools/platforms/lmx-sources.py"))
+        libraries = [(name, path) for name, path in tracked(LIBS) if exporter["is_source"](name)]
         for i, (name, path) in enumerate(libraries):
             module = path.relative_to(ROOT / LIBS).as_posix()
             if dos:
@@ -97,33 +96,12 @@ def source_files(*, full, dos=False, recipe=None):
 
 
 def developer_sources():
-    """Original long names and module boundaries for the development host."""
-    roots = ["LICENSE", KERNEL + "/kernel", KERNEL + "/recipe.lm2",
-             KERNEL + "/tool-program.lm2", KERNEL + "/README.md", LIBS,
-             "tools/lmx_dev", "tools/platforms", "html/c-api", PORT,
-             MAP + "/lmx_commander", MAP + "/http", "docs/runtime_server/native",
-             "docs/runtime_server/src/text_api.lmx"]
-    extensions = set((".lm2 .lm3 .lmx .h .c .cpp .hpp .inc .def .defines .sources "
-                      ".sh .cmd .bat .py .md .txt .pub .exports .map .tsv .sql "
-                      ".pas .f90 .js .ts .java .kt .rs .go .php .rb .lua .cs .vb "
-                      ".csproj .vbproj .ps1 .jl .zig .asm .s .mk .cmake").split())
-    # Use the same bootstrap input list as the other platforms. Include
-    # wrappers, ports and x86 build recipes in addition to the common set.
-    kit = runpy.run_path(str(ROOT / "tools/platforms/source-kit.py"))
-    roots = [*roots, *kit["KERNEL"], *kit["FULL"], *kit["MODULES"]]
-    extensions.update(kit["TEXT"])
+    """Retain original long source names for the legacy 8.3 kits."""
+    export = runpy.run_path(str(ROOT / "tools/platforms/lmx-sources.py"))
     data = BytesIO()
     with ZipFile(data, "w") as archive:
-        for name, path in tracked(*roots):
-            if (path.suffix.lower() not in extensions
-                    and path.name not in ("LICENSE", "Makefile", "CMakeLists.txt")):
-                continue
-            if any(p.startswith(".") or p in {"build", "__pycache__", "node_modules", "assets", "jniLibs", "android"}
-                   for p in Path(name).parts):
-                continue
-            if path.stat().st_size == 0:
-                continue
+        for name, body in export["sources"]():
             info = ZipInfo(name)
-            info.external_attr = (0o100755 if path.suffix == ".sh" else 0o100644) << 16
-            archive.writestr(info, path.read_bytes(), ZIP_DEFLATED, compresslevel=6)
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, body, ZIP_DEFLATED, compresslevel=6)
     return data.getvalue()

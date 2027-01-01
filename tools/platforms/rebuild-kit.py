@@ -66,7 +66,7 @@ def rebuild(kit, cc, root, env):
     original = kit / "LMX-Tool"
     tool = original / ("lmx" + EXE)
     graph = (original / "lmx.lmx").read_bytes()
-    if graph == (core / "seed/linux/lmx.lmx").read_bytes():
+    if graph == (Path(__file__).resolve().parents[2] / "seed/linux/lmx.lmx").read_bytes():
         src = core / "src"
         recipe, components, program = src / "tool/recipe.lm2", src / "kernel", src / "tool/tool-program.lm2"
     else:

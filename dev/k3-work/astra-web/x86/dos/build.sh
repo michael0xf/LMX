@@ -27,6 +27,10 @@ link() {
 }
 if ! grep -Fq '#include <panel_device.h>' "$product/lmx.c"; then
     link tool
+    if [ "${LMX_DOS_TOOL:-0}" = 1 ]; then
+        # Ship the very object used to link the guest Tool for local rebuilds.
+        cp "$work/threads.o" "$out/tool/threads.o"
+    fi
     exit
 fi
 compile -Wall -Wextra -c "$here/video/video.c" -o "$work/video.o"

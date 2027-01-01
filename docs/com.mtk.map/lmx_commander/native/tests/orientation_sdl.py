@@ -59,8 +59,11 @@ def split(ui, cols):
     buttons = sorted((x, y) for y, line in enumerate(frame.splitlines())
                      for x, char in enumerate(cell_row(line)) if char == '↻')
     assert len(buttons) == 2 and buttons[0][0] < cols // 2 <= buttons[1][0], frame
-    assert any(row.count('[+]') == 2 and 'Left' in row and 'Right' in row and
-               row.index('Left') < row.index('Right') for row in frame.splitlines()), frame
+    rows = frame.splitlines()
+    assert 'Panel' in rows[1] and rows[2].startswith('>'), frame
+    title = rows[4]
+    assert title.count('[+]') == 2 and 'Left' in title and 'Right' in title, frame
+    assert title.index('Left') < title.index('Right'), frame
     view = viewport(ui)
     assert view.canvas_width == cols * view.cw and view.canvas_height + view.bar == view.height, view
     assert view.canvas_height // view.ch == len(frame.splitlines()), (view, frame)
@@ -71,7 +74,8 @@ def split(ui, cols):
 def rotate(ui, cols, portrait, side, upper=False):
     view, buttons = split(ui, cols)
     x, y = buttons[side]
-    upper = upper and y > 3
+    # A single-height strip is directly below the title on row 4.
+    upper = upper and y > 5
     hit(ui, x * view.cw + view.cw // 2, (y - int(upper)) * view.ch + view.ch // 2)
     deadline = monotonic() + 5
     while monotonic() < deadline:

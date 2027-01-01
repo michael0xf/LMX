@@ -99,6 +99,11 @@ static void nc_damage_cell(const NcFrame *f,int i) {
     int extra,w;
     if (!f || i<0 || i>=f->cols*f->rows) return;
     p=f->cells+i;
+    if (p->pill && p->pill<=f->pillCount) {
+        const NcPill *b=f->pills+p->pill-1;
+        nc_damage_add(b->x*ui.cw,b->y*ui.ch,b->w*ui.cw,b->h*ui.ch);
+        return;
+    }
     if (!p->width && i%f->cols) { nc_damage_cell(f,i-1); return; }
     extra=nc_nav_extra(f,i);
     w=(p->width?p->width:1)*ui.cw;

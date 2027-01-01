@@ -409,7 +409,7 @@ static void nc_caret(const NcFrame *f) {
         x=nc_preedit(x,y,right*ui.cw);
     }
     if (nc_visible(x,y,ui.cw,ui.ch) || (ui.editing && *ui.editing)) {
-        if (f->y==1 && !ui.editing && !f->cells[at].len)
+        if (f->y==2 && !ui.editing && !f->cells[at].len)
             nc_fill(x,y,ui.cw,ui.ch,nc_pixel(NC_YELLOW));
         else nc_fill(x,y+ui.ch-2,ui.cw,2,nc_pixel(NC_YELLOW));
     }
@@ -1105,7 +1105,7 @@ static int nc_direct_at(int x,int y) {
     /* Only Audio and GPS consume direct plot drags. Keep the header
        and bottom strip available for a full-screen swipe in either. */
     return nc_table_active && (nc_panel_zoom==11 || nc_panel_zoom==12) &&
-           y>=2*ui.ch && y<(f->rows-1)*ui.ch;
+           y>=3*ui.ch && y<(f->rows-2)*ui.ch;
 }
 int nc_gui_contact(int *x,int *y,uint64_t *id,int *line,int *direct) {
     if (!ui.contact) return 0;

@@ -418,7 +418,8 @@ def check_editor_bar(ui):
     # A fullscreen page keeps its own title and keyboard. Commander buttons
     # return only in half-screen mode. Closing Kbd reveals the editor tools.
     frame = ui.frame()
-    assert frame.startswith('Edit ') and '  1:' in frame.splitlines()[0], frame
+    title = frame.splitlines()[1]
+    assert title.startswith('Edit ') and '  1:' in title, frame
     assert frame.count('[−]') == frame.count('⎗') == 1, frame
     assert '[Kbd]🔎↓' in frame and 'F1 Help' not in frame and '[+]' not in frame, frame
     ui.event('Alt+K')
@@ -474,9 +475,9 @@ def layouts(ui):
     ui.wait('a!хвост', 5)
     press(ui, '⌫', '⇧', 'B', '␣', 'RU', 'я')
     ui.wait('aB яхвост', 5)
-    menu = ui.frame().splitlines()[0]
+    menu = ui.frame().splitlines()[1]
     ui.event('portrait')
-    assert ui.wait('Panel', 5).splitlines()[0] == menu
+    assert ui.wait('Panel', 5).splitlines()[1] == menu
     small = check_grid(ui, 2)
     press(ui, 'F3')
     large = check_grid(ui, 2)

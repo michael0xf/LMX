@@ -558,7 +558,9 @@ NcWindow:
             room :int p\w - 2 * inset
             if: p\w >= 12
                 room -= 4
-                if: p\y = p\outerY && State\phase = 0 && NcKeyPanel\control\available()
+                if: NcFileList.view\pin(p)
+                    room -= 4
+                if: p\y = p\outerY + NcControls.button\height() - 1 && State\phase = 0 && NcKeyPanel\control\available()
                     room -= c.NC_KEY_BUTTON_WIDTH
             if: inset
                 NcConsole\line\put(p\y p\x p\w 40 "")
@@ -3763,7 +3765,7 @@ NcWindow:
             if: p\mode = 4
                 if: CommanderTools\line\draw(p\provider p\w @buf[0] 512U) <= 0
                     c.strcpy(@buf[0] "Enter Play   Space Pause   Ctrl+X Stop   Esc Hide")
-            if: NcFileList.view\upRow(p) >= 0
+            if: NcFileList.view\upRow(p) >= 0 && NcFileList.view\pin(p) = 0
                 NcConsole.line\put((p\y + p\h - 1) p\x 4 42 "[..]")
                 NcConsole.line\put((p\y + p\h - 1) (p\x + 4) (p\w - 4) 46 @buf[0])
             else:
@@ -3812,9 +3814,10 @@ NcWindow:
                 index += 1
             if: amount = 0
                 return: 0
+            rowsHigh :int NcControls.button\height()
             line :int 0
             if: bottom
-                line := NcConsole\device\height() - 1 - State\stacked + NcDesk\State\reclaimed
+                line := NcConsole\device\height() - rowsHigh - State\stacked + NcDesk\State\reclaimed
             cols :int MixaTerminal\layout\columns(State\stacked bottom amount)
             lead :int MixaTerminal\layout\leading(State\stacked bottom amount)
             units :int 2 * cols + lead
@@ -3825,7 +3828,7 @@ NcWindow:
             while: i < amount
                 item :int entries[i]
                 j :int i % cols
-                y :int line + i / cols
+                y :int line + (i / cols) * rowsHigh
                 width :int NcConsole\device\width()
                 x :int barEdge\at(width units lead (i / cols) j)
                 endX :int barEdge\at(width units lead (i / cols) (j + 1))
@@ -3833,7 +3836,7 @@ NcWindow:
                 if: c.nc_app_graphics && bottom && item = 9 && i + 1 = amount
                     endX := width
                 if: hitX >= 0
-                    if: y = hitY && hitX >= x && hitX < endX
+                    if: y <= hitY && hitY < y + rowsHigh && hitX >= x && hitX < endX
                         return: item + 1
                 else:
                     row :@KernelLmx rows\at(bar item)
@@ -3848,16 +3851,20 @@ NcWindow:
                             focused :@Page side\get(State\side)
                             if: focused\terminalId != 0 || focused\mode = 13 || focused = State\reader || (focused\chat && focused\chatChoice < 0)
                                 value := sizeKey\label()
-                                if: NcConsole\measure\length(value) > endX - x
+                                if: c.nc_app_graphics = 0 && NcConsole\measure\length(value) > endX - x
                                     value := sizeKey\label() + 3
                     if: bottom && c.nc_app_graphics = 0 && NcIde\State\owner != 0 && NcIde\State\owner = side\get(State\side)
                         value := NcIde.button\labelAt(item)
                     role :int 1
                     if: NcDesk.bar\active(bottom item)
                         role := 4
-                    NcConsole\line\put(y x endX - x role value)
-                    if: c.nc_app_graphics && bottom && item = 9
-                        c.nc_frame_quit(y x (endX - x))
+                    if: c.nc_app_graphics
+                        NcControls.pill\place(x y (endX - x) rowsHigh role value -1 -1)
+                        if: bottom && item = 9
+                            c.nc_frame_quit(y x (endX - x))
+                            c.nc_frame_quit(y + 1 x (endX - x))
+                    else:
+                        NcConsole\line\put(y x endX - x role value)
                 i += 1
             return: 0
     # Paired tools occupy both terminal panels or one graphical host.
@@ -3920,7 +3927,7 @@ NcWindow:
             prompt :int h - 1
             reserve :int softPrompt\shown()
             if: State\shown
-                prompt := 1
+                prompt := NcControls.button\height()
                 if: State\full = 0
                     topCode :int buttons\draw(State\top 0 -1 0)
                     buttons\draw(State\bottom 1 -1 0)
@@ -3936,7 +3943,7 @@ NcWindow:
                 while: i < 2
                     p :@Page side\get(i)
                     p\x := 0
-                    p\y := 2
+                    p\y := 1 + NcControls.button\height()
                     p\w := NcDesk\State\paneW
                     p\h := NcDesk\State\paneH
                     if: i
@@ -4330,7 +4337,7 @@ NcWindow:
                 return: shift\move(p k - 1196)
             if: k = 1202
                 y :int NcConsole\device\mouseY()
-                if: y = 0 || y >= NcConsole\device\height() - 1 - State\stacked
+                if: y < NcControls.button\height() || y >= NcConsole\device\height() - NcControls.button\height() - State\stacked
                     State\popup := 0
                     return: mouse\click(NcConsole\device\mouseX() y)
                 i :int y - p\y - 1 + p\top
@@ -4567,8 +4574,7 @@ NcWindow:
                     if: p\mode = 4 && y = p\y + p\h - 1
                         CommanderTools\slider\click(p\provider p\w x - p\x)
                         return: 1
-                    upX :int NcFileList.view\upX(p)
-                    if: x >= upX && x < upX + 4 && y = NcFileList.view\upRow(p)
+                    if: x < p\x + 4 && y = NcFileList.view\upRow(p) && NcFileList.view\pin(p) = 0
                         if: p\mode = 12
                             p\focus := 0
                             return: entry\open(p)

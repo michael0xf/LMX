@@ -471,6 +471,8 @@ NcKeyPanel:
                 else:
                     # Very shallow panes have a title but no search bar.
                     NcConsole\line\put(p\y p\x + p\w - 5 5 c.NC_KEY_BUTTON "[Kbd]")
+                    if: c.nc_app_graphics && p\y > p\outerY
+                        c.nc_nav_double((p\x + p\w - 5) p\y 5)
             return: 0
     route:
         k :int

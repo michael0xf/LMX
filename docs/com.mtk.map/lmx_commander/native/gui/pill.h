@@ -22,29 +22,12 @@ static void nc_pill_draw(const NcFrame *f,unsigned id) {
     if (!nc_visible(b.x,b.y,b.w,b.h)) return;
     NcInk ink=nc_button_ink(p->focus?4:p->role,f->light);
     nc_fill(b.x,b.y,b.w,b.h,nc_pixel(ink.bg));
-    /* Fit cramped buttons with the selected face at a smaller pixel size.
-       No glyph, including a multiline caption, is ever rescaled. */
+    /* The inset separates faces. Text still has two full rows of the
+       normal font, with one line centred between them for short names. */
     int cw=ui.cw,ch=ui.ch;
-    void *font=ui.font;
-    /* A one-row button already reserves a full row of
-       cells. The painted inset must not make its text smaller at high DPI. */
-    if (p->lines==1) {
-        b=(NcPillBox){p->x*cw,p->y*ch,p->w*cw,p->h*ch};
-    }
-    int room=b.w;
-    if (p->widest*cw>room || p->lines*ch>b.h) {
-        for (int px=SDL_min(ui.ch-1,b.h/p->lines)&~1;px>=4;px-=2) {
-            int sx,sy;
-            void *small=nc_small_face(px,&sx,&sy);
-            if (small && sx>0 && sy>0 && p->widest*sx<=room && p->lines*sy<=b.h) {
-                font=small; cw=sx; ch=sy;
-                break;
-            }
-        }
-    }
+    b=(NcPillBox){p->x*cw,p->y*ch,p->w*cw,p->h*ch};
     int top=b.y+(b.h-p->lines*ch)/2;
     unsigned fg=nc_pixel(ink.fg);
-    int stride=ui.canvas->pitch/4;
     for (int i=0;i<p->lines;i++) {
         const NcCell *cells=f->cells+(p->y+p->first+i)*f->cols+p->x;
         int start=p->w,end=0;
@@ -55,12 +38,20 @@ static void nc_pill_draw(const NcFrame *f,unsigned id) {
         if (end<=start) continue;
         int left=b.x+(b.w-(end-start)*cw)/2;
         int y=top+i*ch;
+        /* Preserve Commander's highlighted shortcut even when the
+           action wraps to a second line. */
+        int shortcut=i==0 && p->y+p->h==f->rows && p->h==2 &&
+            (p->role==1 || p->role==4) && start+1<end &&
+            cells[start].len==1 && f->text[cells[start].off]=='F';
         for (int j=start;j<end;j++) if (cells[j].pill==id && cells[j].len) {
             int x=left+(j-start)*cw, width=cells[j].width*cw;
             if (x<0 || y<0 || x+width>ui.px || y+ch>ui.py) continue;
-            unsigned *dst=(unsigned *)ui.canvas->pixels+y*stride+x;
-            if (!nc_font_draw(font,f->text+cells[j].off,cells[j].len,dst,stride,width,ch,fg))
-                nc_font_draw(font,"?",1,dst,stride,width,ch,fg);
+            unsigned colour=fg;
+            if (shortcut && j<start+2) {
+                nc_fill(x,y,width,ch,nc_pixel(NC_BLUE));
+                colour=nc_pixel(NC_YELLOW);
+            }
+            nc_draw(x,y,width,f->text+cells[j].off,cells[j].len,colour);
         }
     }
 }

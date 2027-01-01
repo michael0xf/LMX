@@ -72,10 +72,11 @@ NcChild:
             q :@NcWindow.Page NcPair.page\other()
             NcPair.view\paint(p (p = NcPair.page\current()))
             NcPair.view\paint(q (q = NcPair.page\current()))
-            NcConsole.region\enter(State\x State\y State\w (State\h + 2))
-            NcConsole\Region\page := p
-            NcPair.bar\paint(State\w State\h)
-            NcConsole.host\leave()
+            if: p\toolRows
+                NcConsole.region\enter(State\x State\y State\w (State\h + p\toolRows))
+                NcConsole\Region\page := p
+                NcPair.bar\paint(State\w State\h)
+                NcConsole.host\leave()
             return: leave()
     key:
         p :@NcWindow.Page
@@ -87,9 +88,14 @@ NcChild:
             if: k = 21
                 return: 1
             pair\enter(p)
-            if: k = 1202 && NcConsole.device\mouseY() >= State\y + State\h
-                NcConsole.region\enter(State\x State\y State\w (State\h + 2))
+            if: k = 1202 && p\toolRows && NcConsole.device\mouseY() >= State\y + State\h
+                NcConsole.region\enter(State\x State\y State\w (State\h + p\toolRows))
+                # The embedded tools use the last local row as the button ID.
+                localY :int NcConsole\Screen\mouseY
+                if: localY > State\h && localY < NcConsole.device\height()
+                    NcConsole\Screen\mouseY := NcConsole.device\height() - 1
                 NcPair.event\press(k)
+                NcConsole\Screen\mouseY := localY
                 NcConsole.host\leave()
             else:
                 if: k = 1202
@@ -125,7 +131,7 @@ NcChild:
                 return: 0
             if: p\database = 0 && p\tables = 0
                 return: 0
-            NcConsole.region\enter(p\x p\y p\w (p\h + 2))
+            NcConsole.region\enter(p\x p\y p\w (p\h + p\toolRows))
             NcConsole\Region\page := p
             if: p\database != 0
                 NcDatabase.bar\paint(p p\w p\h)
@@ -142,6 +148,11 @@ NcChild:
         role :int
         text :@char
         return: int
+        # Local cells for drawing, absolute cells for Tab and Enter.
+        paint:
+            height :int NcControls.button\height()
+            ink :int button\register(NcConsole\Region\x + x NcConsole\Region\y + y + height - 1 w role text)
+            return: NcControls.pill\place(x y w height ink text -1 -1)
         register:
             p :@NcWindow.Page (cast: (@NcWindow.Page) NcConsole\Region\page)
             if: p = 0 || w < 1 || text = 0 || text[0] = 0 || p\actionCount >= 24

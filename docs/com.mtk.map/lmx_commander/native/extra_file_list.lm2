@@ -35,12 +35,10 @@ NcFileList:
             if: enabled()
                 return: p\y + 1
             return: p\y + p\h - 1
-        # The left border of a pane can be off the screen after a
-        # horizontal pan. Keep the up target near the middle of its header.
-        upX:
-            if: c.nc_app_graphics && enabled()
-                return: p\x + (p\w - 4) / 2 - 5
-            return: p\x
+        # The GUI has a two-row title strip. Pin the parent next to [+]
+        # without taking any rows away from the scrolled file list.
+        pin:
+            return: c.nc_app_graphics && p\w >= 13 && p\outerH >= 2 && upRow() >= 0 && scrollable()
         columns:
             n :int NcColumns.layout\columns(p\w (p\h - 4) p\count)
             if: c.nc_app_graphics
@@ -530,8 +528,8 @@ NcFileList:
                     index += 1
                 col += 1
                 stop := column\after(p index)
-            if: view\upRow(p) >= 0
-                NcConsole.line\put((p\y + 1) view\upX(p) 4 42 "[..]")
+            if: view\upRow(p) >= 0 && view\pin(p) = 0
+                NcConsole.line\put((p\y + 1) p\x 4 42 "[..]")
             footer\draw(p @catalogue)
             if: catalogue != 0
                 CommanderTools\rows\close(catalogue)

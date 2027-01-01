@@ -301,10 +301,14 @@ NcConsole:
                     return
                 if: width > Screen\cols - col
                     width := Screen\cols - col
+                # A shorter bottom region is an action, a full-width one
+                # is a status message. Paint actions with the normal button
+                # role, so their label cells are not interpreted recursively.
+                if: color = 46 && row = Screen\rows - 1 && width < Screen\cols && c.nc_app_graphics
+                    NcChild.button\paint(col (Screen\rows - NcControls.button\height()) width 34 text)
+                    return
                 row += Region\y
                 col += Region\x
-                if: color = 46 && row = Region\y + Screen\rows - 1 && width < Screen\cols
-                    color := NcChild.button\register(col row width color text)
             width := c.nc_frame_line(row col width color)
             if: width <= 0
                 return

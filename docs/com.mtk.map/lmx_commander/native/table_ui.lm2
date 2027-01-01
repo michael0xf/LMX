@@ -1787,7 +1787,8 @@ NcTable:
                     s\linkAt := k
                     return: mouse\select(p x y)
                 if: s\mode = 0 || s\mode = 4
-                    if: y = NcConsole\device\height() - 1 || (c.nc_app_graphics && y = p\outerY + p\outerH - 1)
+                    end :int p\outerY + p\outerH
+                    if: (c.nc_app_graphics = 0 && y = NcConsole\device\height() - 1) || (c.nc_app_graphics && p\toolRows && x >= p\x && x < p\x + p\w && y >= end - NcControls.button\height() && y < end)
                         if: v\selected || s\mode = 4
                             return: 1
                         slot :int x * 9 / NcConsole\device\width()
@@ -1952,7 +1953,7 @@ NcTable:
             bottom :int NcConsole\device\height() - 1
             if: s\mode = 0
                 i :int 0
-                while: i < 9
+                while: s\stats[0] = 0 && i < 9
                     x :int (i * w + 8) / 9
                     endX :int ((i + 1) * w + 8) / 9
                     NcConsole\line\put(bottom x (endX - x) 46 button\name(i))

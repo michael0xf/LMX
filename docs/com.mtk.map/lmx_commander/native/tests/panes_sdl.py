@@ -54,7 +54,7 @@ def geometry(exe):
         ui = Sdl(str(exe), root, XKB_DEFAULT_LAYOUT='us')
         try:
             frame = ui.wait('Left.txt', 8)
-            menu = frame.splitlines()[0].split()
+            menu = frame.splitlines()[1].split()
             assert menu == [
                 'Panel', 'Files', 'Commands', 'Applications', 'Processes', 'Options'], frame
             tap(ui, 'Panel')
@@ -76,18 +76,19 @@ def geometry(exe):
             ui.wait('[exit 0]', 6)
             ui.event('Alt+K')
             box, cols, rows, cw, ch = bounds(ui)
-            half = (rows - 3)//2
-            assert box == (cols//2*cw, (rows - 1 - half)*ch, (cols//2 - 1)*cw, half*ch), box
+            # Two menu rows, prompt, panel title spacer and two function rows.
+            half = (rows - 6)//2
+            assert box == (cols//2*cw, (rows - 2 - half)*ch, (cols//2 - 1)*cw, half*ch), box
             ui.event('resize 880 620')
             box, cols, rows, cw, ch = bounds(ui)
-            half = (rows - 3)//2
-            assert box == (cols//2*cw, (rows - 1 - half)*ch, (cols//2 - 1)*cw, half*ch), box
+            half = (rows - 6)//2
+            assert box == (cols//2*cw, (rows - 2 - half)*ch, (cols//2 - 1)*cw, half*ch), box
             # The keyboard has a separate band in the right pane. Esc
             # restores the previous share without reaching the terminal.
-            assert inner(ui) == [(1, 1, (rows-4)//2, rows-4, cols//2,
-                                  rows-2-half, cols//2-1, 1)]
+            assert inner(ui) == [(1, 1, (rows-7)//2, rows-7, cols//2,
+                                  rows-3-half, cols//2-1, 1)]
             ui.event('inner 1 hold 7')
-            assert bounds(ui)[0] == (cols//2*cw, 10*ch, (cols//2 - 1)*cw, (rows-11)*ch)
+            assert bounds(ui)[0] == (cols//2*cw, 12*ch, (cols//2 - 1)*cw, (rows-14)*ch)
             ui.event('Escape')
             assert bounds(ui)[0] == box
             # Drag through the terminal and through its live keyboard.
@@ -96,7 +97,7 @@ def geometry(exe):
             for cut in (cols//2-8, cols//2+8):
                 ui.event(f'divider {cut}')
                 moved = bounds(ui)[0]
-                assert moved == (cut*cw, (rows - 1 - half)*ch, (cols - cut - 1)*cw, half*ch), moved
+                assert moved == (cut*cw, (rows - 2 - half)*ch, (cols - cut - 1)*cw, half*ch), moved
                 frame = ui.frame()
                 assert 'pane-log' in frame and 'Left.txt' in frame, frame
             ui.event('divider reset')
@@ -110,16 +111,16 @@ def geometry(exe):
             assert 'Right.txt' in frame and 'Left.txt' not in frame
             ui.event('portrait')
             # The physical display turns. The fixed-width menu keeps its labels.
-            assert ui.wait('Panel', 5).splitlines()[0].split() == menu
+            assert ui.wait('Panel', 5).splitlines()[1].split() == menu
             tap(ui, '[+]')
             ui.wait('[−]', 5)
             ui.event('Alt+K')
             box, cols, rows, cw, ch = bounds(ui)
-            width, half = cols*cw, rows//2*ch
+            width, half = cols*cw, (rows-1)//2*ch
             assert box == (0, rows*ch-half, width, half), box
             assert 'Right.txt' not in ui.frame()
             ui.event(f'inner 1 {rows - 13}')
-            assert bounds(ui)[0] == (0, (rows-12)*ch, width, 12*ch)
+            assert bounds(ui)[0] == (0, (rows-11)*ch, width, 11*ch)
             ui.event('inner 1 reset')
             assert bounds(ui)[0] == box
             tap(ui, '[Kbd]')
@@ -131,10 +132,10 @@ def geometry(exe):
             # their inner divider changes the height of the keyboard.
             ui.event('resize 620 640')
             short, cols, rows, cw, ch = bounds(ui)
-            width, half = (cols//2 - 1)*cw, (rows - 3)//2
-            assert short == (0, (rows - 1 - half)*ch, width, half*ch), short
+            width, half = (cols//2 - 1)*cw, (rows - 6)//2
+            assert short == (0, (rows - 2 - half)*ch, width, half*ch), short
             ui.event('inner 1 14')
-            assert bounds(ui)[0] == (0, 17*ch, width, (rows - 18)*ch)
+            assert bounds(ui)[0] == (0, 19*ch, width, (rows - 21)*ch)
             ui.event('inner 1 reset')
             assert bounds(ui)[0] == short
             # A taller viewport adds rows to both panes. Dragging the
@@ -142,8 +143,8 @@ def geometry(exe):
             ui.event('resize 540 1280')
             box, tall_cols, tall_rows, cw, ch = bounds(ui)
             assert tall_cols == cols and tall_rows > rows
-            half = (tall_rows - 3)//2
-            assert box == (0, (tall_rows - 1 - half)*ch, width, half*ch), box
+            half = (tall_rows - 6)//2
+            assert box == (0, (tall_rows - 2 - half)*ch, width, half*ch), box
             for cut in (20, 36):
                 ui.event(f'divider {cut}')
                 moved = bounds(ui)[0]

@@ -25,11 +25,11 @@ NcNav:
             if: State\header = 0
                 State\header := MixaData\lookup\get(NcWindow\State\arena NcWindow\State\layoutDoc "header" 0U)
             return: 0
-        # Standalone views have no panel header. Reserve their last row.
+        # Standalone views have no panel header. Reserve both rows of the bar.
         extra:
             if: c.nc_app_graphics = 0 || NcConsole\Screen\rows < 11 || NcConsole\Screen\cols < 24 || c.nc_nav_paint()
                 return: 0
-            return: NcWindow\State\shown = 0
+            return: NcControls.button\height() * (NcWindow\State\shown = 0)
         blocked:
             return: NcWindow\State\phase || NcDbEditor\State\prompt || NcIde\State\prompt || NcWindow\State\inputMode = 13
     screenEnd:
@@ -61,8 +61,7 @@ NcNav:
                 return: 0
             State\raised := NcChild.inset\special(p) = 0 && NcChild.pair\hosted(p) = 0 && p\w >= 18 && p\h >= 5 && State\header != 0 && (p\mode != 14 || p\terminalId != 0) && capabilities() != 0
             if: State\raised
-                if: c.nc_app_graphics && p\h >= 11
-                    State\raised := 2
+                State\raised := NcControls.button\height()
                 p\y += State\raised
                 p\h -= State\raised
             return: 0
@@ -186,7 +185,7 @@ NcNav:
                 if: (mask & 16) && slot = State\localSlot
                     found :int 0
                     if: screen\extra()
-                        found := c.nc_nav_visible(slot 0 0 NcConsole\Screen\cols (NcConsole\Screen\rows - 1) State\localStep)
+                        found := c.nc_nav_visible(slot 0 0 NcConsole\Screen\cols (NcConsole\Screen\rows - screen\extra()) State\localStep)
                     else:
                         found := c.nc_nav_visible(slot p\x (p\y + 1) p\w (p\y + p\h) State\localStep)
                     State\localStep := 0
@@ -319,7 +318,7 @@ NcNav:
                         if: p = NcDesk.pane\current() && NcDesk\State\focus = 12 + action
                             c.nc_nav_select(x y n)
                     x += n
-            if: screen\extra() = 0 && State\raised = 2
+            if: screen\extra() || State\raised = 2
                 c.nc_nav_double(x - width y width)
             return: 1
     scroll:

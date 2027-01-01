@@ -17,7 +17,8 @@ def check(program, path):
     (path / 'Left/Два слова.txt').write_text('Привет!\nмир\n' + 'Alpha\n'*35)
     (path / 'Right/Test.txt').write_text('other panel')
     (path / 'Right/z.lmx').write_text('return: 67\n')
-    ui = Sdl(str(program), path)
+    # Keep the double-column Files menu wide enough for its shortcuts.
+    ui = Sdl(str(program), path, LMX_SDL_COLS='120')
     try:
         ui.wait('Два слова.txt', 10)
         ui.event('Down')
@@ -26,7 +27,7 @@ def check(program, path):
         ui.event('Ctrl+C')
         assert clipboard(ui).endswith('/Left/Два слова.txt'), clipboard(ui)
         ui.send('echo .')
-        ui.event('tap 3 1')  # Give the prompt ownership of the caret.
+        ui.event('tap 3 2')  # Give the prompt ownership of the caret.
         ui.event('Left')
         ui.event('Ctrl+Return')
         ui.wait('echo "Два слова.txt".', 4)
@@ -83,7 +84,7 @@ def check(program, path):
         key(ui, 'US')
         # Drag across the calculator keypad without changing the active
         # input line or the insertion point. A double click restores halves.
-        for point in ('40', '60', 'reset'):
+        for point in ('48', '72', 'reset'):
             ui.event('divider ' + point)
             key(ui, 'US')
             frame = ui.wait('Calculator.lmx', 5)

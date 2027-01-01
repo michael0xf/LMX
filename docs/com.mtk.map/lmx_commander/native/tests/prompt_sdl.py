@@ -15,8 +15,10 @@ def prompt(ui, text):
 def expanded(ui, text=''):
     frame = ui.wait('[−]', 5)
     rows = frame.splitlines()
+    # The prompt keeps the first row. The two-row title below it
+    # carries the collapse action on its second row.
     assert rows[0] == ('> ' + text).rstrip(), frame
-    assert '[−]' in rows[1] and not rows[-1].startswith('>'), frame
+    assert '[−]' in rows[2] and not rows[-1].startswith('>'), frame
 
 
 def exercise(exe):
@@ -30,7 +32,8 @@ def exercise(exe):
         try:
             ui.wait('file00.txt', 6)
             # Expanding a file panel keeps an empty, selectable prompt
-            # even with no software keyboard. Releasing it restores row 1.
+            # even with no software keyboard. Collapsing it puts the
+            # prompt below the two-row menu.
             assert not keycaps(ui)
             tap(ui, '[+]')
             expanded(ui)
@@ -42,7 +45,7 @@ def exercise(exe):
             ui.event('Escape')
             expanded(ui)
             tap(ui, '[−]')
-            assert ui.frame().splitlines()[1].startswith('>'), ui.frame()
+            assert ui.frame().splitlines()[2].startswith('>'), ui.frame()
             ui.send('ab')
             ui.event('End')
             ui.wait('file59.txt', 5)
@@ -56,7 +59,7 @@ def exercise(exe):
             press(ui, 'US', '←', 'c')
             prompt(ui, 'abвc')
             # Once selected, use the same arrows to edit a UTF-8 line.
-            ui.event('tap 3 1')
+            ui.event('tap 3 2')
             press(ui, '←', 'x')
             prompt(ui, 'abвxc')
             ui.event('Left')
@@ -87,7 +90,7 @@ def exercise(exe):
             ui.event('Tab')
             ui.send('q')
             prompt(ui, 'q')
-            ui.event('tap 3 1')
+            ui.event('tap 3 2')
             ui.event('Alt+K')
             press(ui, '←', 'w')
             prompt(ui, 'wq')
@@ -109,7 +112,7 @@ def exercise(exe):
             expanded(ui, 'axb')
             assert bounds(ui)[0] == box
             press(ui, '⇄')
-            assert ui.frame().splitlines()[1] == '> axb'
+            assert ui.frame().splitlines()[2] == '> axb'
             press(ui, '⇄')
             ui.event('Alt+K')
             assert not keycaps(ui)
@@ -122,8 +125,8 @@ def exercise(exe):
 def app_focus(exe):
     def owns_input(title):
         frame = ui.wait(title, 5)
-        first = frame.splitlines()[0]
-        assert title in first and '[−]' in first, frame
+        header = frame.splitlines()[1]
+        assert title in header and '[−]' in header, frame
         assert not any(row.startswith('>') for row in frame.splitlines()), frame
 
     with TemporaryDirectory() as tmp:
@@ -169,12 +172,12 @@ def app_focus(exe):
                 tap(ui, '[+]')
                 owns_input(title)
                 ui.send('23')
-                assert '23' in ui.frame().splitlines()[1]
+                assert '23' in ui.frame().splitlines()[2], ui.frame()
                 owns_input(title)
                 if app == 'TABLES':
                     ui.event('Escape')
                 tap(ui, '[−]')
-                assert ui.frame().splitlines()[1].startswith('>')
+                assert ui.frame().splitlines()[2].startswith('>')
             finally:
                 ui.close()
     print('PASS SDL expanded terminal, read-only view, editor, calculator and table focus')

@@ -118,7 +118,9 @@ def swipe_peer(exe, density):
             frame = ui.frame()
             assert 'L000.txt' in frame and first not in frame, frame
             assert viewport(ui).offset == view.offset
-            hit(ui, (line.index('[..]') + 2) * view.cw, y * view.ch + view.ch // 2)
+            # The caption is stored on the lower row. Both halves are live.
+            assert '[+]' in line
+            hit(ui, (line.index('[..]') + 2) * view.cw, (y - (density == 2)) * view.ch + view.ch // 2)
             frame = ui.wait('Right.txt', 5)
             assert 'L000.txt' in frame and '[..]' not in frame and 'R000.txt' not in frame, frame
 
@@ -178,7 +180,8 @@ def restored_volume(exe):
             assert any(line.count('[+]') == 2 for line in frame.splitlines()), frame
             y, line = next((y, row) for y, row in enumerate(frame.splitlines()) if '[..]' in row)
             view = viewport(ui)
-            hit(ui, (line.index('[..]') + 2) * view.cw, y * view.ch + view.ch // 2)
+            assert '[+]' in line
+            hit(ui, (line.index('[..]') + 2) * view.cw, (y - 1) * view.ch + view.ch // 2)
             frame = ui.wait('Local /', 5)
             assert 'Downloads' in frame and 'physical.txt' not in frame, frame
             assert 'D164.txt' not in frame and 'untouched.txt' in frame, frame

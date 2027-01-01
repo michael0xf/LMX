@@ -203,7 +203,7 @@ NcCalculator:
             if: p\calcVarsTop
                 if: group\handle(p k)
                     return: 1
-                height :int p\y + p\h - p\padY - 2
+                height :int variableList\rows(p)
                 p\calcVarsTop := 1 + NcColumns.pick\move((p\w - 2) height variableList\count(p) (p\calcVarsTop - 1) k)
                 if: k = 27 || k = 13
                     return: panel\reset(p)
@@ -358,12 +358,16 @@ NcCalculator:
                 label := "Save .var"
             left :int p\x + 1
             width :int p\w - 2
+            height :int NcControls.button\height()
+            buttons :int bottom - height + 1
             row :int top + 1
-            if: row >= bottom
+            if: row >= bottom || (buttons = row && c.nc_app_graphics)
                 row := top
+            if: p\calcMessage != 0 && row + 1 >= buttons && c.nc_app_graphics
+                label := p\calcMessage
             if: x < 0
                 NcConsole.line\put(top left width 0 label)
-                if: p\calcMessage != 0
+                if: p\calcMessage != 0 && (row + 1 < buttons || c.nc_app_graphics = 0)
                     NcConsole.line\put((row + 1) left width 5 p\calcMessage)
                 caret :int NcControls.field\place(p\calcFile p\calcFileSuffix left row width 3 -1)
                 if: p = NcWindow.side\get(NcWindow\State\side)
@@ -373,11 +377,11 @@ NcCalculator:
                 if: y = row
                     p\calcFileSuffix := NcControls.field\place(p\calcFile p\calcFileSuffix left row width 3 x)
                     return: 1
-            if: bottom > row + 1
+            if: buttons > row && (c.nc_app_graphics || bottom > row + 1)
                 half :int width / 2
-                if: button\place(p left bottom half 1 31 "Enter OK" x y)
+                if: button\place(p left buttons half height 31 "Enter OK" x y)
                     return: group\handle(p 13)
-                if: button\place(p (left + half) bottom (width - half) 1 32 "Esc Back" x y)
+                if: button\place(p (left + half) buttons (width - half) height 32 "Esc Back" x y)
                     return: group\handle(p 27)
             return: 1
     mouse:
@@ -581,32 +585,35 @@ NcCalculator:
             if: p\calcFileMode
                 return: filePrompt\place(p top bottom x y)
             if: p\calcVarsTop && p\calcList != 0
-                if: room >= 3
+                controls :int variableList\buttons(p)
+                rows :int variableList\rows(p)
+                if: controls
                     width :int (p\w - 2) / 3
                     save :@char "F2 Save .var"
                     load :@char "F3 Load .var"
-                    if: width < 12
+                    if: width * controls < 12
                         save := "F2 Save"
                         load := "F3 Load"
-                    if: button\place(p p\x + 1 top width 1 31 save x y)
+                    if: button\place(p p\x + 1 top width controls 31 save x y)
                         return: group\handle(p 1002)
-                    if: button\place(p p\x + 1 + width top width 1 32 load x y)
+                    if: button\place(p p\x + 1 + width top width controls 32 load x y)
                         return: group\handle(p 1003)
-                    if: button\place(p p\x + 1 + width * 2 top width 1 33 "Esc Back" x y)
+                    if: button\place(p p\x + 1 + width * 2 top width controls 33 "Esc Back" x y)
                         return: panel\reset(p)
-                    top += 1
+                    top += controls
                 if: x < 0
                     if: p = NcWindow.side\get(NcWindow\State\side)
                         NcWindow\State\caretY := -1
-                    if: p\calcMessage != 0
-                        NcConsole.line\put(bottom p\x p\w 46 p\calcMessage)
-                    else:
-                        NcConsole.line\put(bottom p\x p\w 46 "Variables   ↑ ↓ Scroll   Esc Back")
-                    return: variables\draw(p top (bottom - top))
-                if: y = bottom
+                    if: top + rows <= bottom
+                        if: p\calcMessage != 0
+                            NcConsole.line\put(bottom p\x p\w 46 p\calcMessage)
+                        else:
+                            NcConsole.line\put(bottom p\x p\w 46 "Variables   ↑ ↓ Scroll   Esc Back")
+                    return: variables\draw(p top rows)
+                if: top + rows <= bottom && y = bottom
                     return: panel\reset(p)
-                if: y >= top && y < bottom
-                    at :int NcColumns.pointer\select((p\x + 1) top (p\w - 2) (bottom - top) variableList\count(p) (p\calcVarsTop - 1))
+                if: y >= top && y < top + rows
+                    at :int NcColumns.pointer\select((p\x + 1) top (p\w - 2) rows variableList\count(p) (p\calcVarsTop - 1))
                     if: at >= 0
                         p\calcVarsTop := at + 1
                 return: 1
@@ -631,6 +638,17 @@ NcCalculator:
     variableList:
         p :@NcWindow.Page
         return: int
+        # Drawing, mouse hits and Page Up/Down share the area remaining
+        # below the controls. In a short GUI pane drop the status line first.
+        buttons:
+            if: p\y + p\h - p\padY < 3
+                return: 0
+            return: NcControls.button\height()
+        rows:
+            n :int p\y + p\h - p\padY - buttons()
+            if: n = 1 && c.nc_app_graphics
+                return: 1
+            return: n - 1
         count:
             text :@char p\calcList
             n :int 0

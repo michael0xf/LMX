@@ -24,7 +24,7 @@ void nc_panel_grip(int shown,int focused,int dragging) {
         g->stacked=ui.stacked;
         g->span=ui.stacked?ui.rows-5+ui.reclaimed:ui.cols;
         g->first=ui.divider;
-        g->box=nc_grip_band(0,2,ui.cols,ui.rows-3+ui.reclaimed,ui.stacked,ui.divider-!ui.stacked);
+        g->box=nc_grip_band(0,3,ui.cols,ui.rows-5+ui.reclaimed,ui.stacked,ui.divider-!ui.stacked);
     }
 }
 

@@ -337,7 +337,8 @@ def overflow(exe):
         ui = Sdl(str(exe), root, LMX_SDL_COLS='46')
         try:
             resize = grid_resizer(ui)
-            resize(46, 17)
+            # Three complete two-row cards below the two-row controls.
+            resize(46, 21)
             ui.event('Down')
             rows = ui.wait('AAA', 5).splitlines()
             top = next(i for i, line in enumerate(rows) if 'AAA' in line)

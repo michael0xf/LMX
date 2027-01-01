@@ -228,6 +228,13 @@ def exercise(exe):
             frame = ui.wait('Variables', 5)
             assert not keycaps(ui)
             assert 'a := 0.25' in frame and 'pi :double 3.14' in frame, frame
+            # One-line labels are stored on the lower row of a two-row
+            # button. The empty upper row must activate the same control.
+            row, label = next((i, s) for i, s in enumerate(frame.splitlines()) if 'F3 Load .var' in s)
+            ui.event(f'tap {label.index("F3 Load .var") + 6} {row - 1}')
+            ui.wait('Enter OK', 5)
+            tap(ui, 'Esc Back')
+            ui.wait('Variables', 5)
             ui.event('Escape')
             engineering(ui)
             assert 'Right.txt' not in ui.frame()
@@ -278,7 +285,9 @@ def restart(exe):
         root = Path(tmp)
         setup(root)
         for first in (True, False):
-            ui = Sdl(str(exe), root, XKB_DEFAULT_LAYOUT='us')
+            # The restart case reads complete error messages and formulae
+            # in one pane. The main exercise covers the default 80 columns.
+            ui = Sdl(str(exe), root, XKB_DEFAULT_LAYOUT='us', LMX_SDL_COLS='96')
             try:
                 ui.wait('Left.txt', 45)
                 open_panel(ui)

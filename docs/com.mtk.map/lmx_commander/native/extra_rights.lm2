@@ -482,7 +482,7 @@ NcRights:
             lines :int 7
             if: State\form = 1
                 lines := State\count
-            buttons :int 1 + NcDialog\State\stacked * (NcDialog\State\count - 1)
+            buttons :int NcDialog.geometry\buttonRows()
             h :int lines + 4 + buttons
             if: h > height
                 h := height

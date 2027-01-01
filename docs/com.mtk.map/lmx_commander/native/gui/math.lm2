@@ -24,6 +24,7 @@ NcMath:
         size :size_t 0U
         sent :size_t 0U
         eof :int 0
+        stopping :int 0
         due :uint64_t 0U
         history :int 0
         overlay :int 0
@@ -75,8 +76,16 @@ NcMath:
         return: int
         stop:
             job :@NcSessions.Job (cast: (@NcSessions.Job) info\job)
-            if: job\pid > 0
-                NcSessions.process\wait(job 1)
+            # A stop request is asynchronous. Reap the private child before
+            # reusing its pipes. A cancelled job must never publish a frame.
+            if: job\pid > 0 && info\stopping = 0
+                info\stopping := 1
+                NcSessions.process\wait(job 2)
+            if: info\stopping
+                if: NcSessions.process\wait(job 0) < 0
+                    NcActivity.work\wait()
+                    NcSessions.process\wait(job 0)
+                info\stopping := job\pid > 0
             c.free(info\text)
             info\text := 0
             c.nc_plt_cancel((cast: (@c.NcPlotView) info\view))
@@ -103,6 +112,10 @@ NcMath:
         poll:
             job :@NcSessions.Job (cast: (@NcSessions.Job) info\job)
             if: job\pid <= 0
+                return: 0
+            if: info\stopping
+                if: NcSessions.process\wait(job 0) >= 0
+                    info\stopping := 0
                 return: 0
             view :@c.NcPlotView (cast: (@c.NcPlotView) info\view)
             if: info\text != 0
@@ -153,6 +166,9 @@ NcMath:
             if: edit && fresh = 0
                 info\changed := 1
                 info\due := sys.platform\uint64_t\read() + 250U
+                return: 1
+            if: info\stopping
+                info\due := sys.platform\uint64_t\read() + 50U
                 return: 1
             text :@char CmdText\snapshot\read(0)
             if: text = 0
@@ -264,7 +280,7 @@ NcMath:
                 if: NcChild.button\register(x y w ink text) = 4 || selected
                     ink := 134
                 NcConsole\Region\page := 0
-            return: NcControls.pill\place(x y w 1 ink text mx my)
+            return: NcControls.pill\place(x y w NcControls.button\height() ink text mx my)
     # Draw and hit-test the same controls. Shrinking the explanation pane
     # scrolls the menu to keep the keyboard selection in view.
     bottom:
@@ -278,7 +294,8 @@ NcMath:
             y :int info\top
             w :int info\width
             h :int info\height
-            if: h < 1
+            stride :int NcControls.button\height()
+            if: h < stride
                 return: 0
             editing :int NcStudio.sheet\active(p) && NcIde\State\prompt = 0
             if: editing && info\pending
@@ -293,7 +310,7 @@ NcMath:
             compare :int info\graph && info\history && info\menu = 0
             reset :int info\changed && info\menu = 0
             job :@NcSessions.Job (cast: (@NcSessions.Job) info\job)
-            running :int job\pid > 0 && info\menu = 0
+            running :int job\pid > 0 && info\stopping = 0 && info\menu = 0
             n :int 1 + compare + reset + running
             text :@char "Fβ Примеры"
             if: w / n < 12
@@ -303,8 +320,6 @@ NcMath:
                     return: 1011
             else:
                 info\menu := 0
-                y -= 1
-                h += 1
             if: editing && reset
                 text := "Fγ Сначала"
                 if: w / n < 12
@@ -321,34 +336,38 @@ NcMath:
                     text := "Скрыть"
                 if: button\place(p (x + w * (n - 1) / n) y (w - w * (n - 1) / n) text info\overlay mx my)
                     return: 1013
+            if: editing
+                y += stride
+                h -= stride
             if: info\menu
-                cols :int NcColumns.layout\columns(w (h - 1) 8)
+                visible :int h / stride
+                cols :int NcColumns.layout\columns(w visible 8)
                 rows :int (8 + cols - 1) / cols
                 first :int 0
-                if: h - 1 < rows
-                    first := info\choice % rows - h + 2
+                if: visible < rows
+                    first := info\choice % rows - visible + 1
                     if: first < 0
                         first := 0
                 i :int 0
                 while: i < 8
                     row :int i % rows - first
-                    if: row >= 0 && row < h - 1
+                    if: row >= 0 && row < visible
                         at :int x + (i / rows) * (w / cols)
-                        if: button\place(p at (y + 1 + row) (w / cols) label\name(i) (i = info\choice) mx my)
+                        if: button\place(p at (y + row * stride) (w / cols) label\name(i) (i = info\choice) mx my)
                             return: i + 1
                     i += 1
                 return: 0
-            if: mx >= 0 || h < 2
+            if: mx >= 0 || h < 1
                 return: 0
             demo :int info\demo
-            NcConsole.line\put(y + 1 x w 6 label\name(demo))
-            if: h >= 3
+            NcConsole.line\put(y x w 6 label\name(demo))
+            if: h >= 2
                 status :@char c.nc_plt_status((cast: (@c.NcPlotView) info\view))
-                if: info\due || job\pid > 0
+                if: info\due || (job\pid > 0 && info\stopping = 0)
                     status := "Вычисление…"
-                NcConsole.line\put(y + 2 x w 0 status)
-            if: h >= 4
-                NcControls.paragraph\draw(label\explain(demo) x (y + 3) w (h - 3) 3)
+                NcConsole.line\put(y + 1 x w 0 status)
+            if: h >= 3
+                NcControls.paragraph\draw(label\explain(demo) x (y + 2) w (h - 2) 3)
             return: 0
     sheet:
         p :@NcWindow.Page
@@ -370,7 +389,13 @@ NcMath:
                     w := left
             if: info\graph = 0
                 c.nc_math_close()
-            h :int NcControls.split\place(p 3 p\x p\y w p\h 1 4 3)
+            # Reserve one row of buttons and one example, or the two
+            # confirmation lines and the pair of answers below them.
+            notes :int 2 + NcControls.button\height()
+            editor :int 4
+            if: c.nc_app_graphics && p\h < editor + notes + 1
+                editor := 3
+            h :int NcControls.split\place(p 3 p\x p\y w p\h 1 editor notes)
             info\height := 0
             if: h = 0
                 return: NcStudio.editor\draw(p p\x p\y w p\h)
@@ -430,7 +455,8 @@ NcMath:
                 if: k = 1102 || k = 1204 || k = 9
                     info\choice := (info\choice + 1) % 8
                 if: k = 1107 || k = 1108
-                    cols :int NcColumns.layout\columns(info\width (info\height - 1) 8)
+                    stride :int NcControls.button\height()
+                    cols :int NcColumns.layout\columns(info\width (info\height / stride - 1) 8)
                     rows :int (8 + cols - 1) / cols
                     next :int info\choice + rows * (1 - 2 * (k = 1107))
                     if: next >= 8

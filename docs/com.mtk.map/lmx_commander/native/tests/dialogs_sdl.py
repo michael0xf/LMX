@@ -4,7 +4,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 sys.dont_write_bytecode = True
-from keyboard_sdl import Sdl, tap
+from keyboard_sdl import Sdl, cell_row, tap
 
 
 def centered(ui, message):
@@ -18,6 +18,15 @@ def centered(ui, message):
     assert abs(top + bottom + 1 - len(lines)) <= 1, lines
     assert any(message in line[left:right+1] for line in lines[top:bottom+1]), lines
     return lines
+
+
+def answer(ui, caption, half):
+    # The caption may be recorded on only one row. Both rows of the
+    # button above the dialog border must perform the same action.
+    lines = ui.wait(caption, 5).splitlines()
+    bottom, = [i for i, line in enumerate(lines) if '╚' in line]
+    label, = [cell_row(row) for row in lines[bottom-2:bottom] if caption in row]
+    ui.event(f'tap {label.index(caption) + len(caption) // 2} {bottom - 2 + half}')
 
 
 def check(exe, root):
@@ -40,7 +49,7 @@ def check(exe, root):
         ui.event('F5')
         ui.event('portrait')
         centered(ui, 'Y Confirm')
-        tap(ui, 'Esc Cancel')
+        answer(ui, 'Esc Cancel', 0)
         ui.wait('Cancelled', 5)
         assert not dst.exists()
         ui.event('resize 1024 720')
@@ -57,7 +66,7 @@ def check(exe, root):
         ui.event('text X')
         ui.event('F2')
         centered(ui, 'Y Confirm')
-        tap(ui, 'Y Confirm')
+        answer(ui, 'Y Confirm', 1)
         ui.wait('Saved', 5)
         assert src.read_bytes() == b'Xcontents'
         ui.event('Escape')
@@ -65,14 +74,14 @@ def check(exe, root):
         tap(ui, 'Options')
         tap(ui, 'Служба')
         centered(ui, 'Служба устройства не подключена.')
-        tap(ui, 'Enter OK')
+        answer(ui, 'Enter OK', 0)
         assert 'Информация' not in ui.frame()
         tap(ui, 'Options')
         tap(ui, 'About')
         centered(ui, 'MIT License')
         ui.event('End')
         ui.wait('SOFTWARE.', 5)
-        tap(ui, 'Esc Close')
+        answer(ui, 'Esc Close', 1)
         assert 'MIT License' not in ui.frame()
     finally:
         ui.close()

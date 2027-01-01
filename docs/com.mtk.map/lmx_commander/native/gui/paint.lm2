@@ -288,7 +288,7 @@ NcPaint:
             if: k = 1205
                 return: 1
             State\notice := 0
-            if: k = 1202
+            if: k = 1202 && State\dialog = 0
                 k := toolbar\buttons(NcConsole\device\mouseX() NcConsole\device\mouseY())
             if: k = 1010
                 k := 27
@@ -348,17 +348,18 @@ NcPaint:
         return: int
         show:
             w :int NcConsole\device\width()
-            width :int NcConsole\measure\length(caption)
+            width :int NcConsole\measure\length(caption) + 2
             edge :int col + width
             if: w < 68
                 col := col * w / 68
                 edge := edge * w / 68
             if: edge <= col
                 return: 0
+            height :int NcControls.button\height()
+            row := 1 + (row - 1) * height
             if: x < 0
-                role :int NcChild.button\register(NcConsole\Region\x + col NcConsole\Region\y + row (edge - col) 1 caption)
-                NcConsole\line\put(row col (edge - col) role caption)
-            if: row = y && x >= col && x < edge
+                return: NcChild.button\paint(col row (edge - col) 34 caption)
+            if: y >= row && y < row + height && x >= col && x < edge
                 return: key
             return: 0
     toolbar:
@@ -368,29 +369,29 @@ NcPaint:
         buttons:
             key :int 0
             if: State\frames
-                key := button\show(x y 0 1 1003 " F3 Рисовать ")
-                key += button\show(x y 14 1 1002 " F2 Файл ")
-                key += button\show(x y 24 1 1004 " F4 Задержка ")
-                key += button\show(x y 38 1 32 " Пробел Пуск/пауза ")
-                key += button\show(x y 58 1 27 " Esc ")
-                key += button\show(x y 0 2 1107 " ← Назад ")
-                key += button\show(x y 10 2 1108 " → Вперёд ")
-                key += button\show(x y 21 2 1101 " ↑ Раньше ")
-                key += button\show(x y 32 2 1102 " ↓ Позже ")
-                key += button\show(x y 42 2 1109 " Ins Копия ")
-                key += button\show(x y 54 2 1110 " Del Удалить ")
+                key := button\show(x y 0 1 1003 "F3 Рисовать")
+                key += button\show(x y 14 1 1002 "F2 Файл")
+                key += button\show(x y 24 1 1004 "F4 Задержка")
+                key += button\show(x y 38 1 32 "Пробел Пуск/пауза")
+                key += button\show(x y 58 1 27 "Esc")
+                key += button\show(x y 0 2 1107 "← Назад")
+                key += button\show(x y 10 2 1108 "→ Вперёд")
+                key += button\show(x y 21 2 1101 "↑ Раньше")
+                key += button\show(x y 32 2 1102 "↓ Позже")
+                key += button\show(x y 42 2 1109 "Ins Копия")
+                key += button\show(x y 54 2 1110 "Del Удалить")
                 return: key
-            key := button\show(x y 0 1 1005 " F5 Изображение ")
-            key += button\show(x y 17 1 1006 " F6 Холст ")
-            key += button\show(x y 28 1 1007 " F7 RGBA ")
-            key += button\show(x y 38 1 1002 " F2 Файл ")
-            key += button\show(x y 47 1 26 " Ctrl+Z ")
-            key += button\show(x y 56 1 27 " Esc ")
-            key += button\show(x y 0 2 1008 " F8 Взять цвет ")
-            key += button\show(x y 16 2 1009 " F9 Поставить цвет ")
-            key += button\show(x y 36 2 1103 " PgUp + ")
-            key += button\show(x y 45 2 1104 " PgDn - ")
-            key += button\show(x y 54 2 1003 " F3 GIF ")
+            key := button\show(x y 0 1 1005 "F5 Изображение")
+            key += button\show(x y 17 1 1006 "F6 Холст")
+            key += button\show(x y 28 1 1007 "F7 RGBA")
+            key += button\show(x y 38 1 1002 "F2 Файл")
+            key += button\show(x y 47 1 26 "Ctrl+Z")
+            key += button\show(x y 56 1 27 "Esc")
+            key += button\show(x y 0 2 1008 "F8 Взять цвет")
+            key += button\show(x y 16 2 1009 "F9 Поставить цвет")
+            key += button\show(x y 36 2 1103 "PgUp +")
+            key += button\show(x y 45 2 1104 "PgDn -")
+            key += button\show(x y 54 2 1003 "F3 GIF")
             return: key
     screen:
         w :int
@@ -407,13 +408,14 @@ NcPaint:
                 NcConsole\cursor\finish(-1 0)
                 return: 1
             NcConsole\line\put(0 0 w 6 c.nc_paint_info(0))
-            toolbar\buttons(-1 -1)
             NcConsole\line\put(h - 2 0 w 6 c.nc_paint_info(1))
             hint :@char "ЛКМ — рисовать   ПКМ — взять цвет   Средняя — сдвиг   Колесо — лупа"
             if: State\frames
                 hint := "← → Выбор кадра   ↑ ↓ Переставить   F3 Рисовать   Пробел Пуск/пауза"
             if: State\dialog = 0
-                c.nc_picture_rect(NcConsole\Region\x (NcConsole\Region\y + 3) w (h - 5))
+                toolbar\buttons(-1 -1)
+                top :int 1 + 2 * NcControls.button\height()
+                c.nc_picture_rect(NcConsole\Region\x (NcConsole\Region\y + top) w (h - top - 2))
             else:
                 hint := "Enter — применить   Esc — отменить   Ctrl+U — очистить"
                 if: State\dialog = 5

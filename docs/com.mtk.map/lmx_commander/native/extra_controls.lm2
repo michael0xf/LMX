@@ -5,6 +5,10 @@ include: "<string.h>"
 # layout / hit contract of mixa_buttons.lm2. All positions are absolute.
 # Pass a negative pointer column to paint, otherwise only test the hit.
 NcControls:
+    button:
+        return: int
+        height:
+            return: 1 + c.nc_app_graphics
     # A movable band occupies exactly one cell outside both parts. A zero
     # result means the main view needs the whole rectangle. Shares follow
     # the page across a panel swap and survive temporary minimum sizes.
@@ -104,9 +108,14 @@ NcControls:
             role :int ink
             if: ink >= 100
                 role := 4
+            # Two graphic rows share one label and one hit box. Keep a
+            # word intact when it fits below. Otherwise continue on the
+            # next complete glyph, including its combining characters.
             lines :int 1
             scan :@char c.strchr(label 10)
             copy :@char 0
+            second :@char 0
+            firstSize :int 0
             if: scan != 0
                 copy := c.strdup(label)
                 if: copy = 0
@@ -115,6 +124,20 @@ NcControls:
                 while: scan != 0 && lines < height
                     lines += 1
                     scan := c.strchr(scan + 1 10)
+            else:
+                if: height = 2 && NcConsole.measure\length(label) > width
+                    rest :@char label
+                    taken :int NcConsole.span\words(@rest label width 0)
+                    if: NcConsole.measure\length(rest) > width
+                        taken := NcConsole.span\cells(@rest label width 0)
+                    if: taken > 0 && rest != label && rest[0] != 0
+                        lines := 2
+                        second := rest
+                        while: second[0] = 32
+                            second := second + 1
+                        while: rest != label && rest[-1] = 32
+                            rest := rest - 1
+                        firstSize := NcConsole.measure\length(label) - NcConsole.measure\length(rest)
             first :int (height - lines + 1) / 2
             widest :int 0
             i :int 0
@@ -125,16 +148,25 @@ NcControls:
                     if: next != 0
                         next[0] := 0
                     size :int NcConsole.measure\length(label)
+                    if: second != 0
+                        size := firstSize
                     if: size > width
                         size := width
                     if: widest < size
                         widest := size
                     offset :int (width - size) / 2
-                    NcConsole.line\put(y + i x + offset width - offset role label)
-                    if: next != 0
-                        label := next + 1
+                    NcConsole.line\put(y + i x + offset size role label)
+                    if: second != 0
+                        label := second
+                        second := 0
+                    else:
+                        if: next != 0
+                            label := next + 1
                 i += 1
             c.free(copy)
+            if: NcConsole\Region\cols
+                x += NcConsole\Region\x
+                y += NcConsole\Region\y
             c.nc_frame_pill(x y width height first lines widest ink)
             return: 0
     # The editor and the Commander's command line both use a UTF-8 byte

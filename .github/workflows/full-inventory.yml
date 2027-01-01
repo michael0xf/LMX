@@ -52,25 +52,30 @@ jobs:
           cc -std=c99 -D_GNU_SOURCE -pthread seed/linux/lmx.c -o seed/linux/lmx -latomic -lm
           python3 -B tools/full/adapters/check.py "$dir/liblmx_full.so" "$dir/adapters" --tool "$PWD/seed/linux/lmx" --sample "$dir/package/check"
           bash "$dir/package/check/check.sh" "$PWD/seed/linux/lmx" "$dir/package/liblmx_full.so" "$PWD/tools/lmx_dev/target_row.sh"
-      - name: Repack and open a pinned Linux Full kit for testing only
-        if: matrix.runner == 'ubuntu-24.04'
+      - name: Test a pinned Full kit with the actual LMX Tool and the stripped library
+        if: matrix.runner != 'ubuntu-24.04-arm'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          ulimit -s 65536
-          file=LMX-233-r31-linux-x86_64.zip
+          if [[ $RUNNER_OS == Linux ]]; then ulimit -s 65536; fi
+          file="LMX-233-r31-$TARGET.zip"
           gh release download lmx-downloads -p "$file"
           python3 -B tools/full/candidate.py "$file" html/downloads/233-r31/SHA256SUMS \
             "$RUNNER_TEMP/full" "$RUNNER_TEMP/candidate" "$TARGET"
+      - name: Open Commander and switch panels in the repacked kit
+        if: matrix.runner == 'ubuntu-24.04'
+        run: |
+          set -euo pipefail
+          file="LMX-233-r31-$TARGET.zip"
           sudo apt-get install -y --no-install-recommends xvfb xauth xdotool openbox wmctrl x11-utils python3-pil
           mkdir kit evidence
           unzip -q "$RUNNER_TEMP/candidate/$file" -d kit
           xvfb-run -a -s '-screen 0 1600x1200x24' /usr/bin/python3 tools/open-kits/window.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: matrix.runner == 'ubuntu-24.04' && success()
+        if: matrix.runner != 'ubuntu-24.04-arm' && success()
         with:
-          name: Full-test-196-linux-x86_64
+          name: Full-test-196-${{ env.TARGET }}
           path: ${{ runner.temp }}/candidate/
           if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

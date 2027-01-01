@@ -7,7 +7,9 @@ import sys
 import tempfile
 import unittest
 
-from audit import identity, map_entries
+from unittest.mock import patch
+
+from audit import identity, map_entries, symbols
 
 
 def available(*names):
@@ -50,6 +52,17 @@ class Audit(unittest.TestCase):
         report = json.loads((self.root / 'report').read_text(encoding='utf-8'))
         self.assertIs(report['ok'], ok)
         return report
+
+    def test_darwin_symbol_flags(self):
+        lines = [
+            '0000000000001010 (__TEXT,__text) external [cold func] _slow',
+            '0000000000001020 (__DATA,__data) external [no dead strip] _registrar',
+            '0000000000001030 (__TEXT,__text) private external [no dead strip] [cold func] _hidden',
+            '0000000000001040 (__TEXT,__text) weak external [cold func] _optional',
+        ]
+        with patch('audit.run', return_value=lines):
+            self.assertEqual(symbols('nm', 'input.a', 'Mach-O', inputs=True),
+                             {'slow', 'registrar', 'hidden'})
 
     def test_map_needs_exact_paths_and_duplicate_member_counts(self):
         link_map = self.root / 'link.map'

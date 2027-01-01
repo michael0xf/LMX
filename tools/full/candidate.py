@@ -16,10 +16,15 @@ def candidate(original, sums, build, output, target):
     output.mkdir(parents=True, exist_ok=True)
     dest = output / original.name
     with tempfile.TemporaryDirectory(dir=output) as temp, ZipFile(original) as base:
-        kit = Path(temp) / 'LMX'
+        # Older macOS releases put the kit contents directly at the ZIP
+        # root, whereas Linux kits generally have one enclosing LMX folder.
+        roots = [prefix for prefix in ('', 'LMX/') if prefix + 'LMX-Tool/lmx' in base.namelist()]
+        require(len(roots) == 1, 'Expected one Full kit root')
+        prefix = roots[0]
+        kit = Path(temp) / prefix
         for path in ['LMX-Tool/lmx', 'LMX-Tool/lmx.build', 'LMX-Tool/lmx.lmx', 'LMX-Tool/lmx.c',
                      'core/tools/lmx_dev/target_row.sh']:
-            base.extract('LMX/' + path, temp)
+            base.extract(prefix + path, temp)
         (kit / 'LMX-Tool/lmx').chmod(0o755)
         stage(build, kit, target)
         with ZipFile(dest, 'x') as archive:
@@ -35,7 +40,7 @@ def candidate(original, sums, build, output, target):
         with ZipFile(dest) as archive:
             require(archive.testzip() is None, 'Damaged archive')
             for name in archive.namelist():
-                if name.startswith('LMX/abi/full/'):
+                if name.startswith(prefix + 'abi/full/'):
                     archive.extract(name, temp)
         subprocess.run(['bash', kit / 'abi/full/check/check.sh'], check=True)
     (output / 'SHA256SUMS').write_text(sha256(dest.read_bytes()).hexdigest() + '  ' + dest.name + '\n')

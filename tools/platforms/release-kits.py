@@ -139,8 +139,16 @@ def main():
     subprocess.run(["bash", "tools/platforms/kit-tool.sh", tool, work / "full/LMX-Tool"], check=True)
     if target in ("linux-x86_64", "windows-x64", "macos-arm64", "macos-x86_64"):
         shutil.copyfile("tools/platforms/rebuild-kit.py", work / "full/rebuild-kit.py")
+    native = target in ("linux-x86_64", "macos-arm64", "macos-x86_64")
+    if native and any(not p.name.startswith(("LMX-Compact-", "LMX-Embedded-")) for p in inputs):
+        # One build per ABI. The Full GUI and terminal receive identical bytes.
+        build = work.resolve() / "native-build"
+        subprocess.run(["bash", "tools/full/build.sh", build], check=True)
+        subprocess.run([sys.executable, "-B", "tools/full/stage.py", build, work / "full", target], check=True)
     for src in inputs:
         package(target, src, compact, work, Path("dist"))
+        if native:
+            subprocess.run([sys.executable, "-B", "tools/full/verify.py", Path("dist") / src.stem / src.name], check=True)
     with open(os.environ["GITHUB_OUTPUT"], "a") as outputs:
         require(len(inputs) <= 8, target)
         for i, path in enumerate(inputs):

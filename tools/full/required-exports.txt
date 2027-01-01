@@ -1,5 +1,6 @@
 LZ4_versionNumber
 ZSTD_versionNumber
+apr_skiplist_init
 lmx_db_close
 lmx_db_columns
 lmx_db_error

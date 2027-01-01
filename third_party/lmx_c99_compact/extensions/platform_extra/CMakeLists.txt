@@ -13,6 +13,7 @@ set(CMAKE_DISABLE_PRECOMPILE_HEADERS ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 option(LMX_PLATFORM_EXTRA_BUILD_TESTS "Build offline APR/APU/SDL validation" ${_lmx_platform_standalone})
 option(LMX_PLATFORM_BUILD_APR "Build APR and APR-Util local POSIX profile" ON)
+option(LMX_PLATFORM_APR_SKIPLIST "Build APR skiplist with POSIX function-pointer conversions" OFF)
 option(LMX_PLATFORM_SDL_X11 "Enable available X11 and OpenGL SDL backends" ON)
 set(LMX_PLATFORM_VENDOR_DIR "${CMAKE_CURRENT_LIST_DIR}/../../vendor" CACHE PATH "Local source collection")
 include("${CMAKE_CURRENT_LIST_DIR}/prepare_views.cmake")
@@ -84,8 +85,8 @@ if(LMX_PLATFORM_BUILD_APR)
     CONFIGURE_COMMAND "${CMAKE_COMMAND}" -E env "CC=${CMAKE_C_COMPILER}" "CFLAGS=${_apr_cflags}"
       /bin/sh <SOURCE_DIR>/configure --prefix=${_apr_prefix} --disable-shared
       --enable-static --enable-dso --enable-threads --enable-ipv6 --disable-pool-debug
-    BUILD_COMMAND "${CMAKE_COMMAND}" "-DMAKE=${_lmx_make}" -DMODE=build -DSKIPLIST=OFF -P "${CMAKE_CURRENT_LIST_DIR}/run_make.cmake"
-    INSTALL_COMMAND "${CMAKE_COMMAND}" "-DMAKE=${_lmx_make}" -DMODE=install -DSKIPLIST=OFF -P "${CMAKE_CURRENT_LIST_DIR}/run_make.cmake"
+    BUILD_COMMAND "${CMAKE_COMMAND}" "-DMAKE=${_lmx_make}" -DMODE=build "-DSKIPLIST=${LMX_PLATFORM_APR_SKIPLIST}" -P "${CMAKE_CURRENT_LIST_DIR}/run_make.cmake"
+    INSTALL_COMMAND "${CMAKE_COMMAND}" "-DMAKE=${_lmx_make}" -DMODE=install "-DSKIPLIST=${LMX_PLATFORM_APR_SKIPLIST}" -P "${CMAKE_CURRENT_LIST_DIR}/run_make.cmake"
     BUILD_BYPRODUCTS "${_apr_prefix}/lib/libapr-1.a")
   add_library(lmx_apr STATIC IMPORTED GLOBAL)
   set_target_properties(lmx_apr PROPERTIES IMPORTED_LOCATION "${_apr_prefix}/lib/libapr-1.a"

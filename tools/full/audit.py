@@ -122,7 +122,10 @@ def symbols(nm, path, fmt, inputs=False, dynamic=False):
     if fmt == 'Mach-O' and inputs:
         names = set()
         for line in run(nm, '-m', '-g', path):
-            m = re.search(r'^[0-9a-fA-F]+\s+\([^)]+\).*\bexternal (\S+)', line)
+            # Apple nm may put one or more flags after "external", e.g.
+            # "[cold func]" and "[no dead strip]". Audit the symbol itself.
+            m = re.search(r'^[0-9a-fA-F]+\s+\([^)]+\).*\bexternal\s+'
+                          r'(?:\[[^]]+\]\s+)*(\S+)', line)
             if m and 'weak external ' not in line:
                 names.add(m[1].removeprefix('_'))
         return names
@@ -285,12 +288,12 @@ def audit(args):
         archive = path.lower().endswith(('.a', '.lib'))
         report['archives'] += int(archive)
         objects = run(args.ar, 't', path) if archive else ['']
-        if archive:
-            report['archiveObjects'] += len(objects)
         if archive and fmt == 'Mach-O':
             # BSD ar may include its own index in the listing.
             objects = [o for o in objects if o not in ('__.SYMDEF', '__.SYMDEF SORTED',
                                                        '__.SYMDEF_64', '__.SYMDEF_64 SORTED')]
+        if archive:
+            report['archiveObjects'] += len(objects)
         expected = Counter((canonical(path), obj) for obj in objects)
         missing = [name or path for _, name in (expected-loaded).elements()]
         lost = [f'{name} {sec}' for (base, name), sec in discarded if base == canonical(path)]

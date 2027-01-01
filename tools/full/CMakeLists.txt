@@ -12,6 +12,7 @@ if(APPLE AND CMAKE_C_COMPILER_ID MATCHES "Clang")
     # Retain C99, including pre-C23 declarations accepted by GCC.
     string(APPEND CMAKE_C_FLAGS " -D_DARWIN_C_SOURCE=1 -Wno-strict-prototypes -Wno-newline-eof -Wno-keyword-macro -Wno-format-pedantic -Wno-invalid-utf8")
 endif()
+set(LMX_PLATFORM_APR_SKIPLIST ON)
 add_subdirectory("../../third_party/lmx_c99_compact" collection)
 include(native/mbed.cmake)
 if(LMX_PORT_DIAGNOSTIC)

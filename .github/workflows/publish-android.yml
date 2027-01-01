@@ -21,6 +21,9 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /tools/full/verify.py
+            /tools/full/archives.txt
+            /tools/full/required-exports.txt
             /.github/android-publication.json
             /.github/android-full-publication.json
       - name: Match the approved hashes to the successful main build
@@ -68,6 +71,7 @@ jobs:
             echo "$digest  packages/$file" >> approved
           done
           sha256sum -c approved
+          python3 -B tools/full/verify.py "packages/LMX-$version-android.apk"
           # A Full approval ships only the graphical APK, even across revisions.
           if [[ "$request" == "$full" ]]; then
             grep -F "  packages/LMX-$version-android.apk" approved > standalone

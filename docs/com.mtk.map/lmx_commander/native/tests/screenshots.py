@@ -281,7 +281,9 @@ def keyboard():
         (ui.tmp / 'Left' / 'Пример сообщения с подтверждением доставки.lmx').write_text(REPLY)
         keys(ui, 'resize 760 480', 'layouts ru pt', 'Ctrl+R')
         select(ui, ui.tmp / 'Left', 'Notes.txt')
-        keys(ui, 'Tab', 'Alt+K')
+        title = ui.wait('[+]', 5, occurrences=2).splitlines()[4]
+        ui.event(f'tap {title.rindex("[+]") + 1} 4')
+        ui.event('Alt+K')
         press(ui, 'US', '⇄', 'e', 'c', 'h', 'o', '␣', '⇪', 'L', 'M', 'X', '⇪')
         for name in ('keyboard-wide-flip', 'keyboard-side-flip'):
             if name == 'keyboard-side-flip':
@@ -315,7 +317,7 @@ def panes():
         ui.event('portrait')
         snapshot(ui, 'terminal-portrait')
         press(ui, '⇄')
-        snapshot(ui, 'terminal-flip', 'São Paulo', '[−]')
+        snapshot(ui, 'terminal-flip', 'São Paulo', 'Санкт-Петербург', '[+]')
         press(ui, '⇄')
         ui.wait('Санкт-Петербург', 5)
         ui.event('Alt+Return')
@@ -324,8 +326,8 @@ def panes():
         keys(ui, 'portrait', 'layouts ru pt', 'Ctrl+O')
         ui.send('echo LMX\r')
         ui.wait('[exit 0]', 5)
-        # Pull the separator up until the terminal is wide and shallow.
-        # The keyboard must reflow beside the text without closing it.
+        # Leave more room for the terminal, then move Klava into the
+        # narrower file pane without releasing the custom divider position.
         ui.event('Alt+K')
         press(ui, 'US', 'RU')
 
@@ -334,11 +336,17 @@ def panes():
             return tuple(map(int, (ui.tmp / 'sdl.bounds').read_text().split()[:4]))
 
         initial = keypad()
-        ui.event('divider hold 12')
+        ui.event('divider hold 48')
+        wide = keypad()
+        assert wide[0] == 0 and wide[2] > initial[2], (initial, wide)
+        ui.event('divider release 48')
+        press(ui, '⇄')
         x, y, width, height = keypad()
         assert x > 0 and width < initial[2], (initial, (x, y, width, height))
         snapshot(ui, 'keyboard-side', 'echo LMX', 'reply.lmx')
-        ui.event('divider release 12')
+        press(ui, '⇄')
+        assert keypad() == wide
+        press(ui, '⇄')
         assert keypad() == (x, y, width, height)
 
 

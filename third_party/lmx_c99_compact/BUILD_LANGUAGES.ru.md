@@ -21,53 +21,41 @@
 | Что собираем | Инструменты сборки |
 |---|---|
 | [Tool из seed](../../tools/build_from_seed.sh) | Компилятор C (`CC`, по умолчанию tcc), sh и обычные утилиты, включая cmp. В [параметрах Linux](../../seed/linux/lmx.build) указаны pthread, m и atomic. Python и CMake для этого шага не требуются. |
-| [Терминальный комплект](../../docs/com.mtk.map/http/network/kit/build.sh) с `LMX_DB_CLIENTS=0` | Tool 226 или новее с `lmx.c`, `lmx.lmx`, `lmx.build`, компилятор C99, sh, awk, sed, od, архиватор объектов. При сборке каталога приложения с нуля нужны patch и проверка SHA-256. В Windows серверные клиенты отключены. |
-| Тот же комплект с `LMX_DB_CLIENTS=1` (по умолчанию в Linux и macOS) | GCC или Clang, CMake ≥ 3.26, GNU Make, nm, ar, ranlib. Для сборки libpq нужен Python ≥ 3.8 со стандартной библиотекой. В профиле со встроенным OpenSSL 3.5.10 внешний SDK OpenSSL и Perl не нужны. |
+| [Терминальный комплект](../../docs/com.mtk.map/http/network/kit/build.sh) | GCC или Clang, CMake ≥ 3.26, GNU Make, nm, ar, ranlib. Для сборки libpq нужен Python ≥ 3.8 со стандартной библиотекой. В профиле со встроенным OpenSSL 3.5.10 внешний SDK OpenSSL и Perl не нужны. |
 | Собрать окно Commander | SDL3 на Windows требует C++, на Apple использует Objective-C. Выбор шрифтов отдельно влияет на зависимости. |
-| Весь [каталог](CMakeLists.txt) с `LMX_HEADLESS=ON` | GCC или Clang, CMake ≥ 3.26, одноконфигурационный генератор, Python ≥ 3.8, POSIX shell, GNU Make, nm, ar, ranlib, patch и проверка SHA-256. Научные форматы требуют MPI для C с mpicc, GNU m4 и iconv (в Linux с glibc входит в libc). Для графики по умолчанию нужен также SDK рендерера. |
-| Отдельные [пакеты portable](portable/README.ru.md) | CMake ≥ 3.26 и компилятор C для самостоятельных целей. Выбор через `LMX_ONLY` позволяет обойтись без подготовки всего каталога. |
+| Весь [каталог](CMakeLists.txt) | GCC или Clang, CMake ≥ 3.26, одноконфигурационный генератор, Python ≥ 3.8, POSIX shell, GNU Make, nm, ar, ranlib, patch и проверка SHA-256. Научные форматы требуют MPI для C с mpicc, GNU m4 и iconv (в Linux с glibc входит в libc). Для графики по умолчанию нужен также SDK рендерера. |
+| [Пакеты исходников](portable/README.ru.md) | CMake ≥ 3.26. С режимом `LMX_ARCHIVES_ONLY` для создания архивов компилятор не требуется. |
 
 В Linux и macOS укажите в `TOOL` путь к готовому Tool. Из корня репозитория можно собрать оба варианта в разных папках и проверить список библиотек для второго варианта.
 
 ```sh
 K=docs/com.mtk.map/http/network/kit
 D=$(mktemp -d)
-CC=cc LMX_DB_CLIENTS=0 sh "$K/build.sh" "$TOOL" "$D/sqlite"
-CC=cc LMX_DB_CLIENTS=1 LMX_DB_BUILD="$D/db" sh "$K/build.sh" "$TOOL" "$D/clients"
+CC=cc LMX_DB_BUILD="$D/db" sh "$K/build.sh" "$TOOL" "$D/clients"
 cat "$D/db/libs"
 ```
 
 Для [проверки воспроизводимости Tool](../../seed/README.md) в WSL Ubuntu служит `sh tools/build_from_seed.sh`. Если линкер не находит libatomic, путь к файлу задаёт `ATOMIC`. В [сценарии выпуска](../../docs/com.mtk.map/http/network/kit/release.sh) собственная [проба компоновки](../../docs/com.mtk.map/http/network/kit/portability/atomics.c) позволяет пропустить libatomic в Linux, когда компилятор уже обеспечивает нужные операции. Фактические зависимости ELF показывает `readelf -Wd "$D/clients/terminal/lmx_commander" | grep NEEDED`.
 
-## Сборка без окон и аудиоустройств
+## Окно и терминал
 
-| Выбор | [Commander](../../docs/com.mtk.map/http/network/kit/README.md) | [Полная коллекция](CMakeLists.txt) |
-|---|---|---|
-| `nographics` или `LMX_NO_GRAPHICS=1` | Только терминал. Выбор шрифтов и файла TTF пропускается | `-DLMX_NO_GRAPHICS=ON` исключает SDL3, зависящий от неё cute_sound, оконные диалоги и системные драйверы Sokol. Остаются программные кодеки и обработка изображений |
-| `noaudio` или `LMX_NO_AUDIO=1` | Окно без плеера. Терминал по умолчанию не обращается к аудиоустройствам | `-DLMX_NO_AUDIO=ON` отключает драйверы устройств SDL и miniaudio и исключает cute_sound. Сохраняются WAV, MP3, FLAC, обработка сигнала и преобразование данных в памяти |
-
-Ключи независимы. Для CMake переменные окружения задают начальные значения в новом каталоге. Старый режим `LMX_HEADLESS` сохраняет саму SDL и её невизуальные службы. Для сборки без SDL используйте именно `LMX_NO_GRAPHICS`. Затравочный Tool и сборка отдельных клиентов БД сами по себе не используют ни окно, ни аудиоустройства.
+Оконная и терминальная версии Full различаются точкой входа. Обе получают общий комплект библиотек со звуком и графикой.
 
 ## Если нужны только пакеты исходников
 
-[Пакеты portable](portable/README.ru.md) имеют [свой вход CMake](portable/CMakeLists.txt). Он читает реестр и собирает архивы по выбранным спискам. При подготовке пакетов llhttp и Dyad используются средства самого CMake, включая проверку хешей и подготовку копий. Для этой пары не требуется конфигурировать MPI, SDL, APR или запускать Python, Perl и patch. Отдельно сохраняются [наборы для HTTPS и проверки подписей](portable/https.cmake), которым нужны параметры сборки Commander. Наличие пакета в списке не гарантирует самостоятельной сборки каждого набора.
-
-На Linux обе библиотеки собраны и прошли тесты CTest по этим командам.
+[Сборщик portable](portable/CMakeLists.txt) подготавливает архивы всех зарегистрированных пакетов. Для выгрузки их в отдельную папку выполните следующие команды.
 
 ```sh
 P=$(mktemp -d)
-CXX="$P/no-cxx" cmake -S third_party/lmx_c99_compact/portable -B "$P" \
-  -D'LMX_ONLY=llhttp;dyad' -DCMAKE_DISABLE_FIND_PACKAGE_Python3=TRUE \
-  -DCMAKE_DISABLE_FIND_PACKAGE_Perl=TRUE
-cmake --build "$P" --parallel 1
-ctest --test-dir "$P" --output-on-failure
+cmake -S third_party/lmx_c99_compact/portable -B "$P" -DLMX_ARCHIVES_ONLY=ON
+cmake --install "$P" --prefix "$P/export"
 ```
 
 ## Где действительно есть второй язык
 
 | Компонент | Когда появляется зависимость | Что остаётся у пользователя |
 |---|---|---|
-| [SDL3](vendor/sdl3/CMakeLists.txt) | Ветка `WINDOWS` вызывает `enable_language(CXX)`, добавляет [SDL_gameinput.cpp](vendor/sdl3/src/core/windows/SDL_gameinput.cpp) и другие файлы. Включается и компилятор ресурсов RC. На Apple код [файловой системы](vendor/sdl3/src/filesystem/cocoa/SDL_sysfilesystem.m), локали и части оконной системы компилируется с `-x objective-c`. Ветви Haiku и N-Gage также включают C++. | В окне Commander нужна собранная SDL3 и системные интерфейсы. Компиляторы на машине пользователя не требуются. Отключение видео через `LMX_HEADLESS` сохраняет саму SDL3, включая платформенную часть. |
+| [SDL3](vendor/sdl3/CMakeLists.txt) | Ветка `WINDOWS` вызывает `enable_language(CXX)`, добавляет [SDL_gameinput.cpp](vendor/sdl3/src/core/windows/SDL_gameinput.cpp) и другие файлы. Включается и компилятор ресурсов RC. На Apple код [файловой системы](vendor/sdl3/src/filesystem/cocoa/SDL_sysfilesystem.m), локали и части оконной системы компилируется с `-x objective-c`. Ветви Haiku и N-Gage также включают C++. | В окне Commander нужна собранная SDL3 и системные интерфейсы. Компиляторы на машине пользователя не требуются. |
 | [ncfont для Windows](../../docs/com.mtk.map/lmx_commander/native/gui/font_win.sh) | Штатный порт [DirectWrite](../../docs/com.mtk.map/lmx_commander/native/gui/font_win.cpp) компилируется как C++14. Сценарий MinGW статически подключает libstdc++ и libgcc. | `ncfont.dll` и системный DirectWrite. Вариант с TTF рассмотрен ниже. |
 | [ncfont для Linux](../../docs/com.mtk.map/lmx_commander/native/gui/build_font_linux.sh) | Порт написан на C99, через pkg-config получает Fontconfig, FreeType и HarfBuzz. При самостоятельной сборке [HarfBuzz](https://github.com/harfbuzz/harfbuzz/blob/main/meson.build) требуется C++. Порт может пользоваться готовым SDK. | Системные библиотеки шрифтов и сами шрифты. Наличие зависимости от libstdc++ проверяют у конкретных ELF. |
 | [libsodium](cmake/Sodium.cmake) полного каталога | Внешняя сборка configure/make на проверенном Linux x86-64 включила отдельные исходники ассемблера [sandy2x](vendor/libsodium/src/libsodium/crypto_scalarmult/curve25519/sandy2x/) и [salsa20_xmm6-asm.S](vendor/libsodium/src/libsodium/crypto_stream/salsa20/xmm6/salsa20_xmm6-asm.S). Зависит от процессора и компилятора. Ключ `--disable-opt` их не исключил. | Эти объекты присутствуют в архиве. Какие из них войдут в исполняемый файл, решает компоновщик. В Commander действует свой список исходников. |
@@ -107,19 +95,19 @@ ctest --test-dir "$P" --output-on-failure
 
 ## Серверные клиенты, научные форматы и платформы
 
-[Сборка встроенного OpenSSL](cmake/BundledOpenSSL.cmake) запускается уже при настройке CMake, чтобы драйверы могли проверить компоновку. Заголовки и обе библиотеки попадают в `lmx-openssl/stage` внутри каталога сборки. В штатном профиле отключены Brotli, Zstd и zlib у самого OpenSSL. Для MongoDB zlib собирается отдельно из дерева LMX. Чтобы пропустить OpenSSL в общем каталоге, укажите одновременно `-DLMX_WITH_MYSQL=OFF -DLMX_DB_OPENSSL=OFF`.
+[Сборка встроенного OpenSSL](cmake/BundledOpenSSL.cmake) запускается уже при настройке CMake, чтобы драйверы могли проверить компоновку. Заголовки и обе библиотеки попадают в `lmx-openssl/stage` внутри каталога сборки. В штатном профиле отключены Brotli, Zstd и zlib у самого OpenSSL. Для MongoDB zlib собирается отдельно из дерева LMX.
 
 | Группа | Выбранные цели, инструменты и исключения |
 |---|---|
 | [postgresql](extensions/postgresql/CMakeLists.txt) | CMake вызывает [build_libpq.py](extensions/postgresql/cmake/build_libpq.py) на шагах `configure` и `build`. Python ≥ 3.8 готовит копии исходников, запускает configure и GNU Make, проверяет флаги C99 и отбирает объектные файлы для статического архива POSIX. Нужны GCC или Clang, sh, nm, ar и ranlib. Интерпретатор в libpq не включается. На POSIX исключены серверный `tas.s` и требования Bison, Flex, Perl и m4. Для MinGW из исходников CMake требует Bison, Flex, Perl, m4 и windres. [Готовая DLL](extensions/postgresql/cmake/PrebuiltWindows.cmake) для совпадающей пары MinGW x64 и MSVCRT выбирается до поиска этих инструментов. Пользователю такого приложения нужна libpq.dll. |
-| [mysql](extensions/mysql/CMakeLists.txt) | Десять файлов C библиотеки Trilogy, POSIX-сокеты и встроенный OpenSSL 3.5.10. Ruby, mysql и libmysqlclient не требуются. В каталоге `LMX_WITH_MYSQL=AUTO` выбирает нативные Linux и macOS, `OFF` исключает цель, `ON` требует её присутствия. В сборке клиентов Commander используется `ON`. |
+| [mysql](extensions/mysql/CMakeLists.txt) | Десять файлов C библиотеки Trilogy, POSIX-сокеты и встроенный OpenSSL 3.5.10. Ruby, mysql и libmysqlclient не требуются. |
 | [databases](extensions/databases/CMakeLists.txt) | hiredis, libbson и libmongoc. [Адаптер MongoDB](extensions/databases/cmake/MongoC.cmake) отключает поиск C++, тесты, SASL, AWS и клиентское шифрование полей. В общем каталоге TLS для MongoDB и libpq по умолчанию выключен. При `LMX_DB_OPENSSL=ON` обе цели используют встроенный OpenSSL 3.5.10 вместе с Trilogy. В Commander этот профиль включён для трёх серверных клиентов. hiredis в их число не входит. |
 | [scientific_hdf5](extensions/scientific_hdf5/CMakeLists.txt) | Дочерняя сборка CMake, HDF5 и HL, zlib, потоки, по умолчанию MPI C. [Подготовка копии](extensions/scientific_hdf5/prepare_view.cmake) заменяет исходное требование C11 на C99. `HAVE_STDATOMIC_H=0`, привязки C++, Fortran, Java и программы отключены. Отдельную цель можно собрать с `LMX_HDF5_PARALLEL=OFF`. |
 | [scientific_pnetcdf](extensions/scientific_pnetcdf/CMakeLists.txt) | PnetCDF требует MPI C с mpicc, POSIX, sh, Make, GNU m4. В [configure](extensions/scientific_pnetcdf/configure_local.cmake) переданы `--disable-cxx --disable-fortran`. Для [сборки](extensions/scientific_pnetcdf/build_local.cmake) нужны только выбранные каталоги C и сгенерированные заголовки. |
 | [scientific_netcdf](extensions/scientific_netcdf/CMakeLists.txt) | netCDF-C использует HDF5 HL, PnetCDF, libxml2, curl, zlib, MPI C. [Подготовка копии](extensions/scientific_netcdf/prepare_netcdf.cmake) удаляет CXX из объявления проекта. Для [libxml2](vendor/libxml2/CMakeLists.txt) стоит `LIBXML2_WITH_PYTHON=OFF`, а `LIBXML2_WITH_ICONV` по умолчанию включён. Вне системной libc для iconv нужна отдельная библиотека. Параллельные тесты используют mpiexec. |
 | [platform_extra](extensions/platform_extra/CMakeLists.txt) | Статическая SDL3, по умолчанию ещё APR и APR-util. Для последних нужны POSIX, готовые configure, sh и Make. APR-util получает Expat и при соответствующей проверке libcrypt. Системные драйверы БД, LDAP и криптография APR-util выключены. Отдельный профиль SDL допускает `LMX_PLATFORM_BUILD_APR=OFF`. |
-| [bundles_extra](extensions/bundles_extra/CMakeLists.txt) | gb, части cute_headers и EA libc компилируются как C. Для `cute_sound` по умолчанию используется доступная SDL3 со всеми её платформенными требованиями. Отдельно управляется через `LMX_BUNDLES_WITH_SOUND`. |
-| [graphics](extensions/graphics/CMakeLists.txt) | QOI, LodePNG, libspng, tpng, TJpgDec, nanojpeg, gifdec, msf_gif, Olive, microui и Nuklear. Файл [lodepng.cpp](vendor/lodepng/lodepng.cpp) копируется как `lodepng.c` и компилируется в режиме C. Sokol выбирает GLCORE, GLES3 или Vulkan и соответствующий SDK. `LMX_HEADLESS=ON` исключает реализацию рендерера. |
+| [bundles_extra](extensions/bundles_extra/CMakeLists.txt) | gb, части cute_headers и EA libc компилируются как C. Для `cute_sound` по умолчанию используется доступная SDL3 со всеми её платформенными требованиями. |
+| [graphics](extensions/graphics/CMakeLists.txt) | QOI, LodePNG, libspng, tpng, TJpgDec, nanojpeg, gifdec, msf_gif, Olive, microui и Nuklear. Файл [lodepng.cpp](vendor/lodepng/lodepng.cpp) копируется как `lodepng.c` и компилируется в режиме C. Sokol выбирает GLCORE, GLES3 или Vulkan и соответствующий SDK. |
 | [knowledge_extra](extensions/knowledge_extra/CMakeLists.txt) | libLBFGS, libdmtx, PCRE2 8-bit без JIT, TIFF, XLS, MAT. [Интеграция форматов](extensions/knowledge_extra/Formats.cmake) заменяет `LANGUAGES C CXX` на C для TIFF, отключает tiff-cxx, не включает средства matio на C++ или Fortran. MAT73 использует HDF5, если эта цель доступна. |
 
 В корневом проекте научные группы конфигурируются даже при последующем выборе одного `--target`. Отключить только параллельный HDF5 недостаточно для удаления MPI. При сборке всей коллекции нужны PnetCDF и netCDF-C. zlib, curl и Expat берутся из дерева. При самостоятельной настройке отдельных расширений их адаптеры могут искать системные пакеты, если соответствующие цели LMX ещё не созданы. Варианты MinGW отдельных компонентов не гарантируют сборку всей коллекции в Windows.
@@ -168,7 +156,7 @@ ctest --test-dir "$P" --output-on-failure
 
 | Вариант | Машина сборки | Машина пользователя |
 |---|---|---|
-| Терминал с `LMX_DB_CLIENTS=0` | [Каталог приложения](../../tools/lmx_dev/target_row.sh) при первом запуске собирается на хосте через [сценарий HTTP](../../docs/com.mtk.map/http/app/check/build.sh) с подготовкой Dyad. При кросс-сборке Windows на Linux компилятор хоста задаётся через `HOSTCC`, целевой — `CC=x86_64-win32-tcc`. На Mac обычно используется Clang. | Встроены SQLite, libvterm, decNumber, cJSON, miniz и код пакетов. Команда `--run` использует интерпретатор LMX в Commander. Для команд оболочки нужны /bin/sh или cmd.exe. Внешний Python для самого запуска и `lmx check` не требуется. |
+| Терминал | [Каталог приложения](../../tools/lmx_dev/target_row.sh) при первом запуске собирается на хосте через [сценарий HTTP](../../docs/com.mtk.map/http/app/check/build.sh) с подготовкой Dyad. При кросс-сборке Windows на Linux компилятор хоста задаётся через `HOSTCC`, целевой — `CC=x86_64-win32-tcc`. На Mac обычно используется Clang. | Встроены SQLite, libvterm, decNumber, cJSON, miniz и код пакетов. Команда `--run` использует интерпретатор LMX в Commander. Для команд оболочки нужны /bin/sh или cmd.exe. Внешний Python для самого запуска и `lmx check` не требуется. |
 | [HTTP](../../docs/com.mtk.map/http/app/http.sources), [crypto](../../lmx-dev/libraries/crypto/crypto.sources), [install](../../lmx-dev/libraries/install/install.sources) | Сборщик использует исходники llhttp, Dyad и файлы C из libsodium. На ARM64 для Argon2 имеется реализация с NEON. Отдельные `.S` полной libsodium сюда не включены. [HTTPS](../../lmx-dev/libraries/install/https/build.sh) собирает libcurl, Mbed TLS и часть zlib, на [Windows](../../lmx-dev/libraries/install/https/win.sh) дополнительно применяется слой совместимости. | Для HTTPS нужны доверенные сертификаты. Программы curl, openssl, unzip, компилятор и SDK не нужны для работы загрузчика. |
 | [Клиенты серверных БД](../../lmx-dev/libraries/db/clients/README.md) | [Обработчик пакетов](../../tools/lmx_dev/packages.sh) запускает [сборку клиентов](../../lmx-dev/libraries/db/clients/build.sh), когда сгенерированный C подключает `lmx_clients.h`. Встроены OpenSSL 3.5.10 и zlib. При `LMX_DB_CARES=ON` (по умолчанию в Linux) используется c-ares из дерева. При `OFF` (по умолчанию в macOS) используется системный резолвер. | Встроены клиенты PostgreSQL, MySQL и MongoDB. Системные сервисы DNS, сети и потоков остаются нужны. В Linux при `LMX_DB_CARES=OFF` добавляется libresolv. Утилиты psql, mysql и mongosh не требуются. В полной сборке LMX для Windows все три клиента также встроены. |
 | [Окно](../../docs/com.mtk.map/lmx_commander/native/gui/build_sdl.sh) с `NC_SDL=1` | Отдельная сборка разделяемой SDL3 с системным SDK. Применяются платформенные языки из таблицы выше. В Linux выбираются X11 и/или Wayland, на Mac — Metal. [Изображения](../../docs/com.mtk.map/lmx_commander/native/gui/build_image.sh) собираются как C99 со stb, miniz и WebP. | [В комплект окна](../../docs/com.mtk.map/http/network/kit/runtime.sh) входят SDL3, ncfont и nc_image. Нужны системные видеодрайверы. Для звука встроена [miniaudio](../../docs/com.mtk.map/lmx_commander/native/audio/enabled.lm2), которая может открывать драйверы динамически. |
@@ -183,7 +171,7 @@ ctest --test-dir "$P" --output-on-failure
 S=third_party/lmx_c99_compact
 B=$(mktemp -d)
 CXX="$B/no-cxx" cmake -S "$S" -B "$B" -G 'Unix Makefiles' \
-  -DLMX_HEADLESS=ON -DLMX_BUILD_CATALOG_CHECKS=ON -DLMX_EXTERNAL_JOBS=1 \
+  -DLMX_BUILD_CATALOG_CHECKS=ON -DLMX_EXTERNAL_JOBS=1 \
   -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 python3 - "$B" <<'PY'
 from collections import Counter

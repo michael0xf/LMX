@@ -2,7 +2,8 @@
 cc=$adapter/cc.sh
 ar=${WINDOWS_AR:-i686-w64-mingw32-ar}
 abi_flags=
-audio_flags=-DNC_NO_AUDIO
+# Keep rate and channel conversion available without a playback device.
+audio_flags=-DMA_NO_RUNTIME_LINKING
 photo_flags=-DNC_IMAGE_TERMINAL
 geo_flags=
 image_flags=

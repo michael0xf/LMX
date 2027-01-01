@@ -87,6 +87,14 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
   endif()
 endif()
 set(_toolchain_args ${LMX_SCIENCE_TOOLCHAIN})
+if(ANDROID)
+  # The NDK restricts nested find_package calls to Android roots. Add
+  # this ABI's local HDF5 installation without enabling host searches.
+  list(APPEND _toolchain_args "-DCMAKE_FIND_ROOT_PATH=${LMX_HDF5_INSTALL_PREFIX}"
+    "-DHDF5_C_INCLUDE_DIR=${LMX_HDF5_INSTALL_PREFIX}/include"
+    "-DHDF5_C_LIBRARY_hdf5_RELEASE=$<TARGET_FILE:LMX::hdf5>"
+    "-DHDF5_C_LIBRARY_hdf5_hl_RELEASE=$<TARGET_FILE:LMX::hdf5_hl>")
+endif()
 if(CMAKE_TOOLCHAIN_FILE AND NOT CMAKE_CROSSCOMPILING)
   list(APPEND _toolchain_args "-DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}")
 endif()

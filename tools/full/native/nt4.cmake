@@ -39,3 +39,40 @@ target_compile_options(h3 PRIVATE -ffloat-store -fexcess-precision=standard)
 target_compile_definitions(h3 PRIVATE H3_SKIP_FLT_EVAL_METHOD_CHECK=1)
 # The pre-Vista WideCharToMultiByte API only accepts zero flags for UTF-8.
 target_compile_definitions(lmx_bundle_gb PRIVATE WC_ERR_INVALID_CHARS=0)
+
+# Old Windows has no native condition-variable API. Use the same
+# Winpthreads backend as libevent and keep c-ares' normal Winsock resolver.
+# Its optional IOCP event thread already resolves NtCancelIoFileEx at
+# runtime. Resolve the two companion Vista APIs in that same probe, so
+# loading c-ares itself does not depend on the newer event subsystem.
+get_target_property(_cares_dir c-ares SOURCE_DIR)
+get_target_property(_cares_units c-ares SOURCES)
+file(READ "${_cares_dir}/util/ares_threads.c" _threads)
+string(REPLACE "#  ifdef _WIN32" "#  if defined(_WIN32) && _WIN32_WINNT >= 0x0600" _threads "${_threads}")
+string(REPLACE "defined(HAVE_CLOCK_GETTIME) && defined(CLOCK_REALTIME)"
+    "defined(CLOCK_REALTIME)" _threads "${_threads}")
+file(WRITE "${_win}/ares_threads.c" "${_threads}")
+
+file(READ "${_cares_dir}/event/ares_event_win32.c" _events)
+string(REPLACE "  /* Dynamically loaded symbols */" [=[
+  BOOL (WINAPI *set_modes)(HANDLE, UCHAR);
+  BOOL (WINAPI *get_events)(HANDLE, OVERLAPPED_ENTRY *, ULONG, PULONG, DWORD, BOOL);
+  /* Dynamically loaded symbols */]=] _events "${_events}")
+string(REPLACE "  /* Load Internal symbols not typically accessible */" [=[
+  ew->set_modes = (BOOL (WINAPI *)(HANDLE, UCHAR))(void *)
+    GetProcAddress(GetModuleHandleA("kernel32.dll"), "SetFileCompletionNotificationModes");
+  ew->get_events = (BOOL (WINAPI *)(HANDLE, OVERLAPPED_ENTRY *, ULONG, PULONG, DWORD, BOOL))(void *)
+    GetProcAddress(GetModuleHandleA("kernel32.dll"), "GetQueuedCompletionStatusEx");
+  if (!ew->set_modes || !ew->get_events) {
+    goto fail;
+  }
+]=] _events "${_events}")
+string(REPLACE "if (!SetFileCompletionNotificationModes(" "if (!ew->set_modes(" _events "${_events}")
+string(REPLACE "FILE_SKIP_SET_EVENT_ON_HANDLE" "0x02 /* FILE_SKIP_SET_EVENT_ON_HANDLE */" _events "${_events}")
+string(REPLACE "GetQueuedCompletionStatusEx(ew->" "ew->get_events(ew->" _events "${_events}")
+file(WRITE "${_win}/ares_event_win32.c" "${_events}")
+list(FILTER _cares_units EXCLUDE REGEX "(^|/)(ares_threads|ares_event_win32)[.]c$")
+list(APPEND _cares_units "${_win}/ares_threads.c" "${_win}/ares_event_win32.c")
+set_property(TARGET c-ares PROPERTY SOURCES "${_cares_units}")
+target_include_directories(c-ares PRIVATE "${_cares_dir}/event" "${_cares_dir}/util")
+target_link_libraries(lmx_c99_all INTERFACE winpthread)

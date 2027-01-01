@@ -65,8 +65,7 @@ export TOOL="$b/tool/lmx"
 gcc -std=c99 -D_GNU_SOURCE -pthread "$TOOL.c" -o "$TOOL" -latomic -lm
 bash "$d/compact.sh" mir "$b/mir-compact"
 bash "$d/compact.sh" rv64 "$b/rv64-compact"
-CC="$PWD/$d/rv64-cc.sh" HOSTCC=gcc TARGET=linux LMX_DB_CLIENTS=0 \
-  LMX_NO_GRAPHICS=1 LMX_NO_AUDIO=1 \
+CC="$PWD/$d/rv64-cc.sh" HOSTCC=gcc TARGET=linux \
   sh docs/com.mtk.map/lmx_commander/native/build.sh "$TOOL" "$b/terminal"
 (cd "$b/terminal" && TERM=dumb "${QEMU_RV:-qemu-riscv64}" ./lmx_commander)
 ```

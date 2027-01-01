@@ -50,7 +50,7 @@ case $target in
             -DCMAKE_LINK_DEPENDS_USE_LINKER=OFF
             -DLMX_GRAPHICS_SOKOL_BACKEND=VULKAN
             "-DVulkan_INCLUDE_DIR=$PWD/third_party/lmx_c99_compact/vendor/sdl3/src/video/khronos"
-            "-DVulkan_LIBRARY=$build/vulkan/usr/lib/libvulkan.so.1" -DLMX_PLATFORM_SDL_X11=OFF
+            "-DVulkan_LIBRARY=$build/vulkan/usr/lib/libvulkan.so.1"
             -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY
             -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY -DCMAKE_DISABLE_FIND_PACKAGE_PkgConfig=TRUE)
         ;;

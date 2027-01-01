@@ -1,0 +1,161 @@
+{
+  "from": "233-r31",
+  "changes": {
+    "html/c-api.ru.md": [
+      [
+        "для Linux x86-64](read.html?doc=language&lang=ru#compact). В комплекте {sdk} откроем папку `LMX-Embedded` и выполним `./lmx-cli install list --online --yes`. Загрузчик покажет доступные модули.\n\nВ [полную сборку LMX с окном](index.html?lang=ru#downloads) {version}",
+        "{sdk} для Linux x86-64](read.html?doc=language&lang=ru#compact). Откроем в комплекте папку `LMX-Embedded` и выполним `./lmx-cli install list --online --yes`. Загрузчик покажет доступные модули.\n\nВ [полную сборку LMX {version} с окном](index.html?lang=ru#downloads)"
+      ],
+      [
+        "и распаковывает скачанные файлы.",
+        "подпись каталога, размер и SHA-256 скачанного файла. Пакеты с пометкой `archive: \"file\"` сохраняются целиком. Остальные архивы загрузчик распаковывает."
+      ],
+      [
+        "<a id=\"mix\"></a>",
+        "Для загрузки варианта другой платформы скопируйте первые два поля строки из списка в `name` и `version`. Например, `lmx_loader_apply(\"add\", \"lmx-compact@windows-x86_64\", \"{version}\", NULL, 1, 0)` покажет план загрузки ZIP для Windows x64 даже в Linux. Чтобы получить общий архив со всеми библиотеками, передайте `\"lmx-libraries\"` и `\"{version}\"`. Для удаления используйте то же имя с тем же обозначением платформы.\n\n<a id=\"mix\"></a>"
+      ],
+      [
+        "выбранной платформы.",
+        "всех платформ."
+      ]
+    ],
+    "html/c-api.en.md": [
+      [
+        "for Linux x86-64](read.html?doc=language&lang=en#compact). Open the `LMX-Embedded` folder in the {sdk} kit and run `./lmx-cli install list --online --yes` to see the available modules.\n\nThe [full windowed LMX build](index.html?lang=en#downloads) {version}",
+        "{sdk} for Linux x86-64](read.html?doc=language&lang=en#compact). Open the `LMX-Embedded` folder in the kit and run `./lmx-cli install list --online --yes` to see the available modules.\n\nThe [full windowed LMX {version} build](index.html?lang=en#downloads)"
+      ],
+      [
+        "and extracts the downloaded files.",
+        "the catalogue signature, file size and SHA-256 digest. It keeps packages marked `archive: \"file\"` intact and extracts other archives."
+      ],
+      [
+        "The `action` argument selects what to do. Pass NUL-terminated UTF-8 strings. For example, `lmx_loader_apply(\"list\", NULL, NULL, NULL, 0, 0)` displays the local list. Replace `\"list\"` with `\"about\"` to display the author information and license.Before an online installation, obtain user consent, refresh the local copy of the signed catalogue with `lmx_loader_apply(\"list\", NULL, NULL, NULL, 1, 1)` and check the return code.",
+        "The `action` argument selects what to do. Pass NUL-terminated UTF-8 strings. For example, `lmx_loader_apply(\"list\", NULL, NULL, NULL, 0, 0)` displays the local list. Replace `\"list\"` with `\"about\"` to display the author information and license. Before an online installation, obtain user consent, refresh the local copy of the signed catalogue with `lmx_loader_apply(\"list\", NULL, NULL, NULL, 1, 1)` and check the return code."
+      ],
+      [
+        "<a id=\"mix\"></a>",
+        "To download a build for another platform, copy the first two fields of a list entry into `name` and `version`. For example, `lmx_loader_apply(\"add\", \"lmx-compact@windows-x86_64\", \"{version}\", NULL, 1, 0)` previews the Windows x64 ZIP download even on Linux. To get the archive of all libraries, pass `\"lmx-libraries\"` and `\"{version}\"`. Use the same name and platform suffix for removal.\n\n<a id=\"mix\"></a>"
+      ],
+      [
+        "the selected platform.",
+        "all platforms."
+      ]
+    ],
+    "html/commander-download.ru.md": [
+      [
+        "Full также есть переводчик `LMX-Tool`, сценарии в `core/tools`, модули в `core/lmx-dev/libraries` и исходники приложений в `core/docs`. В архивах MIR и WASI переводчик предназначен для хоста Linux x86-64. Компилятор C и интерпретатор Python загрузчик устанавливает отдельно по запросу, если для вашей платформы есть пакет в каталоге.",
+        "каждом Full, включая Terminal и Preview, есть общий архив `LMX-Libraries-{version}.tar.gz`. В нём находятся исходники библиотек для всех платформ, адаптеры, лицензии и уже собранные файлы. В FreeDOS и Windows NT x86 ищите его под именем `LMX/LIBS.TGZ`, в APK — в `assets/`. Распакуйте его в отдельную папку. В `LMX/prebuilt/` выберите каталог платформы. В его `contents.json` перечислены результаты сборки и недостающие файлы. Для запуска нужен код, совместимый с системой и архитектурой процессора.\n\nВ Full также есть переводчик `LMX-Tool`, сценарии в `core/tools`, модули в `core/lmx-dev/libraries` и исходники приложений в `core/docs`. В архивах MIR и WASI переводчик предназначен для хоста Linux x86-64. Компилятор C и интерпретатор Python можно запросить отдельно для любой платформы из каталога."
+      ],
+      [
+        "самом APK исходники находятся в `assets/core`.",
+        "ZIP попадут исходники ядра из `assets/core`, адаптеры из `assets/adapters.zip` и, в Full, общий архив библиотек."
+      ],
+      [
+        "- **Android с графикой.** Для Commander установите `LMX-{version}-android.apk`. Для проверки библиотеки и просмотра списка модулей выберите `LMX-Compact-{version}-android.apk`. В обоих APK есть `assets/adapters.zip` с исходниками и `liblmx.so` для arm64-v8a и x86_64.",
+        "- **Android с графикой.** Для Commander установите `LMX-{version}-android.apk`. Для проверки библиотеки и загрузки модулей выберите `LMX-Compact-{version}-android.apk`. В обоих APK есть `assets/adapters.zip` с исходниками и `liblmx.so` для arm64-v8a и x86_64."
+      ],
+      [
+        "В терминальных сборках Commander для Android и RISC-V нет звука и внешних клиентов баз данных.",
+        "Терминальные сборки Commander для Android и RISC-V включают клиенты MySQL, PostgreSQL и MongoDB. В терминале нет воспроизведения звука. В Android вместе с программой сохраните каталог `abi/full/`."
+      ],
+      [
+        "и внешние клиенты баз данных отключены.",
+        "отключён. Для подключения к серверным базам данных нужна совместимая 32-разрядная `lmx_full.dll` рядом с `lmx.exe`."
+      ],
+      [
+        "Клиенты PostgreSQL, MySQL и MongoDB в них не входят.",
+        "Исходники клиентов PostgreSQL, MySQL и MongoDB есть в `LIBS.TGZ` из Full. Для работы в DOS требуется перенос клиентских библиотек."
+      ]
+    ],
+    "html/commander-download.en.md": [
+      [
+        "Full also contains the translator in `LMX-Tool`, build scripts in `core/tools`, modules in `core/lmx-dev/libraries` and application sources in `core/docs`. The MIR and WASI kits use a Linux x86-64 host translator. Request a C compiler or Python interpreter separately through the loader if the catalogue lists one for your platform.",
+        "Every Full build, including Terminal and Preview, contains `LMX-Libraries-{version}.tar.gz` with library sources for all platforms, adapters, licences and prebuilt files. Look for `LMX/LIBS.TGZ` on FreeDOS and Windows NT x86, or check `assets/` in the APK. Extract this archive into a separate directory. Choose a platform under `LMX/prebuilt/` and open its `contents.json` to see which files were built and which are missing. To run a binary, use a compatible operating system and processor architecture.\n\nFull also contains the translator in `LMX-Tool`, build scripts in `core/tools`, modules in `core/lmx-dev/libraries` and application sources in `core/docs`. The MIR and WASI kits use a Linux x86-64 host translator. Request a C compiler or Python interpreter separately for any platform in the catalogue."
+      ],
+      [
+        "APK contains the sources under `assets/core`.",
+        "ZIP includes kernel sources from `assets/core`, adapters from `assets/adapters.zip` and, in Full, the common library archive."
+      ],
+      [
+        "- **Android graphical app.** Install `LMX-{version}-android.apk` for Commander. Choose `LMX-Compact-{version}-android.apk` to check the library and list modules. Both APKs contain adapter sources in `assets/adapters.zip` and `liblmx.so` for arm64-v8a and x86_64.",
+        "- **Android graphical app.** Install `LMX-{version}-android.apk` for Commander. Choose `LMX-Compact-{version}-android.apk` to check the library and download modules. Both APKs contain adapter sources in `assets/adapters.zip` and `liblmx.so` for arm64-v8a and x86_64."
+      ],
+      [
+        "run without audio or external database clients.",
+        "include MySQL, PostgreSQL and MongoDB clients. Audio playback is unavailable in the terminal. On Android keep the `abi/full/` directory with the program."
+      ],
+      [
+        "Sound and external database clients are disabled.",
+        "Audio is disabled. Server database clients require a compatible 32-bit `lmx_full.dll` next to `lmx.exe`."
+      ],
+      [
+        "Neither includes clients for PostgreSQL, MySQL or MongoDB.",
+        "Full includes PostgreSQL, MySQL and MongoDB client sources in `LIBS.TGZ`. Running these clients on DOS requires a native port."
+      ]
+    ],
+    "html/language.ru.md": [
+      [
+        "Full также есть переводчик `LMX-Tool`, сценарии в `core/tools`, модули в `core/lmx-dev/libraries` и исходники приложений в `core/docs`. В архивах MIR и WASI переводчик предназначен для хоста Linux x86-64. Компилятор C и интерпретатор Python загрузчик устанавливает отдельно по запросу, если для вашей платформы есть пакет в каталоге.\n\nПосле первого запуска приложения Android удерживайте значок и выберите «Исходники», чтобы сохранить ZIP. В самом APK исходники находятся в `assets/core`.",
+        "каждом Full, включая Terminal и Preview, есть общий архив `LMX-Libraries-{version}.tar.gz`. В нём находятся исходники библиотек для всех платформ, адаптеры, лицензии и уже собранные файлы. В FreeDOS и Windows NT x86 ищите его под именем `LMX/LIBS.TGZ`, в APK — в `assets/`. Распакуйте его в отдельную папку. В `LMX/prebuilt/` выберите каталог платформы. В его `contents.json` перечислены результаты сборки и недостающие файлы. Для запуска нужен код, совместимый с системой и архитектурой процессора.\n\nВ Full также есть переводчик `LMX-Tool`, сценарии в `core/tools`, модули в `core/lmx-dev/libraries` и исходники приложений в `core/docs`. В архивах MIR и WASI переводчик предназначен для хоста Linux x86-64. Компилятор C и интерпретатор Python можно запросить отдельно для любой платформы из каталога.\n\nПосле первого запуска приложения Android удерживайте значок и выберите «Исходники», чтобы сохранить ZIP. В ZIP попадут исходники ядра из `assets/core`, адаптеры из `assets/adapters.zip` и, в Full, общий архив библиотек."
+      ],
+      [
+        "Числа в таблице показывают, сколько языков представлено в архиве.",
+        "В общем архиве Full есть исходники адаптеров для всех 21 языка. Ниже указаны требования для запуска."
+      ],
+      [
+        "17 языков. Исключены Julia, PowerShell, Free Pascal и Fortran. В APK исходники лежат в `assets/adapters.zip`, библиотеки — в `lib/arm64-v8a/` и `lib/x86_64/`. В SDK выберите подкаталог `jniLibs/` для своего приложения. Для Java и Kotlin нужна JNA под Android. |\n| Linux RISC-V 64 с musl | 15 языков, включая Fortran. Исключены Julia, LuaJIT, Free Pascal, C#, Visual Basic .NET и PowerShell.",
+        "Исходники для 21 языка. В APK исходники лежат в `assets/adapters.zip`, библиотеки — в `lib/arm64-v8a/` и `lib/x86_64/`. В SDK выберите подкаталог `jniLibs/` для своего приложения. Для Java и Kotlin нужна JNA под Android. |\n| Linux RISC-V 64 с musl | Исходники для 21 языка, включая Fortran."
+      ],
+      [
+        "Состав зависит от платформы. Для Windows NT x86 в ZIP включены 19 адаптеров. Пять из них проверены в NT 4.0 SP6a, все",
+        "В ZIP для Windows NT x86 есть исходники адаптеров для 21 языка. Пять адаптеров проверены в NT 4.0 SP6a,"
+      ]
+    ],
+    "html/language.en.md": [
+      [
+        "Full also contains the translator in `LMX-Tool`, build scripts in `core/tools`, modules in `core/lmx-dev/libraries` and application sources in `core/docs`. The MIR and WASI kits use a Linux x86-64 host translator. Request a C compiler or Python interpreter separately through the loader if the catalogue lists one for your platform.\n\nAfter the first Android launch, long-press the app icon and choose **Save sources** to export a ZIP. The APK contains the sources under `assets/core`.",
+        "Every Full build, including Terminal and Preview, contains `LMX-Libraries-{version}.tar.gz` with library sources for all platforms, adapters, licences and prebuilt files. Look for `LMX/LIBS.TGZ` on FreeDOS and Windows NT x86, or check `assets/` in the APK. Extract this archive into a separate directory. Choose a platform under `LMX/prebuilt/` and open its `contents.json` to see which files were built and which are missing. To run a binary, use a compatible operating system and processor architecture.\n\nFull also contains the translator in `LMX-Tool`, build scripts in `core/tools`, modules in `core/lmx-dev/libraries` and application sources in `core/docs`. The MIR and WASI kits use a Linux x86-64 host translator. Request a C compiler or Python interpreter separately for any platform in the catalogue.\n\nAfter the first Android launch, long-press the app icon and choose **Save sources** to export a ZIP. The ZIP includes kernel sources from `assets/core`, adapters from `assets/adapters.zip` and, in Full, the common library archive."
+      ],
+      [
+        "counts below refer to languages included in the archive.",
+        "common archive in Full includes adapter sources for all 21 languages. The table gives runtime requirements."
+      ],
+      [
+        "17 languages. Julia, PowerShell, Free Pascal and Fortran are excluded. Both APKs contain sources in `assets/adapters.zip` and libraries in `lib/arm64-v8a/` and `lib/x86_64/`. In the SDK, choose the matching subdirectory under `jniLibs/`. Java and Kotlin need JNA for Android. |\n| Linux RISC-V 64 with musl | 15 languages, including Fortran. Julia, LuaJIT, Free Pascal, C#, Visual Basic .NET and PowerShell are excluded.",
+        "Sources for 21 languages. Both APKs contain sources in `assets/adapters.zip` and libraries in `lib/arm64-v8a/` and `lib/x86_64/`. In the SDK, choose the matching subdirectory under `jniLibs/`. Java and Kotlin need JNA for Android. |\n| Linux RISC-V 64 with musl | Sources for 21 languages, including Fortran."
+      ],
+      [
+        "Adapter availability varies by platform. The Windows NT x86 ZIP includes 19 adapters. Five were tested on NT 4.0 SP6a and all",
+        "The Windows NT x86 ZIP provides adapter sources for 21 languages. Five adapters were tested on NT 4.0 SP6a and"
+      ]
+    ],
+    "html/verify-downloads.ru.md": [
+      [
+        "Compact и Preview](index.html?lang=ru#downloads)",
+        "Compact, Preview и общий архив библиотек](index.html?lang=ru#downloads)"
+      ],
+      [
+        "Проверяйте ZIP целиком до распаковки, в том числе для Android.\n\nУ ZIP нет отдельной подписи.",
+        "Проверьте весь файл ZIP, APK или tar.gz до распаковки или установки.\n\nУ ZIP и tar.gz нет отдельной подписи. Для автоматической установки загрузчик сверяет их размеры и SHA-256 с подписанным каталогом."
+      ],
+      [
+        "кнопка `install list` в Compact APK показывает список модулей. Чтобы открыть Commander, установите APK Full или скачайте [ZIP Full Terminal](commander-download.ru.md). Для команд загрузчика в терминале выберите [Compact Terminal](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md).\n\nТекущие выпуски поддерживают подписанный каталог v2.",
+        "откройте Compact, нажмите **Update** и выберите строку в списке. Нажмите **Plan** для просмотра плана, затем **Install** и подтвердите загрузку. Для пакета, сохранённого целиком, например APK или общего архива библиотек, нажмите **Save** и укажите место для копии. Кнопка **Remove** удаляет выбранную установку. Чтобы открыть Commander, установите APK Full или скачайте [ZIP Full Terminal](commander-download.ru.md). Для команд загрузчика в терминале выберите [Compact Terminal](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md).\n\nПодписанный каталог v2 показывает пакеты для всех платформ. Возьмите имя и версию из первых двух полей строки. Имя без суффикса выбирает пакет для текущей системы или общий вариант. Чтобы скачать пакет для другой системы, укажите `имя@платформа`. Загрузчик хранит такие варианты отдельно. Для запуска нужен совместимый процессор и подходящая система.\n\nНапример, после обновления каталога эти команды покажут планы загрузки Compact для Windows x64 и общего архива библиотек. Добавьте `--yes` в конце выбранной команды, чтобы получить файл целиком.\n\n```sh\n./lmx-cli install add lmx-compact@windows-x86_64 {version} --online\n./lmx-cli install add lmx-libraries {version} --online\n```"
+      ]
+    ],
+    "html/verify-downloads.en.md": [
+      [
+        "Compact and Preview](index.html?lang=en#downloads)",
+        "Compact, Preview and the common library archive](index.html?lang=en#downloads)"
+      ],
+      [
+        "ZIP before extracting it, including on Android.\n\nThe ZIPs have no detached signatures.",
+        "ZIP, APK or tar.gz file before extraction or installation.\n\nZIP and tar.gz files have no detached signatures. The automatic installer checks their sizes and SHA-256 digests against the signed catalogue."
+      ],
+      [
+        "the Compact APK’s `install list` button displays the modules. To run Commander, install the Full APK or download the [Full Terminal ZIP](commander-download.en.md). For loader commands in a terminal, choose [Compact Terminal](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md).\n\nCurrent releases support the signed v2 catalogue.",
+        "open Compact, tap **Update** and select a row. Tap **Plan** to review the download, then **Install** and confirm. For intact downloads such as an APK or the common library archive, tap **Save** to choose where to save a copy. **Remove** deletes the selected installation. To run Commander, install the Full APK or download the [Full Terminal ZIP](commander-download.en.md). For loader commands in a terminal, choose [Compact Terminal](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md).\n\nThe signed v2 catalogue lists packages for all platforms. Copy the name and version from the first two fields of a row. A plain name selects a package for your system or a universal package. Use `name@platform` to download a build for another system. The loader keeps those builds separate. Running a binary requires a compatible processor and operating system.\n\nFor example, after refreshing the catalogue, preview the Windows x64 Compact ZIP and the common library archive. Append `--yes` to either command to download the intact file.\n\n```sh\n./lmx-cli install add lmx-compact@windows-x86_64 {version} --online\n./lmx-cli install add lmx-libraries {version} --online\n```"
+      ]
+    ]
+  }
+}

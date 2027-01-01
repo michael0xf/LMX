@@ -106,8 +106,7 @@ Exact profiles and metadata are local to the extension directories.
 - **CMake 3.26+**, a C99 compiler, linker/archiver, and system C headers. GCC and Clang have been checked. The root project uses only `LANGUAGES C`, `C_STANDARD=99`, `C_STANDARD_REQUIRED=ON`, and `C_EXTENSIONS=OFF`; strict mode adds `-pedantic-errors` for GCC/Clang.
 - **Python 3.8+** for adapters; **POSIX/MSYS2 `sh` and GNU Make** for libsodium and source builds of libpq. Use a single-config generator: **Ninja** or **Unix Makefiles**. These two adapters do not support multi-config generators.
 - **Building libpq from source** requires Bison, Flex, Perl, GNU m4, and `nm`; the Windows source branch also needs `windres`. A compatible prebuilt Windows x64/MSVCRT DLL is selected before PostgreSQL-specific host tools are searched for. The generated `configure` is retained; Autoconf/Automake do not need to be rerun.
-- Use `-DLMX_NO_GRAPHICS=ON` to omit SDL, native rendering and dialogs. Use `-DLMX_NO_AUDIO=ON` independently to disable audio devices. Image and audio file codecs remain available. For Commander use `nographics` and `noaudio` before the positional arguments.
-- With `LMX_HEADLESS=OFF` (the default), graphics needs the SDK for the selected backend: OpenGL, OpenGL ES 3, or Vulkan. `LMX_HEADLESS=ON` excludes the native graphics backends and their SDK lookup. The validated Linux configuration uses the system `OpenGL::OpenGL`; Android GLES3 uses NDK `GLESv3` and `log`.
+- Graphics requires the SDK for the selected renderer (OpenGL, OpenGL ES 3 or Vulkan).
 
 No dependencies are downloaded during configuration or building. Compilers, SDKs, and the listed tools must be installed beforehand. The selected library implementations do not require C++/Fortran compilers, or a separately installed mbedTLS. Trilogy uses the bundled OpenSSL 3.5.10 profile. X11/GLX, GTK, and AppIndicator are not part of the required build dependency chain.
 
@@ -124,26 +123,9 @@ cmake --build build --parallel 4
 
 If Ninja is not installed, replace `-G Ninja` with `-G "Unix Makefiles"` in a suitable POSIX/MSYS2 environment. Use a new build directory when changing the toolchain or generator.
 
-The [top-level CMakeLists.txt](CMakeLists.txt) sets `LMX_WITH_*` variables other than `LMX_WITH_MYSQL` with ordinary `set(... ON)` assignments. For those groups `-DLMX_WITH_...=OFF` has no effect. Use `LMX_HEADLESS=ON` for the graphics-free build.
+The [top-level build](CMakeLists.txt) includes every library group. [Full](../../tools/full/README.ru.md) ships the shared source tree and compiled libraries for all targets together.
 
 The root project builds libraries. Its historical `BUILD_TESTING` and `LMX_BUILD_EXAMPLES` settings are `OFF`, because the former full fixtures are not included in the compact distribution. The newly selected programs and checks have separate CMake entry points, described below. This archive has no `CMakePresets.json`: use explicit commands rather than the former `posix-release` preset.
-
-### Build without a graphics SDK
-
-```sh
-cmake -S . -B build-headless -G Ninja \
-  -DCMAKE_BUILD_TYPE=MinSizeRel -DLMX_HEADLESS=ON -DLMX_ARCHIVE_VERIFY=ON
-cmake --build build-headless --parallel 2
-ctest --test-dir build-headless --output-on-failure
-```
-
-`LMX_HEADLESS` omits the Sokol renderer and backend aliases, and disables SDL
-video, rendering, GPU, camera, dialog and tray services. `LMX::sokol` is not
-created in this mode. `LMX::graphics` keeps CPU codecs/rasterization and
-Nuklear/microui command construction; SDL keeps audio, events, threads and CPU
-surfaces. No OpenGL, GLES, Vulkan or X11 development package is needed by this
-profile. Existing non-graphics requirements, including MPI and build generators,
-still apply. See the [profile and cleanup rules](../../docs/c99_archive/HEADLESS_AND_RETENTION.ru.md).
 
 The tests, examples and short documentation in the whole `third_party` tree
 must occupy at most one third of the retained build-source bytes. Licenses and
@@ -229,7 +211,7 @@ The two DLLs total **726 381 bytes**. Application code and additional dependenci
 
 <a id="mysql-trilogy"></a>
 
-**MySQL.** In the complete build `LMX_WITH_MYSQL=AUTO` adds the static [Trilogy](vendor/trilogy/UPSTREAM.md) client to `LMX::all` on native x86-64, AArch64 and RV64 Linux and on macOS. Select `-DLMX_WITH_MYSQL=ON` to require the client, or `OFF` to omit it. Both builds use [bundled static OpenSSL](vendor/openssl/README.md). Neither Perl nor an installed OpenSSL SDK is required. Select `-DLMX_DB_OPENSSL=ON` to use the same libraries with libpq and MongoDB on Linux or macOS.
+**MySQL.** The static [Trilogy](vendor/trilogy/UPSTREAM.md) client uses the [bundled OpenSSL](vendor/openssl/README.md). See the [Linux and macOS build](extensions/mysql/CMakeLists.txt) and the [cross-platform build scripts](../../tools/full/native).
 
 Link either `LMX::mysql` or `LMX::trilogy`. For C99 include `<stdlib.h>` and `<string.h>` before `<trilogy.h>`. The [offline check](extensions/mysql/tests/offline.c) sends `COM_QUERY` and reads a column, a value, an empty string and SQL NULL through an in-memory transport. It requires no server or account.
 

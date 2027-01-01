@@ -20,7 +20,7 @@ mkdir "$dir/obj"
 # of the miniz interfaces must not define the zlib aliases.
 miniz="-DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES"
 cat > "$dir/cflags" <<FLAGS
--I$vendor/libvterm/include -I$vendor/decnumber -DDECNUMDIGITS=34 -I$vendor/cjson -I$vendor/miniz $miniz -I$vendor/xlsxio/include -DBUILD_XLSXIO_STATIC -I$native/tables -I$native/panels -I$vendor/geodesic/src -I$vendor/expat/lib -DXML_STATIC -DXXH_NO_XXH3 -I$vendor/xxhash -I$vendor/md4c/src -I$vendor/jsmn -I$vendor/qrcodegen/c -I$vendor/quirc/lib -I$vendor/kissfft -Dkiss_fft_scalar=double $audio_flags
+-I$vendor/libvterm/include -I$vendor/decnumber -DDECNUMDIGITS=34 -I$vendor/cjson -I$vendor/miniz $miniz -I$vendor/xlsxio/include -DBUILD_XLSXIO_STATIC -I$native/tables -I$native/panels -I$vendor/geodesic/src -I$vendor/expat/lib -DXML_STATIC -I$vendor/xxhash -I$vendor/md4c/src -I$vendor/jsmn -I$vendor/qrcodegen/c -I$vendor/quirc/lib -I$vendor/kissfft -Dkiss_fft_scalar=double $audio_flags
 FLAGS
 echo "$out/local.a -lm" > "$dir/libs"
 
@@ -79,7 +79,7 @@ for src in "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/
 done
 for src in "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c"; do build "$src" -DDECNUMDIGITS=34; done
 build "$vendor/geodesic/src/geodesic.c" $geo_flags
-build "$vendor/xxhash/xxhash.c" -DXXH_NO_XXH3
+build "$vendor/xxhash/xxhash.c"
 for src in "$vendor/md4c/src/md4c.c" "$vendor/qrcodegen/c/qrcodegen.c" \
            "$vendor"/quirc/lib/*.c "$vendor/cjson/cJSON.c"; do build "$src"; done
 build_platform

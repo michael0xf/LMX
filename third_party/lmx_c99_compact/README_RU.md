@@ -111,8 +111,7 @@
 - **CMake 3.26+**, C99-компилятор, linker/archiver и системные C-заголовки. Проверены GCC и Clang. Корневой проект использует только `LANGUAGES C`, `C_STANDARD=99`, `C_STANDARD_REQUIRED=ON`, `C_EXTENSIONS=OFF`; строгий режим GCC/Clang добавляет `-pedantic-errors`.
 - **Python 3.8+** для адаптеров; **POSIX/MSYS2 `sh` и GNU Make** для libsodium и исходной сборки libpq. Используйте single-config generator: **Ninja** или **Unix Makefiles**. Multi-config generators не поддерживаются этими двумя адаптерами.
 - Для **libpq из исходников** нужны Bison, Flex, Perl, GNU m4 и `nm`; исходной Windows-ветви также нужен `windres`. Совместимая готовая Windows x64/MSVCRT DLL выбирается до поиска PostgreSQL-specific host tools. Готовый `configure` сохранён; Autoconf/Automake повторно запускать не требуется.
-- Для сборки без SDL, окон, графических драйверов и диалогов укажите `-DLMX_NO_GRAPHICS=ON`. Независимый ключ `-DLMX_NO_AUDIO=ON` отключает аудиоустройства. Файловые кодеки изображений и звука сохраняются. У Commander есть [аналогичные ключи](../../docs/com.mtk.map/http/network/kit/README.md) `nographics` и `noaudio`.
-- При `LMX_HEADLESS=OFF` (по умолчанию) графике нужен SDK выбранного backend: OpenGL, OpenGL ES 3 или Vulkan. `LMX_HEADLESS=ON` исключает нативные графические backends и поиск их SDK. В проверенном Linux-варианте используется системный `OpenGL::OpenGL`; Android GLES3 использует NDK `GLESv3` и `log`.
+- Для графики нужен SDK выбранного рендерера (OpenGL, OpenGL ES 3 или Vulkan).
 
 Зависимости не скачиваются при конфигурации или сборке. Компиляторы, SDK и перечисленные инструменты должны быть установлены заранее. Выбранным библиотечным реализациям не нужны C++/Fortran-компиляторы, отдельно установленная mbedTLS. Trilogy использует встроенную OpenSSL 3.5.10. X11/GLX, GTK и AppIndicator не входят в обязательную цепочку сборки.
 
@@ -129,26 +128,9 @@ cmake --build build --parallel 4
 
 Если Ninja не установлен, вместо `-G Ninja` можно указать `-G "Unix Makefiles"` в подходящей POSIX/MSYS2-среде. Для смены toolchain или generator используйте новый build-каталог.
 
-В [корневом CMakeLists.txt](CMakeLists.txt) переменные `LMX_WITH_*`, кроме `LMX_WITH_MYSQL`, заданы обычными `set(... ON)`. Для этих групп ключ `-DLMX_WITH_...=OFF` не меняет состав. Для сборки без графики используйте `LMX_HEADLESS=ON`.
+[Общая сборка](CMakeLists.txt) подключает все группы библиотек. Исходники и готовый код для разных систем распространяются вместе в [комплекте Full](../../tools/full/README.ru.md).
 
 Корневой проект собирает библиотеки. Старые `BUILD_TESTING` и `LMX_BUILD_EXAMPLES` внутри него установлены в `OFF`, поскольку прежние полные fixtures в компактную поставку не входят. Новые отобранные программы и тесты имеют отдельные входы CMake, описанные ниже. `CMakePresets.json` в этом архиве нет: используйте явные команды, а не прежний `posix-release` preset.
-
-### Сборка без графического SDK
-
-```sh
-cmake -S . -B build-headless -G Ninja \
-  -DCMAKE_BUILD_TYPE=MinSizeRel -DLMX_HEADLESS=ON -DLMX_ARCHIVE_VERIFY=ON
-cmake --build build-headless --parallel 2
-ctest --test-dir build-headless --output-on-failure
-```
-
-Опция `LMX_HEADLESS` исключает renderer Sokol и его backend aliases,
-отключает SDL video, render, GPU, camera, dialog и tray. Target `LMX::sokol`
-в этом режиме не создаётся. `LMX::graphics` сохраняет CPU-кодеки, растеризацию
-и построение команд Nuklear/microui; SDL сохраняет аудио, события, потоки
-и CPU surfaces. Пакеты разработки OpenGL, GLES, Vulkan и X11 для этого профиля
-не требуются. Прежние неграфические зависимости, включая MPI и генераторы
-сборки, остаются. Подробнее: [профиль и правила очистки](../../docs/c99_archive/HEADLESS_AND_RETENTION.ru.md).
 
 Тесты, примеры и короткая документация во всём `third_party` вместе занимают
 не более ⅓ объёма сохранённых исходников и входов сборки. Лицензии и необходимые
@@ -233,7 +215,7 @@ lmx_copy_runtime(my_app)
 
 <a id="mysql-trilogy"></a>
 
-**MySQL.** В общей сборке `LMX_WITH_MYSQL=AUTO` добавляет статический клиент [Trilogy](vendor/trilogy/UPSTREAM.md) к `LMX::all` в нативных сборках Linux x86-64, AArch64, RV64 и macOS. Задайте `-DLMX_WITH_MYSQL=ON`, если отсутствие клиента должно остановить сборку. Значение `OFF` исключает клиент. В обоих случаях сборщик берёт [OpenSSL из проекта](vendor/openssl/README.md). Устанавливать Perl или OpenSSL не нужно. Для libpq и MongoDB в Linux и macOS можно включить те же библиотеки через `-DLMX_DB_OPENSSL=ON`.
+**MySQL.** Статический клиент [Trilogy](vendor/trilogy/UPSTREAM.md) использует [OpenSSL из проекта](vendor/openssl/README.md). Для сборки на Linux и macOS см. [CMake проекта](extensions/mysql/CMakeLists.txt), для других систем — [сценарии портирования](../../tools/full/native).
 
 Подключите `LMX::mysql` или `LMX::trilogy`. В C99 перед `<trilogy.h>` включите `<stdlib.h>` и `<string.h>`. Для [проверки](extensions/mysql/tests/offline.c) клиент отправляет команду `COM_QUERY` и читает столбец, значение, пустую строку и SQL NULL через буфер в памяти. Сервер и учётная запись для неё не нужны.
 

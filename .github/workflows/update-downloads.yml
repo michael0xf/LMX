@@ -1,0 +1,40 @@
+name: Verify published packages and prepare site changes
+on:
+  push:
+    branches: [main]
+    paths: ['.github/site-release.json']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    if: github.repository == 'michael0xf/LMX' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/site-release.json
+            /.github/kit-publication.json
+            /.github/platform-publication.json
+            /.github/android-publication.json
+            /.github/library-payload.json
+            /tools/release_packages.py
+            /tools/platforms/catalog.json
+            /tools/platforms/catalog.py
+            /tools/platforms/measure.py
+            /tools/platforms/site-text.json
+            /tools/platforms/update-downloads.py
+            /index.html
+            /html/index.html
+            /html/index.*.md
+            /html/language.*.md
+            /html/commander-download.*.md
+            /html/verify-downloads.*.md
+            /html/c-api.*.md
+            /html/downloads/*/SHA256SUMS
+      - name: Measure final downloads and print the verified site changes
+        run: python3 -Bu tools/platforms/update-downloads.py

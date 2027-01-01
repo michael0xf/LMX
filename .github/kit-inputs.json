@@ -178,7 +178,6 @@
     }
   },
   "build": [
-    "macos-arm64",
-    "linux-riscv64-musl"
+    "macos-x86_64"
   ]
 }

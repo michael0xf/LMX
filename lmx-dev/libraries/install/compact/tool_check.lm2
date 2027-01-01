@@ -36,7 +36,8 @@ ToolCheck:
             c.cJSON_AddItemToArray(args c.cJSON_CreateString(".lmx-tool-check/src"))
             c.cJSON_AddItemToArray(args c.cJSON_CreateString(".lmx-tool-check/program.lm2"))
             c.cJSON_AddItemToArray(args c.cJSON_CreateString(".lmx-tool-check"))
-            reply :@char check.command\run(args 0 120000U 0)
+            # Translating the whole graph can take minutes on older machines.
+            reply :@char check.command\run(args 0 0U 0)
             c.cJSON_Delete(args)
             if: reply = 0
                 return: 0

@@ -2,6 +2,33 @@
 
 [Русский](README.md)
 
+## Releasing a kernel change
+
+Every edition ships the complete tracked `src/` tree, including tests and recipes. The kernel comes from `src/kernel/`. Check `core/src/` on Linux, macOS and Windows x64 or `assets/core/src/` in APKs. NT x86 and FreeDOS preserve original names in `SOURCE.ZIP`. Their `REBUILD` uses the same files in `SRC/kernel/` with a target recipe. Packaging checks the paths and bytes against `src/`. [lmx-sources.py](lmx-sources.py) selects the loader and application modules.
+
+From the checkout root on Linux with GCC, use the next release number in place of `233-r35`. Add new files in `src/` to Git first.
+
+```sh
+bash tools/platforms/refresh-seed.sh --write
+python3 -B tools/platforms/prepare-release.py --write 233-r35
+python3 -B tools/platforms/prepare-release.py --check
+```
+
+The first command rebuilds from the working `src/` tree and checks two independent replays before installing the three seed files. Use `--check` for a read-only comparison. The second command updates build versions and pinned hashes. Review and push the source, seed and build settings in one commit with `[build-desktop] [rv64-sdk]` in its message. BASE below denotes its full SHA.
+
+For each row run `python3 -B tools/platforms/release-inputs.py NAME SHA... --write` with GitHub CLI in a full clone. Run IDs also work. Omit `--write` to print JSON. The script downloads artifacts into memory and checks their origin, producer jobs, kernel revision and digests. Review and push each resulting `.github/NAME.json` separately. Wait for the relevant jobs before each dependent step.
+
+| Name | Input commits | Resulting commit |
+| --- | --- | --- |
+| `android-publication` | BASE | APK, with `[android-sdk] [android-smoke]` |
+| `compact-inputs` | BASE | CLIENTS |
+| `terminal-inputs` | CLIENTS | TERMINAL |
+| `kit-inputs` | BASE APK CLIENTS TERMINAL | KITS |
+| `platform-publication` | KITS | NT x86 and FreeDOS publication |
+| `kit-publication` | KITS | Other ZIPs, with `[open-kits]` |
+
+Once published, update `.github/site-release.json` and wait for download verification. To generate the changes locally in a clean checkout run `python3 -B tools/platforms/update-downloads.py`. This verifies the public files and stages the registry, sizes, checksums and pages. Push the changes together and wait for Pages, catalogue signing and automatic retirement of superseded packages.
+
 ## Package contents
 
 LMX is a persistent language. The kernel builds a minimal graph. The graphs of the installed modules and applications, including their inline `test` declarations, extend it at runtime. The interpreter and SLJIT can operate on user changes. Preserve saved graphs across restarts and upgrades. Signatures and archive checksums identify the original delivery.

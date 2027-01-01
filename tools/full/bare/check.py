@@ -1,0 +1,145 @@
+"""Portability diagnostic, never a Full build. No host libraries or object reuse."""
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import csv
+import json
+import os
+import shlex
+import subprocess
+import sys
+
+target, path = sys.argv[1:]
+out = Path(path).resolve()
+build = (out / 'recipe').resolve()
+cc, ar, nm = [os.environ[key] for key in ('CC', 'AR', 'NM')]
+archives = Path('tools/full/archives.txt').read_text().splitlines()
+expected = b'\x00asm' if target == 'wasm-wasi-node' else b'\x4c\x01'
+flags = ['-std=gnu99', '-Os'] + (['-march=i386'] if target == 'freedos-x86' else [])
+env = dict(os.environ, LC_ALL='C')
+for key in ('CPATH', 'C_INCLUDE_PATH', 'LIBRARY_PATH'):
+    env.pop(key, None)
+
+# Separate build systems need target-specific configure checks, not an
+# inherited list of host-built objects.
+external = {
+    'libapr-1.a': 'APR configure/make needs a platform runtime port',
+    'libaprutil-1.a': 'APR-util needs the matching APR port',
+    'libcrypto.a': 'OpenSSL Configure needs a target platform description',
+    'libssl.a': 'OpenSSL TLS depends on the matching libcrypto cross build',
+    'libhdf5.a': 'External HDF5 requires target type-size and feature checks',
+    'libhdf5_hl.a': 'High-level HDF5 depends on the matching HDF5 port',
+    'liblmx_pq.a': 'The collection libpq recipe requires native POSIX tools',
+    'libnetcdf.a': 'External NetCDF needs matching HDF5 and PnetCDF builds',
+    'libpnetcdf.a': 'External PnetCDF requires a target MPI implementation',
+    'libsodium.a': 'External libsodium configure needs a target host tuple',
+    'libxml2.a': 'External libxml2 has a separate configure step',
+}
+
+
+def run(args, log):
+    print(shlex.join(map(str, args)), file=log, flush=True)
+    result = subprocess.run(args, cwd=build, env=env, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True, errors='replace')
+    print(result.stdout, file=log, flush=True)
+    if result.returncode:
+        lines = result.stdout.splitlines()
+        error = next((line for line in lines if 'error:' in line.lower()), '')
+        raise ValueError(error or (lines[-1] if lines else f'{args[0]}: exit {result.returncode}'))
+    return result.stdout.splitlines()
+
+
+def recipes():
+    commands = {}
+    for row in json.loads((build / 'compile_commands.json').read_text()):
+        fields = shlex.split(row['command'])
+        commands[str((build / fields[fields.index('-o') + 1]).relative_to(build))] = row
+    plans = {}
+    for line in (build / 'build.ninja').read_text().splitlines():
+        if not line.startswith('build ') or '.a: C_STATIC_LIBRARY_LINKER' not in line:
+            continue
+        name = Path(line.split(':', 1)[0]).name
+        objects = [s for s in line.split(' |', 1)[0].split()[3:] if s.endswith('.o')]
+        if objects and all(s in commands for s in objects):
+            plans[name] = [commands[s] for s in objects]
+    return plans
+
+
+def compile_object(row, obj, log):
+    # Keep the collection's local include paths and feature definitions,
+    # never host system paths, compiler, linker or architecture switches.
+    args = [cc, *flags]
+    for part in shlex.split(row['command'])[1:]:
+        if part.startswith(('-D', '-U')):
+            args.append(part)
+        elif part.startswith('-I'):
+            inc = Path(part[2:]).resolve()
+            if inc == build or build in inc.parents or Path.cwd() in inc.parents:
+                args.append(part)
+    run([*args, '-c', row['file'], '-o', obj], log)
+    with obj.open('rb') as stream:
+        if stream.read(len(expected)) != expected:
+            raise ValueError('wrong object format for '+target)
+
+
+def symbols(paths, log):
+    output = run([nm, '-P', '-g', *paths], log)
+    result = set()
+    for line in output:
+        fields = line.split()
+        if len(fields) >= 3 and fields[1] in ('A', 'B', 'C', 'D', 'G', 'I', 'R', 'S', 'T'):
+            result.add(fields[0])
+    return result
+
+
+def check(name):
+    units = plans.get(name, [])
+    row = dict(archive=name, units=len(units), compiled=0, strong=0,
+               status='unattempted', reason='')
+    if not units:
+        row['reason'] = external.get(name, 'No complete C translation list in the CMake graph')
+        return row
+    work = out / 'objects' / name
+    work.mkdir(parents=True, exist_ok=True)
+    objects = []
+    archive = work / name
+    archive.unlink(missing_ok=True)
+    with (out / (name+'.log')).open('w') as log:
+        try:
+            for i, unit in enumerate(units):
+                source = Path(unit['file'])
+                if not source.exists():
+                    row.update(status='blocked', reason='Build-time source missing: '+str(source))
+                    return row
+                obj = work / f'{i}.o'
+                compile_object(unit, obj, log)
+                objects.append(obj)
+                row['compiled'] += 1
+            run([ar, 'rcs', archive, *objects], log)
+            if run([ar, 't', archive], log) != [p.name for p in objects]:
+                raise ValueError('ar member inventory mismatch')
+            before = symbols(objects, log)
+            after = symbols([archive], log)
+            if before != after or not before:
+                raise ValueError(f'Object/archive symbols: {len(before)} / {len(after)}, missing {sorted(before-after)[:20]}')
+            row.update(status='archive_verified', strong=len(after))
+        except ValueError as exc:
+            row.update(status='failed', reason=str(exc))
+    return row
+
+
+plans = recipes()
+with ThreadPoolExecutor(max_workers=int(os.getenv('JOBS', '4'))) as pool:
+    rows = list(pool.map(check, archives))
+verified = sum(r['status'] == 'archive_verified' for r in rows)
+report = dict(target=target, full=False, verifiedArchives=verified, expectedArchives=len(archives),
+              scope='Archive diagnostics only. Native CMake configuration, target objects. '
+                    'Stops each archive at first failure. No final link, adapters or runtime check.',
+              libraries=rows)
+(out / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
+with (out / 'report.tsv').open('w') as f:
+    writer = csv.DictWriter(f, list(rows[0]), delimiter='\t')
+    writer.writeheader()
+    writer.writerows(rows)
+print(f'{target}: {verified}/{len(rows)} target archives verified. Not a Full image.')
+if not verified:
+    sys.exit(1)

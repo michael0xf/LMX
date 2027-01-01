@@ -28,4 +28,5 @@ else
 fi
 python3 -B "$root/tools/full/audit.py" --binary "$binary" --map native/LINK.map \
     --inputs native/inputs.txt --output native/report.json --expect-archives 198 \
+    --required-exports "$root/tools/full/required-exports.txt" \
     --after "native/package/${binary##*/}"

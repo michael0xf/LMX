@@ -66,3 +66,104 @@ jobs:
           name: libraries-${{ matrix.target }}
           path: ${{ runner.temp }}/full/native/package
           if-no-files-found: error
+  ports:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[cross]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [android-arm64, android-x86_64, windows-x64, windows-nt4-x86, linux-riscv64-musl]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/full
+            third_party/lmx_c99_compact
+      - name: Install compiler for the selected ABI
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          case "$TARGET" in
+            windows-x64) deps=g++-mingw-w64-x86-64-posix ;;
+            windows-nt4-x86) deps=g++-mingw-w64-i686-posix ;;
+            android-*)
+              deps=""
+              ndk="$ANDROID_HOME/ndk/28.2.13676358"
+              if [[ ! -d "$ndk" ]]; then
+                "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;28.2.13676358'
+              fi
+              echo "ANDROID_NDK=$ndk" >> "$GITHUB_ENV"
+              ;;
+            linux-*)
+              deps="lld llvm"
+              python3 -m pip install --target "$RUNNER_TEMP/compiler" --no-deps ziglang==0.15.2
+              echo "ZIG=$RUNNER_TEMP/compiler/ziglang/zig" >> "$GITHUB_ENV"
+              ;;
+          esac
+          sudo apt-get install -y --no-install-recommends ninja-build m4 flex bison autoconf automake libtool $deps
+      - name: Measure port coverage without packaging partial images
+        run: bash tools/full/ports.sh "${{ matrix.target }}" "$RUNNER_TEMP/cross"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: port-${{ matrix.target }}
+          path: |
+            ${{ runner.temp }}/cross/*.log
+            ${{ runner.temp }}/cross/inventory.json
+
+  bare:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[bare]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [freedos-x86, wasm-wasi-node]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/full
+            third_party/lmx_c99_compact
+            lmx-dev/libraries
+      - name: Install prerequisites for C99 source generation
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ninja-build libopenmpi-dev openmpi-bin \
+            libgl1-mesa-dev libx11-dev libxext-dev libxcursor-dev libxrandr-dev libxfixes-dev \
+            libxss-dev libxtst-dev libxi-dev libxkbcommon-dev libasound2-dev libfreetype-dev \
+            libfontconfig1-dev libexpat1-dev libssl-dev libzstd-dev zlib1g-dev libxml2-dev \
+            libxslt1-dev libbz2-dev liblzma-dev autoconf automake libtool pkg-config m4 flex bison perl
+      - name: Cross-compile source units and audit target archives
+        env:
+          TARGET: ${{ matrix.target }}
+          LMX_DB_JOBS: 4
+        run: |
+          set -euo pipefail
+          if [[ $TARGET == freedos-x86 ]]; then
+            curl -fsSL --retry 3 'https://github.com/andrewwutw/build-djgpp/releases/download/v3.4/djgpp-linux64-gcc1220.tar.bz2' -o djgpp.tar.bz2
+            echo '8464f17017d6ab1b2bb2df4ed82357b5bf692e6e2b7fee37e315638f3d505f00  djgpp.tar.bz2' | sha256sum -c -
+            tar -xjf djgpp.tar.bz2 -C "$RUNNER_TEMP"
+            export PATH="$RUNNER_TEMP/djgpp/bin:$PATH"
+            export CC=i586-pc-msdosdjgpp-gcc AR=i586-pc-msdosdjgpp-ar NM=i586-pc-msdosdjgpp-nm
+          else
+            sudo apt-get install -y --no-install-recommends llvm
+            python3 -m pip install --target "$RUNNER_TEMP/compiler" --no-deps ziglang==0.15.2
+            export ZIG="$RUNNER_TEMP/compiler/ziglang/zig"
+            export CC="$RUNNER_TEMP/wasm-cc" AR=llvm-ar NM=llvm-nm
+            printf '#!/bin/sh\nexec "$ZIG" cc -target wasm32-wasi -fno-lto "$@"\n' > "$CC"
+            chmod +x "$CC"
+          fi
+          bash tools/full/bare/build.sh "$TARGET" "$RUNNER_TEMP/bare"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: port-${{ matrix.target }}
+          path: |
+            ${{ runner.temp }}/bare/*.log
+            ${{ runner.temp }}/bare/report.*

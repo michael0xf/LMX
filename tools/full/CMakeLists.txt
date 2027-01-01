@@ -13,4 +13,5 @@ add_executable(full_inventory EXCLUDE_FROM_ALL "${CMAKE_CURRENT_BINARY_DIR}/blan
 target_link_libraries(full_inventory PRIVATE LMX::all)
 if(CMAKE_SYSTEM_NAME MATCHES "^(Linux|Darwin)$" AND TARGET LMX::mysql)
     include(native/ports.cmake)
+    include(native/exports.cmake)
 endif()

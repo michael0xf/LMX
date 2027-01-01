@@ -15,6 +15,14 @@ function(lmx_knowledge_formats)
     string(REPLACE "LANGUAGES C CXX" "LANGUAGES C" _tiff_cmake "${_tiff_cmake}")
     file(WRITE "${_tiff_view}/CMakeLists.txt" "${_tiff_cmake}")
     set(BUILD_SHARED_LIBS OFF)
+    if(WIN32 AND NOT EXISTS "${_tiff}/libtiff/tif_win32_versioninfo.rc")
+        # The compact tree keeps no Windows DLL version resource. This
+        # target is a static archive, so no PE version resource is needed.
+        file(READ "${_tiff}/libtiff/CMakeLists.txt" _tiff_targets)
+        string(REPLACE "  target_sources(tiff PRIVATE tif_win32_versioninfo.rc)"
+                       "" _tiff_targets "${_tiff_targets}")
+        file(WRITE "${_tiff_view}/libtiff/CMakeLists.txt" "${_tiff_targets}")
+    endif()
     set(tiff-static ON CACHE BOOL "Compact C99 archive" FORCE)
     foreach(_option IN ITEMS tiff-cxx tiff-tools tiff-tests tiff-contrib tiff-docs
             tiff-install tiff-opengl cxx-compat-mode jpeg old-jpeg jpeg12 jbig lerc

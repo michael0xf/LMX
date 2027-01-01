@@ -1,6 +1,6 @@
 Left            Files           Commands        Applications    Options         Right
 >
-/demo/Left > Выделения                          /demo/Right
+/demo/Left \ Выделения                          /demo/Right
          Name          │         Name                    Name          │         Name
 /..                    │                        /..                    │
 *tree                  │                        *other                 │

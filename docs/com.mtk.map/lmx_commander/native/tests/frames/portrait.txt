@@ -1,6 +1,6 @@
 Top      Files    Cmd       Apps     Opts     Bottom
 >
-/demo/Left > Приложения
+/demo/Left \ Приложения
             Name            │           Name
 /..                         │
 /Входящие                   │

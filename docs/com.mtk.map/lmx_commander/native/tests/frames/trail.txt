@@ -1,6 +1,6 @@
 Left                      Files                      Commands                   Applications              Options                    Right
 >
-Left > dir22 > Панель > Файлы                                                   Right > Приложения
+Left \ dir22 \ Панель \ Файлы                                                   Right \ Приложения
   1  Каталог                                                                      1  📁   Файлы
   2  Том и папки                                                                  2  Калькулятор
   3  Терминалы и закладки   Alt+T                                                 3  MP3-плеер

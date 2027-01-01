@@ -59,9 +59,9 @@ def check(exe, root):
         ui.wait('two.txt')
         ui.send('\t')
         ui.wait('two.txt')
-        click(ui, 'Ж > ', 1)
+        click(ui, 'Ж \\ ', 1)
         ui.wait('one.txt')
-        click(ui, ' > Ю', 1, offset=3)
+        click(ui, ' \\ Ю', 1, offset=3)
         ui.wait('two.txt')
 
         click(ui, '⇟', 0)

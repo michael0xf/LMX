@@ -38,6 +38,8 @@ jobs:
             bash tools/embedded/rv64/terminal.sh "$out"
             test -s "$out/LMX/abi/liblmx.so"
           else
+            gradle=docs/com.mtk.map/lmx_commander/native/android/app/build.gradle
+            test "$VERSION" = "$(awk -F'"' '/^ *versionName / {print $2}' "$gradle")"
             export ANDROID_NDK="$ANDROID_HOME/ndk/28.2.13676358"
             if [[ ! -d "$ANDROID_NDK" ]]; then
               "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;28.2.13676358'

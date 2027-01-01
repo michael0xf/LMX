@@ -85,7 +85,7 @@ def check(exe, root):
         ui.wait('Roots', 10)
         ui.event('Tab')
         ui.event('Alt+Y')
-        branch = 'Все корни > Приложения'
+        branch = 'Все корни \\ Приложения'
         assert branch in ui.wait('Base64.link', 5, occurrences=2)
         applications_highlight(ui, True)
         ui.event('Escape')
@@ -111,10 +111,10 @@ def check(exe, root):
         # from this point must replace just the old Applications suffix.
         ui.event('Home')
         ui.event('Return')
-        frame = ui.wait('Все корни > /', 5)
+        frame = ui.wait('Все корни \\ /', 5)
         assert branch not in frame and 'Base64.link' in frame, frame
         ui.event('Return')
-        assert 'Все корни > /' in ui.wait('Local /', 5)
+        assert 'Все корни \\ /' in ui.wait('Local /', 5)
     finally:
         ui.close()
     right = auto.read_text().split('name("right")')[-1]

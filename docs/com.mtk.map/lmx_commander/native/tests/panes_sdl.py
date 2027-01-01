@@ -58,7 +58,7 @@ def geometry(exe):
             assert menu == [
                 'Panel', 'Files', 'Commands', 'Applications', 'Processes', 'Options'], frame
             tap(ui, 'Panel')
-            frame = ui.wait('Left > Панель', 5)
+            frame = ui.wait('Left \\ Панель', 5)
             assert 'Right.txt' in frame and 'Left.txt' not in frame, frame
             tap(ui, 'Panel')
             ui.wait('Left.txt', 5)
@@ -66,7 +66,7 @@ def geometry(exe):
             tap(ui, 'Panel')
             ui.event('End')
             frame = ui.wait('Обновить   Ctrl+R', 5)
-            assert '17  Обновить' in frame and 'Right > Панель' in frame, frame
+            assert '17  Обновить' in frame and 'Right \\ Панель' in frame, frame
             assert 'По расширению' in frame and 'Сортировка закладок' not in frame, frame
             # Refresh now ends the menu. Select the terminal by its label.
             tap(ui, 'Терминал   Ctrl+O')

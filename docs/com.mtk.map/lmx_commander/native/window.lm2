@@ -613,9 +613,9 @@ NcWindow:
                     color := 6
                 if: i > first
                     if: gap = 3
-                        NcConsole\line\put(p\y x gap color " > ")
+                        NcConsole\line\put(p\y x gap color " \\ ")
                     else:
-                        NcConsole\line\put(p\y x gap color ">")
+                        NcConsole\line\put(p\y x gap color "\\")
                     x += gap
                 label :@char trailTitle\text(p i)
                 cells :int NcConsole\measure\length(label)

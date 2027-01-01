@@ -61,7 +61,7 @@ NamesCheck:
             # of the system launchers and of the current sort order.
             check.screen\step("\007кальк\t\r" "Калькулятор.link")
             check.line\lacks(0 "Calculator.lmx")
-            check.line\has(3 "Right > Приложения")
+            check.line\has(3 "Right \\ Приложения")
             check.line\has((PseudoTerminal\Device\rows - 2) "Калькулятор.link")
             check.screen\step("\033" "Лес-03")
             check.screen\step("\t\033" "Лес-01")

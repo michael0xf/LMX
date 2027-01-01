@@ -1,0 +1,106 @@
+name: Open verified Commander kits
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/open-kits.yml', '.github/kit-publication.json', 'tools/open-kits/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  window:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[open-kits]'))
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {target: linux-x86_64, runner: ubuntu-24.04}
+          - {target: windows-x64, runner: windows-2022}
+          - {target: macos-arm64, runner: macos-15}
+          - {target: macos-x86_64, runner: macos-15-intel}
+          - {target: windows-nt4-x86, runner: ubuntu-24.04}
+          - {target: freedos-x86, runner: ubuntu-24.04}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/open-kits
+            dev/k3-work/astra-web/x86/dos/threads
+      - name: Verify the exact Full graphical archive
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir evidence kit
+          case "$TARGET" in
+            *-x86) pins=.github/platform-publication.json ;;
+            *) pins=.github/kit-publication.json ;;
+          esac
+          name=$(jq -er --arg t "$TARGET" 'keys | map(select(test("^LMX-[0-9]+-r[0-9]+-" + $t + "[.]zip$"))) |
+            if length == 1 then .[0] else error("expected one Full zip") end' "$pins" | tr -d '\r')
+          run=$(jq -er --arg f "$name" '.[$f].run' "$pins" | tr -d '\r')
+          hash=$(jq -er --arg f "$name" '.[$f].sha256' "$pins" | tr -d '\r')
+          [[ "$hash" =~ ^[0-9a-f]{64}$ && "$run" =~ ^[0-9]+$ ]]
+          # The upload job may still be publishing the same approved bytes.
+          if ! gh release download lmx-downloads --pattern "$name"; then
+            gh run download "$run" -n "${name%.zip}" --dir source
+            mv "source/$name" "$name"
+          fi
+          printf '%s  %s\n' "$hash" "$name" | tee evidence/SHA256SUMS
+          if [[ $RUNNER_OS == macOS ]]; then
+            shasum -a 256 -c evidence/SHA256SUMS
+          else
+            sha256sum -c evidence/SHA256SUMS
+          fi
+          unzip -q "$name" -d kit
+      - name: Launch the graphical build on X11 and switch panels
+        if: matrix.target == 'linux-x86_64' || matrix.target == 'windows-nt4-x86'
+        run: |
+          set -euo pipefail
+          packages=(xvfb xauth xdotool openbox python3-pil)
+          if [[ "$TARGET" == windows-nt4-x86 ]]; then
+            sudo dpkg --add-architecture i386
+            packages+=(wine wine32:i386 fonts-wine)
+            export WINEARCH=win32 WINEPREFIX="$RUNNER_TEMP/wine" WINEDLLOVERRIDES='mscoree,mshtml='
+          fi
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends "${packages[@]}"
+          xvfb-run -a -s '-screen 0 1600x1200x24' /usr/bin/python3 tools/open-kits/window.py
+      - name: Open the packaged Windows application and switch panels
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./tools/open-kits/window.ps1
+      - name: Start the Mac app through its Finder entry and exercise its Cocoa window
+        if: runner.os == 'macOS'
+        run: |
+          set -eu
+          test "$(uname -m)" = "${TARGET#macos-}"
+          swift tools/open-kits/window.swift
+      - name: Boot FreeDOS 1.4 and exercise the VGA or VESA display
+        if: matrix.target == 'freedos-x86'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends mtools qemu-system-x86 python3-pil
+          curl -fsSL --retry 3 -o fd.zip https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/distributions/1.4/FD14-FloppyEdition.zip
+          echo '45b1fa7c52dd996c3bfa5e352ffcd410781b952a6ad629f15a4c9ec4bbaefc5a  fd.zip' | sha256sum -c -
+          unzip -p fd.zip 144m/x86BOOT.img > boot.img
+          export FREEDOS_BOOT="$PWD/boot.img" MEM=256 DOS_STANDALONE=1 TIMEOUT=760
+          export QEMU_I386="$PWD/tools/open-kits/window.py"
+          chmod +x "$QEMU_I386"
+          sh dev/k3-work/astra-web/x86/dos/threads/boot.sh lmx kit/LMX/{LMX.EXE,LMX.LMX,LMX.DB}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: open-${{ matrix.target }}
+          path: evidence/
+          retention-days: 3

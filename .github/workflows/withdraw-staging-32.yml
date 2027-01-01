@@ -1,0 +1,52 @@
+name: Withdraw unlisted r32 downloads
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/withdraw-staging-32.yml']
+permissions:
+  contents: write
+jobs:
+  withdraw:
+    if: github.repository == 'michael0xf/LMX' && github.event.before == 'ee945ae34da7d14402418b7a53b355bed98d0b2d'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            html/downloads
+            lmx-dev/libraries/install
+      - name: Remove only the staged files identified by ID, release, name and SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          base = 'repos/michael0xf/LMX/releases/'
+          def assets():
+              data = json.loads(subprocess.check_output(['gh','api',base+'tags/lmx-downloads']))
+              assert data['id'] == 505006648
+              return {a['id']:(a['name'],a['digest']) for a in data['assets']}
+          expected = {
+              983829094: ('LMX-233-r32-freedos-x86.zip', 'sha256:a52407fd49e3fae067947a2e47f4d7806b901cdf857361d509ad1516309f21ef'),
+              983828892: ('LMX-233-r32-windows-nt4-x86.zip', 'sha256:83bd66f7ffa5c912e88e69b84665f3c992326194705e31590dba64495e12b226'),
+              983829331: ('LMX-Compact-233-r32-freedos-x86.zip', 'sha256:7299034b75f582f26a7efa18cb01c9a662449874459177eb2f9bb7ce17d8cea1'),
+              983829803: ('LMX-Compact-233-r32-windows-nt4-x86.zip', 'sha256:feb54e925986fc28e6ac48c3481a61b790601a075e344b06aaf090328ff1f003'),
+              983831402: ('LMX-Compact-Terminal-233-r32-freedos-x86.zip', 'sha256:d114fe2ca89e635d9313b223b496bc291ff8f0e153533900bc95afcef573051a'),
+              983830510: ('LMX-Compact-Terminal-233-r32-windows-nt4-x86.zip', 'sha256:0921d01bdae0b9a830c24ee96fd5de6966dfe003755a22eadad9084962486c00'),
+              983813610: ('LMX-Libraries-233-r32.tar.gz', 'sha256:9e57455b86b657dc27517f12988b4631fc9f4208582e0c52aab210373ff7c3ab'),
+              983830837: ('LMX-Terminal-233-r32-freedos-x86.zip', 'sha256:4f0bc49a2fe0fd2445519e92d0252c7af3902baa3b09c5f6ca26d781f37625ea'),
+              983829993: ('LMX-Terminal-233-r32-windows-nt4-x86.zip', 'sha256:89599cc9172a5280c7a49e7f5a85d379800656589d8cefb056b48a2b64a5f68b'),
+          }
+          public = [*Path('html/downloads').glob('*/SHA256SUMS'),Path('lmx-dev/libraries/install/modules.v2.lmx')]
+          assert len(public) == 3
+          current = assets()
+          for key, entry in expected.items():
+              assert current[key] == entry
+              assert all(entry[0] not in p.read_text() for p in public)
+          for key, entry in expected.items():
+              print('Withdrawing',entry[0], flush=True)
+              subprocess.run(['gh','api','-X','DELETE',base+'assets/'+str(key)],check=True)
+          assert not (assets().keys() & expected.keys())
+          PY

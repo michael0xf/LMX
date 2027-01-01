@@ -3,13 +3,25 @@
     "run": 53149190565,
     "sha256": "653a487d27e5625df4478783e3230fb0306819dca22a34047a8105773e2a6394"
   },
+  "LMX-233-r33-macos-arm64.zip": {
+    "run": 53150360056,
+    "sha256": "b76e389f5da8645e65c5bca3a5e691b9b17a446c61314642b605943902b7d993"
+  },
   "LMX-233-r33-windows-x64.zip": {
     "run": 53149190565,
     "sha256": "a96c93ba9442d81e3e057d6a4147520f1bbc38107a2495ed1bcc84c54635279a"
   },
+  "LMX-Compact-233-r33-linux-riscv64-musl.zip": {
+    "run": 53150360056,
+    "sha256": "aaf18c1886b65a697a79c123ea3043cf03be6ebc8860a657dd15b4258efb0f42"
+  },
   "LMX-Compact-233-r33-linux-x86_64.zip": {
     "run": 53149190565,
     "sha256": "62a2f16cc0cc0b25f32c9054ebc2d44ea40373c4e90e7c6a8e93b2077b34c98b"
+  },
+  "LMX-Compact-233-r33-macos-arm64.zip": {
+    "run": 53150360056,
+    "sha256": "d4f3b039a842c319842d56251f7eea914e37eab8bee129ceec027caf36f82943"
   },
   "LMX-Compact-233-r33-windows-x64.zip": {
     "run": 53149190565,
@@ -23,9 +35,17 @@
     "run": 53149974440,
     "sha256": "2bd3fab5786e8ede40864555524349c2a96f7b09a85bb84c0d7db4e138feec13"
   },
+  "LMX-Compact-Terminal-233-r33-linux-riscv64-musl.zip": {
+    "run": 53150360056,
+    "sha256": "738e304b57b3fd7f14ce58198e077575b6e174843f3cf8272d26ce3eb644e971"
+  },
   "LMX-Compact-Terminal-233-r33-linux-x86_64.zip": {
     "run": 53149190565,
     "sha256": "7f699291393635a0b614271932e32b209639bc9586d9ea09b322f239dfaf3787"
+  },
+  "LMX-Compact-Terminal-233-r33-macos-arm64.zip": {
+    "run": 53150360056,
+    "sha256": "f8f9685de8d970926aaf24a3295c69bcc123834f9d29bd7f1d946ff026487fad"
   },
   "LMX-Compact-Terminal-233-r33-windows-x64.zip": {
     "run": 53149190565,
@@ -35,13 +55,25 @@
     "run": 53149974440,
     "sha256": "d39736cf6c5758b12946da5e49181c799875bdc251a561e10281631d35fa110b"
   },
+  "LMX-Embedded-233-abi1-r33-linux-riscv64-musl.zip": {
+    "run": 53150360056,
+    "sha256": "fbecc5243fe8bf80d0f3d8f695bee5e8edb71790c360c78f347643e2710cb4a6"
+  },
   "LMX-Embedded-233-abi1-r33-linux-x86_64.zip": {
     "run": 53149190565,
     "sha256": "8979be23b57ca99ca22a660a1d69039ef6af4481e894c91b436167e27ea36b28"
   },
+  "LMX-Embedded-233-abi1-r33-macos-arm64.zip": {
+    "run": 53150360056,
+    "sha256": "7774de42a96bbeac5911003e2b37db3846c5f5d619c99e9d9b5a504e64a761b6"
+  },
   "LMX-Embedded-233-abi1-r33-windows-x64.zip": {
     "run": 53149190565,
     "sha256": "84cf283061e2145bc457c0cfabf7c5c3d24ba0efd3d779b106026e3df62f19a5"
+  },
+  "LMX-Preview-233-r33-linux-riscv64-musl-graphics.zip": {
+    "run": 53150360056,
+    "sha256": "6d7546beedd747963fce0e77b49ab69c3030bced7976d01b0b73fba56300ab75"
   },
   "LMX-Preview-233-r33-mir-linux-x86_64-graphics.zip": {
     "run": 53149190565,
@@ -63,9 +95,17 @@
     "run": 53149974440,
     "sha256": "26e47c0108b1c48779f6d237b1dcb234fa23205678551552f23c25fa3fcfc639"
   },
+  "LMX-Terminal-233-r33-linux-riscv64-musl.zip": {
+    "run": 53150360056,
+    "sha256": "f896f2aff805e77dc82ef9ce52c8480ebbfeab3a76582670bdc3db8b34913108"
+  },
   "LMX-Terminal-233-r33-linux-x86_64.zip": {
     "run": 53149190565,
     "sha256": "14bfcea9706ce3cf48264f6c89ad8231412c9aabd084aa00255d44556917f421"
+  },
+  "LMX-Terminal-233-r33-macos-arm64.zip": {
+    "run": 53150360056,
+    "sha256": "1c38d6c5a1cf402b797c8aa6f58e7d6e6d412325a6b936573f74eab40f21052b"
   },
   "LMX-Terminal-233-r33-windows-x64.zip": {
     "run": 53149190565,

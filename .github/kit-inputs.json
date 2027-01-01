@@ -56,17 +56,13 @@
       "run": 53016265245,
       "sha256": "d7e369c7642180e7232817cbee98904e3479fd6f7aea84b48b18afe6c029ae82"
     },
-    "LMX-Compact-Terminal-233-r19-android-arm64.zip": {
-      "sha256": "0ac79d6d13afa2ab24b5aa0f3493eab1ed0b377a1e87882133b2f8b5c126fac7",
-      "run": 53018240675
+    "LMX-Compact-Terminal-233-r28-android-arm64.zip": {
+      "run": 53090028676,
+      "sha256": "5c38bfa5a505ec8ea58cf9021abff2c09f9a65f60578d88d8a8881194b069cd3"
     },
-    "LMX-Compact-Terminal-233-r19-android-x86_64.zip": {
-      "sha256": "5b42ee3c86819be93a389107dd9741b4517f33f3d181f51250fd5875bb1ae084",
-      "run": 53018240675
-    },
-    "LMX-Embedded-233-abi1-r6-android.zip": {
-      "sha256": "445add1d49b348d453d1761b8de2cc714f1f636d711c53470be376bdc8f4862c",
-      "run": 53019093060
+    "LMX-Compact-Terminal-233-r28-android-x86_64.zip": {
+      "run": 53090028676,
+      "sha256": "d679852d6fe938b0698a25f82ff1f1067b39fdd4162882a69791be102256065b"
     },
     "LMX-Embedded-233-abi1-r6-linux-riscv64-musl.zip": {
       "run": 53016265245,
@@ -88,6 +84,10 @@
       "run": 53016265245,
       "sha256": "d7e062a41e8f4ca690ace3779e840161fefcd3a2a1b2020f77f302327843f87b"
     },
+    "LMX-Embedded-233-abi1-r7-android.zip": {
+      "run": 53091076959,
+      "sha256": "c2ba63b38dbd5d6c9a465c58979ce8b898bb13ea7aab467bf68f2013aefcd9c1"
+    },
     "LMX-Terminal-233-r18-linux-riscv64-musl.zip": {
       "sha256": "a286efc6ce60a78c26e09f71ba17f58bcad1ba22ce9bfd333b7bd3ddc72facd3",
       "run": 53009202509
@@ -108,13 +108,13 @@
       "run": 53016810204,
       "sha256": "8d67f2090cd907e7bf286e946de0d18901f252cb283c066dafc9f5305d3daff3"
     },
-    "LMX-Terminal-233-r19-android-arm64.zip": {
-      "sha256": "6865a042272d4407ec6e5064349da795ec9dc8581ccb6ea7ff4cb1a28e21149a",
-      "run": 53018240715
+    "LMX-Terminal-233-r28-android-arm64.zip": {
+      "run": 53090028668,
+      "sha256": "4596f03cdc0747a38a60681f66d399ba284951f9bc3fe18a98527b12ab2bd109"
     },
-    "LMX-Terminal-233-r19-android-x86_64.zip": {
-      "sha256": "46958e5e97b60dd65b7427d00b15dde9a44bd9138b2e753e8a46657ae493d3c3",
-      "run": 53018240715
+    "LMX-Terminal-233-r28-android-x86_64.zip": {
+      "run": 53090028668,
+      "sha256": "9c3cb8f661f827b7934c874613c3c31148f33984c2c518a6642d6d409d2f48ca"
     }
   },
   "previewVersion": "233-r19",
@@ -146,6 +146,7 @@
     }
   },
   "build": [
-    "macos-arm64"
+    "android-arm64",
+    "android-x86_64"
   ]
 }

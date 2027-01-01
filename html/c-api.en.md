@@ -19,9 +19,9 @@ I’m scratching my head. I need to read a report, find the departments that sen
 
 For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
 
-Let’s start by downloading [LMX Embedded for Linux x86-64](read.html?doc=language&lang=en#compact). Open the `LMX-Embedded` folder in the 233-abi1-r31 kit and run `./lmx-cli install list --online --yes` to see the available modules.
+Let’s start by downloading [LMX Embedded 233-abi1-r33 for Linux x86-64](read.html?doc=language&lang=en#compact) (7.37 MB download, 34.94 MB unpacked). Open the `LMX-Embedded` folder in the kit and run `./lmx-cli install list --online --yes` to see the available modules.
 
-The [full windowed LMX build](index.html?lang=en#downloads) 233-r31 for the same system includes [spreadsheets](operators/document-sheet.en.md), [satellite orbit calculations](operators/orbit.en.md) and even [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). The archive doesn’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
+The [full windowed LMX 233-r33 build](index.html?lang=en#downloads) (85.54 MB download, 366.08 MB unpacked) for the same system includes [spreadsheets](operators/document-sheet.en.md), [satellite orbit calculations](operators/orbit.en.md) and even [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). The archive doesn’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>
@@ -150,7 +150,7 @@ The LMX program determines which actions are available. In the [adapter example]
 
 The [C example](c-api/example.c) and [Python example](c-api/example.py) use the same library with the functions declared in [lmx.h](c-api/lmx.h). The application binary interface (ABI) specifies how a program calls these functions and receives the results. This guide covers version 1. Use [`lmx_abi`](#lmx_abi) to check the version.
 
-Choose a [kit for your system](read.html?doc=language&lang=en#compact). The Embedded kits for macOS arm64, Linux x86-64, Windows x64 and Intel Macs (233-abi1-r31) include modules for [Free Pascal](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) and [Fortran 2008](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md). Check [adapter availability by platform](read.html?doc=language&lang=en#embedded) and [verify the archive](verify-downloads.en.md#abi1).
+Choose a [kit for your system](read.html?doc=language&lang=en#compact). To use the library from Full, get headers and examples from the SDK or the [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Check the ABI version and architecture. The Embedded kits for macOS arm64, Linux x86-64, Windows x64 and Intel Macs (233-abi1-r33) include modules for [Free Pascal](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) and [Fortran 2008](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md). Check [adapter availability by platform](read.html?doc=language&lang=en#embedded) and [verify the archive](verify-downloads.en.md#abi1).
 
 The counter only needs the Compact library. The `lmx_message` examples require an application with a message handler, such as the [SDK demo application](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/README.md). In Compact without a handler, a valid message returns `NULL` with the error code `LMX_UNAVAILABLE`.
 
@@ -691,7 +691,7 @@ Pass context `c`, the name `operation` and two values from that context, `input`
 <a id="loader"></a>
 ## Built-in loader
 
-The Compact library contains the LMX kernel, the module loader, [libcurl](operators/net.en.md) and their dependencies. The loader verifies and extracts the downloaded files. The graphical and terminal clients call the same library functions.
+The Compact library contains the LMX kernel, the module loader, [libcurl](operators/net.en.md) and their dependencies. The loader verifies the catalogue signature, file size and SHA-256 digest. It keeps packages marked `archive: "file"` intact and extracts other archives. The graphical and terminal clients call the same library functions.
 
 <a id="loader-api"></a>
 ### The two loader functions
@@ -710,9 +710,11 @@ This function takes no arguments and verifies the built-in signed module list. T
 
 `int lmx_loader_apply(const char *action, const char *name, const char *version, const char *folder, int online, int consent)`
 
-The `action` argument selects what to do. Pass NUL-terminated UTF-8 strings. For example, `lmx_loader_apply("list", NULL, NULL, NULL, 0, 0)` displays the local list. Replace `"list"` with `"about"` to display the author information and license.Before an online installation, obtain user consent, refresh the local copy of the signed catalogue with `lmx_loader_apply("list", NULL, NULL, NULL, 1, 1)` and check the return code.
+The `action` argument selects what to do. Pass NUL-terminated UTF-8 strings. For example, `lmx_loader_apply("list", NULL, NULL, NULL, 0, 0)` displays the local list. Replace `"list"` with `"about"` to display the author information and license. Before an online installation, obtain user consent, refresh the local copy of the signed catalogue with `lmx_loader_apply("list", NULL, NULL, NULL, 1, 1)` and check the return code.
 
 For installation (`"add"`) and removal (`"remove"`), supply `name` and `version`. Use `folder` for a directory containing installation files, or `NULL` if no directory is needed. First preview the plan with `consent = 0`. Once the user agrees, repeat the call with `consent = 1`. Network access requires both `online = 1` and `consent = 1`. A missing required argument causes failure. Installing a module does not run it.
+
+To download a build for another platform, copy the first two fields of a list entry into `name` and `version`. For example, `lmx_loader_apply("add", "lmx-compact@windows-x86_64", "233-r33", NULL, 1, 0)` previews the Windows x64 ZIP download even on Linux. Use the same name and platform suffix for removal.
 
 <a id="mix"></a>
 ## Mix documents
@@ -760,11 +762,11 @@ The names below describe additional `lmx_do` operations. Each requires support i
 The names below describe extensions for networking and module management. Each call requires the corresponding implementation in the library.
 
 - `http.get` returns the status code, headers and response body. Check the status code before parsing the document. `http.download` writes the data to a file with a size limit. [HTTP](reading/http.en.md#reading-content).
-- `module.list` lists available versions for the selected platform. `module.plan` reports the source, installation directory, dependencies and download size. The local list is sufficient to prepare a plan.
+- `module.list` lists available versions for all platforms. `module.plan` reports the source, installation directory, dependencies and download size. The local list is sufficient to prepare a plan.
 - `module.apply` executes an approved installation plan. The loader verifies the signature on the list and checks the file size and checksum. It can retrieve files from GitHub, a GitLab mirror or a local directory. [Checksums](reading/checksums.en.md#reading-content).
 - `module.find` is intended to locate an installed version. Loading by absolute path and unloading are available through [`module.attach` and `module.detach`](#module-lifetime).
 
-The [full LMX build](index.html?lang=en#downloads) includes all LMX modules. Your application can call the [built-in installer](#lmx_loader_apply) to install a C compiler or Python. It shows available versions and download sizes. Once you confirm, it automatically downloads, verifies and installs the package. [How the loader works](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/README.md).
+The loader is the same in [Full](index.html?lang=en#downloads) and Compact. Both ship the LMX graph with the native code for the selected platform. Full adds the libraries and applications, including the Commander shell. Your application can call the [built-in installer](#lmx_loader_apply) to install a C compiler or Python. It shows available versions and download sizes. Once you confirm, it automatically downloads, verifies and installs the package. [How the loader works](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/README.md).
 
 <a id="catalog"></a>
 ## Library catalog

@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -10,7 +11,7 @@ REPO = 'michael0xf/LMX'
 TAG = 'lmx-downloads'
 ROOT = Path(__file__).resolve().parents[1]
 BASE = f'https://github.com/{REPO}/releases/download/{TAG}/'
-PACKAGE = r'LMX-(?:[\w.-]+\.(?:zip|apk)|Libraries-\d+-r\d+\.tar\.gz)'
+PACKAGE = r'LMX-[\w.-]+\.(?:zip|apk)'
 
 
 def gh(*args):
@@ -52,16 +53,86 @@ def inventory():
     return expected
 
 
+def product(filename):
+    """Keep the edition, ABI, target and file type identical across releases."""
+    match = re.fullmatch(
+        r'(LMX-(?:Compact-Terminal-|Compact-|Terminal-|Embedded-|Preview-)?)'
+        r'([1-9][0-9]*)(-abi[1-9][0-9]*)?-r([0-9]+)'
+        r'(-[a-z0-9_]+(?:-[a-z0-9_]+)*\.(?:zip|apk))', filename)
+    if match:
+        return (match[1], match[3], match[5]), (int(match[2]), int(match[4]))
+
+
+def artifact_candidates(expected, artifacts, repository_id):
+    active = {}
+    for name in expected:
+        entry = product(name)
+        if entry:
+            key, version = entry
+            # Preserve all versions still linked by the active site.
+            active[key] = min(active.get(key, version), version)
+
+    def replaced(filename):
+        entry = product(filename)
+        return entry and entry[0] in active and entry[1] < active[entry[0]]
+
+    candidates = {}
+    for item in artifacts:
+        run = item.get('workflow_run') or {}
+        if (item.get('expired') is not False or run.get('head_branch') != 'main'
+                or run.get('repository_id') != repository_id
+                or run.get('head_repository_id') != repository_id):
+            continue
+        name = item['name']
+        # Standard ZIP jobs upload under the product stem. The Android
+        # signing job keeps Full and Compact in one artifact.
+        pair = re.fullmatch(r'LMX-([1-9][0-9]*-r[0-9]+)-android-signed', name)
+        if pair:
+            products = [f'LMX-{edition}{pair[1]}-android.apk' for edition in ('', 'Compact-')]
+        else:
+            products = [name if name.endswith(('.zip', '.apk')) else name + '.zip']
+        if all(replaced(filename) for filename in products):
+            artifact_id = item['id']
+            if type(artifact_id) is not int or artifact_id <= 0:
+                raise SystemExit('Invalid artifact ID')
+            candidates[artifact_id] = name
+    return candidates
+
+
+def retire_artifacts(expected, assets):
+    if os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF') != 'refs/heads/main':
+        raise SystemExit('Artifact cleanup requires this repository on main')
+    repository_id = int(os.environ['GITHUB_REPOSITORY_ID'])
+    if repository_id <= 0 or not expected:
+        raise SystemExit('Missing repository or active downloads')
+    for name, digest in expected.items():
+        if assets.get(name) != 'sha256:' + digest:
+            raise SystemExit(f'Missing or changed active download: {name}')
+    # Finish all pages before deleting anything, so pagination cannot skip rows.
+    endpoint = f'repos/{REPO}/actions/artifacts'
+    pages = json.loads(subprocess.check_output(
+        ['gh', 'api', '--paginate', '--slurp', endpoint+'?per_page=100'], text=True))
+    items = (item for page in pages for item in page['artifacts'])
+    obsolete = artifact_candidates(expected, items, repository_id)
+    print(f'{len(expected)} verified downloads, {len(obsolete)} superseded CI artifacts')
+    for artifact_id, name in sorted(obsolete.items()):
+        print('Retiring CI artifact', artifact_id, name, flush=True)
+        subprocess.run(['gh', 'api', '--method', 'DELETE', f'{endpoint}/{artifact_id}'], check=True)
+
+
 def sync():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path, nargs='?', default=Path('.'), help='folder with new packages')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--retire', action='store_true', help='delete replaced assets after Pages deploys')
+    mode.add_argument('--retire-artifacts', action='store_true', help='delete replaced CI packages after signing')
     mode.add_argument('--publish', action='store_true', help='upload missing packages')
     args = parser.parse_args()
     expected = inventory()
     assets = {item['name']:item['digest'] for item in json.loads(
         subprocess.check_output(['gh', 'api', f'repos/{REPO}/releases/tags/{TAG}'], text=True))['assets']}
+    if args.retire_artifacts:
+        return retire_artifacts(expected, assets)
     missing = []
     for name, digest in expected.items():
         if name in assets:

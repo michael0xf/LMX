@@ -11,11 +11,11 @@
 9. [Документы проекта LMX](index.html?lang=ru#project-documents)
 10. [LMX Embedded и адаптеры для 21 языка](#embedded)
 
-[Compact](#compact) — библиотека языка LMX с ядром, [загрузчиком модулей](verify-downloads.ru.md#installer), libcurl и их зависимостями. Графический и терминальный клиенты обращаются к одной библиотеке. Выберите Compact для своего приложения или Full для работы с панелями Commander. У каждого варианта есть сборка с окном и сборка для терминала.
+[Compact](#compact) и Full — две начальные комплектации LMX. В обеих есть ядро, его граф, [загрузчик модулей](verify-downloads.ru.md#installer) и переводчик. Compact начинает с небольшого набора модулей. Full — полностью загруженный Compact, вместе с оболочкой LMX Commander.
 
 В настольном Compact откройте папку `LMX`, в SDK — `LMX-Embedded`. Для обновления подписанного каталога модулей выполните `./lmx-cli install list --online --yes` в Linux x86-64 или macOS, в Windows x64 используйте PowerShell и `.\lmx-cli.exe install list --online --yes`. [Команды для Android и RISC-V](verify-downloads.ru.md#abi1).
 
-В **Windows NT x86** подключите `lmx.dll` из Compact к 32-разрядной программе. См. `lmx.h`, `example.c`, `example.py` и `bindings/`. Проверьте библиотеку запуском `check.exe`. Для работы с модулями запустите `lmx.exe`. В GDI выберите Check, в Win32 Console выполните `lmx check`. Для установки Commander сначала обновите подписанный список через Update list online или `lmx install list --online --yes`. Встроенный список создан до публикации этих ZIP.
+В **Windows NT x86** подключите `lmx.dll` из Compact к 32-разрядной программе. Заголовки и примеры есть в [репозитории](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Проверьте библиотеку запуском `check.exe`. Для работы с модулями запустите `lmx.exe`. В GDI выберите Check, в Win32 Console выполните `lmx check`. Для установки Commander сначала обновите подписанный список через Update list online или `lmx install list --online --yes`. Встроенный список создан до публикации этих ZIP.
 
 В **FreeDOS** CWSDPMI уже встроен в `LMX.EXE`. Команда `LMX` открывает графическое или текстовое меню загрузчика. Чтобы проверить подпись встроенного каталога, выполните `LMX check`. Команда `LMX install list` покажет доступные модули.
 
@@ -112,37 +112,37 @@ LMX совмещает выразительность динамических �
 **Модульность через C API.** Встраиваемое ядро LMX можно подключить к приложению на любом языке с поддержкой C ABI. При необходимости встроенный установщик развернёт полную рабочую среду.
 
 
-В Full, Compact и SDK для Linux, Windows x64, macOS и Android исходники ядра лежат в `core/src/kernel` и `core/lmx-dev/kernel-3/kernel`. У каждого дерева свой рецепт. Список файлов и их контрольные суммы находятся в `core/FILES.TSV`. При переносе программы сохраняйте все тексты LMX и структуру папок.
+Ядро создаёт начальный граф. Его продолжение задают файлы LMX. В них же находятся встроенные проверки `test`. Сохраняйте эти файлы вместе с двоичным кодом. В Compact есть начальный набор модулей и загрузчик. Full — тот же Compact со всеми модулями и приложениями. LMX Commander служит оболочкой языка.
 
-В Full также есть переводчик `LMX-Tool`, сценарии в `core/tools`, модули в `core/lmx-dev/libraries` и исходники приложений в `core/docs`. В архивах MIR и WASI переводчик предназначен для хоста Linux x86-64. Компилятор C и интерпретатор Python загрузчик устанавливает отдельно по запросу, если для вашей платформы есть пакет в каталоге.
+В обеих сборках для Linux, Windows x64 и macOS файлы LMX лежат в `core/`, переводчик — в `LMX-Tool/`. В Full собранные для целевой платформы библиотеки Си находятся в `abi/full/`. Заголовки и примеры для других языков можно взять в [SDK](read.html?doc=language&lang=ru#compact-sdk) или [репозитории](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Устанавливайте компилятор Си и Python по отдельности через загрузчик.
 
-После первого запуска приложения Android удерживайте значок и выберите «Исходники», чтобы сохранить ZIP. В самом APK исходники находятся в `assets/core`.
+В обоих APK файлы LMX находятся в `assets/core/`. Чтобы сохранить их вместе с переводчиком и графами, удерживайте значок приложения и выберите «Исходники». В Commander экспортируется рабочий граф. При обновлении APK пользовательские изменения сохраняются.
 
 <a id="embedded"></a>
 ## LMX Embedded · адаптеры для 21 языка
 
 [Скачать Compact для встраивания](#compact) · [Проверить архив](verify-downloads.ru.md#abi1) · [API библиотеки](read.html?doc=c-api&lang=ru)
 
-В распакованном комплекте откройте папку с `lmx.h`. Файл `bindings/files.txt` перечисляет исходники в `bindings/`. Пакет Python лежит в `lmx/`, а в Android Compact Terminal — в `python/lmx/`. Подберите компилятор или среду исполнения под архитектуру библиотеки. Числа в таблице показывают, сколько языков представлено в архиве. Результаты проверок приведены отдельно.
+В распакованном SDK откройте папку с `lmx.h`. Файл `bindings/files.txt` перечисляет исходники в `bindings/`. Пакет Python лежит в `lmx/` или `python/lmx/`. Подберите компилятор или среду исполнения под архитектуру библиотеки. Ниже указаны требования для запуска адаптеров. Результаты проверок приведены отдельно.
 
 | Платформа | Адаптеры и условия запуска |
 | --- | --- |
-| Linux x86-64, Windows x64, macOS arm64 и Intel | В комплектах Full, Compact и SDK есть адаптеры для 21 языка, включая Free Pascal (`pascal/lmx.pas`) и Fortran 2008 (`fortran/lmx.f90`). Подключите `liblmx.so` для glibc, `lmx.dll` или `liblmx.dylib` соответственно. |
-| Android 11+ | 17 языков. Исключены Julia, PowerShell, Free Pascal и Fortran. В APK исходники лежат в `assets/adapters.zip`, библиотеки — в `lib/arm64-v8a/` и `lib/x86_64/`. В SDK выберите подкаталог `jniLibs/` для своего приложения. Для Java и Kotlin нужна JNA под Android. |
-| Linux RISC-V 64 с musl | 15 языков, включая Fortran. Исключены Julia, LuaJIT, Free Pascal, C#, Visual Basic .NET и PowerShell. Соберите клиент для RV64GC с ABI LP64D. Для JVM нужна JNA под musl. |
-| MIR и WASI · Preview | Библиотека `abi/liblmx.so` предназначена для программ на хосте Linux x86-64 с glibc. Панели MIR и модуль `lmx.wasm` работают отдельно от этой библиотеки. |
+| Linux x86-64, Windows x64, macOS arm64 и Intel | В SDK есть адаптеры для 21 языка, включая Free Pascal (`pascal/lmx.pas`) и Fortran 2008 (`fortran/lmx.f90`). Подключите `liblmx.so` для glibc, `lmx.dll` или `liblmx.dylib` соответственно. |
+| Android 11+ | В SDK есть исходники адаптеров для 21 языка. В SDK выберите библиотеку из `jniLibs/` для своей архитектуры. Для Java и Kotlin нужна JNA под Android. |
+| Linux RISC-V 64 с musl | В SDK есть исходники адаптеров для 21 языка, включая Fortran. Соберите клиент для RV64GC с ABI LP64D. Для JVM нужна JNA под musl. |
+| MIR и WASI · Preview | В MIR библиотека `abi/liblmx.so` предназначена для хоста Linux x86-64 с glibc. В WASI запускайте `lmx.wasm` через Node.js командой `node commander.mjs`. |
 
 JavaScript и TypeScript используют Node.js с Koffi, Java и Kotlin — JVM с JNA, C#, Visual Basic и PowerShell — .NET 8. Для Dart нужен нативный FFI, для Go — cgo. Для проверки Compact запустите пример счётчика на [C](c-api/example.c) или [Python](c-api/example.py). [Примеры для Compact](https://github.com/michael0xf/LMX/tree/main/tools/embedded/test-compact/clients) показывают, как изменить поле документа и проверить код `LMX_UNAVAILABLE` при вызове `tools/list` без обработчика приложения. Для получения списка методов через `lmx_message` нужен обработчик приложения.
 
-Состав зависит от платформы. Для Windows NT x86 в ZIP включены 19 адаптеров. Пять из них проверены в NT 4.0 SP6a, все 19 — в 32-разрядных процессах Windows 11. Для Free Pascal на NT 4.0 нужна совместимая RTL, см. `pascal/README.md`.
+В репозитории есть исходники адаптеров для 21 языка. Пять адаптеров проверены в NT 4.0 SP6a, 19 — в 32-разрядных процессах Windows 11. Для Free Pascal на NT 4.0 нужна совместимая RTL, см. `pascal/README.md`.
 
-В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool. В `SRC/FILES.TSV` указаны исходные имена и SHA-256. В Compact адаптеры языков уже в архиве рядом с библиотекой.
+В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool. В `SRC/FILES.TSV` указаны исходные имена и SHA-256. В обеих сборках переводчик и его граф находятся в `TOOL/`.
 
-Full также содержит Commander, переводчик в `TOOL/`, модули в `MODULES/` и архив `SOURCE.ZIP` с полными именами файлов и сценариями сборки. На Windows NT x86 загрузчик и комплект для встраивания находятся в `abi/`, на FreeDOS — в `COMPACT/` и `ABI/`.
+В Full для Windows NT x86 и FreeDOS файлы LMX с полными именами находятся в `SOURCE.ZIP`. Распакуйте его на диске с поддержкой длинных имён. Библиотеки для целевой системы находятся в `ABI/FULL/`. В FreeDOS соответствие коротких имён исходным указано в `ABI/FULL/FILES.TXT`. Загрузчик находится в `abi/` на Windows NT x86 и в `COMPACT/` на FreeDOS.
 
-**Установка по требованию в Full и Compact 233-r31.** На FreeDOS распакуйте ZIP в корень диска, например в `C:\LMX`. Из папки `LMX` запустите `GET GCC` для установки компилятора или `GET PYTHON` для установки Python. Пакеты загружаются отдельно. Загрузчик проверяет [подписанный каталог](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) и SHA-256 архива. На NT 4.0 он устанавливает MinGW GCC 4.7.2 и CPython 2.4.4, на FreeDOS — DJGPP GCC 9.3.0 и MicroPython 1.24.1. Команда `PYTEST` проверяет работу адаптера на документе LMX. Для ВМ без сети используйте [локальную папку с пакетами](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md).
+**Установка по требованию в Full и Compact 233-r33.** На FreeDOS распакуйте ZIP в корень диска, например в `C:\LMX`. Из папки `LMX` запустите `GET GCC` для установки компилятора или `GET PYTHON` для установки Python. Пакеты загружаются отдельно. Загрузчик проверяет [подписанный каталог](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) и SHA-256 архива. На NT 4.0 он устанавливает MinGW GCC 4.7.2 и CPython 2.4.4, на FreeDOS — DJGPP GCC 9.3.0 и MicroPython 1.24.1. Команда `PYTEST` проверяет работу адаптера на документе LMX. Для ВМ без сети используйте [локальную папку с пакетами](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md).
 
-В Full после установки GCC запустите `REBUILD` из `LMX`. На FreeDOS после каждой из двух перезагрузок вернитесь в `LMX` и повторите `REBUILD`. Перед запуском результата в FreeDOS перезагрузитесь и выполните `GCCENV`. Пересобранное ядро и его граф находятся в `OUT/`.
+В обеих сборках после установки GCC запустите `REBUILD` из `LMX`. В Windows NT достаточно одного запуска. В FreeDOS перезагрузитесь, вернитесь в `LMX` и повторите `REBUILD`. После второй перезагрузки вернитесь в `LMX` и выполните `GCCENV` перед запуском `OUT\LMX`. Пересобранное ядро и его граф находятся в `OUT/`.
 
 В Compact для NT 4.0 используйте `python24/` с CPython 2.4.4 x86. В FreeDOS для MicroPython 1.24.1 предназначен `ABI/MPY/`. Оба адаптера читают и изменяют целые поля документа. Интерпретаторы устанавливаются отдельно.
 
@@ -187,34 +187,34 @@ Full также содержит Commander, переводчик в `TOOL/`, м�
 Compact — библиотека языка LMX с ABI 1 и загрузчиком модулей. Графический и терминальный клиенты используют одну и ту же библиотеку. В Windows NT x86 это `lmx.dll`, в FreeDOS — `LIBLMX.A`. Для встраивания в свою программу выберите комплект SDK с заголовками, адаптерами и примерами.
 
 - <a id="compact-window"></a>**Графические сборки**
-    - [233-r31 · Linux x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-linux-x86_64.zip)
-    - [233-r31 · Windows x64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-windows-x64.zip)
-    - [233-r31 · macOS arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-macos-arm64.zip)
-    - [233-r31 · macOS Intel · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-macos-x86_64.zip)
-    - [233-r31 · Android 11+ arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-android.apk)
-    - [233-r31 · Android 11+ x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-android.apk)
-    - [233-r31 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-freedos-x86.zip) · LIBLMX.A · ABI 1
-    - [233-r31 · Linux RISC-V 64 musl · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-linux-riscv64-musl.zip)
-    - [233-r31 · Windows NT x86 · графика GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 и Windows 7 SP1 в ВМ не проверены
+    - [233-r33 · Linux x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r33-linux-x86_64.zip) (10,70 МБ для скачивания, 46,75 МБ после распаковки)
+    - [233-r33 · Windows x64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r33-windows-x64.zip) (10,59 МБ для скачивания, 46,90 МБ после распаковки)
+    - [233-r33 · macOS arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r33-macos-arm64.zip) (10,97 МБ для скачивания, 48,26 МБ после распаковки)
+    - [233-r33 · macOS Intel · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r33-macos-x86_64.zip) (10,92 МБ для скачивания, 48,11 МБ после распаковки)
+    - [233-r33 · Android 11+ arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r33-android.apk) (19,19 МБ для скачивания, 78,97 МБ после распаковки)
+    - [233-r33 · Android 11+ x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r33-android.apk) (19,19 МБ для скачивания, 78,97 МБ после распаковки)
+    - [233-r33 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r33-freedos-x86.zip) (13,81 МБ для скачивания, 56,97 МБ после распаковки) · LIBLMX.A · ABI 1
+    - [233-r33 · Linux RISC-V 64 musl · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r33-linux-riscv64-musl.zip) (11,22 МБ для скачивания, 46,35 МБ после распаковки)
+    - [233-r33 · Windows NT x86 · графика GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r33-windows-nt4-x86.zip) (10,06 МБ для скачивания, 45,75 МБ после распаковки) · lmx.dll · ABI 1 · XP SP3 и Windows 7 SP1 в ВМ не проверены
 - <a id="compact-terminal"></a>**Терминальные сборки**
-    - [233-r31 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-linux-x86_64.zip)
-    - [233-r31 · Windows x64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-windows-x64.zip)
-    - [233-r31 · macOS arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-macos-arm64.zip)
-    - [233-r31 · macOS Intel · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-macos-x86_64.zip)
-    - [233-r31 · Android 11+ arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-android-arm64.zip) · нужна оболочка
-    - [233-r31 · Android 11+ x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-android-x86_64.zip) · нужна оболочка
-    - [233-r31 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-freedos-x86.zip) · LIBLMX.A · ABI 1
-    - [233-r31 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-linux-riscv64-musl.zip)
-    - [233-r31 · Windows NT x86 · терминал Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 и Windows 7 SP1 в ВМ не проверены
+    - [233-r33 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r33-linux-x86_64.zip) (10,70 МБ для скачивания, 46,75 МБ после распаковки)
+    - [233-r33 · Windows x64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r33-windows-x64.zip) (10,59 МБ для скачивания, 46,89 МБ после распаковки)
+    - [233-r33 · macOS arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r33-macos-arm64.zip) (10,97 МБ для скачивания, 48,26 МБ после распаковки)
+    - [233-r33 · macOS Intel · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r33-macos-x86_64.zip) (10,91 МБ для скачивания, 48,11 МБ после распаковки)
+    - [233-r33 · Android 11+ arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r33-android-arm64.zip) (10,94 МБ для скачивания, 47,77 МБ после распаковки) · нужна оболочка
+    - [233-r33 · Android 11+ x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r33-android-x86_64.zip) (11,06 МБ для скачивания, 47,54 МБ после распаковки) · нужна оболочка
+    - [233-r33 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r33-freedos-x86.zip) (13,81 МБ для скачивания, 56,96 МБ после распаковки) · LIBLMX.A · ABI 1
+    - [233-r33 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r33-linux-riscv64-musl.zip) (11,22 МБ для скачивания, 46,35 МБ после распаковки)
+    - [233-r33 · Windows NT x86 · терминал Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r33-windows-nt4-x86.zip) (10,06 МБ для скачивания, 45,75 МБ после распаковки) · lmx.dll · ABI 1 · XP SP3 и Windows 7 SP1 в ВМ не проверены
 
 <a id="compact-sdk"></a>**SDK для встраивания**
 
-- [233-abi1-r31 · Linux x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-linux-x86_64.zip)
-- [233-abi1-r31 · Windows x64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-windows-x64.zip)
-- [233-abi1-r31 · macOS arm64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-macos-arm64.zip)
-- [233-abi1-r31 · macOS Intel](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-macos-x86_64.zip)
-- [233-abi1-r31 · Android 11+ arm64 / Android 11+ x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-android.zip)
-- [233-abi1-r31 · Linux RISC-V 64 musl](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-linux-riscv64-musl.zip)
+- [233-abi1-r33 · Linux x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r33-linux-x86_64.zip) (7,37 МБ для скачивания, 34,94 МБ после распаковки)
+- [233-abi1-r33 · Windows x64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r33-windows-x64.zip) (7,41 МБ для скачивания, 35,48 МБ после распаковки)
+- [233-abi1-r33 · macOS arm64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r33-macos-arm64.zip) (7,48 МБ для скачивания, 35,41 МБ после распаковки)
+- [233-abi1-r33 · macOS Intel](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r33-macos-x86_64.zip) (7,43 МБ для скачивания, 35,32 МБ после распаковки)
+- [233-abi1-r33 · Android 11+ arm64 / Android 11+ x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r33-android.zip) (31,01 МБ для скачивания, 72,59 МБ после распаковки)
+- [233-abi1-r33 · Linux RISC-V 64 musl](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r33-linux-riscv64-musl.zip) (7,18 МБ для скачивания, 34,12 МБ после распаковки)
 
 <a id="access"></a>В промышленности до сих пор обслуживают оборудование под управлением Windows 3.11. У миллионов студентов сто долларов в кармане бывают примерно так же часто, как день рождения. Все эти люди должны иметь возможность писать и дорабатывать программы без дорогих подписок и новейшего железа, подстраховывая свой мир от случайного разрушения передовых технологий.
 

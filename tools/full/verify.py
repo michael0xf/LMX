@@ -30,7 +30,8 @@ def check_inventory(report):
     require(len(set(names)) == 198 and sorted(Path(r['path']).name for r in rows) == names,
             'Full needs the canonical 196 archives and both TLS archives')
     for row in rows:
-        require(row['objects'] and row['strong'], 'Empty implementation in ' + row['path'])
+        require(row['objects'] and row['strong'] and row['exported'],
+                'No code or no public name in ' + row['path'])
 
 
 def check_image(archive, index, directory, target):

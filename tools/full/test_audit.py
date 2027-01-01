@@ -53,6 +53,19 @@ class Audit(unittest.TestCase):
         self.assertIs(report['ok'], ok)
         return report
 
+    @unittest.skipUnless(sys.platform.startswith('linux') and available('cc','nm','ar'),
+                         'needs the ELF host toolchain')
+    def test_loader_after_strip(self):
+        self.build(['cc', '-fPIC'], 'ar')
+        self.run_tool('cc', '-shared', '-o', 'kit.so', '-Wl,--whole-archive',
+                      self.library, '-Wl,--no-whole-archive', '-s')
+        script = Path(__file__).resolve().with_name('resolve.py')
+        self.run_tool(sys.executable, '-B', script, 'kit.so', '--inputs', 'inputs',
+                      '--output', 'loader.json')
+        report = json.loads((self.root / 'loader.json').read_text())
+        self.assertEqual(report['missing'], [])
+        self.assertEqual(report['resolvedByArchive'], {'core lib.a': 3})
+
     def test_darwin_symbol_flags(self):
         lines = [
             '0000000000001010 (__TEXT,__text) external [cold func] _slow',

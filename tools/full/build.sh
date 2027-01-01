@@ -38,3 +38,6 @@ from verify import check_inventory
 with open('native/report.json') as report:
     check_inventory(json.load(report))
 PYTHON
+# Resolve names with the native loader without guessing any C prototypes.
+UCX_VFS_ENABLE=n python3 -B "$root/tools/full/resolve.py" "native/package/${binary##*/}" \
+    --inputs native/inputs.txt --output native/loader.json

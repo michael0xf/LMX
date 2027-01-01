@@ -14,7 +14,7 @@ class TestKit(TestCase):
         files = (verify.HERE / 'archives.txt').read_text().splitlines()
         self.assertEqual(len(files), 198)
         self.assertTrue({'libcrypto.a', 'libssl.a'} <= set(files))
-        rows = [dict(path=name, objects=1, strong=1, mapped=1, ok=True, discarded=[],
+        rows = [dict(path=name, objects=1, strong=1, exported=1, mapped=1, ok=True, discarded=[],
                      missingObjects=[], missingSymbols=[]) for name in files]
         self.binary = b'\x7fELF\2\1' + bytes(10) + struct.pack('<HH', 3, 62)
         digest = sha256(self.binary).hexdigest()
@@ -47,6 +47,10 @@ class TestKit(TestCase):
 
     def test_empty_implementation(self):
         self.report['libraries'][0]['strong'] = 0
+        self.assertRaises(ValueError, self.check)
+
+    def test_no_exposed_names(self):
+        self.report['libraries'][0]['exported'] = 0
         self.assertRaises(ValueError, self.check)
 
     def test_changed_binary(self):

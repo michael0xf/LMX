@@ -1,8 +1,8 @@
 {
-  "version": "233-r27",
-  "run": 53087367992,
+  "version": "233-r28",
+  "run": 53090028676,
   "sha256": {
-    "LMX-233-r27-android.apk": "c61eaa43151486819e3f0ecc6c1a00831584b0e17611a4e71beb2bd7b589a76b",
-    "LMX-Compact-233-r27-android.apk": "dfcb1f972476f2efa4fa52e4af6af49c7f1f6303e5be8b55b2a70fdecd1a6997"
+    "LMX-233-r28-android.apk": "45c5a2e694c0c59702c226a213be26a9a449558919314594aad02550163219c9",
+    "LMX-Compact-233-r28-android.apk": "5b82edc129d0e01160aa7e7b42a497abe98bdfadd37827718cc806ebbfa9be2f"
   }
 }

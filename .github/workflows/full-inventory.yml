@@ -9,11 +9,11 @@ permissions:
   contents: read
 jobs:
   native:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[native]') || contains(github.event.head_commit.message, '[linux]') || contains(github.event.head_commit.message, '[darwin]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[intel]') || contains(github.event.head_commit.message, '[native]') || contains(github.event.head_commit.message, '[linux]') || contains(github.event.head_commit.message, '[darwin]')
     strategy:
       fail-fast: false
       matrix:
-        runner: ${{ fromJSON(contains(github.event.head_commit.message, '[linux]') && '["ubuntu-24.04","ubuntu-24.04-arm"]' || contains(github.event.head_commit.message, '[darwin]') && '["macos-15","macos-15-intel"]' || '["ubuntu-24.04","ubuntu-24.04-arm","macos-15","macos-15-intel"]') }}
+        runner: ${{ fromJSON(contains(github.event.head_commit.message, '[intel]') && '["macos-15-intel"]' || contains(github.event.head_commit.message, '[linux]') && '["ubuntu-24.04","ubuntu-24.04-arm"]' || contains(github.event.head_commit.message, '[darwin]') && '["macos-15","macos-15-intel"]' || '["ubuntu-24.04","ubuntu-24.04-arm","macos-15","macos-15-intel"]') }}
     runs-on: ${{ matrix.runner }}
     env:
       TARGET: ${{ matrix.runner == 'ubuntu-24.04' && 'linux-x86_64' || matrix.runner == 'ubuntu-24.04-arm' && 'linux-arm64' || matrix.runner == 'macos-15' && 'macos-arm64' || 'macos-x86_64' }}

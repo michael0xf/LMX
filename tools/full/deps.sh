@@ -3,10 +3,15 @@
 set -euo pipefail
 if [[ $(uname -s) == Darwin ]]; then
     export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
-    if [[ $(uname -m) == x86_64 && -x ${CONDA:-/nonexistent}/bin/conda ]]; then
+    if [[ $(uname -m) == x86_64 ]]; then
         # Avoid compiling GCC from source on Intel runners.
         prefix="$RUNNER_TEMP/mpi-tools"
-        "$CONDA/bin/conda" create --yes --override-channels --channel conda-forge --prefix "$prefix" \
+        export MAMBA_ROOT_PREFIX="$RUNNER_TEMP/mpi-cache"
+        client="$RUNNER_TEMP/micromamba"
+        curl -fsSL --max-time 120 --retry 2 https://github.com/mamba-org/micromamba-releases/releases/download/2.3.3-0/micromamba-osx-64 -o "$client"
+        echo "d61b4b752be3464e7162688f568327888cd826c5ec14462e44f42816660e77fd  $client" | shasum -a 256 -c -
+        chmod +x "$client"
+        "$client" create --yes --override-channels --channel conda-forge --prefix "$prefix" \
             mpich bison m4 flex autoconf automake libtool pkg-config ninja
         echo "$prefix/bin" >> "$GITHUB_PATH"
         echo "CMAKE_PREFIX_PATH=$prefix" >> "$GITHUB_ENV"

@@ -20,8 +20,12 @@ class TestKit(TestCase):
         digest = sha256(self.binary).hexdigest()
         self.report = dict(ok=True, sectionsMatch=True, exportsMatch=True, missing=0,
                            missingExports=[], mapped=198, objects=198, strong=198,
-                           requiredExports=len((verify.HERE / "required-exports.txt").read_text().splitlines()), target='linux-x86_64', binary='liblmx_full.so',
-                           sha256=digest, client=dict(status='passed', sha256=digest), libraries=rows)
+                           requiredExports=len((verify.HERE / "required-exports.txt").read_text().splitlines()),
+                           target='linux-x86_64', binary='liblmx_full.so',
+                           sha256=digest, client=dict(status='passed', sha256=digest,
+                           shared=dict.fromkeys(('sqlite3_libversion_number', 'ZSTD_versionNumber',
+                                                'LZ4_versionNumber', 'mz_zip_validate_file_archive')),
+                           inline={'glm_sign': 'math'}), libraries=rows)
 
     def check(self, image=None, package='LMX-233-r32-linux-x86_64.zip'):
         with TemporaryDirectory() as tmp:
@@ -51,6 +55,14 @@ class TestKit(TestCase):
     def test_unrun_client(self):
         self.report['client']['status'] = 'not_run'
         self.assertRaises(ValueError, self.check)
+
+    def test_client_missing_call(self):
+        del self.report['client']['shared']['mz_zip_validate_file_archive']
+        self.assertRaises(ValueError, self.check)
+
+    def test_wrong_platform_name(self):
+        self.report['target'] = 'windows-x64'
+        self.assertRaises((ValueError, struct.error), self.check, package='LMX-233-r32-windows-x64.zip')
 
     def test_wrong_architecture(self):
         self.report['target'] = 'linux-arm64'

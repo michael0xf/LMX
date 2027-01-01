@@ -12,6 +12,8 @@ if [[ -z "$tool" ]]; then
     ulimit -s 65536
     cc -std=c99 -D_GNU_SOURCE -pthread seed/linux/lmx.c -o "$tool" -latomic -lm
     cp seed/linux/lmx.lmx "$tool.lmx"
+    cp seed/linux/lmx.c "$tool.c"
+    cp seed/linux/lmx.build "$tool.build"
 fi
 case $target in
     windows-x64)

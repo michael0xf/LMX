@@ -18,6 +18,9 @@ def require(ok, message):
 def check_inventory(report):
     names = (HERE / 'archives.txt').read_text().splitlines()
     rows = [row for row in report['libraries'] if row['path'].endswith('.a')]
+    require(all(r['ok'] and r['objects'] == r['mapped'] and not any(
+            r[k] for k in ('missingObjects', 'missingSymbols', 'discarded'))
+            for r in report['libraries']), 'Missing objects or symbols in the Full image')
     require(report['ok'] and report['sectionsMatch'] and report['exportsMatch'] and
             not report['missing'] and not report['missingExports'] and
             report['mapped'] == report['objects'] == sum(row['mapped'] for row in report['libraries']) and
@@ -27,9 +30,7 @@ def check_inventory(report):
     require(len(set(names)) == 198 and sorted(Path(r['path']).name for r in rows) == names,
             'Full needs the canonical 196 archives and both TLS archives')
     for row in rows:
-        require(row['ok'] and row['objects'] and row['mapped'] == row['objects'] and row['strong']
-                and not (row['missingObjects'] or row['missingSymbols'] or row['discarded']),
-                'Missing objects or empty code in ' + row['path'])
+        require(row['objects'] and row['strong'], 'Empty implementation in ' + row['path'])
 
 
 def check_image(archive, index, directory, target):
@@ -39,15 +40,28 @@ def check_image(archive, index, directory, target):
     name = report['binary']
     require(name and Path(name).name == name, name)
     data = archive.read(directory + name)
+    require(set(report['client'].get('shared', {})) == {
+                'sqlite3_libversion_number', 'ZSTD_versionNumber', 'LZ4_versionNumber',
+                'mz_zip_validate_file_archive'} and
+            'glm_sign' in report['client'].get('inline', {}),
+            'The required L2 calls are missing from the client report')
     require(report['client']['status'] == 'passed' and
             sha256(data).hexdigest() == report['sha256'] == report['client']['sha256'],
             'Missing L2 test or image changed after verification')
     if target.startswith(('linux-', 'android-')):
         machine = {'arm64': 183, 'x86_64': 62, 'riscv64': 243}[target.split('-')[1]]
-        require(data[:6] == b'\x7fELF\x02\x01' and struct.unpack_from('<HH', data, 16) == (3, machine), target)
+        require(name == 'liblmx_full.so' and data[:6] == b'\x7fELF\x02\x01' and struct.unpack_from('<HH', data, 16) == (3, machine), target)
     elif target.startswith('macos-'):
         cpu = 0x100000c if target.endswith('-arm64') else 0x1000007
-        require(data[:4] == b'\xcf\xfa\xed\xfe' and struct.unpack_from('<I', data, 4)[0] == cpu, target)
+        require(name == 'liblmx_full.dylib' and data[:4] == b'\xcf\xfa\xed\xfe' and struct.unpack_from('<I', data, 4)[0] == cpu, target)
+    elif target in ('windows-x64', 'windows-nt4-x86'):
+        pe = struct.unpack_from('<I', data, 60)[0]
+        cpu = 0x8664 if target == 'windows-x64' else 0x14c
+        require(name.endswith('.dll') and data[:2] == b'MZ' and
+                data[pe:pe+4] == b'PE\0\0' and struct.unpack_from('<H', data, pe+4)[0] == cpu and
+                struct.unpack_from('<H', data, pe+22)[0] & 0x2000, target)
+    else:
+        raise ValueError('No validated Full ABI for ' + target)
     print(target, '196 + 2', report['objects'], 'objects,', report['strong'], 'strong symbols')
 
 

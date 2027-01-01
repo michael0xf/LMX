@@ -1,7 +1,7 @@
-# ed25519 bd16673f585c563457fda9d543ba5743974fa37beae1249c1402f066e71f9613a4e7f7104a3837c818bc4d48b0f0e408f9d70bc1a791f42d2d4ada10fdea0a00
+# ed25519 faed0bb5681acde5b5e52112e092c5decd6fd29a42c44d54e3ffa9dbd86451dbbb14c42e05b406addbce844968e8edc32b894e950a946ff3b00929c572559602
 catalogue:
     format: 1
-    serial: 29
+    serial: 30
     date: "2027-01-01"
     module:
         name: "toy"
@@ -394,6 +394,111 @@ catalogue:
         archive: "zip"
         entry: "tccbox-2025.10.27.data/purelib/tccbox/tcc_dist/tcc.exe"
     module:
+        name: "lmx-embedded"
+        version: "233-abi1-r31"
+        kind: "lmx"
+        platform: "android"
+        needs: "-"
+        bytes: 17869968
+        path: "apps/LMX-Embedded-233-abi1-r31-android.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-android.zip"
+        mirror: "-"
+        sha256: "1bf88ab24fa1c4ef61ec60bf117ad718efb572ff480fe880a04399c7b1f9dd21"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Embedded-233-abi1-r31-android.zip"
+    module:
+        name: "lmx-embedded"
+        version: "233-abi1-r31"
+        kind: "lmx"
+        platform: "linux-riscv64-musl"
+        needs: "-"
+        bytes: 5747944
+        path: "apps/LMX-Embedded-233-abi1-r31-linux-riscv64-musl.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-linux-riscv64-musl.zip"
+        mirror: "-"
+        sha256: "445a70f9a340654f0bba7b81b5fb22a519ed9baefc68060af7194197c9aae04a"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Embedded-233-abi1-r31-linux-riscv64-musl.zip"
+    module:
+        name: "lmx-embedded"
+        version: "233-abi1-r31"
+        kind: "lmx"
+        platform: "linux-x86_64-gnu"
+        needs: "-"
+        bytes: 5961867
+        path: "apps/LMX-Embedded-233-abi1-r31-linux-x86_64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-linux-x86_64.zip"
+        mirror: "-"
+        sha256: "2470005624f1fb7cd27bd6fcb129d48dad7be048b642943594edb6a64f650154"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Embedded-233-abi1-r31-linux-x86_64.zip"
+    module:
+        name: "lmx-embedded"
+        version: "233-abi1-r31"
+        kind: "lmx"
+        platform: "macos-arm64"
+        needs: "-"
+        bytes: 6072266
+        path: "apps/LMX-Embedded-233-abi1-r31-macos-arm64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-macos-arm64.zip"
+        mirror: "-"
+        sha256: "70d5f8605a46b844705ee4c89902483716389b803c1a9f603a2f1a347198fcdb"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Embedded-233-abi1-r31-macos-arm64.zip"
+    module:
+        name: "lmx-embedded"
+        version: "233-abi1-r31"
+        kind: "lmx"
+        platform: "macos-x86_64"
+        needs: "-"
+        bytes: 6022736
+        path: "apps/LMX-Embedded-233-abi1-r31-macos-x86_64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-macos-x86_64.zip"
+        mirror: "-"
+        sha256: "b21411c6ff296ff61d9d757c0b3becae71632423266a30c586bc72619cfbd22b"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Embedded-233-abi1-r31-macos-x86_64.zip"
+    module:
+        name: "lmx-embedded"
+        version: "233-abi1-r31"
+        kind: "lmx"
+        platform: "windows-x86_64"
+        needs: "-"
+        bytes: 6002362
+        path: "apps/LMX-Embedded-233-abi1-r31-windows-x64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-windows-x64.zip"
+        mirror: "-"
+        sha256: "95bdb04a0cbcd872d440c9a4514dcf18664940f0e2e2d07b49f632c08cb1a2ac"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Embedded-233-abi1-r31-windows-x64.zip"
+    module:
+        name: "lmx-apk"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "android"
+        needs: "-"
+        bytes: 46621878
+        path: "apps/LMX-233-r31-android.apk"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r31-android.apk"
+        mirror: "-"
+        sha256: "dbb8223c7c09fa2214c7750037fb4c73c6eb492db4a0d8277ccb98006745f0a6"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-233-r31-android.apk"
+    module:
         name: "gcc"
         version: "4.7.2"
         kind: "tool"
@@ -558,6 +663,321 @@ catalogue:
         lmx: 226
         archive: "zip"
         entry: "LMX/lmx.exe"
+    module:
+        name: "lmx-compact-apk"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "android"
+        needs: "-"
+        bytes: 8995402
+        path: "apps/LMX-Compact-233-r31-android.apk"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-android.apk"
+        mirror: "-"
+        sha256: "678f956dc3ce5096ec1e5f7354d371d503f5312b562d0e44a7bbee74c3d8be1e"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-233-r31-android.apk"
+    module:
+        name: "lmx-compact"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "freedos-i386"
+        needs: "-"
+        bytes: 10021609
+        path: "apps/LMX-Compact-233-r31-freedos-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-freedos-x86.zip"
+        mirror: "-"
+        sha256: "9c0d1b5ca41eb6ef7f95cfb2ea17d1cedd4e38f917b40454e0c563a36d481320"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-233-r31-freedos-x86.zip"
+    module:
+        name: "lmx-compact"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "linux-riscv64-musl"
+        needs: "-"
+        bytes: 5742233
+        path: "apps/LMX-Compact-233-r31-linux-riscv64-musl.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-linux-riscv64-musl.zip"
+        mirror: "-"
+        sha256: "138256c474b796be6f00a676e6cedd2abd9408d59af8d7ea879782d90906fb05"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-233-r31-linux-riscv64-musl.zip"
+    module:
+        name: "lmx-compact"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "linux-x86_64-gnu"
+        needs: "-"
+        bytes: 5955832
+        path: "apps/LMX-Compact-233-r31-linux-x86_64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-linux-x86_64.zip"
+        mirror: "-"
+        sha256: "51381fbef2286df264b913869a88fbc049ab46f50d79c6cf8554d76b96860a8b"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-233-r31-linux-x86_64.zip"
+    module:
+        name: "lmx-compact"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "macos-arm64"
+        needs: "-"
+        bytes: 6066150
+        path: "apps/LMX-Compact-233-r31-macos-arm64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-macos-arm64.zip"
+        mirror: "-"
+        sha256: "d909835a8f6692819c112059e7bef5b1fb3cffd38ec7d9bac8ea6bcc2e9ea350"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-233-r31-macos-arm64.zip"
+    module:
+        name: "lmx-compact"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "macos-x86_64"
+        needs: "-"
+        bytes: 6016622
+        path: "apps/LMX-Compact-233-r31-macos-x86_64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-macos-x86_64.zip"
+        mirror: "-"
+        sha256: "98bbe5e854919a84aa2d362fe763451e1fa7e67c1df78682437037a77464bd9e"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-233-r31-macos-x86_64.zip"
+    module:
+        name: "lmx-compact"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "windows-i686"
+        needs: "-"
+        bytes: 6469658
+        path: "apps/LMX-Compact-233-r31-windows-nt4-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-windows-nt4-x86.zip"
+        mirror: "-"
+        sha256: "483d2c6cb0570c37783d46e848a88c9b40fcf154439b6263193ab0866a00f901"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-233-r31-windows-nt4-x86.zip"
+    module:
+        name: "lmx-compact"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "windows-x86_64"
+        needs: "-"
+        bytes: 5996186
+        path: "apps/LMX-Compact-233-r31-windows-x64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r31-windows-x64.zip"
+        mirror: "-"
+        sha256: "86fbf30b16009847fa0335892cf49da96c746ddd05dccb2f4a6cf7ee35262aaa"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-233-r31-windows-x64.zip"
+    module:
+        name: "lmx-compact-terminal"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "android-arm64"
+        needs: "-"
+        bytes: 5912291
+        path: "apps/LMX-Compact-Terminal-233-r31-android-arm64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-android-arm64.zip"
+        mirror: "-"
+        sha256: "2052d12232513222756a8dcfa12f7586685092fbb348faa4ca4e11461983d6f6"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-Terminal-233-r31-android-arm64.zip"
+    module:
+        name: "lmx-compact-terminal"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "android-x86_64"
+        needs: "-"
+        bytes: 5955815
+        path: "apps/LMX-Compact-Terminal-233-r31-android-x86_64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-android-x86_64.zip"
+        mirror: "-"
+        sha256: "256afca1889ade5cfcc4c2a653600084273fd542767c82eb4419fbd29bccd90d"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-Terminal-233-r31-android-x86_64.zip"
+    module:
+        name: "lmx-compact-terminal"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "freedos-i386"
+        needs: "-"
+        bytes: 10017890
+        path: "apps/LMX-Compact-Terminal-233-r31-freedos-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-freedos-x86.zip"
+        mirror: "-"
+        sha256: "8bff22c453c66f2245cbe2e256d2717f0075ea88cfca793090a778c6882a4d65"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-Terminal-233-r31-freedos-x86.zip"
+    module:
+        name: "lmx-compact-terminal"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "linux-riscv64-musl"
+        needs: "-"
+        bytes: 5741802
+        path: "apps/LMX-Compact-Terminal-233-r31-linux-riscv64-musl.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-linux-riscv64-musl.zip"
+        mirror: "-"
+        sha256: "f00f7fa3ec3bd30ecc92b31467a823ef20d3fd03a4bb00d6d5da6ade91b3c4fb"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-Terminal-233-r31-linux-riscv64-musl.zip"
+    module:
+        name: "lmx-compact-terminal"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "linux-x86_64-gnu"
+        needs: "-"
+        bytes: 5955296
+        path: "apps/LMX-Compact-Terminal-233-r31-linux-x86_64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-linux-x86_64.zip"
+        mirror: "-"
+        sha256: "d0eaff6cab72382fe829817c1c4d4a7674215b77cbf55c5f4a1c0d0430d3b6dc"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-Terminal-233-r31-linux-x86_64.zip"
+    module:
+        name: "lmx-compact-terminal"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "macos-arm64"
+        needs: "-"
+        bytes: 6065504
+        path: "apps/LMX-Compact-Terminal-233-r31-macos-arm64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-macos-arm64.zip"
+        mirror: "-"
+        sha256: "4f88da40bbb7752cdab447738d042b52ee9d9dd3e84579bd6afa1fc70cb73dd2"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-Terminal-233-r31-macos-arm64.zip"
+    module:
+        name: "lmx-compact-terminal"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "macos-x86_64"
+        needs: "-"
+        bytes: 6015976
+        path: "apps/LMX-Compact-Terminal-233-r31-macos-x86_64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-macos-x86_64.zip"
+        mirror: "-"
+        sha256: "059c622080fa2cababae4acaa7ec572225f3828f5a8519420a4d0dbc87969bbb"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-Terminal-233-r31-macos-x86_64.zip"
+    module:
+        name: "lmx-compact-terminal"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "windows-i686"
+        needs: "-"
+        bytes: 6466613
+        path: "apps/LMX-Compact-Terminal-233-r31-windows-nt4-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-windows-nt4-x86.zip"
+        mirror: "-"
+        sha256: "5cb1a67ed94575266f0ba58c6f4e865b6fda0ef9826cbca73ba46a666e8a565f"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-Terminal-233-r31-windows-nt4-x86.zip"
+    module:
+        name: "lmx-compact-terminal"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "windows-x86_64"
+        needs: "-"
+        bytes: 5988685
+        path: "apps/LMX-Compact-Terminal-233-r31-windows-x64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r31-windows-x64.zip"
+        mirror: "-"
+        sha256: "d63fcf8c6668c9c637435d18268c735070504ab098fbbcb31b15dd14eb469df8"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-Terminal-233-r31-windows-x64.zip"
+    module:
+        name: "lmx-preview"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "linux-riscv64-musl-graphics"
+        needs: "-"
+        bytes: 31630679
+        path: "apps/LMX-Preview-233-r31-linux-riscv64-musl-graphics.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r31-linux-riscv64-musl-graphics.zip"
+        mirror: "-"
+        sha256: "936c45b5370b858f781cac63808a89e9587b2ab734975f0a783695558cf44df3"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Preview-233-r31-linux-riscv64-musl-graphics.zip"
+    module:
+        name: "lmx-preview"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "mir-linux-x86_64-graphics"
+        needs: "-"
+        bytes: 37281588
+        path: "apps/LMX-Preview-233-r31-mir-linux-x86_64-graphics.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r31-mir-linux-x86_64-graphics.zip"
+        mirror: "-"
+        sha256: "a191e27307b42077fce13da611dafc5455127bc301520b9d3c7c87e2cb91a028"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Preview-233-r31-mir-linux-x86_64-graphics.zip"
+    module:
+        name: "lmx-preview"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "mir-linux-x86_64-terminal"
+        needs: "-"
+        bytes: 29833095
+        path: "apps/LMX-Preview-233-r31-mir-linux-x86_64-terminal.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r31-mir-linux-x86_64-terminal.zip"
+        mirror: "-"
+        sha256: "73a3ba656ec87724e6825046d0c5f0d4ef782db10b49a8dbd0365458bf7261a5"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Preview-233-r31-mir-linux-x86_64-terminal.zip"
+    module:
+        name: "lmx-preview"
+        version: "233-r31"
+        kind: "lmx"
+        platform: "wasm-wasi-node"
+        needs: "-"
+        bytes: 16615694
+        path: "apps/LMX-Preview-233-r31-wasm-wasi-node.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r31-wasm-wasi-node.zip"
+        mirror: "-"
+        sha256: "9c818c333d5d97be6ab957a1f93df25d78f47c4a724668e40bdee34242aaa6bb"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Preview-233-r31-wasm-wasi-node.zip"
     module:
         name: "lmx-terminal"
         version: "233-r31"

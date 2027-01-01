@@ -96,9 +96,25 @@ Android signing stays in the separate protected android-release environment.
 ## Release inventory
 
 The [registry](catalog.json) separates display modes from the loader target.
-Its `libraries` field names the common tar.gz archive. Publish the ZIPs,
-APKs and tar.gz to GitHub Releases before updating the website. Keep
-binaries out of Git.
+Publish ZIPs and APKs to GitHub Releases before updating the site. Keep
+binaries out of Git and retire superseded files once the site and
+signed catalogue both point to the replacements.
+
+LMX is persistent. The kernel builds the initial graph and the modules
+and applications extend it. Inline `test` declarations are part of the
+graph. Users can edit it, run code through the interpreter or SLJIT,
+and save it to disk. Verify the archive at installation and preserve
+the working graph across restarts and upgrades.
+
+Compact and Full use the same installer. Compact starts with a smaller
+set of modules. Full is Compact with all modules installed. Commander
+is the shell. Pair each module's LMX graph with its target binary.
+Include every library in Full regardless of driver counts or references
+from the shell. Porting reports describe gaps without selecting modules.
+
+C libraries ship precompiled. Their sources remain in Git. Use the LMX
+program `LMX-Tool/rebuild` to rebuild the kernel. Install C and Python
+separately. NT and FreeDOS use `GET GCC`, `GET PYTHON` and `REBUILD`.
 
 Update the filenames in the registry and the SHA256SUMS files. Measure
 the final packages with [measure.py](measure.py). Merge the JSON objects

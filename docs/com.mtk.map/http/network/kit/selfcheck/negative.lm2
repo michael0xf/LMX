@@ -46,13 +46,17 @@ KitFailures:
                 if: output\mentions("libatomic.so.1") = 0 || c.unlink("libatomic.so.1") != 0 || c.unsetenv("LD_LIBRARY_PATH") != 0
                     return: 1
                 c.puts("PASS unavailable libatomic diagnosed before start")
-            file :@c.FILE c.fopen(graph "r+b")
-            if: file = 0
+            if: c.rename(graph "../removed") != 0 || output\mentions("terminal/lmx.lmx") = 0 || c.rename("../removed" graph) != 0
                 return: 1
-            byteValue :int c.fgetc(file)
-            if: byteValue = c.EOF || c.fseek(file 0 c.SEEK_SET) != 0 || c.fputc((byteValue ^ 1) file) = c.EOF || c.fclose(file) != 0
+            # In this private kit the graph is mutable. The sorted check must
+            # pass the edited graph and still catch the changed tree binary.
+            file :@c.FILE c.fopen(graph "ab")
+            if: file = 0 || c.fputc(10 file) = c.EOF || c.fclose(file) != 0
                 return: 1
-            if: output\mentions("terminal/lmx.lmx") = 0
+            file := c.fopen("../Kit with spaces/tree/lmx" "ab")
+            if: file = 0 || c.fputc(10 file) = c.EOF || c.fclose(file) != 0
                 return: 1
-            c.puts("PASS missing client and changed Commander graph diagnosed before start")
+            if: output\mentions("tree/lmx") = 0
+                return: 1
+            c.puts("PASS missing files and modified binaries diagnosed, edited graph accepted")
             return: 0

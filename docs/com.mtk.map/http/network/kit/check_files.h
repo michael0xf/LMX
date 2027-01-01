@@ -1,6 +1,5 @@
-/* Check the exact files placed next to this launcher before starting LMX.
-   The hash list is compiled into the launcher. Nothing is read from PATH,
-   the caller's working directory, or a live profile. */
+/* Explicit "lmx check": verify packaged binaries and readable working graphs.
+   The file list is compiled into the launcher. */
 #include <sodium/crypto_hash_sha256.h>
 #ifdef KIT_NEEDS_LIBATOMIC
 # include <dlfcn.h>
@@ -9,7 +8,7 @@ struct kit_file { const char *name; const char *sha256; };
 #include <kit_files.h>
 
 static void file_error(const struct kit_file *item,const char *problem) {
-    fprintf(stderr,"LMX: %s: %s. Extract the whole archive again.\n",problem,item->name);
+    fprintf(stderr,"LMX: %s: %s. For a fresh copy, extract the archive into a separate folder.\n",problem,item->name);
     exit(2);
 }
 static void verify_files(const char *dir) {
@@ -31,18 +30,28 @@ static void verify_files(const char *dir) {
         FILE *f=fopen(path,"rb");
 #endif
         if (!f) file_error(item,"Missing or unreadable file");
+        /* Users and the interpreter can save a new graph beside a program. */
+        const char *ext=strrchr(item->name,'.');
+        int graph=ext && !strcmp(ext,".lmx");
         unsigned char buffer[32768],hash[crypto_hash_sha256_BYTES];
         crypto_hash_sha256_state state;
-        crypto_hash_sha256_init(&state);
+        if (!graph) crypto_hash_sha256_init(&state);
         size_t n;
-        while ((n=fread(buffer,1,sizeof buffer,f))>0)
-            crypto_hash_sha256_update(&state,buffer,n);
-        if (ferror(f) || fclose(f)) file_error(item,"Cannot read file");
+        int empty=1;
+        while ((n=fread(buffer,1,sizeof buffer,f))>0) {
+            empty=0;
+            if (!graph) crypto_hash_sha256_update(&state,buffer,n);
+        }
+        int failed=ferror(f);
+        if (fclose(f) || failed) file_error(item,"Cannot read file");
+        if (graph) {
+            if (empty) file_error(item,"Empty LMX graph");
+            continue;
+        }
         crypto_hash_sha256_final(&state,hash);
         for (size_t j=0;j<sizeof hash;j++)
             if (item->sha256[j*2]!=hex[hash[j]>>4] || item->sha256[j*2+1]!=hex[hash[j]&15])
-                file_error(item,strstr(item->name,".lmx") ? "Damaged or mismatched LMX graph" :
-                           "Damaged or mismatched component");
+                file_error(item,"Damaged or mismatched component");
     }
 #ifdef KIT_NEEDS_LIBATOMIC
     void *atomic=dlopen("libatomic.so.1",RTLD_NOW|RTLD_LOCAL);

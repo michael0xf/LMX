@@ -90,7 +90,7 @@ def extract(source, kit, system, suffix):
 
 def guides(kit, version, system, suffix):
     cmd = r".\lmx.exe" if suffix else "./lmx"
-    usage = f"```\n{cmd} check\n{cmd} install: list\n{cmd}\n```"
+    usage = f"```\n{cmd} check\n{cmd} install list\n{cmd}\n```"
     title = f"# LMX Commander Terminal {version} · {SYSTEMS[system]}\n\n"
     ru = f"""Распакуйте ZIP в отдельную папку с правом записи. Откройте терминал в папке `LMX`.
 Проверьте комплект, выведите список модулей и запустите Commander.
@@ -99,7 +99,7 @@ def guides(kit, version, system, suffix):
 
 Без параметров Commander открывает панели в текущем терминале. Нажмите Tab для смены панели и F10 для выхода.
 Команда `{cmd} help` показывает другие команды. Для `check` нужен доступ к локальной петле сети.
-Перед обновлением сохраните каталог `data` и отдельный профиль, если задан `LMX_KIT_HOME`.
+Распаковывайте новую версию отдельно. Сохраняйте рабочие графы `.lmx`, изменённые модули, каталог `data` и отдельный профиль, если задан `LMX_KIT_HOME`.
 
 [Лицензия LMX](licenses/LMX.txt) · [Лицензии зависимостей](licenses/)
 """
@@ -110,7 +110,7 @@ Check the kit, list available modules and start Commander.
 
 Without arguments Commander opens its panels in the current terminal. Press Tab to switch panels and F10 to quit.
 Use `{cmd} help` to see all commands. The `check` command requires local loopback access.
-Before updating, back up `data` and any separate profile specified by `LMX_KIT_HOME`.
+Extract updates separately. Keep your working `.lmx` graphs, modified modules, `data` and any separate profile specified by `LMX_KIT_HOME`.
 
 [LMX license](licenses/LMX.txt) · [Third-party notices](licenses/)
 """

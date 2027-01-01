@@ -1,388 +1,98 @@
 {
-  "from": "233-r31",
+  "from": "233-r33",
   "changes": {
-    "html/c-api.ru.md": [
+    "html/c-api.en.md": [],
+    "html/c-api.ru.md": [],
+    "html/commander-download.en.md": [
       [
-        "для Linux x86-64](read.html?doc=language&lang=ru#compact). В комплекте {sdk} откроем папку `LMX-Embedded` и выполним `./lmx-cli install list --online --yes`. Загрузчик покажет доступные модули.\n\nВ [полную сборку LMX с окном](index.html?lang=ru#downloads) {version}",
-        "{sdk} для Linux x86-64](read.html?doc=language&lang=ru#compact). Откроем в комплекте папку `LMX-Embedded` и выполним `./lmx-cli install list --online --yes`. Загрузчик покажет доступные модули.\n\nВ [полную сборку LMX {version} с окном](index.html?lang=ru#downloads)"
+        "Both editions for Linux, Windows x64 and macOS keep the LMX files in `core/` and the translator in `LMX-Tool/`.",
+        "Full and Compact for Linux, Windows x64 and macOS include the complete kernel sources, build recipes and tests in `core/src/`. The translator is in `LMX-Tool/`."
       ],
       [
-        "и распаковывает скачанные файлы.",
-        "подпись каталога, размер и SHA-256 скачанного файла. Пакеты с пометкой `archive: \"file\"` сохраняются целиком. Остальные архивы загрузчик распаковывает."
+        "Both APKs include LMX files under `assets/core/`.",
+        "Both APKs include LMX files under `assets/core/`. The kernel sources, build recipes and tests are in `assets/core/src/`."
       ],
       [
-        "<a id=\"mix\"></a>",
-        "Для загрузки варианта другой платформы скопируйте первые два поля строки из списка в `name` и `version`. Например, `lmx_loader_apply(\"add\", \"lmx-compact@windows-x86_64\", \"{version}\", NULL, 1, 0)` покажет план загрузки ZIP для Windows x64 даже в Linux. Для удаления используйте то же имя с тем же обозначением платформы.\n\n<a id=\"mix\"></a>"
+        "Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`.",
+        "In Full and Compact for Windows NT x86 and FreeDOS, `REBUILD` builds the kernel from `SRC/kernel/` using the recipe in `SRC/recipe.lm2`."
       ],
       [
-        "выбранной платформы.",
-        "всех платформ."
-      ],
-      [
-        "Выберите [комплект для своей системы](read.html?doc=language&lang=ru#compact).",
-        "Выберите [комплект для своей системы](read.html?doc=language&lang=ru#compact). Для работы с библиотекой из Full возьмите заголовки и примеры из SDK или [репозитория](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Сверьте версию ABI и архитектуру."
-      ],
-      [
-        "В [полную сборку LMX](index.html?lang=ru#downloads) входят все модули LMX.",
-        "В [Full](index.html?lang=ru#downloads) и Compact загрузчик один и тот же. Граф LMX входит в поставку вместе с двоичным кодом для выбранной платформы. В Full сразу включены библиотеки и приложения, в том числе оболочка Commander."
-      ]
-    ],
-    "html/c-api.en.md": [
-      [
-        "for Linux x86-64](read.html?doc=language&lang=en#compact). Open the `LMX-Embedded` folder in the {sdk} kit and run `./lmx-cli install list --online --yes` to see the available modules.\n\nThe [full windowed LMX build](index.html?lang=en#downloads) {version}",
-        "{sdk} for Linux x86-64](read.html?doc=language&lang=en#compact). Open the `LMX-Embedded` folder in the kit and run `./lmx-cli install list --online --yes` to see the available modules.\n\nThe [full windowed LMX {version} build](index.html?lang=en#downloads)"
-      ],
-      [
-        "and extracts the downloaded files.",
-        "the catalogue signature, file size and SHA-256 digest. It keeps packages marked `archive: \"file\"` intact and extracts other archives."
-      ],
-      [
-        "The `action` argument selects what to do. Pass NUL-terminated UTF-8 strings. For example, `lmx_loader_apply(\"list\", NULL, NULL, NULL, 0, 0)` displays the local list. Replace `\"list\"` with `\"about\"` to display the author information and license.Before an online installation, obtain user consent, refresh the local copy of the signed catalogue with `lmx_loader_apply(\"list\", NULL, NULL, NULL, 1, 1)` and check the return code.",
-        "The `action` argument selects what to do. Pass NUL-terminated UTF-8 strings. For example, `lmx_loader_apply(\"list\", NULL, NULL, NULL, 0, 0)` displays the local list. Replace `\"list\"` with `\"about\"` to display the author information and license. Before an online installation, obtain user consent, refresh the local copy of the signed catalogue with `lmx_loader_apply(\"list\", NULL, NULL, NULL, 1, 1)` and check the return code."
-      ],
-      [
-        "<a id=\"mix\"></a>",
-        "To download a build for another platform, copy the first two fields of a list entry into `name` and `version`. For example, `lmx_loader_apply(\"add\", \"lmx-compact@windows-x86_64\", \"{version}\", NULL, 1, 0)` previews the Windows x64 ZIP download even on Linux. Use the same name and platform suffix for removal.\n\n<a id=\"mix\"></a>"
-      ],
-      [
-        "the selected platform.",
-        "all platforms."
-      ],
-      [
-        "Choose a [kit for your system](read.html?doc=language&lang=en#compact).",
-        "Choose a [kit for your system](read.html?doc=language&lang=en#compact). To use the library from Full, get headers and examples from the SDK or the [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Check the ABI version and architecture."
-      ],
-      [
-        "The [full LMX build](index.html?lang=en#downloads) includes all LMX modules.",
-        "The loader is the same in [Full](index.html?lang=en#downloads) and Compact. Both ship the LMX graph with the native code for the selected platform. Full adds the libraries and applications, including the Commander shell."
+        "Full for Windows NT x86 and FreeDOS includes the LMX files with their original names in `SOURCE.ZIP`. Extract this archive on a volume that supports long filenames. The target libraries are in `ABI/FULL/`.",
+        "Both editions include the entire `src/` directory in `SOURCE.ZIP`, with the original filenames, build recipes and tests. Extract this archive on a volume that supports long filenames. In Full, the target libraries are in `ABI/FULL/`."
       ]
     ],
     "html/commander-download.ru.md": [
       [
-        "В Full, Compact и SDK для Linux, Windows x64, macOS и Android исходники ядра лежат в `core/src/kernel` и `core/lmx-dev/kernel-3/kernel`. У каждого дерева свой рецепт. Список файлов и их контрольные суммы находятся в `core/FILES.TSV`. При переносе программы сохраняйте все тексты LMX и структуру папок.",
-        "Ядро создаёт начальный граф. Его продолжение задают файлы LMX. В них же находятся встроенные проверки `test`. Сохраняйте эти файлы вместе с двоичным кодом. В Compact есть начальный набор модулей и загрузчик. Full — тот же Compact со всеми модулями и приложениями. LMX Commander служит оболочкой языка."
+        "В обеих сборках для Linux, Windows x64 и macOS файлы LMX лежат в `core/`, переводчик — в `LMX-Tool/`.",
+        "В Full и Compact для Linux, Windows x64 и macOS папка `core/src/` содержит все исходники ядра, рецепты сборки и тесты. Переводчик находится в `LMX-Tool/`."
       ],
       [
-        "В Full также есть переводчик `LMX-Tool`, сценарии в `core/tools`, модули в `core/lmx-dev/libraries` и исходники приложений в `core/docs`. В архивах MIR и WASI переводчик предназначен для хоста Linux x86-64. Компилятор C и интерпретатор Python загрузчик устанавливает отдельно по запросу, если для вашей платформы есть пакет в каталоге.",
-        "В обеих сборках для Linux, Windows x64 и macOS файлы LMX лежат в `core/`, переводчик — в `LMX-Tool/`. В Full собранные для целевой платформы библиотеки Си находятся в `abi/full/`. Заголовки и примеры для других языков можно взять в [SDK](read.html?doc=language&lang=ru#compact-sdk) или [репозитории](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Устанавливайте компилятор Си и Python по отдельности через загрузчик."
+        "В обоих APK файлы LMX находятся в `assets/core/`.",
+        "В обоих APK файлы LMX находятся в `assets/core/`. В папке `assets/core/src/` лежат исходники ядра, рецепты сборки и тесты."
       ],
       [
-        "После первого запуска приложения Android удерживайте значок и выберите «Исходники», чтобы сохранить ZIP. В самом APK исходники находятся в `assets/core`.",
-        "В обоих APK файлы LMX находятся в `assets/core/`. Чтобы сохранить их вместе с переводчиком и графами, удерживайте значок приложения и выберите «Исходники». В Commander экспортируется рабочий граф. При обновлении APK пользовательские изменения сохраняются."
+        "В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool.",
+        "В Full и Compact для Windows NT x86 и FreeDOS команда `REBUILD` собирает ядро из `SRC/kernel/` по рецепту `SRC/recipe.lm2`."
       ],
       [
-        "Full также содержит Commander, переводчик в `TOOL/`, модули в `MODULES/` и архив `SOURCE.ZIP` с полными именами файлов и сценариями сборки. На Windows NT x86 загрузчик и комплект для встраивания находятся в `abi/`, на FreeDOS — в `COMPACT/` и `ABI/`.",
-        "В Full для Windows NT x86 и FreeDOS файлы LMX с полными именами находятся в `SOURCE.ZIP`. Распакуйте его на диске с поддержкой длинных имён. Библиотеки для целевой системы находятся в `ABI/FULL/`. В FreeDOS соответствие коротких имён исходным указано в `ABI/FULL/FILES.TXT`. Загрузчик находится в `abi/` на Windows NT x86 и в `COMPACT/` на FreeDOS."
-      ],
-      [
-        "В архивах Full для Linux x86-64, Windows x64 и macOS библиотека ABI 1 и исходники адаптеров лежат в папке `abi/`. В Windows NT x86 папка `abi/` также содержит загрузчик с тем же интерфейсом, что у Commander. Для встраивания в Linux x86-64 нужна glibc. Сам Commander использует musl.",
-        "В Full библиотека ABI 1 находится в `abi/`. Для встраивания в Linux x86-64 нужна glibc. Сам Commander использует musl."
-      ],
-      [
-        "В Linux x86-64, Windows x64 и macOS откройте каталог с папками `core`, `abi` и `LMX-Tool`. Если доступен Python 3.10 или новее, выполните `python3 rebuild-kit.py .`, в Windows — `python rebuild-kit.py .`. Сценарий запрашивает компилятор из подписанного каталога, заново собирает Tool во временном профиле, сверяет полученный текст с исходным и запускает пример с модулем `toy`. Ожидаемый результат — 42. После проверки сценарий удаляет временный профиль вместе с компилятором. Для проверки с уже установленным компилятором добавьте `--cc` и полный путь к GCC или Clang.",
-        "В Compact и Full из каталога с `core` и `LMX-Tool` запустите `./LMX-Tool/rebuild /путь/к/gcc`, в Windows — `LMX-Tool\\rebuild.exe C:\\путь\\к\\gcc.exe`. В macOS укажите Clang и установите Apple SDK. Программа на LMX переведёт ядро в Си, вызовет компилятор, запустит новый переводчик и сравнит графы. Результат появится в `rebuilt/`. Для самосборки ядра Python не требуется.\n\nВ Alpine или Termux можно передать программе `rebuild` вместо пути к компилятору команду `install-cc` либо `install-python`. Она запустит системный менеджер пакетов. В Android распакуйте экспортированный ZIP в домашний каталог Termux, найдите свою архитектуру в `LMX-Tool/` и дайте файлам `rebuild`, `lmx` и `check` право на выполнение."
-      ],
-      [
-        "- **Android с графикой.** Для Commander установите `LMX-{version}-android.apk`. Для проверки библиотеки и просмотра списка модулей выберите `LMX-Compact-{version}-android.apk`. В обоих APK есть `assets/adapters.zip` с исходниками и `liblmx.so` для arm64-v8a и x86_64.",
-        "- **Android с графикой.** Установите `LMX-{version}-android.apk` для Commander или `LMX-Compact-{version}-android.apk` для проверки библиотеки и загрузки модулей. Оба APK рассчитаны на arm64-v8a и x86_64."
-      ],
-      [
-        "Библиотека и адаптеры лежат в `abi/`.",
-        "Библиотека ABI 1 лежит в `abi/`."
-      ],
-      [
-        "В терминальных сборках Commander для Android и RISC-V нет звука и внешних клиентов баз данных.",
-        "Терминальные сборки Commander для Android и RISC-V включают клиенты MySQL, PostgreSQL и MongoDB. В терминале нет воспроизведения звука. В Android вместе с программой сохраните каталог `abi/full/`."
-      ],
-      [
-        "и внешние клиенты баз данных отключены.",
-        "отключён. Библиотеки для этой платформы находятся в `ABI/FULL/`."
-      ],
-      [
-        "Клиенты PostgreSQL, MySQL и MongoDB в них не входят.",
-        "Для работы с PostgreSQL, MySQL и MongoDB в DOS потребуется перенести клиентские библиотеки."
-      ],
-      [
-        "Для встраивания в Linux RISC-V используйте `LMX/abi/` из графической или терминальной сборки. В архивах MIR и WASI каталог `abi/` содержит библиотеку для программ на хосте Linux x86-64 с glibc. Она работает отдельно от панелей MIR и `lmx.wasm`. [Выбрать адаптер](read.html?doc=language&lang=ru#embedded).",
-        "В Linux RISC-V для встраивания используйте `LMX/abi/` из графической или терминальной сборки. В MIR переводчик `LMX-Tool` и `abi/liblmx.so` предназначены для хоста Linux x86-64. Для этой библиотеки нужна glibc. В сборке WASI для Node.js находятся `lmx.wasm`, библиотеки WASI и сценарии запуска. [Выбрать адаптер](read.html?doc=language&lang=ru#embedded)."
-      ],
-      [
-        "Для встраивания в FreeDOS откройте `ABI/README.TXT`. Во всех четырёх ZIP есть `ABI/LIBLMX.A`, C, C++ и пример со встроенным MicroPython.",
-        "Для встраивания в FreeDOS используйте `ABI/LIBLMX.A`. Примеры доступны в репозитории."
-      ],
-      [
-        "На FreeDOS после каждой из двух перезагрузок вернитесь в `LMX` и повторите `REBUILD`. Перед запуском результата в FreeDOS перезагрузитесь и выполните `GCCENV`.",
-        "В Windows NT достаточно одного запуска. В FreeDOS перезагрузитесь, вернитесь в `LMX` и повторите `REBUILD`. После второй перезагрузки вернитесь в `LMX` и выполните `GCCENV` перед запуском `OUT\\LMX`."
-      ],
-      [
-        "В Full после установки GCC запустите",
-        "В обеих сборках после установки GCC запустите"
-      ],
-      [
-        "В Compact адаптеры языков уже в архиве рядом с библиотекой.",
-        "В обеих сборках переводчик и его граф находятся в `TOOL/`."
-      ],
-      [
-        "См. `lmx.h`, `example.c`, `example.py`, `bindings/`, `pascal/` и `fortran/`.",
-        "Заголовки и примеры есть в [репозитории](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api)."
-      ]
-    ],
-    "html/commander-download.en.md": [
-      [
-        "The Full, Compact and SDK packages for Linux, Windows x64, macOS and Android include the kernel sources in `core/src/kernel` and `core/lmx-dev/kernel-3/kernel`. Each tree has its own recipe. See `core/FILES.TSV` for filenames and checksums. Preserve the directory layout and all LMX texts when moving the program.",
-        "The kernel creates the initial graph. LMX files extend it and contain inline `test` declarations. Keep them with the native code. Compact starts with the loader and an initial set of modules. Full is Compact with all modules and applications included. LMX Commander is the language shell."
-      ],
-      [
-        "Full also contains the translator in `LMX-Tool`, build scripts in `core/tools`, modules in `core/lmx-dev/libraries` and application sources in `core/docs`. The MIR and WASI kits use a Linux x86-64 host translator. Request a C compiler or Python interpreter separately through the loader if the catalogue lists one for your platform.",
-        "Both editions for Linux, Windows x64 and macOS keep the LMX files in `core/` and the translator in `LMX-Tool/`. Full includes precompiled C libraries for the target in `abi/full/`. Headers and examples for other languages are in the [SDK](read.html?doc=language&lang=en#compact-sdk) and the [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Use the loader to install a C compiler and Python independently."
-      ],
-      [
-        "After the first Android launch, long-press the app icon and choose **Save sources** to export a ZIP. The APK contains the sources under `assets/core`.",
-        "Both APKs include LMX files under `assets/core/`. Long-press the app icon and choose **Save sources** to export them with the translator and graphs. Commander exports its working graph and preserves local edits on upgrade."
-      ],
-      [
-        "Full also contains Commander, a native Tool in `TOOL/`, modules in `MODULES/` and `SOURCE.ZIP` with original filenames and build scripts. NT Full keeps the loader and SDK under `abi/`. FreeDOS Full uses `COMPACT/` and `ABI/`.",
-        "Full for Windows NT x86 and FreeDOS includes the LMX files with their original names in `SOURCE.ZIP`. Extract this archive on a volume that supports long filenames. The target libraries are in `ABI/FULL/`. On FreeDOS, `ABI/FULL/FILES.TXT` maps the short names to the original filenames. The loader is in `abi/` on Windows NT x86 and `COMPACT/` on FreeDOS."
-      ],
-      [
-        "Full archives for Linux x86-64, Windows x64 and macOS include the ABI 1 library and adapter sources in `abi/`. On Windows NT x86, `abi/` also includes the matching module loader. Embedding on Linux x86-64 requires glibc. Commander itself uses musl.",
-        "Full includes the ABI 1 library in `abi/`. Embedding on Linux x86-64 requires glibc. Commander itself uses musl."
-      ],
-      [
-        "On Linux x86-64, Windows x64 and macOS, open the directory containing `core`, `abi` and `LMX-Tool`. With Python 3.10 or later available, run `python3 rebuild-kit.py .` (on Windows, `python rebuild-kit.py .`). This requests a compiler from the signed catalogue, rebuilds Tool in a temporary profile, compares the generated text with the supplied one and runs an example from the `toy` module. The expected result is 42. The script removes the temporary profile and compiler when it finishes. To use a local compiler, add `--cc` and the full path to GCC or Clang.",
-        "In Compact and Full, open the folder containing `core` and `LMX-Tool` and run `./LMX-Tool/rebuild /path/to/gcc`, or `LMX-Tool\\rebuild.exe C:\\path\\to\\gcc.exe` on Windows. On macOS use Clang and install the Apple SDK. This LMX program translates the kernel to C, calls the compiler, runs the new translator and compares the graphs. Look in `rebuilt/` for the result. Rebuilding the kernel does not require Python.\n\nOn Alpine or Termux pass `install-cc` or `install-python` to `rebuild` to install the selected tool through the system package manager. On Android extract the exported ZIP into your Termux home, select your ABI under `LMX-Tool/` and make `rebuild`, `lmx` and `check` executable."
-      ],
-      [
-        "- **Android graphical app.** Install `LMX-{version}-android.apk` for Commander. Choose `LMX-Compact-{version}-android.apk` to check the library and list modules. Both APKs contain adapter sources in `assets/adapters.zip` and `liblmx.so` for arm64-v8a and x86_64.",
-        "- **Android graphical app.** Install `LMX-{version}-android.apk` for Commander or `LMX-Compact-{version}-android.apk` to check the library and download modules. Both APKs support arm64-v8a and x86_64."
-      ],
-      [
-        "The library and adapters are in `abi/`.",
-        "The ABI 1 library is in `abi/`."
-      ],
-      [
-        "run without audio or external database clients.",
-        "include MySQL, PostgreSQL and MongoDB clients. Audio playback is unavailable in the terminal. On Android keep the `abi/full/` directory with the program."
-      ],
-      [
-        "Sound and external database clients are disabled.",
-        "Audio is disabled. The target libraries are in `ABI/FULL/`."
-      ],
-      [
-        "Neither includes clients for PostgreSQL, MySQL or MongoDB.",
-        "Running PostgreSQL, MySQL and MongoDB clients on DOS requires a native port."
-      ],
-      [
-        "To embed LMX on Linux RISC-V, use `LMX/abi/` from the graphical or terminal build. The `abi/` directory in the MIR and WASI archives contains a library for Linux x86-64 host programs with glibc. It runs independently of the MIR panels and `lmx.wasm`. [Choose an adapter](read.html?doc=language&lang=en#embedded).",
-        "To embed LMX on Linux RISC-V, use `LMX/abi/` from the graphical or terminal build. In MIR, `LMX-Tool` and `abi/liblmx.so` run on the Linux x86-64 host. The library requires glibc. The Node.js package contains `lmx.wasm`, WASI libraries and launch scripts. [Choose an adapter](read.html?doc=language&lang=en#embedded)."
-      ],
-      [
-        "For embedding on FreeDOS see `ABI/README.TXT`. All four ZIPs include `ABI/LIBLMX.A`, C and C++ bindings and an embedded MicroPython example.",
-        "Use `ABI/LIBLMX.A` for embedding on FreeDOS. See the repository for examples."
-      ],
-      [
-        "On FreeDOS return to `LMX` and repeat `REBUILD` after each of two reboots. Before starting the result on FreeDOS, reboot once more and run `GCCENV`.",
-        "On Windows NT this takes one run. On FreeDOS, reboot, return to `LMX` and run `REBUILD` again. After the second reboot, return to `LMX` and run `GCCENV` before starting `OUT\\LMX`."
-      ],
-      [
-        "To rebuild from Full, install GCC",
-        "To rebuild in either edition, install GCC"
-      ],
-      [
-        "Compact includes the language adapters alongside the library.",
-        "Both editions include the translator and its graph under `TOOL/`."
-      ],
-      [
-        "See `lmx.h`, `example.c`, `example.py`, `bindings/`, `pascal/` and `fortran/`.",
-        "See the [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api) for headers and examples."
-      ]
-    ],
-    "html/language.ru.md": [
-      [
-        "В Full, Compact и SDK для Linux, Windows x64, macOS и Android исходники ядра лежат в `core/src/kernel` и `core/lmx-dev/kernel-3/kernel`. У каждого дерева свой рецепт. Список файлов и их контрольные суммы находятся в `core/FILES.TSV`. При переносе программы сохраняйте все тексты LMX и структуру папок.",
-        "Ядро создаёт начальный граф. Его продолжение задают файлы LMX. В них же находятся встроенные проверки `test`. Сохраняйте эти файлы вместе с двоичным кодом. В Compact есть начальный набор модулей и загрузчик. Full — тот же Compact со всеми модулями и приложениями. LMX Commander служит оболочкой языка."
-      ],
-      [
-        "В Full также есть переводчик `LMX-Tool`, сценарии в `core/tools`, модули в `core/lmx-dev/libraries` и исходники приложений в `core/docs`. В архивах MIR и WASI переводчик предназначен для хоста Linux x86-64. Компилятор C и интерпретатор Python загрузчик устанавливает отдельно по запросу, если для вашей платформы есть пакет в каталоге.",
-        "В обеих сборках для Linux, Windows x64 и macOS файлы LMX лежат в `core/`, переводчик — в `LMX-Tool/`. В Full собранные для целевой платформы библиотеки Си находятся в `abi/full/`. Заголовки и примеры для других языков можно взять в [SDK](read.html?doc=language&lang=ru#compact-sdk) или [репозитории](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Устанавливайте компилятор Си и Python по отдельности через загрузчик."
-      ],
-      [
-        "После первого запуска приложения Android удерживайте значок и выберите «Исходники», чтобы сохранить ZIP. В самом APK исходники находятся в `assets/core`.",
-        "В обоих APK файлы LMX находятся в `assets/core/`. Чтобы сохранить их вместе с переводчиком и графами, удерживайте значок приложения и выберите «Исходники». В Commander экспортируется рабочий граф. При обновлении APK пользовательские изменения сохраняются."
-      ],
-      [
-        "Full также содержит Commander, переводчик в `TOOL/`, модули в `MODULES/` и архив `SOURCE.ZIP` с полными именами файлов и сценариями сборки. На Windows NT x86 загрузчик и комплект для встраивания находятся в `abi/`, на FreeDOS — в `COMPACT/` и `ABI/`.",
-        "В Full для Windows NT x86 и FreeDOS файлы LMX с полными именами находятся в `SOURCE.ZIP`. Распакуйте его на диске с поддержкой длинных имён. Библиотеки для целевой системы находятся в `ABI/FULL/`. В FreeDOS соответствие коротких имён исходным указано в `ABI/FULL/FILES.TXT`. Загрузчик находится в `abi/` на Windows NT x86 и в `COMPACT/` на FreeDOS."
-      ],
-      [
-        "Числа в таблице показывают, сколько языков представлено в архиве.",
-        "Ниже указаны требования для запуска адаптеров."
-      ],
-      [
-        "В распакованном комплекте откройте папку с `lmx.h`.",
-        "В распакованном SDK откройте папку с `lmx.h`."
-      ],
-      [
-        "В комплектах Full, Compact и SDK есть адаптеры",
-        "В SDK есть адаптеры"
-      ],
-      [
-        "17 языков. Исключены Julia, PowerShell, Free Pascal и Fortran. В APK исходники лежат в `assets/adapters.zip`, библиотеки — в `lib/arm64-v8a/` и `lib/x86_64/`. В SDK выберите подкаталог `jniLibs/` для своего приложения. Для Java и Kotlin нужна JNA под Android. |\n| Linux RISC-V 64 с musl | 15 языков, включая Fortran. Исключены Julia, LuaJIT, Free Pascal, C#, Visual Basic .NET и PowerShell.",
-        "В SDK есть исходники адаптеров для 21 языка. В SDK выберите библиотеку из `jniLibs/` для своей архитектуры. Для Java и Kotlin нужна JNA под Android. |\n| Linux RISC-V 64 с musl | В SDK есть исходники адаптеров для 21 языка, включая Fortran."
-      ],
-      [
-        "| MIR и WASI · Preview | Библиотека `abi/liblmx.so` предназначена для программ на хосте Linux x86-64 с glibc. Панели MIR и модуль `lmx.wasm` работают отдельно от этой библиотеки. |",
-        "| MIR и WASI · Preview | В MIR библиотека `abi/liblmx.so` предназначена для хоста Linux x86-64 с glibc. В WASI запускайте `lmx.wasm` через Node.js командой `node commander.mjs`. |"
-      ],
-      [
-        "Состав зависит от платформы. Для Windows NT x86 в ZIP включены 19 адаптеров. Пять из них проверены в NT 4.0 SP6a, все",
-        "В репозитории есть исходники адаптеров для 21 языка. Пять адаптеров проверены в NT 4.0 SP6a,"
-      ],
-      [
-        "На FreeDOS после каждой из двух перезагрузок вернитесь в `LMX` и повторите `REBUILD`. Перед запуском результата в FreeDOS перезагрузитесь и выполните `GCCENV`.",
-        "В Windows NT достаточно одного запуска. В FreeDOS перезагрузитесь, вернитесь в `LMX` и повторите `REBUILD`. После второй перезагрузки вернитесь в `LMX` и выполните `GCCENV` перед запуском `OUT\\LMX`."
-      ],
-      [
-        "[Compact](#compact) — библиотека языка LMX с ядром, [загрузчиком модулей](verify-downloads.ru.md#installer), libcurl и их зависимостями. Графический и терминальный клиенты обращаются к одной библиотеке. Выберите Compact для своего приложения или Full для работы с панелями Commander. У каждого варианта есть сборка с окном и сборка для терминала.",
-        "[Compact](#compact) и Full — две начальные комплектации LMX. В обеих есть ядро, его граф, [загрузчик модулей](verify-downloads.ru.md#installer) и переводчик. Compact начинает с небольшого набора модулей. Full — полностью загруженный Compact, вместе с оболочкой LMX Commander."
-      ],
-      [
-        "Пакет Python лежит в `lmx/`, а в Android Compact Terminal — в `python/lmx/`.",
-        "Пакет Python лежит в `lmx/` или `python/lmx/`."
-      ],
-      [
-        "В Full после установки GCC запустите",
-        "В обеих сборках после установки GCC запустите"
-      ],
-      [
-        "В Compact адаптеры языков уже в архиве рядом с библиотекой.",
-        "В обеих сборках переводчик и его граф находятся в `TOOL/`."
-      ],
-      [
-        "См. `lmx.h`, `example.c`, `example.py` и `bindings/`.",
-        "Заголовки и примеры есть в [репозитории](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api)."
+        "В Full для Windows NT x86 и FreeDOS файлы LMX с полными именами находятся в `SOURCE.ZIP`. Распакуйте его на диске с поддержкой длинных имён. Библиотеки для целевой системы находятся в `ABI/FULL/`.",
+        "В обеих сборках архив `SOURCE.ZIP` содержит всю папку `src/` с исходными именами файлов, включая рецепты сборки и тесты. Распакуйте его на диске с поддержкой длинных имён. В Full библиотеки для целевой системы находятся в `ABI/FULL/`."
       ]
     ],
     "html/language.en.md": [
       [
-        "The Full, Compact and SDK packages for Linux, Windows x64, macOS and Android include the kernel sources in `core/src/kernel` and `core/lmx-dev/kernel-3/kernel`. Each tree has its own recipe. See `core/FILES.TSV` for filenames and checksums. Preserve the directory layout and all LMX texts when moving the program.",
-        "The kernel creates the initial graph. LMX files extend it and contain inline `test` declarations. Keep them with the native code. Compact starts with the loader and an initial set of modules. Full is Compact with all modules and applications included. LMX Commander is the language shell."
+        "Both editions for Linux, Windows x64 and macOS keep the LMX files in `core/` and the translator in `LMX-Tool/`.",
+        "Full and Compact for Linux, Windows x64 and macOS include the complete kernel sources, build recipes and tests in `core/src/`. The translator is in `LMX-Tool/`."
       ],
       [
-        "Full also contains the translator in `LMX-Tool`, build scripts in `core/tools`, modules in `core/lmx-dev/libraries` and application sources in `core/docs`. The MIR and WASI kits use a Linux x86-64 host translator. Request a C compiler or Python interpreter separately through the loader if the catalogue lists one for your platform.",
-        "Both editions for Linux, Windows x64 and macOS keep the LMX files in `core/` and the translator in `LMX-Tool/`. Full includes precompiled C libraries for the target in `abi/full/`. Headers and examples for other languages are in the [SDK](read.html?doc=language&lang=en#compact-sdk) and the [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Use the loader to install a C compiler and Python independently."
+        "Both APKs include LMX files under `assets/core/`.",
+        "Both APKs include LMX files under `assets/core/`. The kernel sources, build recipes and tests are in `assets/core/src/`."
       ],
       [
-        "After the first Android launch, long-press the app icon and choose **Save sources** to export a ZIP. The APK contains the sources under `assets/core`.",
-        "Both APKs include LMX files under `assets/core/`. Long-press the app icon and choose **Save sources** to export them with the translator and graphs. Commander exports its working graph and preserves local edits on upgrade."
+        "Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`.",
+        "In Full and Compact for Windows NT x86 and FreeDOS, `REBUILD` builds the kernel from `SRC/kernel/` using the recipe in `SRC/recipe.lm2`."
       ],
       [
-        "Full also contains Commander, a native Tool in `TOOL/`, modules in `MODULES/` and `SOURCE.ZIP` with original filenames and build scripts. NT Full keeps the loader and SDK under `abi/`. FreeDOS Full uses `COMPACT/` and `ABI/`.",
-        "Full for Windows NT x86 and FreeDOS includes the LMX files with their original names in `SOURCE.ZIP`. Extract this archive on a volume that supports long filenames. The target libraries are in `ABI/FULL/`. On FreeDOS, `ABI/FULL/FILES.TXT` maps the short names to the original filenames. The loader is in `abi/` on Windows NT x86 and `COMPACT/` on FreeDOS."
-      ],
-      [
-        "counts below refer to languages included in the archive.",
-        "table describes runtime requirements for the adapters."
-      ],
-      [
-        "In the extracted kit, open the folder containing `lmx.h`.",
-        "In the extracted SDK, open the folder containing `lmx.h`."
-      ],
-      [
-        "Full, Compact and the SDK contain adapters",
-        "The SDK contains adapters"
-      ],
-      [
-        "17 languages. Julia, PowerShell, Free Pascal and Fortran are excluded. Both APKs contain sources in `assets/adapters.zip` and libraries in `lib/arm64-v8a/` and `lib/x86_64/`. In the SDK, choose the matching subdirectory under `jniLibs/`. Java and Kotlin need JNA for Android. |\n| Linux RISC-V 64 with musl | 15 languages, including Fortran. Julia, LuaJIT, Free Pascal, C#, Visual Basic .NET and PowerShell are excluded.",
-        "The SDK provides adapter sources for 21 languages. Choose the library for your architecture under `jniLibs/` in the SDK. Java and Kotlin need JNA for Android. |\n| Linux RISC-V 64 with musl | The SDK provides sources for 21 languages, including Fortran."
-      ],
-      [
-        "| MIR and WASI · Preview | The `abi/liblmx.so` library is for host applications running on Linux x86-64 with glibc. The MIR panels and `lmx.wasm` run independently of this library. |",
-        "| MIR and WASI · Preview | In MIR, `abi/liblmx.so` is for Linux x86-64 host programs using glibc. In WASI, run `lmx.wasm` through Node.js with `node commander.mjs`. |"
-      ],
-      [
-        "Adapter availability varies by platform. The Windows NT x86 ZIP includes 19 adapters. Five were tested on NT 4.0 SP6a and all",
-        "The repository provides adapter sources for 21 languages. Five adapters were tested on NT 4.0 SP6a and"
-      ],
-      [
-        "On FreeDOS return to `LMX` and repeat `REBUILD` after each of two reboots. Before starting the result on FreeDOS, reboot once more and run `GCCENV`.",
-        "On Windows NT this takes one run. On FreeDOS, reboot, return to `LMX` and run `REBUILD` again. After the second reboot, return to `LMX` and run `GCCENV` before starting `OUT\\LMX`."
-      ],
-      [
-        "[Compact](#compact) is the LMX language library with the kernel, [module loader](verify-downloads.en.md#installer), libcurl and their dependencies. The graphical and terminal clients use the same library. Choose Compact for your application or Full for the Commander panels. Both have windowed and terminal editions.",
-        "[Compact](#compact) and Full are two starting configurations of LMX. Both include the kernel, its graph, the [module loader](verify-downloads.en.md#installer) and the translator. Compact starts with a small set of modules. Full is a fully populated Compact, including the LMX Commander shell."
-      ],
-      [
-        "To rebuild from Full, install GCC",
-        "To rebuild in either edition, install GCC"
-      ],
-      [
-        "Compact includes the language adapters alongside the library.",
-        "Both editions include the translator and its graph under `TOOL/`."
-      ],
-      [
-        "See `lmx.h`, `example.c`, `example.py` and `bindings/`.",
-        "See the [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api) for headers and examples."
+        "Full for Windows NT x86 and FreeDOS includes the LMX files with their original names in `SOURCE.ZIP`. Extract this archive on a volume that supports long filenames. The target libraries are in `ABI/FULL/`.",
+        "Both editions include the entire `src/` directory in `SOURCE.ZIP`, with the original filenames, build recipes and tests. Extract this archive on a volume that supports long filenames. In Full, the target libraries are in `ABI/FULL/`."
       ]
     ],
-    "html/verify-downloads.ru.md": [
+    "html/language.ru.md": [
       [
-        "Проверяйте ZIP целиком до распаковки, в том числе для Android.\n\nУ ZIP нет отдельной подписи.",
-        "Перед распаковкой ZIP или установкой APK проверьте файл целиком.\n\nУ ZIP нет отдельной подписи. Загрузчик сверяет размер и SHA-256 каждого пакета с подписанным каталогом."
+        "В обеих сборках для Linux, Windows x64 и macOS файлы LMX лежат в `core/`, переводчик — в `LMX-Tool/`.",
+        "В Full и Compact для Linux, Windows x64 и macOS папка `core/src/` содержит все исходники ядра, рецепты сборки и тесты. Переводчик находится в `LMX-Tool/`."
       ],
       [
-        "кнопка `install list` в Compact APK показывает список модулей. Чтобы открыть Commander, установите APK Full или скачайте [ZIP Full Terminal](commander-download.ru.md). Для команд загрузчика в терминале выберите [Compact Terminal](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md).\n\nТекущие выпуски поддерживают подписанный каталог v2.",
-        "откройте Compact, нажмите **Update** и выберите строку в списке. Нажмите **Plan** для просмотра плана, затем **Install** и подтвердите загрузку. Чтобы сохранить копию APK, нажмите **Save** и укажите папку. Кнопка **Remove** удаляет выбранную установку. Чтобы открыть Commander, установите APK Full или скачайте [ZIP Full Terminal](commander-download.ru.md). Для команд загрузчика в терминале выберите [Compact Terminal](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md).\n\nПодписанный каталог v2 показывает пакеты для всех платформ. Возьмите имя и версию из первых двух полей строки. Имя без суффикса выбирает пакет для текущей системы или общий вариант. Чтобы скачать пакет для другой системы, укажите `имя@платформа`. Загрузчик хранит такие варианты отдельно. Для запуска нужен совместимый процессор и подходящая система.\n\nПосле обновления каталога следующая команда покажет план загрузки Compact для Windows x64. Добавьте `--yes` в конце команды, чтобы скачать ZIP.\n\n```sh\n./lmx-cli install add lmx-compact@windows-x86_64 {version} --online\n```"
+        "В обоих APK файлы LMX находятся в `assets/core/`.",
+        "В обоих APK файлы LMX находятся в `assets/core/`. В папке `assets/core/src/` лежат исходники ядра, рецепты сборки и тесты."
       ],
       [
-        "Full также содержит Commander, переводчик в `TOOL/`, модули в `MODULES/` и архив `SOURCE.ZIP` с полными именами файлов и сценариями сборки. На Windows NT x86 загрузчик и комплект для встраивания находятся в `abi/`, на FreeDOS — в `COMPACT/` и `ABI/`.",
-        "В Full для Windows NT x86 и FreeDOS файлы LMX с полными именами находятся в `SOURCE.ZIP`. Распакуйте его на диске с поддержкой длинных имён. Библиотеки для целевой системы находятся в `ABI/FULL/`. В FreeDOS соответствие коротких имён исходным указано в `ABI/FULL/FILES.TXT`. Загрузчик находится в `abi/` на Windows NT x86 и в `COMPACT/` на FreeDOS."
+        "В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool.",
+        "В Full и Compact для Windows NT x86 и FreeDOS команда `REBUILD` собирает ядро из `SRC/kernel/` по рецепту `SRC/recipe.lm2`."
       ],
       [
-        "На FreeDOS после каждой из двух перезагрузок вернитесь в `LMX` и повторите `REBUILD`. Перед запуском результата в FreeDOS перезагрузитесь и выполните `GCCENV`.",
-        "В Windows NT достаточно одного запуска. В FreeDOS перезагрузитесь, вернитесь в `LMX` и повторите `REBUILD`. После второй перезагрузки вернитесь в `LMX` и выполните `GCCENV` перед запуском `OUT\\LMX`."
-      ],
-      [
-        "В Full после установки GCC запустите",
-        "В обеих сборках после установки GCC запустите"
-      ],
-      [
-        "В Compact адаптеры языков уже в архиве рядом с библиотекой.",
-        "В обеих сборках переводчик и его граф находятся в `TOOL/`."
-      ],
-      [
-        "См. `lmx.h`, `example.c`, `example.py`, `bindings/`, `pascal/` и `fortran/`.",
-        "Заголовки и примеры есть в [репозитории](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api)."
+        "В Full для Windows NT x86 и FreeDOS файлы LMX с полными именами находятся в `SOURCE.ZIP`. Распакуйте его на диске с поддержкой длинных имён. Библиотеки для целевой системы находятся в `ABI/FULL/`.",
+        "В обеих сборках архив `SOURCE.ZIP` содержит всю папку `src/` с исходными именами файлов, включая рецепты сборки и тесты. Распакуйте его на диске с поддержкой длинных имён. В Full библиотеки для целевой системы находятся в `ABI/FULL/`."
       ]
     ],
     "html/verify-downloads.en.md": [
       [
-        "ZIP before extracting it, including on Android.\n\nThe ZIPs have no detached signatures.",
-        "ZIP or APK before extraction or installation.\n\nZIP files have no detached signatures. The loader checks the size and SHA-256 digest of each package against the signed catalogue."
+        "Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`.",
+        "In Full and Compact for Windows NT x86 and FreeDOS, `REBUILD` builds the kernel from `SRC/kernel/` using the recipe in `SRC/recipe.lm2`."
       ],
       [
-        "the Compact APK’s `install list` button displays the modules. To run Commander, install the Full APK or download the [Full Terminal ZIP](commander-download.en.md). For loader commands in a terminal, choose [Compact Terminal](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md).\n\nCurrent releases support the signed v2 catalogue.",
-        "open Compact, tap **Update** and select a row. Tap **Plan** to review the download, then **Install** and confirm. To save a copy of an APK, tap **Save** and choose a destination. **Remove** deletes the selected installation. To run Commander, install the Full APK or download the [Full Terminal ZIP](commander-download.en.md). For loader commands in a terminal, choose [Compact Terminal](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md).\n\nThe signed v2 catalogue lists packages for all platforms. Copy the name and version from the first two fields of a row. A plain name selects a package for your system or a universal package. Use `name@platform` to download a build for another system. The loader keeps those builds separate. Running a binary requires a compatible processor and operating system.\n\nAfter refreshing the catalogue, preview the Windows x64 Compact ZIP download. Append `--yes` to download the file.\n\n```sh\n./lmx-cli install add lmx-compact@windows-x86_64 {version} --online\n```"
+        "Full for Windows NT x86 and FreeDOS includes the LMX files with their original names in `SOURCE.ZIP`. Extract this archive on a volume that supports long filenames. The target libraries are in `ABI/FULL/`.",
+        "Both editions include the entire `src/` directory in `SOURCE.ZIP`, with the original filenames, build recipes and tests. Extract this archive on a volume that supports long filenames. In Full, the target libraries are in `ABI/FULL/`."
+      ]
+    ],
+    "html/verify-downloads.ru.md": [
+      [
+        "В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool.",
+        "В Full и Compact для Windows NT x86 и FreeDOS команда `REBUILD` собирает ядро из `SRC/kernel/` по рецепту `SRC/recipe.lm2`."
       ],
       [
-        "Full also contains Commander, a native Tool in `TOOL/`, modules in `MODULES/` and `SOURCE.ZIP` with original filenames and build scripts. NT Full keeps the loader and SDK under `abi/`. FreeDOS Full uses `COMPACT/` and `ABI/`.",
-        "Full for Windows NT x86 and FreeDOS includes the LMX files with their original names in `SOURCE.ZIP`. Extract this archive on a volume that supports long filenames. The target libraries are in `ABI/FULL/`. On FreeDOS, `ABI/FULL/FILES.TXT` maps the short names to the original filenames. The loader is in `abi/` on Windows NT x86 and `COMPACT/` on FreeDOS."
-      ],
-      [
-        "On FreeDOS return to `LMX` and repeat `REBUILD` after each of two reboots. Before starting the result on FreeDOS, reboot once more and run `GCCENV`.",
-        "On Windows NT this takes one run. On FreeDOS, reboot, return to `LMX` and run `REBUILD` again. After the second reboot, return to `LMX` and run `GCCENV` before starting `OUT\\LMX`."
-      ],
-      [
-        "To rebuild from Full, install GCC",
-        "To rebuild in either edition, install GCC"
-      ],
-      [
-        "Compact includes the language adapters alongside the library.",
-        "Both editions include the translator and its graph under `TOOL/`."
-      ],
-      [
-        "See `lmx.h`, `example.c`, `example.py`, `bindings/`, `pascal/` and `fortran/`.",
-        "See the [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api) for headers and examples."
+        "В Full для Windows NT x86 и FreeDOS файлы LMX с полными именами находятся в `SOURCE.ZIP`. Распакуйте его на диске с поддержкой длинных имён. Библиотеки для целевой системы находятся в `ABI/FULL/`.",
+        "В обеих сборках архив `SOURCE.ZIP` содержит всю папку `src/` с исходными именами файлов, включая рецепты сборки и тесты. Распакуйте его на диске с поддержкой длинных имён. В Full библиотеки для целевой системы находятся в `ABI/FULL/`."
       ]
     ]
   }

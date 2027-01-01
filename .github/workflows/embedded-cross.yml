@@ -38,6 +38,20 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Match Android packages to their approved APK revision
+        if: matrix.target == 'android'
+        id: android
+        run: |
+          set -euo pipefail
+          gradle=docs/com.mtk.map/lmx_commander/native/android/app/build.gradle
+          current=$(awk -F'"' '/^ *versionName / {print $2}' "$gradle")
+          approved=$(jq -er .version .github/android-publication.json)
+          if [[ "$current" == "$approved" ]]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "Building the Android SDK for $current. Package it with its matching APK when android-publication.json advances from $approved."
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+          fi
       - name: Build and link both Android ABIs and include the approved signed Compact APK
         if: matrix.target == 'android'
         env:
@@ -47,6 +61,12 @@ jobs:
           export ANDROID_NDK="$ANDROID_HOME/ndk/28.2.13676358"
           if [[ ! -d "$ANDROID_NDK" ]]; then
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;28.2.13676358'
+          fi
+          dest="$RUNNER_TEMP/LMX-Embedded"
+          if [[ "${{ steps.android.outputs.ready }}" == false ]]; then
+            bash tools/embedded/android/build.sh "$dest"
+            python3 -B "$dest/bindings/check_abi.py"
+            exit 0
           fi
           request=.github/android-publication.json
           version=$(jq -er .version "$request")
@@ -77,13 +97,7 @@ jobs:
                           '-in', source.with_suffix('.body')], check=True)
           target.write_bytes(source.read_bytes())
           PYTHON
-          dest="$RUNNER_TEMP/LMX-Embedded"
           bash tools/embedded/android/build.sh "$dest"
-          gradle=docs/com.mtk.map/lmx_commander/native/android/app/build.gradle
-          [[ "$version" == "$(awk -F'"' '/^ *versionName / {print $2}' "$gradle")" ]] || {
-            echo "The approved Compact APK does not match this checkout" >&2
-            exit 1
-          }
           apk="LMX-Compact-$version-android.apk"
           digest=$(jq -er --arg apk "$apk" '.sha256[$apk]' "$request")
           [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
@@ -127,6 +141,11 @@ jobs:
                   raise SystemExit(f'Missing v2 catalogue or key in {label}')
               print(f'Checked v2 catalogue and key in {label}')
           if target == 'android':
+              if "${{ steps.android.outputs.ready }}" == "false":
+                  for abi in ('arm64-v8a', 'x86_64'):
+                      lib = root / 'jniLibs' / abi / 'liblmx.so'
+                      check(lib.read_bytes(), lib)
+                  sys.exit(0)
               apk, = (root / 'compact').glob('LMX-Compact-*-android.apk')
               with ZipFile(apk) as package:
                   for abi in ('arm64-v8a', 'x86_64'):
@@ -141,6 +160,7 @@ jobs:
               check((root / 'liblmx.so').read_bytes(), 'liblmx.so')
           PY
       - name: Verify package layout and produce one archive
+        if: steps.android.outputs.ready != 'false'
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
@@ -151,7 +171,8 @@ jobs:
           cd dist
           unzip -tqq "$NAME.zip"
           sha256sum "$NAME.zip" | tee SHA256SUMS
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - if: steps.android.outputs.ready != 'false'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ${{ env.NAME }}
           path: ${{ runner.temp }}/dist/

@@ -21,6 +21,8 @@ gcc $CFLAGS -I"$work/tool" -o "$tool" tools/lmx_dev/tool_main.c $LIBS
 
 install -m 755 "$here/cc.sh" "$work/android-cc"
 install=$PWD/lmx-dev/libraries/install
+sh "$install/https/release-ca.sh" "$work/ca"
+export INSTALL_CA_FILE="$work/ca/mozilla.pem" INSTALL_CA_NOTICE="$work/ca/ca-roots.txt"
 export INSTALL_LIST="$install/modules.v2.lmx" INSTALL_PUB="$install/modules.v2.pub"
 if [[ $(cat "$INSTALL_PUB") == 7e5b3fe7bde5a95d2900c316c40497a5b1a1be0325268bb8818bd366aa323e81 ]]; then
     echo "Refusing to package the test catalogue key." >&2
@@ -67,7 +69,7 @@ done
 python3 -B "$out/bindings/check_abi.py"
 sh docs/com.mtk.map/http/network/kit/licenses.sh "$work" linux
 mkdir "$out/licenses"
-for name in LMX libsodium miniz mbedtls zlib curl CC0-1.0 NOTICES; do
+for name in LMX libsodium miniz mbedtls zlib curl CC0-1.0 NOTICES ca-roots; do
     cp "$work/licenses/$name.txt" "$out/licenses/"
 done
 cp "$here/README.md" "$out/"

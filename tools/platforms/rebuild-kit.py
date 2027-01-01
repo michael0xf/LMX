@@ -97,8 +97,13 @@ def rebuild(kit, cc, root, env):
         return binary
 
     rebuilt = compile_c(product)
-    # The rebuilt Tool reads its own generated C and graph. Translate and
-    # execute a fresh program with a module supplied by Full.
+    # Start the newly built translator and reproduce the original graph.
+    replay = root / "replay"
+    replay.mkdir()
+    run([rebuilt, recipe, components, program, replay], root, env)
+    if (replay / "lmx.lmx").read_bytes() != graph:
+        raise RuntimeError("Restarted Tool produced a different graph")
+    # Execute a fresh program with a module supplied by Full.
     recipe = root / "recipe.lm2"
     recipe.write_bytes(b'recipe:\n    start: compact\n    packages: toy\n    product: "lmx.c"\n    checks:\n')
     program = root / "program.lm2"

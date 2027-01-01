@@ -4,25 +4,12 @@ import argparse
 from hashlib import sha256
 from pathlib import Path
 import subprocess
+import runpy
 
 K3 = "lmx-dev/kernel-3"
-LIB = "lmx-dev/libraries"
-MAP = "docs/com.mtk.map"
-# Union of the LMX source packages in install/prepare.sh, including the
-# separately packaged window, player, MCP server and runtime server.
-MODULES = (
-    LIB, "html/c-api", MAP + "/http", MAP + "/lmx_commander",
-    "docs/runtime_server/native", "docs/runtime_server/src/text_api.lmx",
-)
 KERNEL = (
     "LICENSE", "src/README.md", "src/kernel", "src/tool", K3 + "/kernel",
     K3 + "/recipe.lm2", K3 + "/tool-program.lm2",
-)
-FULL = (
-    "seed/README.md", "seed/linux/lmx.c", "seed/linux/lmx.lmx", "seed/linux/lmx.build",
-    "tools/build_from_seed.sh", "tools/lmx_dev/about.sh", "tools/lmx_dev/tool_main.c",
-    "tools/lmx_dev/target_row.sh", "tools/lmx_dev/packages.sh",
-    "tools/lmx_dev/prepare_program.sh", "tools/lmx_dev/catalogue.py",
 )
 TEXT = set("""
 .lm1 .lm2 .lm3 .lmx .build .rows .defines .sources .pub .h .c .cpp .hpp
@@ -57,20 +44,22 @@ def sources(roots):
 def check(paths, full):
     names = {p.as_posix() for p in paths}
     required = {s for s in KERNEL if Path(s).suffix or s == "LICENSE"}
+    if full:
+        required.discard("src/README.md")
     required.update({"src/tool/recipe.lm2", "src/tool/tool-program.lm2"})
     flat = {p.name for p in paths if p.parent == Path(K3, "kernel")}
     tree = {p.name for p in paths if p.parent.parent == Path("src/kernel")}
     if "arena.lm2" not in tree or "tool.lm2" not in tree or not flat:
         raise ValueError("Missing kernel source tree")
     if full:
-        required.update(FULL)
+        required.add("seed/linux/lmx.lmx")
         required.update({
-            LIB + "/install/install.lm2", LIB + "/install/prepare.sh",
-            LIB + "/api/table.lm2", LIB + "/sljit/sljit.defines", "html/c-api/lmx.h",
-            MAP + "/http/network/program.lm2", MAP + "/http/network/mcp/program.lm2",
-            MAP + "/lmx_commander/native/window.lm2",
-            MAP + "/lmx_commander/native/gui/device.lm2",
-            MAP + "/lmx_commander/native/player/player.lm2",
+            "lmx-dev/libraries/install/install.lm2",
+            "lmx-dev/libraries/api/table.lm2",
+            "docs/com.mtk.map/http/network/program.lm2", "docs/com.mtk.map/http/network/mcp/program.lm2",
+            "docs/com.mtk.map/lmx_commander/native/window.lm2",
+            "docs/com.mtk.map/lmx_commander/native/gui/device.lm2",
+            "docs/com.mtk.map/lmx_commander/native/player/player.lm2",
             "docs/runtime_server/native/program.lm2", "docs/runtime_server/src/text_api.lmx",
         })
     if required - names:
@@ -97,25 +86,18 @@ The macOS build uses the development tree in `lmx-dev/kernel-3`.
         text += """
 ## Tool
 
-Для пересборки и проверки Tool на Linux x86-64 или WSL запустите из этого
-каталога следующие команды с установленным GCC. В конце должна появиться
-строка `SEED REPRODUCES ITSELF`. Новый Tool будет в `build/seed/2/lmx`.
+Все исходники LMX сохранены с путями из Git. Для перевода программы
+используйте готовый Tool из соседнего каталога `LMX-Tool`. В настольном
+комплекте проверку самосборки можно запустить из корня комплекта командой
+`python3 rebuild-kit.py . --cc /path/to/compiler`. Подставьте путь к GCC
+или Clang. На Windows используйте `python` и путь к `gcc.exe`.
 
-To rebuild and verify Tool on Linux x86-64 or WSL, run these commands
-here with GCC installed. Use a fresh output directory for each build.
-
-```sh
-ulimit -s 65536
-CC=gcc sh tools/build_from_seed.sh
-```
-
-Модули LMX находятся в `lmx-dev/libraries`, исходники приложений и серверов
-в `docs/com.mtk.map` и `docs/runtime_server`. Для сборки приложений могут
-понадобиться внешние библиотеки и инструменты из описаний модулей.
-
-LMX modules are in `lmx-dev/libraries`. Applications and servers are in
-`docs/com.mtk.map` and `docs/runtime_server`. Building these can require
-third-party libraries and tools listed in the module documentation.
+All LMX sources use their original Git paths. Use the translator beside
+this folder in `LMX-Tool`. To verify a desktop kit, run
+`python3 rebuild-kit.py . --cc /path/to/compiler` from the kit root.
+Use the path to GCC or Clang. On Windows use `python` and `gcc.exe`.
+The translator generates its C output during the build. Other languages
+and build scripts are available in https://github.com/michael0xf/LMX.
 """
     else:
         text += """
@@ -131,23 +113,31 @@ def main():
     parser.add_argument("--full", action="store_true")
     parser.add_argument("--mac", action="store_true")
     args = parser.parse_args()
-    paths = sources(KERNEL + (FULL + MODULES if args.full else ()))
-    check(paths, args.full)
     out = args.output
     if out.is_symlink() or (out.exists() and any(out.iterdir())):
         parser.error(f"Expected an empty output directory, got {out}")
     out.mkdir(parents=True, exist_ok=True)
     rows = ["SHA256\tfile"]
+    if args.full:
+        exporter = runpy.run_path(str(Path(__file__).with_name("lmx-sources.py")))
+        exporter["export"](out)
+        (out / "LICENSE").write_bytes(Path("LICENSE").read_bytes())
+        paths = sorted((p.relative_to(out) for p in out.rglob("*") if p.is_file()),
+                       key=Path.as_posix)
+    else:
+        paths = sources(KERNEL)
+        for path in paths:
+            data = path.read_bytes()
+            if b"\0" in data:
+                raise ValueError(f"Binary file in source tree {path}")
+            data.decode("utf-8")
+            target = out / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            target.chmod(0o755 if path.stat().st_mode & 0o111 else 0o644)
+    check(paths, args.full)
     for path in paths:
-        data = path.read_bytes()
-        if b"\0" in data:
-            raise ValueError(f"Binary file in source tree {path}")
-        data.decode("utf-8")
-        target = out / path
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)
-        target.chmod(0o755 if path.stat().st_mode & 0o111 else 0o644)
-        rows.append(f"{sha256(data).hexdigest()}\t{path.as_posix()}")
+        rows.append(f"{sha256((out / path).read_bytes()).hexdigest()}\t{path.as_posix()}")
     (out / "FILES.TSV").write_bytes(("\n".join(rows) + "\n").encode("utf-8"))
     (out / "README.md").write_bytes(readme(args.full, args.mac))
     print(f"LMX sources in {out}, {len(paths)} files")

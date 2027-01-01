@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/com.mtk.map/lmx_commander/native/android/app/build.gradle'
       - 'tools/embedded/rv64/abi.sh'
       - 'tools/full/android.sh'
       - 'third_party/lmx_c99_compact/extensions/scientific_netcdf/**'

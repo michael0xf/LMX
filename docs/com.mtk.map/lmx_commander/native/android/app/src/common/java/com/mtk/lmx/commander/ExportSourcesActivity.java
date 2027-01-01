@@ -94,6 +94,7 @@ public final class ExportSourcesActivity extends Activity {
                     String path = file.getName();
                     if (file.isDirectory() || !(path.startsWith("assets/core/")
                             || path.startsWith("assets/LMX-Tool/")
+                            || path.startsWith("assets/licenses/")
                             || path.equals("assets/adapters.zip"))) continue;
                     zip.putNextEntry(new ZipEntry(path.substring("assets/".length())));
                     try (InputStream in = apk.getInputStream(file)) {

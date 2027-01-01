@@ -15,12 +15,11 @@ export ANDROID_API=30
 # Both flavours use the same verified public roots as the desktop loader.
 sh lmx-dev/libraries/install/https/release-ca.sh "$work/ca"
 export INSTALL_CA_FILE="$work/ca/mozilla.pem" INSTALL_CA_NOTICE="$work/ca/ca-roots.txt"
-# Stage the shared sources once, before this checkout acquires generated
-# files. The two runners supply distinct native Tools to the merged APK.
+# The package job adds all LMX sources from its clean checkout. Each
+# native runner supplies only the Tool for its own Android ABI.
 assets=$RUNNER_TEMP/native/full/assets
 mkdir -p "$assets/LMX-Tool"
 if [ "$abi" = arm64-v8a ]; then
-  python3 tools/platforms/source-kit.py "$assets/core" --full
   python3 tools/platforms/source-kit.py "$RUNNER_TEMP/native/compact/assets/core"
 fi
 bash tools/platforms/kit-tool.sh "android-$arch" "$assets/LMX-Tool/$abi"
@@ -57,9 +56,7 @@ if [ "$abi" = arm64-v8a ]; then
   # A nested source archive preserves .gitignore and language-specific filenames.
   (cd "$RUNNER_TEMP/cli/LMX"; find bindings python licenses -type f | LC_ALL=C sort | zip -q -X -9 "$RUNNER_TEMP/adapters.zip" -@
    zip -q -X -9 "$RUNNER_TEMP/adapters.zip" *.h *.c *.py ABI.md exports.txt)
-  for flavor in full compact; do
-    mkdir -p "$RUNNER_TEMP/native/$flavor/assets"
-    cp "$RUNNER_TEMP/adapters.zip" "$RUNNER_TEMP/native/$flavor/assets/"
-  done
+  cp "$RUNNER_TEMP/adapters.zip" "$RUNNER_TEMP/native/compact/assets/"
+  cp -R "$RUNNER_TEMP/cli/licenses" "$assets/"
   cp --parents full/assets/{lmx.lmx,GLYPHS-LICENSE.txt} compact/assets/{lmx*.h,exports.txt} "$RUNNER_TEMP/native/"
 fi

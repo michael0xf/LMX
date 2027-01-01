@@ -36,13 +36,13 @@
       "run": 53148533301,
       "sha256": "21ea22977add495eb9cbb257b8cd3920907527b64910508e1a51778adf654574"
     },
-    "LMX-Compact-Terminal-233-r33-android-arm64.zip": {
-      "run": 53147821105,
-      "sha256": "3d10fec7716f688efc5e319ad178690d6d7b6ad8a2beef133beceb127003d207"
+    "LMX-Compact-Terminal-233-r34-android-arm64.zip": {
+      "run": 53160057192,
+      "sha256": "a742df3185b44bfdf692babf180761f022b031695bbf5ffe2c3ea1420cd7b4fe"
     },
-    "LMX-Compact-Terminal-233-r33-android-x86_64.zip": {
-      "run": 53147821105,
-      "sha256": "49c49f3ef8b922b14dbb571d5e5ff6fc5bde482ecb90b33c66271dce892e87a7"
+    "LMX-Compact-Terminal-233-r34-android-x86_64.zip": {
+      "run": 53160057192,
+      "sha256": "b17b28c057807da8d72fb5fa8f82bcc359b4e49afcc6aaa35c37e673747ef985"
     },
     "LMX-Compact-Terminal-233-r33-linux-riscv64-musl.zip": {
       "run": 53148533301,
@@ -64,9 +64,9 @@
       "run": 53148533301,
       "sha256": "027dde7ec7810ecbc1f85295511d911ff97dcf17f82b3212ce2788b489af012c"
     },
-    "LMX-Embedded-233-abi1-r33-android.zip": {
-      "run": 53149370970,
-      "sha256": "160ea7d48a51979f6043e3bbf874cfa022482a26ee0202cf215be3b89f17f3f0"
+    "LMX-Embedded-233-abi1-r34-android.zip": {
+      "run": 53161855557,
+      "sha256": "c79ec11b0e7aff6f9bf1163e84d313ea21254870834982a2eea43ac910f62cae"
     },
     "LMX-Embedded-233-abi1-r33-linux-riscv64-musl.zip": {
       "run": 53148533301,
@@ -88,13 +88,13 @@
       "run": 53148533301,
       "sha256": "7efe47a9698564b97151af7f0ca5f10ea0dd2a21ab8367e4d9c1f4ac414fa494"
     },
-    "LMX-Terminal-233-r33-android-arm64.zip": {
-      "run": 53145016972,
-      "sha256": "1dc5c09016a3db27a3d8d519e6a95e5f380d4f1581f32050b450a15276332c56"
+    "LMX-Terminal-233-r34-android-arm64.zip": {
+      "run": 53160057295,
+      "sha256": "04e2b168bcd0891d32e8f720d83ba92a4f63c860b99818ea522810b8eb92310e"
     },
-    "LMX-Terminal-233-r33-android-x86_64.zip": {
-      "run": 53145016972,
-      "sha256": "05408e4cbb196915dbdffc4676ac45566466b1ac876208a83d0d10aed4f9e258"
+    "LMX-Terminal-233-r34-android-x86_64.zip": {
+      "run": 53160057295,
+      "sha256": "fe1ce9c824fa5bc7e7e27213732fe5098c2f89f909e136bc9fb47f503e9075ec"
     },
     "LMX-Terminal-233-r33-linux-riscv64-musl.zip": {
       "run": 53144778830,
@@ -120,25 +120,25 @@
       "run": 53160057235,
       "sha256": "56fea98efa425be0e22b027651e6127cdc09f9a76725c3d9868e73cf2df5b82f"
     },
-    "LMX-Compact-233-r33-freedos-x86.zip": {
-      "run": 53145591212,
-      "sha256": "2983ad4a388f5d52488616697d4d33e8d5a9db7a9088921bc1f0cc71a10528ca"
+    "LMX-Compact-233-r34-freedos-x86.zip": {
+      "run": 53160057235,
+      "sha256": "2c887cb74db015dff035125e25a98ae9e26f8aa717a6e8d5732bc346af9abb17"
     },
-    "LMX-Compact-Terminal-233-r33-freedos-x86.zip": {
-      "run": 53145591212,
-      "sha256": "feac73e50e76bae8f46ecf994362f76d2808a5f055ec0b61696d17262e51bd4a"
+    "LMX-Compact-Terminal-233-r34-freedos-x86.zip": {
+      "run": 53160057235,
+      "sha256": "1073aceb958a0f1e09a1d2e401c78424d40813fc4f984d29a23a235d6473f91f"
     },
-    "LMX-Terminal-233-r33-freedos-x86.zip": {
-      "run": 53145591212,
-      "sha256": "fb98e0af9acbea8062cfa07eaafcbc7ea68210bc879ea84024f4a6dc66f65535"
+    "LMX-Terminal-233-r34-freedos-x86.zip": {
+      "run": 53160057235,
+      "sha256": "6b573076eb5b416a449dbc60c5a05c8155331653c3ec8bf0cafade764d068907"
     },
     "LMX-Terminal-233-r34-windows-nt4-x86.zip": {
       "run": 53160057235,
       "sha256": "f64fed6652234e272e32fc99913f9c58f75c510001a5e2e2b17d9e58d9554166"
     },
-    "LMX-233-r33-freedos-x86.zip": {
-      "run": 53145591212,
-      "sha256": "bf66c5b7322292606d4738e100d2a266150b1ad37458ef4387efeed51470a47b"
+    "LMX-233-r34-freedos-x86.zip": {
+      "run": 53160057235,
+      "sha256": "12de4baa15f10adf50839853491602f5e037a3a40a3ae3bc878a3e66aeb99d34"
     },
     "LMX-Compact-233-r34-windows-nt4-x86.zip": {
       "run": 53160057235,
@@ -178,6 +178,8 @@
     }
   },
   "build": [
-    "windows-nt4-x86"
+    "freedos-x86",
+    "android-arm64",
+    "android-x86_64"
   ]
 }

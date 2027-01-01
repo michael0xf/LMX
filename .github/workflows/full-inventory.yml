@@ -140,6 +140,8 @@ jobs:
           name: port-${{ matrix.target }}
           path: |
             ${{ runner.temp }}/cross/*.log
+            ${{ runner.temp }}/cross/pq/openssl/*-prefix/src/*-stamp/*.log
+            ${{ runner.temp }}/cross/sodium/config.log
             ${{ runner.temp }}/cross/inventory.json
             ${{ runner.temp }}/cross/dll/*.json
             ${{ runner.temp }}/cross/dll/build.log

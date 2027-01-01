@@ -27,7 +27,7 @@ case $target in
         # Commander minSdk and ci-native.sh both target API 30. This exposes
         # Bionic's iconv, getrandom and aligned_alloc without compatibility stubs.
         flags+=("-DCMAKE_TOOLCHAIN_FILE=$ndk/build/cmake/android.toolchain.cmake"
-            "-DANDROID_ABI=$abi" -DANDROID_PLATFORM=android-30
+            "-DANDROID_ABI=$abi" -DANDROID_PLATFORM=android-30 -DLMX_ANDROID_API=30
             -DANDROID_STL=c++_shared -DLMX_GRAPHICS_SOKOL_BACKEND=GLES3)
         ndkbin=$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin
         export NM=$ndkbin/llvm-nm AR=$ndkbin/llvm-ar LD=$ndkbin/ld.lld
@@ -37,10 +37,21 @@ case $target in
         printf '#!/bin/sh\nexec "%s" cc -target riscv64-linux-musl "$@"\n' "$ZIG" > "$build/rv-cc"
         chmod +x "$build/rv-cc"
         export CC=$build/rv-cc NM=llvm-nm AR=llvm-ar LD=ld.lld
+        # Sokol needs a real target loader. Use the collection’s own headers
+        # and link to the Alpine riscv64 Vulkan ABI. Keep it out of the kit.
+        loader=${RV_VULKAN_APK:-"$build/vulkan-loader.apk"}
+        if [[ ! -f "$loader" ]]; then
+            curl --fail --location --retry 3 https://dl-cdn.alpinelinux.org/alpine/v3.22/main/riscv64/vulkan-loader-1.4.313.0-r0.apk -o "$loader"
+        fi
+        echo "b17a60950d2b0234d3f8906932ff3745e89d3c629e2ca0a94b433db2adb05435  $loader" | sha256sum -c -
+        mkdir -p "$build/vulkan"
+        tar xzf "$loader" -C "$build/vulkan" usr/lib/libvulkan.so.1 usr/lib/libvulkan.so.1.4.313
         # Let Ninja track archive dependencies. Zig rejects --dependency-file.
         flags+=(-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=riscv64
             -DCMAKE_LINK_DEPENDS_USE_LINKER=OFF
-            -DLMX_WITH_MYSQL=OFF -DLMX_HEADLESS=ON -DLMX_PLATFORM_SDL_X11=OFF
+            -DLMX_WITH_MYSQL=OFF -DLMX_HEADLESS=OFF -DLMX_GRAPHICS_SOKOL_BACKEND=VULKAN
+            "-DVulkan_INCLUDE_DIR=$PWD/third_party/lmx_c99_compact/vendor/sdl3/src/video/khronos"
+            "-DVulkan_LIBRARY=$build/vulkan/usr/lib/libvulkan.so.1" -DLMX_PLATFORM_SDL_X11=OFF
             -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY
             -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY -DCMAKE_DISABLE_FIND_PACKAGE_PkgConfig=TRUE)
         ;;

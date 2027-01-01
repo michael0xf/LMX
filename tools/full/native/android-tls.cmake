@@ -8,7 +8,7 @@ function(full_android_tls)
     get_target_property(compact lmx_c99_all SOURCE_DIR)
     set(vendor "${compact}/vendor/openssl")
     set(log "${CMAKE_BINARY_DIR}/android-tls.log")
-    file(WRITE "${log}" "Android ${ANDROID_ABI} API ${CMAKE_SYSTEM_VERSION}\n")
+    file(WRITE "${log}" "Android ${ANDROID_ABI} API ${LMX_ANDROID_API}\n")
     if(ANDROID_ABI STREQUAL "arm64-v8a")
         set(profile android-arm64)
         set(host aarch64-linux-android)
@@ -69,7 +69,7 @@ function(full_android_tls)
     set(configure perl "${work}/openssl-${version}/Configure" "${profile}"
         no-shared no-asm no-apps no-tests no-docs no-module no-engine no-legacy
         no-zlib no-zstd no-brotli no-dso no-autoload-config no-quic
-        --openssldir=/etc/ssl -std=c99 -fPIC "-D__ANDROID_API__=${CMAKE_SYSTEM_VERSION}")
+        --openssldir=/etc/ssl -std=c99 -fPIC "-D__ANDROID_API__=${LMX_ANDROID_API}")
     set(headers make -j4 build_generated)
     foreach(step IN ITEMS configure headers)
         execute_process(COMMAND ${env} ${${step}} WORKING_DIRECTORY "${generated}"
@@ -139,7 +139,7 @@ function(full_android_tls)
     set(LMX_DB_OPENSSL ON)
     set(LMX_PQ_TLS_INCLUDE "${generated}/include")
     set(LMX_DB_POSIX_HOST "${host}")
-    set(LMX_PQ_TARGET_CC "${bin}/${LMX_DB_POSIX_HOST}${CMAKE_SYSTEM_VERSION}-clang")
+    set(LMX_PQ_TARGET_CC "${bin}/${LMX_DB_POSIX_HOST}${LMX_ANDROID_API}-clang")
     add_subdirectory("${compact}/extensions/postgresql" pq)
     target_link_libraries(lmx_c99_all INTERFACE LMX::pq)
 

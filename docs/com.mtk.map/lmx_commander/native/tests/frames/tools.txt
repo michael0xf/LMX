@@ -1,6 +1,6 @@
 Left            Files           Commands        Applications    Options         Right
 >
-Left \ Приложения                               /demo/Right
+Left > Приложения                               /demo/Right
   1  📁   Файлы                                           Name          │         Name
   2  Калькулятор                                /..                    │
   3  MP3-плеер                                   reply.lmx             │

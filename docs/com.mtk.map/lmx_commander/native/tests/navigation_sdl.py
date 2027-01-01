@@ -57,7 +57,7 @@ def follow(ui, label):
     # inside the current path and in either file column.
     frame = ui.frame()
     for y, row in enumerate(frame.splitlines()):
-        if ' \\ ' in row and label in row:
+        if ' > ' in row and label in row:
             ui.event(f'tap {row.index(label) + len(label) // 2} {y}')
             return
     raise AssertionError((label, frame))
@@ -165,7 +165,7 @@ def history(exe):
             ui.event('Tab')
             # Skip an intermediate level while the opposite pane owns
             # focus. The retained forward branch must still be clickable.
-            trail = 'Right \\ Шаг \\ Два'
+            trail = 'Right > Шаг > Два'
             before = ui.wait(trail, 5).splitlines()
             y = next(i for i, row in enumerate(before) if trail in row)
             x = cell_row(before[y]).index('Два') + 1
@@ -186,7 +186,7 @@ def history(exe):
             ui.wait('home.txt', 5)
             ui.event('Alt+Y')
             frame = ui.wait('Приложения', 5)
-            assert 'Right \\ Приложения' in frame and ' \\ Шаг' not in frame, frame
+            assert 'Right > Приложения' in frame and ' > Шаг' not in frame, frame
             follow(ui, 'Right')
             ui.wait('home.txt', 5)
             follow(ui, 'Приложения')

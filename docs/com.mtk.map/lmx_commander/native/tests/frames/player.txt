@@ -1,6 +1,6 @@
 Left                      Files                     Commands                  Applications              Options                   Right
 >
-Left \ Приложения \ MP3-плеер                                                 /demo/Right
+Left > Приложения > MP3-плеер                                                 /demo/Right
   1 >2.mp3                                                                                     Name                 │                 Name
   2  10.MP3                                                                   /..                                   │
                                                                                10.MP3                               │

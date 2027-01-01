@@ -44,7 +44,7 @@ RootsCheck:
             entry\choose("/Left" 6)
             check.screen\step("\r" "in-left.txt")
             check.screen\step("\177" "at-home.txt")
-            check.line\has(3 "Left \\ Все корни")
+            check.line\has(3 "Left > Все корни")
             check.screen\step("\177" "/demo/Documents")
             ScreenRows.line\starts(39 " 2 / ")
             check.screen\step("\r" "at-home.txt")
@@ -53,11 +53,11 @@ RootsCheck:
             check.screen\step("\r" "at-home.txt")
             # Both panels enter the same place. Backspace after Tab affects only the left.
             check.screen\step("\033[1;3Q" "/demo/Documents")
-            check.line\has(3 "Right \\ Все корни")
-            Panels.expect\that(ScreenRows.portion\has(3 109 "Left \\ Все корни") "Alt+F2 replaced the left panel" "Left")
+            check.line\has(3 "Right > Все корни")
+            Panels.expect\that(ScreenRows.portion\has(3 109 "Left > Все корни") "Alt+F2 replaced the left panel" "Left")
             PseudoTerminal.repeated\wait("\033[B\r" "at-home.txt" 2)
             check.screen\step("\t\177" "/demo/Documents")
-            ScreenRows.line\starts(3 "Left \\ Все корни")
+            ScreenRows.line\starts(3 "Left > Все корни")
             Panels.expect\that((check.occurrences\count(0 "at-home.txt") = 1) "Expected HOME on the other side" "at-home.txt")
     scenario:
         timer :int
@@ -76,7 +76,7 @@ RootsCheck:
             # At 180 columns, the three-column left pane gives the label
             # 26 cells. Wrap after the slash so Documents stays together.
             check.screen\step("\033[1;3P" " Documents ")
-            ScreenRows.content\both(3 "Left \\ Все корни" "/demo/Right")
+            ScreenRows.content\both(3 "Left > Все корни" "/demo/Right")
             Panels.expect\that(ScreenRows.portion\has(5 89 "Name") "Expected a Roots header" "Name")
             ScreenRows.line\starts(6 " Local /")
             ScreenRows.line\starts(7 " /demo ")

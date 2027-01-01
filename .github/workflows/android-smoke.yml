@@ -1,0 +1,85 @@
+name: Android signed release smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/android-publication.json'
+      - '.github/workflows/android-smoke.yml'
+      - 'tools/android-touch/signed.py'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  signed:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android-smoke]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      EVIDENCE: ${{ github.workspace }}/results
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/android-touch
+      - name: Fetch the approved pair without re-signing or adding test instrumentation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          request=.github/android-publication.json
+          run=$(jq -er .run "$request")
+          v=$(jq -er .version "$request")
+          [[ "$run" =~ ^[0-9]+$ && "$v" =~ ^[0-9]+-r[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e '
+            .head_branch=="main" and .path==".github/workflows/android-release.yml" and
+            .conclusion=="success" and .repository.id==.head_repository.id'
+          mkdir "$EVIDENCE"
+          gh run download "$run" -n "LMX-$v-android-signed" -D "$RUNNER_TEMP/apks"
+          cp "$request" "$EVIDENCE"
+          cd "$RUNNER_TEMP/apks"
+          jq -e --slurpfile p "$EVIDENCE/android-publication.json" '. == $p[0]' android-publication.json
+          for prefix in LMX LMX-Compact; do
+            file="$prefix-$v-android.apk"
+            hash=$(jq -er --arg f "$file" '.sha256[$f]' android-publication.json)
+            [[ "$hash" =~ ^[a-f0-9]{64}$ && -f "$file" && ! -L "$file" ]]
+            echo "$hash  $file" | sha256sum -c -
+            mv "$file" "$prefix.apk"
+          done
+      - name: Open Full and Compact on a fresh Android 14 device
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          image='system-images;android-34;default;x86_64'
+          test -c /dev/kvm
+          if [[ ! -w /dev/kvm ]]; then sudo chown "$(id -u)" /dev/kvm; fi
+          sdkmanager 'platform-tools' emulator "$image"
+          name=lmx_touch_$GITHUB_RUN_ID
+          echo no | avdmanager create avd --name "$name" --package "$image" --device pixel_2
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" -avd "$name" -port 5582 -accel on -gpu swiftshader \
+            -no-window -no-snapshot -no-audio -no-boot-anim -no-metrics -camera-back none \
+            -camera-front none -cores 2 -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for _ in {1..90}; do
+            kill -0 "$pid" || break
+            if timeout 5 adb -s emulator-5582 shell getprop sys.boot_completed | tr -d '\r' | grep -Fx 1; then
+              python3 -B tools/android-touch/signed.py
+              exit 0
+            fi
+            sleep 3
+          done
+          tail -50 "$RUNNER_TEMP/emulator.log"
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: signed-android-smoke
+          path: ${{ env.EVIDENCE }}
+          retention-days: 3

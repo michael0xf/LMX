@@ -13,12 +13,12 @@
         "Both APKs include LMX files under `assets/core/`. The kernel sources, build recipes and tests are in `assets/core/src/`."
       ],
       [
-        "Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`.",
-        "In Full and Compact for Windows NT x86 and FreeDOS, `REBUILD` builds the kernel from `SRC/kernel/` using the recipe in `SRC/recipe.lm2`."
+        "Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`. See `SRC/FILES.TSV` for original paths and SHA-256. Both editions include the translator and its graph under `TOOL/`.\n\nFull for Windows NT x86 and FreeDOS includes the LMX files with their original names in `SOURCE.ZIP`. Extract this archive on a volume that supports long filenames. The target libraries are in `ABI/FULL/`. On FreeDOS, `ABI/FULL/FILES.TXT` maps the short names to the original filenames. The loader is in `abi/` on Windows NT x86 and `COMPACT/` on FreeDOS.",
+        "On Windows NT x86 and FreeDOS, `REBUILD` builds the kernel from `SRC/kernel/`. Both Full and Compact include the complete `src/` tree in `SOURCE.ZIP`, with the original filenames, build recipes and tests."
       ],
       [
-        "Full for Windows NT x86 and FreeDOS includes the LMX files with their original names in `SOURCE.ZIP`. Extract this archive on a volume that supports long filenames. The target libraries are in `ABI/FULL/`.",
-        "Both editions include the entire `src/` directory in `SOURCE.ZIP`, with the original filenames, build recipes and tests. Extract this archive on a volume that supports long filenames. In Full, the target libraries are in `ABI/FULL/`."
+        "Full is Compact with all modules and applications included.",
+        "Full also includes LMX Commander, applications and libraries for the target platform."
       ]
     ],
     "html/commander-download.ru.md": [
@@ -31,12 +31,12 @@
         "В обоих APK файлы LMX находятся в `assets/core/`. В папке `assets/core/src/` лежат исходники ядра, рецепты сборки и тесты."
       ],
       [
-        "В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool.",
-        "В Full и Compact для Windows NT x86 и FreeDOS команда `REBUILD` собирает ядро из `SRC/kernel/` по рецепту `SRC/recipe.lm2`."
+        "В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool. В `SRC/FILES.TSV` указаны исходные имена и SHA-256. В обеих сборках переводчик и его граф находятся в `TOOL/`.\n\nВ Full для Windows NT x86 и FreeDOS файлы LMX с полными именами находятся в `SOURCE.ZIP`. Распакуйте его на диске с поддержкой длинных имён. Библиотеки для целевой системы находятся в `ABI/FULL/`. В FreeDOS соответствие коротких имён исходным указано в `ABI/FULL/FILES.TXT`. Загрузчик находится в `abi/` на Windows NT x86 и в `COMPACT/` на FreeDOS.",
+        "В Windows NT x86 и FreeDOS команда `REBUILD` собирает ядро из `SRC/kernel/`. В Full и Compact архив `SOURCE.ZIP` содержит всю папку `src/` с исходными именами файлов, рецептами сборки и тестами."
       ],
       [
-        "В Full для Windows NT x86 и FreeDOS файлы LMX с полными именами находятся в `SOURCE.ZIP`. Распакуйте его на диске с поддержкой длинных имён. Библиотеки для целевой системы находятся в `ABI/FULL/`.",
-        "В обеих сборках архив `SOURCE.ZIP` содержит всю папку `src/` с исходными именами файлов, включая рецепты сборки и тесты. Распакуйте его на диске с поддержкой длинных имён. В Full библиотеки для целевой системы находятся в `ABI/FULL/`."
+        "Full — тот же Compact со всеми модулями и приложениями.",
+        "В Full дополнительно входят LMX Commander, приложения и библиотеки для выбранной платформы."
       ]
     ],
     "html/language.en.md": [
@@ -49,12 +49,12 @@
         "Both APKs include LMX files under `assets/core/`. The kernel sources, build recipes and tests are in `assets/core/src/`."
       ],
       [
-        "Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`.",
-        "In Full and Compact for Windows NT x86 and FreeDOS, `REBUILD` builds the kernel from `SRC/kernel/` using the recipe in `SRC/recipe.lm2`."
+        "Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`. See `SRC/FILES.TSV` for original paths and SHA-256. Both editions include the translator and its graph under `TOOL/`.\n\nFull for Windows NT x86 and FreeDOS includes the LMX files with their original names in `SOURCE.ZIP`. Extract this archive on a volume that supports long filenames. The target libraries are in `ABI/FULL/`. On FreeDOS, `ABI/FULL/FILES.TXT` maps the short names to the original filenames. The loader is in `abi/` on Windows NT x86 and `COMPACT/` on FreeDOS.",
+        "On Windows NT x86 and FreeDOS, `REBUILD` builds the kernel from `SRC/kernel/`. Both Full and Compact include the complete `src/` tree in `SOURCE.ZIP`, with the original filenames, build recipes and tests."
       ],
       [
-        "Full for Windows NT x86 and FreeDOS includes the LMX files with their original names in `SOURCE.ZIP`. Extract this archive on a volume that supports long filenames. The target libraries are in `ABI/FULL/`.",
-        "Both editions include the entire `src/` directory in `SOURCE.ZIP`, with the original filenames, build recipes and tests. Extract this archive on a volume that supports long filenames. In Full, the target libraries are in `ABI/FULL/`."
+        "Full is Compact with all modules and applications included.",
+        "Full also includes LMX Commander, applications and libraries for the target platform."
       ]
     ],
     "html/language.ru.md": [
@@ -67,32 +67,32 @@
         "В обоих APK файлы LMX находятся в `assets/core/`. В папке `assets/core/src/` лежат исходники ядра, рецепты сборки и тесты."
       ],
       [
-        "В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool.",
-        "В Full и Compact для Windows NT x86 и FreeDOS команда `REBUILD` собирает ядро из `SRC/kernel/` по рецепту `SRC/recipe.lm2`."
+        "В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool. В `SRC/FILES.TSV` указаны исходные имена и SHA-256. В обеих сборках переводчик и его граф находятся в `TOOL/`.\n\nВ Full для Windows NT x86 и FreeDOS файлы LMX с полными именами находятся в `SOURCE.ZIP`. Распакуйте его на диске с поддержкой длинных имён. Библиотеки для целевой системы находятся в `ABI/FULL/`. В FreeDOS соответствие коротких имён исходным указано в `ABI/FULL/FILES.TXT`. Загрузчик находится в `abi/` на Windows NT x86 и в `COMPACT/` на FreeDOS.",
+        "В Windows NT x86 и FreeDOS команда `REBUILD` собирает ядро из `SRC/kernel/`. В Full и Compact архив `SOURCE.ZIP` содержит всю папку `src/` с исходными именами файлов, рецептами сборки и тестами."
       ],
       [
-        "В Full для Windows NT x86 и FreeDOS файлы LMX с полными именами находятся в `SOURCE.ZIP`. Распакуйте его на диске с поддержкой длинных имён. Библиотеки для целевой системы находятся в `ABI/FULL/`.",
-        "В обеих сборках архив `SOURCE.ZIP` содержит всю папку `src/` с исходными именами файлов, включая рецепты сборки и тесты. Распакуйте его на диске с поддержкой длинных имён. В Full библиотеки для целевой системы находятся в `ABI/FULL/`."
+        "Full — тот же Compact со всеми модулями и приложениями.",
+        "В Full дополнительно входят LMX Commander, приложения и библиотеки для выбранной платформы."
       ]
     ],
     "html/verify-downloads.en.md": [
       [
-        "Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`.",
-        "In Full and Compact for Windows NT x86 and FreeDOS, `REBUILD` builds the kernel from `SRC/kernel/` using the recipe in `SRC/recipe.lm2`."
+        "Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`. See `SRC/FILES.TSV` for original paths and SHA-256. Both editions include the translator and its graph under `TOOL/`.\n\nFull for Windows NT x86 and FreeDOS includes the LMX files with their original names in `SOURCE.ZIP`. Extract this archive on a volume that supports long filenames. The target libraries are in `ABI/FULL/`. On FreeDOS, `ABI/FULL/FILES.TXT` maps the short names to the original filenames. The loader is in `abi/` on Windows NT x86 and `COMPACT/` on FreeDOS.",
+        "On Windows NT x86 and FreeDOS, `REBUILD` builds the kernel from `SRC/kernel/`. Both Full and Compact include the complete `src/` tree in `SOURCE.ZIP`, with the original filenames, build recipes and tests."
       ],
       [
-        "Full for Windows NT x86 and FreeDOS includes the LMX files with their original names in `SOURCE.ZIP`. Extract this archive on a volume that supports long filenames. The target libraries are in `ABI/FULL/`.",
-        "Both editions include the entire `src/` directory in `SOURCE.ZIP`, with the original filenames, build recipes and tests. Extract this archive on a volume that supports long filenames. In Full, the target libraries are in `ABI/FULL/`."
+        "Compact provides the LMX language library with the kernel, module loader, libcurl and their dependencies, along with headers, adapters and library clients. Open `LMX` in a standalone Compact archive or `LMX-Embedded` in the [LMX Embedded SDK](read.html?doc=language&lang=en#compact-sdk). The graphics archive and SDK include the windowed client.",
+        "Open `LMX` in the Compact archive to find the LMX library, its kernel and module loader, and the clients for your platform. The [LMX Embedded SDK](read.html?doc=language&lang=en#compact-sdk) includes headers, adapters and examples in `LMX-Embedded`. The graphics archive and SDK include the windowed client."
       ]
     ],
     "html/verify-downloads.ru.md": [
       [
-        "В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool.",
-        "В Full и Compact для Windows NT x86 и FreeDOS команда `REBUILD` собирает ядро из `SRC/kernel/` по рецепту `SRC/recipe.lm2`."
+        "В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool. В `SRC/FILES.TSV` указаны исходные имена и SHA-256. В обеих сборках переводчик и его граф находятся в `TOOL/`.\n\nВ Full для Windows NT x86 и FreeDOS файлы LMX с полными именами находятся в `SOURCE.ZIP`. Распакуйте его на диске с поддержкой длинных имён. Библиотеки для целевой системы находятся в `ABI/FULL/`. В FreeDOS соответствие коротких имён исходным указано в `ABI/FULL/FILES.TXT`. Загрузчик находится в `abi/` на Windows NT x86 и в `COMPACT/` на FreeDOS.",
+        "В Windows NT x86 и FreeDOS команда `REBUILD` собирает ядро из `SRC/kernel/`. В Full и Compact архив `SOURCE.ZIP` содержит всю папку `src/` с исходными именами файлов, рецептами сборки и тестами."
       ],
       [
-        "В Full для Windows NT x86 и FreeDOS файлы LMX с полными именами находятся в `SOURCE.ZIP`. Распакуйте его на диске с поддержкой длинных имён. Библиотеки для целевой системы находятся в `ABI/FULL/`.",
-        "В обеих сборках архив `SOURCE.ZIP` содержит всю папку `src/` с исходными именами файлов, включая рецепты сборки и тесты. Распакуйте его на диске с поддержкой длинных имён. В Full библиотеки для целевой системы находятся в `ABI/FULL/`."
+        "В Compact входят библиотека языка LMX с ядром, загрузчиком модулей, libcurl и их зависимостями, заголовки, адаптеры и клиенты библиотеки. В отдельном архиве Compact откройте папку `LMX`. В [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk) откройте `LMX-Embedded`. Оконный клиент есть в графическом архиве и SDK.",
+        "В архиве Compact откройте папку `LMX`. В ней находятся библиотека LMX с ядром и загрузчиком модулей и клиенты для выбранной платформы. Заголовки, адаптеры и примеры для встраивания входят в [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk). В нём откройте папку `LMX-Embedded`. Оконный клиент есть в графическом архиве и SDK."
       ]
     ]
   }

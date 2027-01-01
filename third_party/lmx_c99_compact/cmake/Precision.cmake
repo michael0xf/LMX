@@ -9,6 +9,18 @@ function(_lmx_add_precision root)
     # Use the upstream's explicit source list, not a glob of demos/tests.
     include("${_tommath}/sources.cmake")
     list(TRANSFORM SOURCES PREPEND "${_tommath}/")
+    if(APPLE AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+        # Apple Clang exposes binary64 via <float.h>, without advertising
+        # the GCC IEC 559 conformance macro checked by LibTomMath.
+        set(_set_double "${CMAKE_CURRENT_BINARY_DIR}/generated/tommath/bn_mp_set_double.c")
+        file(READ "${_tommath}/bn_mp_set_double.c" _source)
+        string(REPLACE "#if defined(__STDC_IEC_559__) || defined(__GCC_IEC_559)"
+            "#include <float.h>\n#if FLT_RADIX == 2 && DBL_MANT_DIG == 53 && DBL_MAX_EXP == 1024 && __SIZEOF_DOUBLE__ == 8"
+            _source "${_source}")
+        file(WRITE "${_set_double}" "${_source}")
+        list(REMOVE_ITEM SOURCES "${_tommath}/bn_mp_set_double.c")
+        list(APPEND SOURCES "${_set_double}")
+    endif()
     add_library(lmx_tommath STATIC ${SOURCES})
     add_library(LMX::tommath ALIAS lmx_tommath)
     target_include_directories(lmx_tommath PUBLIC "${_tommath}")

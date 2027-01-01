@@ -22,6 +22,10 @@ set(LMX_PNETCDF_INSTALL_PREFIX "${_install}" CACHE INTERNAL "Generated PnetCDF p
 set(_view "${CMAKE_CURRENT_BINARY_DIR}/pnetcdf-source")
 file(MAKE_DIRECTORY "${_install}/include")
 set(_cflags "-Os -std=c99 -pedantic-errors -fPIC -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE=1")
+if(APPLE AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+  # Autoconf's MPI_Comm_rank probe intentionally uses a K&R declaration.
+  string(APPEND _cflags " -D_DARWIN_C_SOURCE=1 -Wno-strict-prototypes -Wno-newline-eof -Wno-format-pedantic")
+endif()
 ExternalProject_Add(lmx_pnetcdf_build
   SOURCE_DIR "${LMX_PNETCDF_VENDOR_DIR}"
   BINARY_DIR "${_build}"

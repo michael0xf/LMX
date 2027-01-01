@@ -210,6 +210,7 @@ def write_sample(samples, dest):
     for filename in ('recipe.lm2', 'program.lm2'):
         shutil.copyfile(HERE / filename, src / filename)
     shutil.copy(HERE / 'check.sh', dest)
+    shutil.copyfile(HERE / 'README.md', dest / 'README.md')
     with (dest / 'methods.txt').open('w', encoding='utf-8', newline='\n') as methods:
         for sample in samples.values():
             header, include = extract(sample, src)

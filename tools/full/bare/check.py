@@ -39,10 +39,13 @@ external = {
 def run(args, log):
     print(shlex.join(map(str, args)), file=log, flush=True)
     result = subprocess.run(args, cwd=build, env=env, stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, text=True, errors='replace')
-    print(result.stdout, file=log, flush=True)
-    if result.returncode:
-        lines = result.stdout.splitlines()
+                            stderr=subprocess.PIPE, text=True, errors='replace')
+    # In particular, llvm-nm emits "no symbols" on stderr for empty
+    # translation units. Merging streams can split actual symbol rows.
+    print(result.stdout, result.stderr, sep='\n', file=log, flush=True)
+    if result.returncode or (args[0] == nm and any(
+            s and not s.endswith('no symbols') for s in result.stderr.splitlines())):
+        lines = (result.stderr or result.stdout).splitlines()
         error = next((line for line in lines if 'error:' in line.lower()), '')
         raise ValueError(error or (lines[-1] if lines else f'{args[0]}: exit {result.returncode}'))
     return result.stdout.splitlines()
@@ -119,7 +122,9 @@ def check(name):
                 raise ValueError('ar member inventory mismatch')
             before = symbols(objects, log)
             after = symbols([archive], log)
-            if before != after or not before:
+            if not before:
+                raise ValueError('No strong global definitions in target objects to compare')
+            if before != after:
                 raise ValueError(f'Object/archive symbols: {len(before)} / {len(after)}, missing {sorted(before-after)[:20]}')
             row.update(status='archive_verified', strong=len(after))
         except ValueError as exc:

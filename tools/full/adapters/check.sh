@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Translate the five L2 adapters using the Tool shipped in this kit.
 set -euo pipefail
+export LC_ALL=C
 here=$(cd "$(dirname "$0")" && pwd)
 kit=$(cd "$here/../../.." && pwd)
 platform_flags=(-std=c99)
@@ -27,11 +28,15 @@ done < "$here/methods.txt"
 source "$settings"
 lmx_target "$tool.build" ""
 read -r -a switches <<< "$CFLAGS"
-read -r -a libs <<< "$LIBS"
+# The macOS row may have no extra libraries. Its Bash 3 treats an empty
+# array as unset under nounset. Always keep the library itself in the array.
+read -r -a extras <<< "$LIBS"
+libs=("$library")
+if [[ -n $LIBS ]]; then libs+=("${extras[@]}"); fi
 directory=$(dirname "$library")
 "${CC:-cc}" "${switches[@]}" "${platform_flags[@]}" -I"$here/include" \
     -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
-    -o "$work/lmx" "$work/lmx.c" "$library" -Xlinker -rpath -Xlinker "$directory" "${libs[@]}"
+    -o "$work/lmx" "$work/lmx.c" -Xlinker -rpath -Xlinker "$directory" "${libs[@]}"
 cp "$here/sample.zip" "$work/"
 printf 'invalid' > "$work/invalid.zip"
 cd "$work"

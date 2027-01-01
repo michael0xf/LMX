@@ -74,6 +74,9 @@ if(LMX_PLATFORM_BUILD_APR)
   else()
     set(_apr_cflags "${CMAKE_C_FLAGS}")
   endif()
+  if(APPLE AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    string(APPEND _apr_cflags " -D_DARWIN_C_SOURCE=1 -Wno-strict-prototypes -Wno-format-pedantic")
+  endif()
   ExternalProject_Add(lmx_apr_build
     SOURCE_DIR "${LMX_PLATFORM_VENDOR_DIR}/apr"
     BINARY_DIR "${CMAKE_CURRENT_BINARY_DIR}/apr-build"

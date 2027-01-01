@@ -2,7 +2,7 @@
 
 Open two folders side by side, copy a file or invite someone to work on a document with you. Native builds of Commander run LMX files without an external compiler, Python, Node.js or a browser. If your project needs a C compiler or Python, pick an available version and confirm. The [automatic installer in LMX](verify-downloads.en.md#installer) takes care of the rest.
 
-In graphical release 233-r30 for Android, Linux, Windows x64 and Macs with Apple silicon or Intel processors, a normal window defaults to 80 columns. Fullscreen and maximized windows use the entire available width. If fewer than 80 columns fit, the canvas extends to 80 columns or 1.9 times the window width, whichever comes first. Switching focus scrolls smoothly to the selected pane. The ⇄ key moves the keyboard and focus together. The filename at the bottom travels between the icon and the size, showing the end first and then the beginning.
+In graphical release 233-r31 for Android, Linux, Windows x64 and Macs with Apple silicon or Intel processors, a normal window defaults to 80 columns. Fullscreen and maximized windows use the entire available width. If fewer than 80 columns fit, the canvas extends to 80 columns or 1.9 times the window width, whichever comes first. Switching focus scrolls smoothly to the selected pane. The ⇄ key moves the keyboard and focus together. The filename at the bottom travels between the icon and the size, showing the end first and then the beginning.
 
 ## Download and start
 
@@ -39,13 +39,13 @@ After the first Android launch, long-press the app icon and choose **Save source
 
 **Android and Linux RISC-V**
 
-- **Android graphical app.** Install `LMX-233-r30-android.apk` for Commander. Choose `LMX-Compact-233-r30-android.apk` to check the library and list modules. Both APKs contain adapter sources in `assets/adapters.zip` and `liblmx.so` for arm64-v8a and x86_64.
+- **Android graphical app.** Install `LMX-233-r31-android.apk` for Commander. Choose `LMX-Compact-233-r31-android.apk` to check the library and list modules. Both APKs contain adapter sources in `assets/adapters.zip` and `liblmx.so` for arm64-v8a and x86_64.
 - **Android Terminal.** Choose one of four ZIPs for Android 11 or later by edition (Full or Compact) and architecture (arm64 or x86-64). Extract it to a folder with write and execute permissions. In the Full `LMX` folder, run `chmod +x lmx_commander`, then `LMX_APP_DIR="$PWD" ./lmx_commander`. The library and adapters are in `abi/`. In Compact, the `lmx` client and `liblmx.so` are in the same folder. [Compact commands](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md) · [Test Full with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
 - **Linux RISC-V 64 Terminal.** On RV64GC with the LP64D ABI, run `./lmx_commander` in the `LMX` folder. Commander is statically linked with musl. [QEMU test](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 
 The Android and RISC-V terminal builds of Commander run without audio or external database clients. Keep all `.lmx` and `.sqlite` files beside `lmx_commander`.
 
-**Experimental builds for 233-r30**
+**Experimental builds for 233-r31**
 
 - **Linux RISC-V 64 musl with graphics.** Run `./lmx` in the `LMX` directory. Use an X11 or XWayland session. The ZIP includes the musl loader, SDL3, Fontconfig, FreeType and HarfBuzz. Commander uses its embedded DejaVu Sans Mono if the desktop has no monospaced font. The X11 window was tested under QEMU.
 - **MIR · mir-run · Linux x86-64.** The terminal and window have separate ZIPs. In `LMX-MIR`, run `./terminal/lmx_commander` or `./window/lmx_commander`. Both include a musl loader, mir-run and XCB. They run without Bash or system glibc. The window uses an X11 or XWayland session. The ZIP includes the X11 clients, SDL3, ALSA and PulseAudio.
@@ -68,7 +68,7 @@ Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The wor
 
 Full also contains Commander, a native Tool in `TOOL/`, modules in `MODULES/` and `SOURCE.ZIP` with original filenames and build scripts. NT Full keeps the loader and SDK under `abi/`. FreeDOS Full uses `COMPACT/` and `ABI/`.
 
-**On-demand installation in Full and Compact 233-r30.** On FreeDOS extract the ZIP at the drive root, for example in `C:\LMX`. Run `GET GCC` or `GET PYTHON` from the `LMX` directory. The loader checks the [signed catalogue](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) and the SHA-256 digest of each separate download. NT 4.0 uses MinGW GCC 4.7.2 and CPython 2.4.4. FreeDOS uses DJGPP GCC 9.3.0 and MicroPython 1.24.1. Run `PYTEST` to check the adapter on an LMX document. In an isolated VM use a [local package folder](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md). The [sources and licences](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-x86-tool-sources-r1.zip) are available separately.
+**On-demand installation in Full and Compact 233-r31.** On FreeDOS extract the ZIP at the drive root, for example in `C:\LMX`. Run `GET GCC` or `GET PYTHON` from the `LMX` directory. The loader checks the [signed catalogue](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) and the SHA-256 digest of each separate download. NT 4.0 uses MinGW GCC 4.7.2 and CPython 2.4.4. FreeDOS uses DJGPP GCC 9.3.0 and MicroPython 1.24.1. Run `PYTEST` to check the adapter on an LMX document. In an isolated VM use a [local package folder](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md). The [sources and licences](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-x86-tool-sources-r1.zip) are available separately.
 
 To rebuild from Full, install GCC and run `REBUILD` in `LMX`. On FreeDOS return to `LMX` and repeat `REBUILD` after each of two reboots. Before starting the result on FreeDOS, reboot once more and run `GCCENV`. The rebuilt kernel and graph are in `OUT/`.
 

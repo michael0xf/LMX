@@ -2,7 +2,7 @@
 
 Откройте две папки рядом, скопируйте файл или пригласите коллегу работать над одним документом. В нативных сборках Commander запускает файлы LMX без внешнего компилятора, Python, Node.js и браузера. Если для вашего проекта понадобится компилятор Си или Python, выберите доступную версию и подтвердите установку. Дальше всё сделает [автоматический установщик LMX](verify-downloads.ru.md#installer).
 
-В графической версии 233-r30 для Android, Linux, Windows x64 и Mac с Apple Silicon или Intel окно по умолчанию рассчитано на 80 колонок. В полноэкранном и развёрнутом окне Commander использует всю ширину экрана. Если помещается меньше 80 колонок, рабочая область расширяется до 80 колонок или до 1,9 ширины окна, смотря какой предел наступит раньше. При смене фокуса рабочая область плавно прокручивается к выбранной панели. Кнопка ⇄ переносит туда Клаву вместе с фокусом. Внизу панели имя файла движется между значком и размером. Сначала виден конец имени, затем начало.
+В графической версии 233-r31 для Android, Linux, Windows x64 и Mac с Apple Silicon или Intel окно по умолчанию рассчитано на 80 колонок. В полноэкранном и развёрнутом окне Commander использует всю ширину экрана. Если помещается меньше 80 колонок, рабочая область расширяется до 80 колонок или до 1,9 ширины окна, смотря какой предел наступит раньше. При смене фокуса рабочая область плавно прокручивается к выбранной панели. Кнопка ⇄ переносит туда Клаву вместе с фокусом. Внизу панели имя файла движется между значком и размером. Сначала виден конец имени, затем начало.
 
 ## Скачать и запустить
 
@@ -39,13 +39,13 @@
 
 **Android и Linux RISC-V**
 
-- **Android с графикой.** Для Commander установите `LMX-233-r30-android.apk`. Для проверки библиотеки и просмотра списка модулей выберите `LMX-Compact-233-r30-android.apk`. В обоих APK есть `assets/adapters.zip` с исходниками и `liblmx.so` для arm64-v8a и x86_64.
+- **Android с графикой.** Для Commander установите `LMX-233-r31-android.apk`. Для проверки библиотеки и просмотра списка модулей выберите `LMX-Compact-233-r31-android.apk`. В обоих APK есть `assets/adapters.zip` с исходниками и `liblmx.so` для arm64-v8a и x86_64.
 - **Android Terminal.** Есть четыре ZIP для Android 11 и новее. Выберите Full или Compact и архитектуру arm64 или x86-64. Распакуйте ZIP в каталог с правами записи и исполнения. В папке `LMX` из Full выполните `chmod +x lmx_commander`, затем `LMX_APP_DIR="$PWD" ./lmx_commander`. Библиотека и адаптеры лежат в `abi/`. В Compact клиент `lmx` и `liblmx.so` лежат рядом. [Команды Compact](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md) · [Проверка Full через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
 - **Linux RISC-V 64 Terminal.** На RV64GC с ABI LP64D выполните `./lmx_commander` в папке `LMX`. Программа собрана статически с musl. [Проверка под QEMU](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 
 В терминальных сборках Commander для Android и RISC-V нет звука и внешних клиентов баз данных. Оставьте файлы `.lmx` и `.sqlite` рядом с `lmx_commander`.
 
-**Экспериментальные сборки 233-r30**
+**Экспериментальные сборки 233-r31**
 
 - **Linux RISC-V 64 musl с графикой.** В папке `LMX` выполните `./lmx`. Нужен сеанс X11 или XWayland. В архив входят загрузчик musl, SDL3, Fontconfig, FreeType и HarfBuzz. Если в системе нет моноширинного шрифта, Commander откроет встроенный DejaVu Sans Mono. Окно X11 проверено под QEMU.
 - **MIR · mir-run · Linux x86-64.** Для терминала и окна есть отдельные архивы. Из папки `LMX-MIR` запустите `./terminal/lmx_commander` или `./window/lmx_commander`. Обе версии запускаются со своим загрузчиком musl. В оба архива входят mir-run и XCB. Устанавливать Bash и glibc для запуска не требуется. Для окна нужен сеанс X11 или XWayland. Клиентские библиотеки X11, SDL3, ALSA и PulseAudio уже в архиве.
@@ -68,7 +68,7 @@
 
 Full также содержит Commander, переводчик в `TOOL/`, модули в `MODULES/` и архив `SOURCE.ZIP` с полными именами файлов и сценариями сборки. На Windows NT x86 загрузчик и комплект для встраивания находятся в `abi/`, на FreeDOS — в `COMPACT/` и `ABI/`.
 
-**Установка по требованию в Full и Compact 233-r30.** На FreeDOS распакуйте ZIP в корень диска, например в `C:\LMX`. Из папки `LMX` запустите `GET GCC` для установки компилятора или `GET PYTHON` для установки Python. Пакеты загружаются отдельно. Загрузчик проверяет [подписанный каталог](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) и SHA-256 архива. На NT 4.0 он устанавливает MinGW GCC 4.7.2 и CPython 2.4.4, на FreeDOS — DJGPP GCC 9.3.0 и MicroPython 1.24.1. Команда `PYTEST` проверяет работу адаптера на документе LMX. Для ВМ без сети используйте [локальную папку с пакетами](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md). Отдельно доступны [исходники и лицензии](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-x86-tool-sources-r1.zip).
+**Установка по требованию в Full и Compact 233-r31.** На FreeDOS распакуйте ZIP в корень диска, например в `C:\LMX`. Из папки `LMX` запустите `GET GCC` для установки компилятора или `GET PYTHON` для установки Python. Пакеты загружаются отдельно. Загрузчик проверяет [подписанный каталог](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) и SHA-256 архива. На NT 4.0 он устанавливает MinGW GCC 4.7.2 и CPython 2.4.4, на FreeDOS — DJGPP GCC 9.3.0 и MicroPython 1.24.1. Команда `PYTEST` проверяет работу адаптера на документе LMX. Для ВМ без сети используйте [локальную папку с пакетами](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md). Отдельно доступны [исходники и лицензии](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-x86-tool-sources-r1.zip).
 
 В Full после установки GCC запустите `REBUILD` из `LMX`. На FreeDOS после каждой из двух перезагрузок вернитесь в `LMX` и повторите `REBUILD`. Перед запуском результата в FreeDOS перезагрузитесь и выполните `GCCENV`. Пересобранное ядро и его граф находятся в `OUT/`.
 

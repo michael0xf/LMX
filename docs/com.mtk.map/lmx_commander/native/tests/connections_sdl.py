@@ -6,7 +6,27 @@ import sqlite3
 import sys
 from tempfile import TemporaryDirectory
 
-from keyboard_sdl import Sdl, tap
+from dialogs_sdl import answer, bounds
+from keyboard_sdl import Sdl, cell_row, tap
+
+
+def create_button(ui, width, half):
+    # First of three buttons on this strip. The adjacent label may begin
+    # immediately after its last cell. Read the two rendered halves separately.
+    lines = ui.wait('Ins Создать', 5).splitlines()
+    y, = [i for i, line in enumerate(lines) if 'Ins Создать' in line]
+    for row, caption in enumerate(('Ins Создать', 'соединение')):
+        text = cell_row(lines[y + row])[:width]
+        assert text.strip() == caption, lines
+        assert text.index(caption) == (width - len(caption)) // 2, text
+    ui.event(f'tap {width // 2} {y + half}')
+
+
+def two_columns(ui):
+    # The normal 80-column canvas has one list per pane. Widen it to
+    # exercise the second list and leave room for the full schema title.
+    ui.event('columns 110')
+    ui.event('resize 1280 780')
 
 
 def same_row(ui, first, second):
@@ -19,24 +39,37 @@ def same_row(ui, first, second):
     raise AssertionError(frame)
 
 
-def row_actions(ui, label):
-    for y, line in enumerate(ui.frame().splitlines()):
-        if label in line:
+def row_actions(ui, label, command):
+    for y, raw in enumerate(ui.frame().splitlines()):
+        line = cell_row(raw)
+        if label in line and '…' in line:
             start = line.index(label) + len(label)
             x = line.find('…', start)
             assert x >= 0, line
             ui.event(f'tap {x} {y}')
-            ui.wait('Действия', 5)
+            left, top, width, height = bounds(ui, 'Действия')
+            assert left == 0 and top > 0 and width == 54 and height > 5, ui.frame()
+            # A caption like F4 Изменить is also visible in the toolbar
+            # behind the menu. Only click the copy inside the modal frame.
+            body = ui.frame().splitlines()
+            col, row = [(cell_row(body[i]).index(command), i)
+                        for i in range(top+2, top+height-1)
+                        if command in cell_row(body[i])[left:left+width]][0]
+            ui.event(f'tap {col + len(command) // 2} {row}')
             return
     raise AssertionError(label)
 
 
 def databases(ui, root):
     ui.send('application: "DATABASES"\r')
-    frame = ui.wait('Ins Создать соединение', 5)
+    frame = ui.wait('SQLite Demo', 5)
     assert 'SQLite Demo' in frame and 'F4 Изменить' in frame, frame
     assert 'PostgreSQL' not in frame and 'MongoDB' not in frame, frame
     assert not (root / 'data/ssh.sqlite3').exists()
+    create_button(ui, 13, 0)
+    ui.wait('Name:', 5)
+    ui.event('Escape')
+    two_columns(ui)
     demo = root / 'data' / 'demo.sqlite3'
     assert demo.is_file()
     with sqlite3.connect(demo) as db:
@@ -52,8 +85,7 @@ def databases(ui, root):
     ui.wait('remaining', 5)
     tap(ui, '⌫ Таблицы')
     ui.wait('sqlite_sequence', 5)
-    row_actions(ui, 'Books')
-    tap(ui, 'F7 Схема')
+    row_actions(ui, 'Books', 'F7 Схема')
     ui.wait('sqlite_schema', 5)
     ui.event('Backspace')
     same_row(ui, 'Books', 'Stock')
@@ -63,18 +95,22 @@ def databases(ui, root):
     ui.event('Backspace')
     ui.wait('sqlite_sequence', 5)
     tap(ui, 'Books')
-    ui.wait('Онегин', 5)
+    # Expand the table to read the complete title in the second column.
+    ui.wait('Евгений', 5)
+    tap(ui, '[+]')
+    ui.wait('Евгений Онегин', 5)
+    tap(ui, '[−]')
     tap(ui, '⌫ Таблицы')
     tap(ui, '⌫ Соединения')
     ui.wait('SQLite Demo', 5)
-    for name in ('Orders', 'Stock'):
+    for half, name in enumerate(('Orders', 'Stock')):
         path = root / (name + '.db')
         with sqlite3.connect(path) as db:
             db.execute('CREATE TABLE first_table(value TEXT)')
             db.execute('CREATE TABLE second_table(value TEXT)')
             db.execute('INSERT INTO second_table VALUES(?)', (name + '_item',))
         db.close()
-        tap(ui, 'Ins Создать соединение')
+        create_button(ui, 18, half)
         ui.wait('Name:', 5)
         ui.send(name + '\r')
         ui.wait('Path / URI:', 5)
@@ -90,8 +126,7 @@ def databases(ui, root):
     ui.event('Return')
     ui.wait('Name: Stock', 5)
     ui.event('Escape')
-    row_actions(ui, 'Orders')
-    tap(ui, 'F4 Изменить')
+    row_actions(ui, 'Orders', 'F4 Изменить')
     ui.wait('Name: Orders', 5)
     ui.event('Escape')
     tap(ui, 'Stock')
@@ -108,7 +143,7 @@ def databases(ui, root):
     ui.event('Return')  # the default is to keep the profile
     assert 'Orders' in ui.wait('Stock', 5)
     tap(ui, 'F8 Забыть')
-    tap(ui, 'Y Confirm')
+    answer(ui, 'Y Confirm', 0)
     frame = ui.wait('F4 Изменить', 5)
     assert 'Orders' in frame and 'Stock' not in frame and (root / 'Stock.db').exists(), frame
     ui.event('Escape')
@@ -118,11 +153,11 @@ def databases(ui, root):
 def ssh(ui, root):
     ui.send('application: "SSH"\r')
     frame = ui.wait('SSH   Connections', 5)
-    assert 'Ins Создать соединение' in frame and 'Del Забыть' not in frame, frame
+    assert 'Del Забыть' not in frame, frame
     store = root / 'data/ssh.sqlite3'
     assert not store.exists()
-    for name in ('Alpha', 'Beta'):
-        tap(ui, 'Ins Создать соединение')
+    for half, name in enumerate(('Alpha', 'Beta')):
+        create_button(ui, 18, half)
         ui.wait('Address', 5)
         ui.send('user@' + name.lower() + '\t' + name)
         tap(ui, 'F2 Сохранить')
@@ -144,8 +179,7 @@ def ssh(ui, root):
             ui.send('temp-1\r')
         ui.wait('SSH   Connections', 10)
     same_row(ui, 'Alpha', 'Beta')
-    row_actions(ui, 'Beta')
-    tap(ui, 'F4 Изменить')
+    row_actions(ui, 'Beta', 'F4 Изменить')
     frame = ui.wait('PEM key', 5)
     assert 'user@beta' in frame, frame
     ui.event('Escape')
@@ -155,14 +189,14 @@ def ssh(ui, root):
     db.close()
     tap(ui, 'F6 Узлы')
     frame = ui.wait('SSH   Trusted hosts', 5)
-    assert 'Ins Создать соединение' not in frame and 'test-host:22' in frame, frame
+    assert 'Ins Создать' not in frame and 'соединение' not in frame and 'test-host:22' in frame, frame
     tap(ui, 'Del Забыть')
-    tap(ui, 'Y Confirm')
+    answer(ui, 'Y Confirm', 0)
     ui.wait('Изменение настроек SSH', 5)
     ui.event('Escape')
     ui.wait('test-host:22', 5)
-    tap(ui, 'Del Забыть')
-    tap(ui, 'Y Confirm')
+    row_actions(ui, 'test-host:22', 'Del Забыть')
+    answer(ui, 'Y Confirm', 1)
     ui.wait('Изменение настроек SSH', 5)
     ui.send('temp-1\r')
     ui.wait('SSH   Trusted hosts', 10)
@@ -172,8 +206,13 @@ def ssh(ui, root):
     ui.event('Escape')
     ui.event('Right')
     tap(ui, 'Del Забыть')
-    ui.wait('Забыть запись?', 5)
-    tap(ui, 'Y Confirm')
+    half = bounds(ui, 'Забыть запись?')
+    x, y, w, h = half
+    ui.event(f'tap {x+w-3} {y+1}')
+    assert bounds(ui, 'Забыть запись?')[3] > h
+    ui.event(f'tap {x+w-7} {y}')
+    assert bounds(ui, 'Забыть запись?') == half
+    answer(ui, 'Y Confirm', 0)
     ui.wait('Изменение настроек SSH', 5)
     ui.send('temp-1\r')
     frame = ui.wait('SSH   Connections', 10)
@@ -188,9 +227,10 @@ def exercise(exe):
         for side in ('Left', 'Right'):
             (root / side).mkdir()
             (root / side / (side + '.txt')).touch()
-        ui = Sdl(str(exe), root, XKB_DEFAULT_LAYOUT='us')
+        ui = Sdl(str(exe), root, XKB_DEFAULT_LAYOUT='us', LMX_SDL_TEST_FONT='20')
         try:
             ui.wait('Left.txt', 45)
+            ui.event('resize 1280 780')
             databases(ui, root)
             ssh(ui, root)
         finally:
@@ -201,9 +241,10 @@ def exercise(exe):
             db.execute("UPDATE Books SET title='User edit' WHERE id=1")
             db.execute('DELETE FROM Sales')
         db.close()
-        ui = Sdl(str(exe), root, XKB_DEFAULT_LAYOUT='us')
+        ui = Sdl(str(exe), root, XKB_DEFAULT_LAYOUT='us', LMX_SDL_TEST_FONT='20')
         try:
             ui.wait('Left.txt', 45)
+            two_columns(ui)
             ui.send('application: "DATABASES"\r')
             frame = ui.wait('SQLite Demo', 5)
             assert 'SSH' in frame and 'Права LMX' in frame, frame
@@ -217,7 +258,7 @@ def exercise(exe):
             db.close()
         finally:
             ui.close()
-    print('PASS SQLite Demo and SSH, tables and schema, keyboard, pointer, restart')
+    print('PASS SQLite Demo and local SSH profiles, wrapped buttons, row actions, schema, confirmation, restart')
 
 
 if __name__ == '__main__':

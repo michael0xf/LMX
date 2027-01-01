@@ -87,6 +87,13 @@ def folder_actions(exe):
             ui.wait('aa.txt', 8)
             ui.event('Down')
             tap(ui, 'Files')
+            # At 80 columns the Files menu occupies one list. Widen the
+            # live menu to exercise its divider and arrow navigation too.
+            narrow = ui.wait('По размеру', 5).splitlines()
+            view, archive = (next(i for i, row in enumerate(narrow) if title in row)
+                             for title in ('Просмотр', 'Архивы ZIP'))
+            assert view < archive, narrow
+            ui.event('columns 110')
             menu = ui.wait('По размеру', 5)
             y, row = next((i, row) for i, row in enumerate(menu.splitlines())
                           if 'Просмотр' in row and 'Архивы ZIP' in row)

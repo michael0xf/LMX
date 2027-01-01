@@ -22,7 +22,12 @@ def activity(ui):
     ui.send('контрольные суммы\t\r')
     started = monotonic()
     ui.event('Return')
+    # The default pane clips the filename beside its three header
+    # controls. Widen it to verify the full title, then watch at 80 cells.
+    ui.wait('Контрольные суммы · busy', 5)
+    ui.event('columns 110')
     ui.wait('Контрольные суммы · busy.txt', 5)
+    ui.event('columns 80')
     visible = set()
     while monotonic() - started < 5 and len(visible) < 3:
         current = phase(ui)

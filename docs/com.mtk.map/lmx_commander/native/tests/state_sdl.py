@@ -8,24 +8,42 @@ import sys
 from tempfile import TemporaryDirectory
 
 from keyboard_sdl import Sdl, tap
-from navigation_sdl import buttons, follow
+from navigation_sdl import buttons
+from orientation_sdl import hit, viewport
 
 
 def applications_highlight(ui, active):
     # Check the actual top strip. The current directory alone cannot
     # distinguish a shortcut invoked from the menu from a normal folder.
+    menu = ui.frame().splitlines()[1]
+    view = viewport(ui)
+    x = (menu.index('Applications') + len('Applications') // 2) * view.cw
     ui.event('snapshot')
     bmp = (ui.tmp / 'sdl.bmp').read_bytes()
     start, = unpack_from('<I', bmp, 10)
     width, height, _, bits = unpack_from('<iiHH', bmp, 18)
     stride = (width * bits + 31) // 32 * 4
-    offset = start + (height - 1 if height > 0 else 0) * stride + (width // 2) * (bits // 8)
-    colour = int.from_bytes(bmp[offset:offset+3], 'little')
-    assert colour == (0xffff55 if active else 0x00aaaa), hex(colour)
+    assert width == view.canvas_width
+    # Sample the face inside the inset, above and below the centred label.
+    for y in (view.ch // 4, 2 * view.ch - 1 - view.ch // 4):
+        offset = start + (height - 1 - y if height > 0 else y) * stride + x * (bits // 8)
+        colour = int.from_bytes(bmp[offset:offset+3], 'little')
+        assert colour == (0xffff55 if active else 0x00aaaa), (y, hex(colour))
 
 
 def idle_line(frame):
-    return frame.splitlines()[1].split() == ['>', 'Ctrl+Tab', 'Controls']
+    return frame.splitlines()[2].split() == ['>', 'Ctrl+Tab', 'Controls']
+
+
+def follow_right(ui, branch, label):
+    # Applications also appears in the left title on the same row. Touch
+    # the exact right-hand visit, scrolling the physical viewport if needed.
+    rows = ui.frame().splitlines()
+    view = viewport(ui)
+    row, = [i for i, line in enumerate(rows) if branch in line]
+    col = rows[row].index(branch) + branch.index(label)
+    assert col * view.cw >= view.canvas_width // 2, rows[row]
+    hit(ui, (2 * col + len(label)) * view.cw // 2, row * view.ch + view.ch // 2)
 
 
 def check(exe, root):
@@ -52,7 +70,7 @@ def check(exe, root):
         assert 'Roots' in frame and idle_line(frame), frame
         applications_highlight(ui, False)
         ui.send('abc')
-        assert ui.wait('> abc', 5).splitlines()[1] == '> abc'
+        assert ui.wait('> abc', 5).splitlines()[2] == '> abc'
         ui.event('Escape')
         ui.event('Escape')
         assert idle_line(ui.wait('Base64.link', 5))
@@ -101,10 +119,10 @@ def check(exe, root):
     try:
         assert branch in ui.wait('Local /', 5)
         ui.event('portrait')
-        follow(ui, 'Приложения')
+        follow_right(ui, branch, 'Приложения')
         ui.wait('Base64.link', 5, occurrences=2)
         applications_highlight(ui, True)
-        follow(ui, 'Все корни')
+        follow_right(ui, branch, 'Все корни')
         assert branch in ui.wait('Local /', 5)
         applications_highlight(ui, False)
         # The local root is an actual row. Following a different entry
@@ -144,7 +162,10 @@ def check(exe, root):
         assert 'Base64.link' in frame, frame
         ui.event('portrait')
         frame = ui.frame()
-        assert frame.index('Base64.link') < frame.index('Local /'), frame
+        view = viewport(ui)
+        mid = view.canvas_width // (2 * view.cw)
+        assert any('Base64.link' in row[:mid] for row in frame.splitlines()), frame
+        assert any('Local /' in row[mid:] for row in frame.splitlines()), frame
     finally:
         ui.close()
     recovered = auto.read_text()
@@ -175,6 +196,7 @@ def check(exe, root):
         frame = ui.wait('after.txt', 5)
         assert frame.count(note) == 1 and idle_line(frame), frame
         ui.event('resize 1000 720')
+        ui.event('columns 100')
         ui.event('divider 40')
         # The notebook starts at the divider, without a file-frame inset.
         assert buttons(ui, 1)[1][0] == 40
@@ -185,8 +207,13 @@ def check(exe, root):
     ui = Sdl(exe, root, startup=True, LMX_APPLICATIONS='')
     try:
         assert ui.wait('after.txt', 10).count(note) == 1
-        # A workspace stores a proportion, independent of window width.
+        # A 40% split restores at column 32 on the default 80-cell canvas.
+        # Changing the window alone keeps it there. Changing the logical
+        # width to 110 columns moves the notebook to column 44.
+        assert buttons(ui, 1)[1][0] == 32
         ui.event('resize 1100 720')
+        assert buttons(ui, 1)[1][0] == 32
+        ui.event('columns 110')
         assert buttons(ui, 1)[1][0] == 44
     finally:
         ui.close()

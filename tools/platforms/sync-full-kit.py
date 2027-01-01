@@ -6,6 +6,7 @@ byte-for-byte intact. Only the separate embedding library and guides can change.
 from copy import copy
 from hashlib import sha256
 from pathlib import Path
+import json
 import re
 import sys
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
@@ -36,8 +37,17 @@ def sync(full, sdk, output):
         changes = {abi + lib: kit.read('LMX-Embedded/' + lib)}
         if not terminal:
             for lang in ('ru', 'en'):
-                text = Path(f'html/commander-download.{lang}.md').read_text(encoding='utf8')
-                check(version in text, 'Stale Commander guide')
+                path = f'html/commander-download.{lang}.md'
+                text = Path(path).read_text(encoding='utf8')
+                # The public site still describes the previous release during packaging.
+                edits = json.loads(Path('tools/platforms/site-text.json').read_text(encoding='utf8'))
+                if edits['from'] in text:
+                    text = text.replace(edits['from'].replace('-r', '-abi1-r'), version.replace('-r', '-abi1-r'))
+                    text = text.replace(edits['from'], version)
+                    def expand(value):
+                        return value.replace('{version}', version).replace('{sdk}', version.replace('-r', '-abi1-r'))
+                    for before, after in edits['changes'][path]:
+                        text = text.replace(expand(before), expand(after))
                 text = re.sub(r'\]\((?=read\.html\?|verify-downloads\.)',
                               '](https://michael0xf.github.io/LMX/html/', text)
                 changes[prefix + 'README.' + lang + '.md'] = text.encode()

@@ -32,8 +32,23 @@ jobs:
           request=.github/android-publication.json
           # An independent Full refresh must leave the Compact input of Embedded intact.
           full=.github/android-full-publication.json
-          if [[ -f "$full" ]] && jq -e --slurpfile pair "$request" \
-              '.version == $pair[0].version and .run > $pair[0].run' "$full" >/dev/null; then
+          # Select the approval that changed. A bad Full request must never fall
+          # back to publishing both packages from another approval.
+          newer_full() {
+            jq -e --slurpfile pair "$request" '
+              def revision: split("-r") | map(tonumber);
+              (.version | revision) >= ($pair[0].version | revision) and
+              .run > $pair[0].run' "$full" >/dev/null
+          }
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            changed=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename' |
+              grep -Ex '\.github/android(-full)?-publication\.json')
+            case "$changed" in
+              "$full") newer_full; request=$full ;;
+              "$request") ;;
+              *) exit 2 ;;
+            esac
+          elif [[ -f "$full" ]] && newer_full; then
             request=$full
           fi
           id=$(jq -er .run "$request")
@@ -53,8 +68,7 @@ jobs:
             echo "$digest  packages/$file" >> approved
           done
           sha256sum -c approved
-          # Each new version ships both APKs. The optional same-version Full
-          # refresh never changes an already released Compact or SDK.
+          # A Full approval ships only the graphical APK, even across revisions.
           if [[ "$request" == "$full" ]]; then
             grep -F "  packages/LMX-$version-android.apk" approved > standalone
           else

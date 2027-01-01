@@ -1,5 +1,41 @@
 {
   "packages": {
+    "LMX-233-r33-linux-x86_64.zip": {
+      "run": 53148533301,
+      "sha256": "c7b3a6a7f1d1a2ba99e612d324dd91d7fbb4136a7dbb555ab78c3a413a5c5a99"
+    },
+    "LMX-233-r33-macos-arm64.zip": {
+      "run": 53148533301,
+      "sha256": "f659e96dfc972dabb9e9cf9260eb322c1f79f48ee25734fe6a17ea220d6d9910"
+    },
+    "LMX-233-r33-macos-x86_64.zip": {
+      "run": 53148533301,
+      "sha256": "9a7cd81ed5b84b129926e5b70bf1e23dfd7a22b3815d09ca9a963018c3f50383"
+    },
+    "LMX-233-r33-windows-x64.zip": {
+      "run": 53148533301,
+      "sha256": "d1bd1ed3e16b44a449c6d6f89aa7f496ee3bdf1768cf286ddad1a816641b3f09"
+    },
+    "LMX-Compact-233-r33-linux-riscv64-musl.zip": {
+      "run": 53148533301,
+      "sha256": "7af326caa9516598de4f0489bdc771412a0f0492ac941dce65b9948c93be00e0"
+    },
+    "LMX-Compact-233-r33-linux-x86_64.zip": {
+      "run": 53148533301,
+      "sha256": "f0a55d3678e840892538d0490edadb46e6580cd10858b3733eaea9597e649a61"
+    },
+    "LMX-Compact-233-r33-macos-arm64.zip": {
+      "run": 53148533301,
+      "sha256": "a69c02440881e683dc602cc08c191459ad46bee4d6ecc84efe0e1a3d8142fa1e"
+    },
+    "LMX-Compact-233-r33-macos-x86_64.zip": {
+      "run": 53148533301,
+      "sha256": "bb21db07c5730fc8ef3e138c3451c4848bd4e460e1b233e5143cafadf499c002"
+    },
+    "LMX-Compact-233-r33-windows-x64.zip": {
+      "run": 53148533301,
+      "sha256": "21ea22977add495eb9cbb257b8cd3920907527b64910508e1a51778adf654574"
+    },
     "LMX-Compact-Terminal-233-r33-android-arm64.zip": {
       "run": 53147821105,
       "sha256": "3d10fec7716f688efc5e319ad178690d6d7b6ad8a2beef133beceb127003d207"
@@ -8,9 +44,49 @@
       "run": 53147821105,
       "sha256": "49c49f3ef8b922b14dbb571d5e5ff6fc5bde482ecb90b33c66271dce892e87a7"
     },
+    "LMX-Compact-Terminal-233-r33-linux-riscv64-musl.zip": {
+      "run": 53148533301,
+      "sha256": "4c632cc419424ad3230b4d2bf663f9eccf0e532fb8b4afd73e1c23abf5f2bebd"
+    },
+    "LMX-Compact-Terminal-233-r33-linux-x86_64.zip": {
+      "run": 53148533301,
+      "sha256": "839286af12d451373bab6835f85342b94a3ce361bdea0d70a04040e77d861be5"
+    },
+    "LMX-Compact-Terminal-233-r33-macos-arm64.zip": {
+      "run": 53148533301,
+      "sha256": "1533cf03c8c0f027d10bea59847662184b98464bcb82eb1ef8797efcb6cd756a"
+    },
+    "LMX-Compact-Terminal-233-r33-macos-x86_64.zip": {
+      "run": 53148533301,
+      "sha256": "cdef869555ab1b7272ee0889e38594c6596980e940c4cd57e10f26755ab4eef0"
+    },
+    "LMX-Compact-Terminal-233-r33-windows-x64.zip": {
+      "run": 53148533301,
+      "sha256": "027dde7ec7810ecbc1f85295511d911ff97dcf17f82b3212ce2788b489af012c"
+    },
     "LMX-Embedded-233-abi1-r33-android.zip": {
       "run": 53149370970,
       "sha256": "160ea7d48a51979f6043e3bbf874cfa022482a26ee0202cf215be3b89f17f3f0"
+    },
+    "LMX-Embedded-233-abi1-r33-linux-riscv64-musl.zip": {
+      "run": 53148533301,
+      "sha256": "7a2a8301f5e7c1be01065c8df1036f178bccbf7dbf1eaeeac8af4b2ce663e977"
+    },
+    "LMX-Embedded-233-abi1-r33-linux-x86_64.zip": {
+      "run": 53148533301,
+      "sha256": "3d14e5c78ea1132b0a038bcf862fa08b15734890adc40df089c39155e23c9afc"
+    },
+    "LMX-Embedded-233-abi1-r33-macos-arm64.zip": {
+      "run": 53148533301,
+      "sha256": "ca0b0d5fab1281cade9915fb395c02fb284096fe5a71ec70913f18b58f46998c"
+    },
+    "LMX-Embedded-233-abi1-r33-macos-x86_64.zip": {
+      "run": 53148533301,
+      "sha256": "e9805a0f36f9769689f3e8a90079eb29c82cfa0ec72c047d16fbc7e413e5a822"
+    },
+    "LMX-Embedded-233-abi1-r33-windows-x64.zip": {
+      "run": 53148533301,
+      "sha256": "7efe47a9698564b97151af7f0ca5f10ea0dd2a21ab8367e4d9c1f4ac414fa494"
     },
     "LMX-Terminal-233-r33-android-arm64.zip": {
       "run": 53145016972,
@@ -19,10 +95,90 @@
     "LMX-Terminal-233-r33-android-x86_64.zip": {
       "run": 53145016972,
       "sha256": "05408e4cbb196915dbdffc4676ac45566466b1ac876208a83d0d10aed4f9e258"
+    },
+    "LMX-Terminal-233-r33-linux-riscv64-musl.zip": {
+      "run": 53144778830,
+      "sha256": "f89be4484d323fa964560a5823d9f22ec360eb026093240271db6a55a096727d"
+    },
+    "LMX-Terminal-233-r33-linux-x86_64.zip": {
+      "run": 53148533301,
+      "sha256": "43b506fdfa64272163f7326e1e901251a22eced659bdf9b8757c52d54626a4bb"
+    },
+    "LMX-Terminal-233-r33-macos-arm64.zip": {
+      "run": 53148765876,
+      "sha256": "cb03f7a525a707ff565eb0fc7d072358a3dff171328a76685520968ad3fa01a6"
+    },
+    "LMX-Terminal-233-r33-macos-x86_64.zip": {
+      "run": 53148765876,
+      "sha256": "49419820880ed98f4dbce4ad41203858f8d8649bc866e911fac4cd0737db7dc4"
+    },
+    "LMX-Terminal-233-r33-windows-x64.zip": {
+      "run": 53148765876,
+      "sha256": "6cc2fcc6de23e5850f34fa36ca697bb4a1d29f375f1a23aef98d84654871f723"
+    },
+    "LMX-Compact-Terminal-233-r33-windows-nt4-x86.zip": {
+      "run": 53145591212,
+      "sha256": "ca2f9377836a7a728aee15ff9e4d7ecdc3da5c2f563e9443a24e0bd2952be39b"
+    },
+    "LMX-Compact-233-r33-freedos-x86.zip": {
+      "run": 53145591212,
+      "sha256": "2983ad4a388f5d52488616697d4d33e8d5a9db7a9088921bc1f0cc71a10528ca"
+    },
+    "LMX-Compact-Terminal-233-r33-freedos-x86.zip": {
+      "run": 53145591212,
+      "sha256": "feac73e50e76bae8f46ecf994362f76d2808a5f055ec0b61696d17262e51bd4a"
+    },
+    "LMX-Terminal-233-r33-freedos-x86.zip": {
+      "run": 53145591212,
+      "sha256": "fb98e0af9acbea8062cfa07eaafcbc7ea68210bc879ea84024f4a6dc66f65535"
+    },
+    "LMX-Terminal-233-r33-windows-nt4-x86.zip": {
+      "run": 53145591212,
+      "sha256": "3037c922d6d968b87c6896e9a0ca89081c9efb828ff22fbdeff7e48fe8cc2079"
+    },
+    "LMX-233-r33-freedos-x86.zip": {
+      "run": 53145591212,
+      "sha256": "bf66c5b7322292606d4738e100d2a266150b1ad37458ef4387efeed51470a47b"
+    },
+    "LMX-Compact-233-r33-windows-nt4-x86.zip": {
+      "run": 53145591212,
+      "sha256": "32a7e6b65caa7b3a1655f9285d0c10d39a2925c4d4037e2c481a9b4713f33d75"
+    },
+    "LMX-233-r33-windows-nt4-x86.zip": {
+      "run": 53145591212,
+      "sha256": "f72194d2eabe985ac2bba4d0f96a9d57b6b96723fd05168a74d9f7b75905238c"
+    }
+  },
+  "previewVersion": "233-r33",
+  "previewInput": "233-r33",
+  "ports": {
+    "wasm-wasi-node": {
+      "commit": "786e0f0227094b37a2034ffc2da9305c192df69a",
+      "run": 53144869631,
+      "artifact": 18403408442,
+      "input": "25e2b8550762bb762ed5546ee25f555041bd396c885801a791fa3a75670926c9"
+    },
+    "mir-linux-x86_64-graphics": {
+      "commit": "6150b84a0c3e5dcfd9b57ca78b6e76b64d6b573a",
+      "run": 53144778785,
+      "artifact": 18404740760,
+      "input": "4ae63558c8e02615af9f34f24d7378fb9ef4b813868f33c71648078133756cde"
+    },
+    "mir-linux-x86_64-terminal": {
+      "commit": "6150b84a0c3e5dcfd9b57ca78b6e76b64d6b573a",
+      "run": 53144778785,
+      "artifact": 18403509969,
+      "input": "04e24f4ee7f2d2bfe0ad66637c1f32042a87498e86754eaa4f84d14d724cd12f"
+    },
+    "linux-riscv64-musl-graphics": {
+      "commit": "6150b84a0c3e5dcfd9b57ca78b6e76b64d6b573a",
+      "run": 53144778827,
+      "artifact": 18403882149,
+      "input": "a0e4fa0116cfa996ec5a0357d0253ea205c06f85869d7c2f42c4d5438795c65c"
     }
   },
   "build": [
-    "android-arm64",
-    "android-x86_64"
+    "macos-arm64",
+    "linux-riscv64-musl"
   ]
 }

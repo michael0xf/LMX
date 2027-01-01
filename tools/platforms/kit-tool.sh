@@ -216,10 +216,16 @@ case "$target" in
     linux-riscv64)
         # No binfmt registration needed. Run the translation directly in QEMU.
         "$qemu" "$dest/lmx" about | cmp LICENSE -
-        mkdir "$work/result"
-        "$qemu" "$dest/lmx" "$work/check/recipe.lm2" "$work/check/src" "$work/check/program.lm2" "$work/result"
-        cmp "$work/check/product/lmx.lmx" "$work/result/lmx.lmx"
-        grep -F 'puts("LMX Tool sample");' "$work/result/lmx.c" >/dev/null ;;
+        # ToolCheck itself only contains the escaped source for its probe.
+        # Translate the probe as a separate program before checking the generated C.
+        mkdir -p "$work/probe/host" "$work/probe/src/modules" "$work/probe/out"
+        printf '%s\n' 'recipe:' '    start: compact' '    packages: modules' '    product: "lmx.c"' '    checks:' > "$work/probe/recipe.lm2"
+        printf '%s\n' 'Probe.answer\run()' > "$work/probe/program.lm2"
+        printf '%s\n' 'include: "<stdio.h>"' 'Probe:' '    answer:' '        return: int' '        run:' '            c.puts("LMX Tool sample")' '            return: 0' > "$work/probe/src/modules/hello.lm2"
+        "$tool" "$work/probe/recipe.lm2" "$work/probe/src" "$work/probe/program.lm2" "$work/probe/host"
+        "$qemu" "$dest/lmx" "$work/probe/recipe.lm2" "$work/probe/src" "$work/probe/program.lm2" "$work/probe/out"
+        cmp "$work/probe/host/lmx.lmx" "$work/probe/out/lmx.lmx"
+        grep -F 'puts("LMX Tool sample");' "$work/probe/out/lmx.c" >/dev/null ;;
 esac
 mkdir -p "$output"
 cp -R "$dest/." "$output/"

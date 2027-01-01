@@ -175,7 +175,9 @@ jobs:
           payload=$(jq -er .name .github/library-payload.json)
           hash=$(jq -er .sha256 .github/library-payload.json)
           cd "$APP"
-          sh gradlew --no-daemon -PunsignedForCI :app:assembleFullRelease :app:assembleCompactRelease
+          # Full now carries a single large archive of source and compiled code.
+          # Leave the local Gradle default suitable for smaller development machines.
+          sh gradlew --no-daemon '-Dorg.gradle.jvmargs=-Xmx5120m -Dfile.encoding=UTF-8' -PunsignedForCI :app:assembleFullRelease :app:assembleCompactRelease
           unzip -p app/build/outputs/apk/full/release/app-full-release-unsigned.apk "assets/$payload" | sha256sum | grep -F "$hash"
           mkdir "$RUNNER_TEMP/unsigned"
           for flavor in full compact; do

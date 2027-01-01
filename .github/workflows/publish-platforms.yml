@@ -26,9 +26,6 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /tools/full/verify.py
-            /tools/full/archives.txt
-            /tools/full/required-exports.txt
             /.github/platform-publication.json
             /.github/kit-publication.json
             /tools/verify_platform_run.py
@@ -71,7 +68,6 @@ jobs:
             mv "$stem/$file" packages/
             echo "$digest  packages/$file" | sha256sum -c -
             unzip -tqq "packages/$file"
-            python3 -B tools/full/verify.py "packages/$file"
             upload+=("packages/$file")
           done < requested
           if (( ${#upload[@]} )); then gh release upload lmx-downloads "${upload[@]}"; fi

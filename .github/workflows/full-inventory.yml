@@ -24,6 +24,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             tools/full
+            tools/platforms
             tools/open-kits
             tools/lmx_dev
             seed/linux
@@ -72,6 +73,15 @@ jobs:
           mkdir kit evidence
           unzip -q "$RUNNER_TEMP/candidate/$file" -d kit
           xvfb-run -a -s '-screen 0 1600x1200x24' /usr/bin/python3 tools/open-kits/window.py
+      - name: Collect available code for every Full distribution
+        if: always()
+        run: python3 -B tools/platforms/collect-libraries.py "${{ env.TARGET }}" "$RUNNER_TEMP/full" "$RUNNER_TEMP/code"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: code-${{ env.TARGET }}
+          path: ${{ runner.temp }}/code/
+          if-no-files-found: warn
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: matrix.runner != 'ubuntu-24.04-arm' && success()
         with:
@@ -108,8 +118,10 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             tools/full
+            tools/platforms
             third_party/lmx_c99_compact
             seed/linux
+            lmx-dev/libraries
             docs/core_catalog/bindings
       - name: Install compiler for the selected ABI
         env:
@@ -136,7 +148,7 @@ jobs:
               ;;
           esac
           sudo apt-get install -y --no-install-recommends ninja-build m4 flex bison autoconf automake libtool $deps
-      - name: Measure port coverage without packaging partial images
+      - name: Build target libraries and report port coverage
         run: bash tools/full/ports.sh "${{ matrix.target }}" "$RUNNER_TEMP/cross"
       - name: Verify the Windows DLL exports and link an import client
         if: matrix.target == 'windows-x64'
@@ -149,6 +161,15 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/cross/l2"
           bash "$GITHUB_WORKSPACE/tools/full/adapters/android.sh"
+      - name: Collect available code for every Full distribution
+        if: always()
+        run: python3 -B tools/platforms/collect-libraries.py "${{ matrix.target }}" "$RUNNER_TEMP/cross" "$RUNNER_TEMP/code"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: code-${{ matrix.target }}
+          path: ${{ runner.temp }}/code/
+          if-no-files-found: warn
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: matrix.target == 'windows-x64' && success()
         with:
@@ -201,6 +222,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             tools/full
+            tools/platforms
             third_party/lmx_c99_compact
             lmx-dev/libraries
       - name: Install prerequisites for C99 source generation
@@ -226,6 +248,15 @@ jobs:
             chmod +x "$CC"
           fi
           bash tools/full/bare/build.sh "$TARGET" "$RUNNER_TEMP/bare"
+      - name: Collect available code for every Full distribution
+        if: always()
+        run: python3 -B tools/platforms/collect-libraries.py "${{ matrix.target }}" "$RUNNER_TEMP/bare" "$RUNNER_TEMP/code"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: code-${{ matrix.target }}
+          path: ${{ runner.temp }}/code/
+          if-no-files-found: warn
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

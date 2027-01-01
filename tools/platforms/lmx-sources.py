@@ -2,6 +2,7 @@
 import argparse
 from pathlib import Path
 import subprocess
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 # Select the kernel, libraries, language interfaces and shipping applications
@@ -27,7 +28,7 @@ def is_source(name):
     if name.startswith(("src/kernel/", "src/tool/", "lmx-dev/kernel-3/kernel/")):
         return True
     if name in {"lmx-dev/libraries/check/check.lm2", "lmx-dev/libraries/check/pty/loopback.lm2",
-                "lmx-dev/libraries/check/pty/transcript.lm2"}:
+                "lmx-dev/libraries/check/pty/transcript.lm2", "lmx-dev/libraries/check/pty/terminal_set.lm2"}:
         return True
     if set(path.parts[:-1]) & {"tests", "test", "checks", "check", "selfcheck", "fixtures",
                                "examples", "drafts", "old", "snapshots"}:
@@ -69,6 +70,10 @@ def prefetch(files):
                        input=''.join(oid + '\n' for oid in missing[start:start + 1000]).encode())
 
 
+GUI = Path("docs/com.mtk.map/lmx_commander/native/gui")
+MATH = (GUI / "math_examples.lm2").as_posix()
+
+
 def sources():
     """Yield (path, bytes) directly from Git, without line-ending conversion."""
     files = list(tracked())
@@ -90,6 +95,15 @@ def sources():
         git.stdin.close()
         if git.wait():
             raise RuntimeError('git cat-file failed')
+
+
+    # math.lm2 imports a generated LMX module. Use the application's
+    # normal generator and keep only that module next to its caller.
+    with tempfile.TemporaryDirectory() as work:
+        src = Path(work) / "native/gui"
+        src.mkdir(parents=True)
+        subprocess.run(["sh", ROOT / GUI / "math_prebuild.sh", src], check=True)
+        yield MATH, (src / "math_examples.lm2").read_bytes()
 
 
 def export(dest):

@@ -1,0 +1,13 @@
+if: db.sql\sqlite3\case\none\empty_to_int\libversion_number() != c.SQLITE_VERSION_NUMBER
+    return: 1
+if: archive.lz4\case\none\empty_to_int\versionNumber() != c.LZ4_VERSION_NUMBER
+    return: 2
+if: archive.miniz\case\mixed_const_char_ptr_mz_uint_ref_mz_zip_error\pFilename_flags_pErr_to_mz_bool\mz_zip_validate_file_archive("sample.zip" (cast: (c.mz_uint) 0U) (cast: (@c.mz_zip_error) 0)) = 0
+    return: 3
+if: archive.zstd\case\none\empty_to_uint\versionNumber() != c.ZSTD_VERSION_NUMBER
+    return: 4
+if: archive.miniz\case\mixed_const_char_ptr_mz_uint_ref_mz_zip_error\pFilename_flags_pErr_to_mz_bool\mz_zip_validate_file_archive("invalid.zip" (cast: (c.mz_uint) 0U) (cast: (@c.mz_zip_error) 0)) != 0
+    return: 5
+if: math.linear\cglm\case\int\val\sign(-42) != -1
+    return: 6
+return: 0

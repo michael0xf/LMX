@@ -9,16 +9,14 @@ permissions:
   contents: read
 jobs:
   native:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[native]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[native]') || contains(github.event.head_commit.message, '[linux]') || contains(github.event.head_commit.message, '[darwin]')
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {target: linux-x86_64, runner: ubuntu-24.04}
-          - {target: linux-arm64, runner: ubuntu-24.04-arm}
-          - {target: macos-arm64, runner: macos-15}
-          - {target: macos-x86_64, runner: macos-15-intel}
+        runner: ${{ fromJSON(contains(github.event.head_commit.message, '[linux]') && '["ubuntu-24.04","ubuntu-24.04-arm"]' || contains(github.event.head_commit.message, '[darwin]') && '["macos-15","macos-15-intel"]' || '["ubuntu-24.04","ubuntu-24.04-arm","macos-15","macos-15-intel"]') }}
     runs-on: ${{ matrix.runner }}
+    env:
+      TARGET: ${{ matrix.runner == 'ubuntu-24.04' && 'linux-x86_64' || matrix.runner == 'ubuntu-24.04-arm' && 'linux-arm64' || matrix.runner == 'macos-15' && 'macos-arm64' || 'macos-x86_64' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -26,6 +24,9 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             tools/full
+            tools/lmx_dev
+            seed/linux
+            docs/core_catalog/bindings
             third_party/lmx_c99_compact
             lmx-dev/libraries
       - name: Linux prerequisites
@@ -52,18 +53,28 @@ jobs:
             exit 1
           }
           tail -10 full.log
+      - name: Run the five L2 methods against the stripped library
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/full/native"
+          ulimit -s 65536
+          cc -std=c99 -D_GNU_SOURCE -pthread seed/linux/lmx.c -o seed/linux/lmx -latomic -lm
+          python3 -B tools/full/adapters/check.py "$dir/liblmx_full.so" "$dir/adapters" --sample "$dir/package/check"
+          bash "$dir/package/check/check.sh" "$PWD/seed/linux/lmx" "$dir/package/liblmx_full.so" "$PWD/tools/lmx_dev/target_row.sh"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: check-${{ matrix.target }}
+          name: check-${{ env.TARGET }}
           path: |
             full.log
             ${{ runner.temp }}/full/native/*.txt
             ${{ runner.temp }}/full/native/*.map
             ${{ runner.temp }}/full/native/*.json
+            ${{ runner.temp }}/full/native/adapters/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: libraries-${{ matrix.target }}
+          name: libraries-${{ env.TARGET }}
           path: ${{ runner.temp }}/full/native/package
           if-no-files-found: error
   ports:

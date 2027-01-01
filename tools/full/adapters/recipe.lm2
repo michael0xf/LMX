@@ -1,0 +1,5 @@
+recipe:
+    start: full
+    packages: archive db math
+    product: "lmx.c"
+    checks:

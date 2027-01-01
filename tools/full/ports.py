@@ -12,6 +12,8 @@ manifest = Path(__file__).with_name('archives.txt').read_text().splitlines()
 root = Path(directory).resolve()
 os.chdir(root)
 reasons = {}
+if target == 'windows-nt4-x86':
+    reasons['libcurl.a'] = 'curl 8.23 requires Windows Vista+ (freeaddrinfo, getaddrinfo, if_nametoindex)'
 for group, reason in [
         ('libapr-1 libaprutil-1', 'APR / APR-util need a target configure profile'),
         ('libhdf5 libhdf5_hl libpnetcdf libnetcdf', 'MPI C compiler and target MPI runtime required'),
@@ -37,8 +39,9 @@ def collect():
     if not Path('build.ninja').is_file():
         return {}, {}, diagnostic('config.log')
     import shlex
+    image = 'full_inventory.exe' if target.startswith('windows-') else 'full_inventory'
     tokens = shlex.split(subprocess.check_output(
-        ['ninja', '-t', 'commands', '-s', 'full_inventory'], text=True))
+        ['ninja', '-t', 'commands', '-s', image], text=True))
     libs = {}
     for token in tokens:
         path = Path(token).resolve()

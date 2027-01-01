@@ -12,7 +12,7 @@ case $target in
         cpu=x86_64
         if [[ $target == windows-nt4-x86 ]]; then
             cpu=i686
-            flags+=("-DCMAKE_C_FLAGS=-march=i486 -D_WIN32_WINNT=0x0400 -DWINVER=0x0400")
+            flags+=(-DLMX_PORT_NT4=ON "-DCMAKE_C_FLAGS=-march=i486 -D_WIN32_WINNT=0x0400 -DWINVER=0x0400")
         fi
         triple=$cpu-w64-mingw32
         export CC=$triple-gcc-posix CXX=$triple-g++-posix NM=$triple-nm AR=$triple-ar LD=$triple-ld

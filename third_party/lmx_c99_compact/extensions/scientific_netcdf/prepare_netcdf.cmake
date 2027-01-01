@@ -70,6 +70,13 @@ set(after [====[    set(HDF5_PARALLEL ${HDF5_PROVIDES_PARALLEL})
   #Check to see if HDF5 library has collective metadata APIs, (HDF5 >= 1.10.0)
 ]====])
 string(REPLACE "${before}" "${after}" content "${content}")
+# netcdfhdf5 and the HTTP object libraries compile before the final
+# netcdf target receives the CURL::libcurl usage requirements.
+string(REPLACE "  find_package(CURL)" [=[
+  find_package(CURL)
+  if(CURL_FOUND)
+    include_directories(BEFORE ${CURL_INCLUDE_DIRS})
+  endif()]=] content "${content}")
 file(WRITE "${NETCDF_VIEW}/cmake/dependencies.cmake" "${content}")
 file(SHA256 "${NETCDF_VENDOR}/include/ncconfigure.h" input_sha)
 if(NOT input_sha STREQUAL "390b93645b5653d86b517e53587b8c6e78b476581303fbed8858a801bc209071")

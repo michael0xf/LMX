@@ -144,6 +144,11 @@ int check(void) { return mbedtls_des_crypt_ecb((mbedtls_des_context *)0,
     "${CMAKE_CURRENT_BINARY_DIR}/lmx-curl")
 endfunction()
 
+# curl 8.23 requires Vista. For the NT4 inventory keep the independent
+# zlib, libssh2 and Mbed TLS targets, without pretending curl is available.
+if(LMX_PORT_DIAGNOSTIC AND LMX_PORT_NT4)
+  return()
+endif()
 if(NOT TARGET LMX::curl)
   if(TARGET CURL::libcurl)
     message(FATAL_ERROR "Include CURL_ZLIB.cmake before finding another CURL::libcurl: this bundle builds its own curl 8.23.0.")

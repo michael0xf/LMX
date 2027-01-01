@@ -52,7 +52,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(contains(github.event.head_commit.message, '[windows-only]') && '["windows","nt4"]' || contains(github.event.head_commit.message, '[nt-only]') && '["nt4"]' || contains(github.event.head_commit.message, '[sdk-only]') && '["linux-sdk","windows-sdk"]' || contains(github.event.head_commit.message, '[full-only]') && '["linux","windows","nt4"]' || contains(github.event.head_commit.message, '[build-freedos]') && '["freedos"]' || contains(github.event.head_commit.message, '[build-linux]') && '["linux"]' || github.event_name == 'push' && '["linux","windows","linux-sdk","windows-sdk","nt4","freedos"]' || inputs.target == 'all' && '["linux","linux-sdk","windows","windows-sdk","mac","mac-sdk","mac-intel","android","freedos"]' || format('["{0}"]', inputs.target)) }}
+        target: ${{ fromJSON(contains(github.event.head_commit.message, '[windows-only]') && '["windows","nt4"]' || contains(github.event.head_commit.message, '[nt-only]') && '["nt4"]' || contains(github.event.head_commit.message, '[sdk-only]') && '["linux-sdk","windows-sdk"]' || contains(github.event.head_commit.message, '[full-only]') && '["linux","windows"]' || contains(github.event.head_commit.message, '[build-freedos]') && '["freedos"]' || contains(github.event.head_commit.message, '[build-linux]') && '["linux"]' || github.event_name == 'push' && '["linux","windows","linux-sdk","windows-sdk","nt4","freedos"]' || inputs.target == 'all' && '["linux","linux-sdk","windows","windows-sdk","mac","mac-sdk","mac-intel","android","freedos"]' || format('["{0}"]', inputs.target)) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

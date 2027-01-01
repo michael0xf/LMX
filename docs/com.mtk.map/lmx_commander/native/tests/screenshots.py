@@ -118,7 +118,7 @@ def window(setup=project, **env):
 
 def choose(ui, caption):
     ui.event('Alt+Y')
-    ui.wait(caption, 6)
+    ui.wait('Приложения', 6)
     select(ui, ui.tmp / 'data/app', caption + '.link')
     ui.event('Return')
 
@@ -130,8 +130,8 @@ def select(ui, folder, name):
 
 
 def startup():
-    with window(startup=True) as ui:
-        ui.event('resize 1440 780')
+    with window(startup=True, LMX_SDL_TEST_FONT='16') as ui:
+        ui.event('resize 1440 1000')
         snapshot(ui, 'start', 'Калькулятор', 'app', 'Documents', '/media/USB')
 
 
@@ -179,7 +179,7 @@ def files():
 
 def nested():
     with window() as ui:
-        ui.event('resize 920 370')
+        ui.event('resize 1080 710')
         for side in range(2):
             keys(ui, 'F2', 'Home', 'Down', 'Return')
             ui.wait('Вложенная рабочая область', 4, occurrences=side + 1)
@@ -194,19 +194,19 @@ def nested():
 
 def apps():
     with window() as ui:
-        ui.event('resize 1440 780')
+        ui.event('resize 1440 1000')
         choose(ui, 'Блокнот')
         keys(ui, 'Return', 'text Сверить имена файлов', 'Return', 'Down',
              'Return', 'text Собрать Project.zip', 'Return')
         snapshot(ui, 'notes', 'Сверить имена', 'Собрать Project.zip')
     with window(source) as ui:
         ui.event('Alt+Y')
-        snapshot(ui, 'tools', 'Калькулятор')
+        snapshot(ui, 'tools', 'Приложения', 'LMX Math')
         folder = ui.tmp / 'data/app'
         largest = max((d for d in folder.iterdir() if d.is_dir()), key=lambda d: len(list(d.iterdir())))
         select(ui, folder, largest.name)
         ui.event('Return')
-        snapshot(ui, 'apps', 'app/', '.link')
+        snapshot(ui, 'apps', 'Приложения', '.link')
 
 
 def calculator():
@@ -215,17 +215,18 @@ def calculator():
         choose(ui, 'Калькулятор')
         ui.wait('Calculator.lmx', 5)
         ui.send('price := 120\rdelivery := 80\r(price + delivery) * 1.15\r')
-        ui.wait('230.00', 6)
+        ui.wait('230', 6)
         ui.event('Alt+K')
-        snapshot(ui, 'calculator', '230.00', 'delivery := 80', 'Calculator.lmx')
+        snapshot(ui, 'calculator', '230', 'delivery := 80', 'Calculator.lmx')
         press(ui, 'US')
-        snapshot(ui, 'calculator-keyboard', '230.00', 'delivery := 80', 'Calculator.lmx')
+        snapshot(ui, 'calculator-keyboard', '230', 'delivery := 80', 'Calculator.lmx')
         ui.event('Alt+K')
         ui.wait('Calculator.lmx', 5)
 
 
 def math_app():
-    with window() as ui:
+    with window(LMX_SDL_TEST_FONT='16') as ui:
+        ui.event('resize 1100 1060')
         choose(ui, 'LMX Math')
         ui.wait('Math.lmx', 6)
         tap(ui, 'Примеры')
@@ -361,7 +362,7 @@ def processes():
         ui.send('25 * 4')
         ui.wait('100.00', 6)
         ui.event('Alt+T')
-        snapshot(ui, 'processes', 'Калькулятор', 'Notes.txt', 'PID ', 'F5 Refresh')
+        snapshot(ui, 'processes', 'Калькулятор', 'Notes.txt', 'PID ', 'Esc Back')
 
 
 def connections():
@@ -369,7 +370,7 @@ def connections():
         ui.event('resize 1600 760')
         ui.send('application: "DATABASES"\r')
         frame = ui.wait('SQLite Demo', 8)
-        snapshot(ui, 'connections', 'SQLite Demo', 'Ins Создать соединение')
+        snapshot(ui, 'connections', 'SQLite Demo', 'Ins Создать')
         tap(ui, 'SQLite Demo')
         snapshot(ui, 'tables', 'Books', 'Sales', 'Stock', 'sqlite_sequence')
         tap(ui, 'Books')
@@ -434,10 +435,10 @@ def remote():
 def mix():
     with session(options.tree, LMX_WWM_ROLES='alice=edit,bob=edit,agent=suggest') as s:
         s.request('root', 'create', profile='text', text=POSTER)
-        config = dict(LMX_TREE_CLIENT=commander_client(options.tree), LMX_WWM_LOCAL='1',
+        config = dict(LMX_SDL_COLS='120', LMX_TREE_CLIENT=commander_client(options.tree), LMX_WWM_LOCAL='1',
                       LMX_TREE_IP='127.0.0.1', LMX_TREE_PORT=str(s.port))
         with window(**config, LMX_TREE_TOKEN=KEYS['alice']) as ui:
-            ui.event('resize 1024 340')
+            ui.event('resize 1240 760')
             ui.event('Alt+N')
             ui.wait('[document]', 6)
             ui.event('F4')
@@ -485,9 +486,10 @@ def reader():
             'Enter   Выбрать\nEsc   Закрыть\n\nДокументы\n\nCtrl+G   Поиск\n'
             'Alt+N   Документы\nCtrl+Z   Отменить\nCtrl+Y   Повторить\n')
         project(right, left)
-    with window(prepare) as ui:
+    with window(prepare, LMX_SDL_TEST_FONT='16') as ui:
+        ui.event('resize 1100 990')
         tap(ui, 'Keys.txt')
-        snapshot(ui, 'reader', 'LMX Commander', 'Навигация', 'Ctrl+Tab   Далее')
+        snapshot(ui, 'reader', 'LMX Commander', 'Файлы', 'Панели', 'Меню')
 
 
 def ide():

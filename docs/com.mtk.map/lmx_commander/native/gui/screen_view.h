@@ -1,7 +1,7 @@
 #ifndef NC_SCREEN_VIEW_H
 #define NC_SCREEN_VIEW_H
 
-/* The SDL window is a viewport over one fixed-width Commander screen.
+/* The SDL window is a viewport over one Commander canvas.
    Only this boundary deals with SDL points or the horizontal offset.
    Layout, pointer capture and damage rectangles use canvas pixels. */
 static void nc_blit_window(SDL_Surface *dest,const SDL_Rect *rects,int count);
@@ -27,6 +27,13 @@ static float nc_window_y(float y) {
 #ifdef SDL_PLATFORM_ANDROID
 #include <jni.h>
 #endif
+static int nc_display_filled(void) {
+#ifdef NC_SDL_TEST
+    const char *mode=getenv("LMX_SDL_FULLSCREEN");
+    if (mode) return !strcmp(mode,"1");
+#endif
+    return !!(SDL_GetWindowFlags(ui.window)&(SDL_WINDOW_FULLSCREEN|SDL_WINDOW_MAXIMIZED));
+}
 static int nc_fullscreen_touch(void) {
 #ifdef NC_SDL_TEST
     const char *mode=getenv("LMX_SDL_FULLSCREEN");
@@ -69,8 +76,15 @@ static int nc_size(void) {
     if (!SDL_GetWindowSize(ui.window,&lw,&lh) || !SDL_GetWindowSizeInPixels(ui.window,&w,&h) ||
         w<=0 || h<=0 || w>33554432/h || lw<=0 || lh<=0 || ui.cw<1 || ui.ch<1) return 0;
     if (!ui.view.columns) nc_gui_columns(80);
-    int columns=SDL_min(ui.view.columns,SDL_max(1,(int)((int64_t)w*19/(10*ui.cw))));
-    int width=SDL_min(columns*ui.cw,(int)((int64_t)w*19/10));
+    /* ui.ch and ui.cw are measured at the chosen line height. A filled
+       display uses every full column. Only extend a narrow screen. */
+    int filled=nc_display_filled();
+    int columns=filled?SDL_max(80,w/ui.cw):ui.view.columns;
+    int cap=(int)((int64_t)w*19/10);
+    columns=SDL_min(columns,cap/ui.cw);
+    if (columns<1) return 0;
+    int width=columns*ui.cw;
+    if (filled && width<w) width=w;
     int bar=width>w && !nc_fullscreen_touch()?SDL_min(h/3,SDL_max(10,ui.ch*7/10)):0;
     int height=h-bar;
     if (height<1 || width>33554432/height) return 0;

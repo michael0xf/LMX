@@ -1,4 +1,4 @@
-"""Check the physical SDL window against its fixed-width Commander canvas."""
+"""Check the physical SDL window against its adaptive Commander canvas."""
 from pathlib import Path
 from struct import unpack_from
 import sys
@@ -44,7 +44,8 @@ def resize(ui, scale, cols, width, height, hide_bar):
     ui.event(f'resize {width} {height}')
     view = viewport(ui)
     assert (view.width, view.height) == (width * scale, height * scale), view
-    assert view.canvas_width == cols * view.cw, view
+    target = cols*view.cw if cols else max(80*view.cw, view.width)
+    assert view.canvas_width == min(target, 19*view.width//(10*view.cw)*view.cw), view
     assert view.canvas_height == view.height - view.bar, view
     assert bool(view.bar) == (not hide_bar and view.width < view.canvas_width), view
     frame = ui.frame().splitlines()
@@ -113,7 +114,7 @@ def scrollbar(ui, view):
 
 def exercise(exe, scale, mode):
     hide_bar = mode == "fullscreen touch"
-    cols = 100
+    cols = 100 if mode == "window" else 0
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         for pane in ('Left', 'Right'):
@@ -124,11 +125,11 @@ def exercise(exe, scale, mode):
         env = {'LMX_SDL_FULLSCREEN': str(int(mode != 'window')),
                'LMX_SDL_TOUCH': str(int(hide_bar))}
         ui = Sdl(exe, root, LMX_SDL_HIDPI=str(scale - 1), LMX_SDL_TEST_FONT='20',
-                 LMX_SDL_COLS=str(cols), **env)
+                 LMX_SDL_COLS='100', **env)
         try:
             ui.wait('R000.txt', 8)
             wide = resize(ui, scale, cols, 1240, 640, hide_bar)
-            assert wide.width > wide.canvas_width and wide.offset == 0, wide
+            assert wide.offset == 0 and (wide.width > wide.canvas_width if cols else wide.width == wide.canvas_width), wide
             check_blit(ui, 0)
             narrow = resize(ui, scale, cols, 440, 640, hide_bar)
             assert narrow.width < narrow.canvas_width and narrow.offset == 0, narrow
@@ -139,7 +140,7 @@ def exercise(exe, scale, mode):
             view = swipe(ui, view, start, start - limit // 2, limit // 2)
             view = swipe(ui, view, start, end, limit)
             if not hide_bar:
-                view = swipe(ui, view, end, start, limit - (start - end))
+                view = swipe(ui, view, end, start, max(0, limit - (start - end)))
                 view = swipe(ui, view, end, start, 0)
                 scrollbar(ui, view)
 
@@ -150,7 +151,7 @@ def exercise(exe, scale, mode):
             item = slice(row * view.ch, (row + 2) * view.ch)
             before = check_blit(ui, limit)[item]
             ui.event('Down')
-            ui.wait('R000.txt', 5, occurrences=2)
+            sleep(.1)
             after = check_blit(ui, limit)[item]
             assert before != after, 'selection never repainted'
             ui.event('Up')

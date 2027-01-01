@@ -9,7 +9,7 @@ name: LMX macOS packages
         default: arm64
   push:
     branches: [main]
-    paths: ["docs/com.mtk.map/lmx_commander/native/gui/port_sdl.c", ".github/workflows/embedded-desktop.yml", "tools/platforms/mac-tool.sh", "docs/com.mtk.map/http/network/kit/portability/mac.json"]
+    paths: ["docs/com.mtk.map/lmx_commander/native/gui/screen_view.h", ".github/workflows/embedded-desktop.yml", "tools/platforms/mac-tool.sh", "docs/com.mtk.map/http/network/kit/portability/mac.json"]
 
 permissions:
   contents: read

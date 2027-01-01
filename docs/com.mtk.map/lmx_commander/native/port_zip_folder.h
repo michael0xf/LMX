@@ -240,7 +240,7 @@ static int nc_az_write_item(mz_zip_archive *writer,const char *base,NcAzItem *it
     if (!fp) return 0;
     MZ_TIME_T *modified=NULL;
 #ifndef MINIZ_NO_TIME
-    MZ_TIME_T mod=item->stamp.st_mtime;
+    MZ_TIME_T mod=item->stamp.st_mtim.tv_sec;
     modified=&mod;
 #endif
     int ok=!fstat(fd,&now) && nm_equal(&now,&item->stamp) &&

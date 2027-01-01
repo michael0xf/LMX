@@ -52,7 +52,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(contains(github.event.head_commit.message, '[sdk-only]') && '["linux-sdk","windows-sdk"]' || contains(github.event.head_commit.message, '[full-only]') && '["linux","windows","nt4"]' || contains(github.event.head_commit.message, '[build-freedos]') && '["freedos"]' || contains(github.event.head_commit.message, '[build-linux]') && '["linux"]' || github.event_name == 'push' && '["linux","windows","linux-sdk","windows-sdk","nt4","freedos"]' || inputs.target == 'all' && '["linux","linux-sdk","windows","windows-sdk","mac","mac-sdk","mac-intel","android","freedos"]' || format('["{0}"]', inputs.target)) }}
+        target: ${{ fromJSON(contains(github.event.head_commit.message, '[windows-only]') && '["windows","nt4"]' || contains(github.event.head_commit.message, '[nt-only]') && '["nt4"]' || contains(github.event.head_commit.message, '[sdk-only]') && '["linux-sdk","windows-sdk"]' || contains(github.event.head_commit.message, '[full-only]') && '["linux","windows","nt4"]' || contains(github.event.head_commit.message, '[build-freedos]') && '["freedos"]' || contains(github.event.head_commit.message, '[build-linux]') && '["linux"]' || github.event_name == 'push' && '["linux","windows","linux-sdk","windows-sdk","nt4","freedos"]' || inputs.target == 'all' && '["linux","linux-sdk","windows","windows-sdk","mac","mac-sdk","mac-intel","android","freedos"]' || format('["{0}"]', inputs.target)) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -84,7 +84,7 @@ jobs:
             mkdir "$stem"
             cp "$file" "$stem/"
             awk -v file="$file" '$2==file {print; n++} END {exit n!=1}' SHA256SUMS >"$stem/SHA256SUMS"
-            (cd "$stem"; shasum -a 256 -c SHA256SUMS)
+            (cd "$stem"; shasum -a 256 -c SHA256SUMS && cat SHA256SUMS)
             echo "zip$i=$stem" >>"$GITHUB_OUTPUT"
           done
           test "$i" -le 4

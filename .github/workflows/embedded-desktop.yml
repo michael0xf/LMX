@@ -21,7 +21,7 @@ jobs:
       matrix:
         arch: ${{ fromJSON(contains(github.event.head_commit.message, '[mac-arm64]') && '["arm64"]' || github.event_name == 'push' && '["x86_64","arm64"]' || inputs.architecture == 'x86_64' && '["x86_64"]' || inputs.architecture == 'both' && '["arm64","x86_64"]' || '["arm64"]') }}
         product: ${{ fromJSON(contains(github.event.head_commit.message, '[mac-sdk]') && '["libraries"]' || contains(github.event.head_commit.message, '[mac-full]') && '["commander"]' || '["commander","libraries"]') }}
-    runs-on: ${{ matrix.arch == 'arm64' && 'macos-latest' || 'macos-15-intel' }}
+    runs-on: ${{ matrix.arch == 'arm64' && 'macos-15' || 'macos-15-intel' }}
     timeout-minutes: 100
     defaults:
       run:

@@ -8,9 +8,13 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 Скачайте контрольные суммы для выбранной сборки. У списков одинаковое имя `SHA256SUMS`, поэтому сохраните каждый в отдельной папке рядом с соответствующими файлами.
 
 - Windows NT x86 и FreeDOS, Full и Compact для графики и терминала — [контрольные суммы 233-r25](downloads/233-r25/SHA256SUMS).
-- [Full и Compact](index.html?lang=ru#downloads) для Linux x86-64, Windows x64, macOS и Linux RISC-V 64, кроме Preview — [контрольные суммы 233-r18](downloads/233-r18/SHA256SUMS).
-- Два APK и четыре терминальных ZIP для Android, а также Preview для RISC-V, MIR и WASI — [контрольные суммы 233-r19](downloads/233-r19/SHA256SUMS).
-- [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk) — [контрольные суммы 233-abi1-r6](downloads/233-abi1-r6/SHA256SUMS). Проверяйте ZIP целиком до распаковки, в том числе для Android.
+- [Full и Compact](index.html?lang=ru#downloads) для Mac с Apple silicon (arm64) и Android, включая оба APK и четыре терминальных ZIP для Android — [контрольные суммы 233-r28](downloads/233-r28/SHA256SUMS).
+- [Full и Compact](index.html?lang=ru#downloads) для Linux x86-64, Windows x64, macOS Intel и Linux RISC-V 64, кроме Preview — [контрольные суммы 233-r18](downloads/233-r18/SHA256SUMS).
+- Preview для RISC-V, MIR и WASI — [контрольные суммы 233-r19](downloads/233-r19/SHA256SUMS).
+- [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk) для macOS arm64 и Android — [контрольные суммы 233-abi1-r7](downloads/233-abi1-r7/SHA256SUMS).
+- SDK для Linux x86-64, Linux RISC-V 64, Windows x64 и macOS Intel — [контрольные суммы 233-abi1-r6](downloads/233-abi1-r6/SHA256SUMS).
+
+Проверяйте ZIP целиком до распаковки, в том числе для Android.
 
 У ZIP нет отдельной подписи. APK Full и Compact подписаны одним ключом. Отпечаток сертификата SHA-256 — `963330939bd2082576d91b7a7c4023b73e94adcd4e9b1e717d2f65ac218ed57b`. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
 
@@ -34,7 +38,7 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
 
-Архив для FreeDOS проверьте до переноса на диск DOS, где длинное имя файла может сократиться. Распакуйте каждый ZIP целиком в отдельный каталог. Полный APK Android 233-r19 после проверки можно перенести на устройство и установить.
+Архив для FreeDOS проверьте до переноса на диск DOS, где длинное имя файла может сократиться. Распакуйте каждый ZIP целиком в отдельный каталог. Полный APK Android 233-r28 после проверки можно перенести на устройство и установить.
 
 [Запуск полной сборки](commander-download.ru.md) · [Выбор компактной сборки](read.html?doc=language&lang=ru#compact)
 
@@ -43,12 +47,12 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 
 В **Windows NT x86** подключите `lmx.dll` из Compact к 32-разрядной программе. См. `lmx.h`, `example.c`, `example.py`, `bindings/`, `pascal/` и `fortran/`. Проверьте библиотеку запуском `check.exe`. Для работы с модулями запустите `lmx.exe`.
 
-В Compact входят библиотека языка LMX с ядром, загрузчиком модулей, libcurl и их зависимостями, заголовки, адаптеры и клиенты библиотеки. В отдельном архиве Compact откройте папку `LMX`. В [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk) 233-abi1-r6 откройте `LMX-Embedded`. Оконный клиент есть в графическом архиве и SDK.
+В Compact входят библиотека языка LMX с ядром, загрузчиком модулей, libcurl и их зависимостями, заголовки, адаптеры и клиенты библиотеки. В отдельном архиве Compact откройте папку `LMX`. В [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk) откройте `LMX-Embedded`. Оконный клиент есть в графическом архиве и SDK.
 
 - **Linux x86-64 и macOS arm64 или Intel.** Выполните `./check`, затем `./lmx-cli check`. Для отчёта в окне запустите `./lmx-gui`. В Linux библиотеке нужна glibc, для окна установите Zenity или xmessage. В macOS можно открыть `LMX-Compact.command`.
 - **Windows x64.** В PowerShell выполните `.\check.exe`, затем `.\lmx-cli.exe check`. Чтобы увидеть результат в окне, запустите `.\lmx-gui.exe`.
 - **Linux RISC-V 64 с musl.** Выполните `./check` и `./compact/lmx check`. Оба клиента используют одну `liblmx.so` для RV64GC с ABI LP64D. Для окна запустите `./lmx-gui` с установленным Zenity или xmessage. Перед сетевой установкой выполните `./compact/lmx install list --online --yes`.
-- **Android.** Используйте отдельный APK Compact или подписанный файл из SDK `compact/LMX-Compact-233-r19-android.apk`. Для [проверки библиотеки через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) выберите `tests/arm64-v8a/check` или `tests/x86_64/check` и соответствующую библиотеку из `jniLibs/`.
+- **Android.** Используйте отдельный APK Compact или подписанный файл из SDK `compact/LMX-Compact-233-r28-android.apk`. Для [проверки библиотеки через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) выберите `tests/arm64-v8a/check` или `tests/x86_64/check` и соответствующую библиотеку из `jniLibs/`.
 - **Android Compact Terminal.** Выберите ZIP для arm64 или x86-64. [Подготовьте каталог и пути к библиотеке](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md), затем выполните `./lmx check`. Перед сетевой установкой обновите каталог командой `./lmx install list --online --yes`.
 
 [Как подключить библиотеку](c-api.ru.md#availability) · [Примеры по языкам](read.html?doc=language&lang=ru#adapters)

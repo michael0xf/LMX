@@ -39,7 +39,7 @@
 
 **Android и Linux RISC-V**
 
-- **Android с графикой.** Для Commander установите `LMX-*-android.apk`. Для проверки библиотеки и просмотра списка модулей выберите `LMX-Compact-*-android.apk`. В обоих APK есть `assets/adapters.zip` с исходниками и `liblmx.so` для arm64-v8a и x86_64.
+- **Android с графикой.** Для Commander установите `LMX-233-r28-android.apk`. Для проверки библиотеки и просмотра списка модулей выберите `LMX-Compact-233-r28-android.apk`. В обоих APK есть `assets/adapters.zip` с исходниками и `liblmx.so` для arm64-v8a и x86_64.
 - **Android Terminal.** Есть четыре ZIP для Android 11 и новее. Выберите Full или Compact и архитектуру arm64 или x86-64. Распакуйте ZIP в каталог с правами записи и исполнения. В папке `LMX` из Full выполните `chmod +x lmx_commander`, затем `LMX_APP_DIR="$PWD" ./lmx_commander`. Библиотека и адаптеры лежат в `abi/`. В Compact клиент `lmx` и `liblmx.so` лежат рядом. [Команды Compact](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md) · [Проверка Full через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
 - **Linux RISC-V 64 Terminal.** На RV64GC с ABI LP64D выполните `./lmx_commander` в папке `LMX`. Программа собрана статически с musl. [Проверка под QEMU](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 

@@ -8,9 +8,13 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 Download the checksums for your build. All lists have the same filename, `SHA256SUMS`. Keep each list in a separate folder alongside the files it covers.
 
 - Windows NT x86 and FreeDOS, Full and Compact graphical and terminal ZIPs — [233-r25 checksums](downloads/233-r25/SHA256SUMS).
-- [Full and Compact](index.html?lang=en#downloads) for Linux x86-64, Windows x64, macOS and Linux RISC-V 64, excluding previews — [233-r18 checksums](downloads/233-r18/SHA256SUMS).
-- Two APKs and four Android terminal ZIPs, plus the RISC-V, MIR and WASI previews — [233-r19 checksums](downloads/233-r19/SHA256SUMS).
-- [LMX Embedded SDK](read.html?doc=language&lang=en#compact-sdk) — [233-abi1-r6 checksums](downloads/233-abi1-r6/SHA256SUMS). Verify the entire ZIP before extracting it, including on Android.
+- [Full and Compact](index.html?lang=en#downloads) for Apple silicon Macs (arm64) and Android, including both APKs and all four Android terminal ZIPs — [233-r28 checksums](downloads/233-r28/SHA256SUMS).
+- [Full and Compact](index.html?lang=en#downloads) for Linux x86-64, Windows x64, Intel Macs and Linux RISC-V 64, excluding previews — [233-r18 checksums](downloads/233-r18/SHA256SUMS).
+- RISC-V, MIR and WASI previews — [233-r19 checksums](downloads/233-r19/SHA256SUMS).
+- [LMX Embedded SDK](read.html?doc=language&lang=en#compact-sdk) for macOS arm64 and Android — [233-abi1-r7 checksums](downloads/233-abi1-r7/SHA256SUMS).
+- SDKs for Linux x86-64, Linux RISC-V 64, Windows x64 and Intel Macs — [233-abi1-r6 checksums](downloads/233-abi1-r6/SHA256SUMS).
+
+Verify the entire ZIP before extracting it, including on Android.
 
 The ZIPs have no detached signatures. The Full and Compact APKs use the same signing key. The certificate’s SHA-256 fingerprint is `963330939bd2082576d91b7a7c4023b73e94adcd4e9b1e717d2f65ac218ed57b`. A matching checksum verifies download integrity. It cannot authenticate the publisher.
 
@@ -34,7 +38,7 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
 
-Verify a FreeDOS archive before copying it to a DOS disk, where the filename may be shortened. Extract each ZIP in full into a separate directory. Once you have verified the full Android APK 233-r19, transfer it to the device and install it.
+Verify a FreeDOS archive before copying it to a DOS disk, where the filename may be shortened. Extract each ZIP in full into a separate directory. Once you have verified the full Android APK 233-r28, transfer it to the device and install it.
 
 [Start the full build](commander-download.en.md) · [Choose a compact build](read.html?doc=language&lang=en#compact)
 
@@ -43,12 +47,12 @@ Verify a FreeDOS archive before copying it to a DOS disk, where the filename may
 
 On **Windows NT x86**, load `lmx.dll` from Compact into a 32-bit program. See `lmx.h`, `example.c`, `example.py`, `bindings/`, `pascal/` and `fortran/`. Run `check.exe` to test the library. Use `lmx.exe` for modules.
 
-Compact provides the LMX language library with the kernel, module loader, libcurl and their dependencies, along with headers, adapters and library clients. Open `LMX` in a standalone Compact archive or `LMX-Embedded` in the [LMX Embedded SDK](read.html?doc=language&lang=en#compact-sdk) 233-abi1-r6. The graphics archive and SDK include the windowed client.
+Compact provides the LMX language library with the kernel, module loader, libcurl and their dependencies, along with headers, adapters and library clients. Open `LMX` in a standalone Compact archive or `LMX-Embedded` in the [LMX Embedded SDK](read.html?doc=language&lang=en#compact-sdk). The graphics archive and SDK include the windowed client.
 
 - **Linux x86-64 and macOS arm64 or Intel.** Run `./check`, then `./lmx-cli check`. Use `./lmx-gui` for a graphical report. On Linux, the library needs glibc and the report window uses Zenity or xmessage. On macOS you can also open `LMX-Compact.command`.
 - **Windows x64.** In PowerShell, run `.\check.exe`, then `.\lmx-cli.exe check`. To see the result in a window, launch `.\lmx-gui.exe`.
 - **Linux RISC-V 64 with musl.** Run `./check` and `./compact/lmx check`. Both clients use the same `liblmx.so` for RV64GC with the LP64D ABI. Run `./lmx-gui` with Zenity or xmessage installed to open the window. Before installing online, run `./compact/lmx install list --online --yes`.
-- **Android.** Use the standalone Compact APK or the signed `compact/LMX-Compact-233-r19-android.apk` from the SDK. To [test the library with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md), use `tests/arm64-v8a/check` or `tests/x86_64/check` and the corresponding library from `jniLibs/`.
+- **Android.** Use the standalone Compact APK or the signed `compact/LMX-Compact-233-r28-android.apk` from the SDK. To [test the library with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md), use `tests/arm64-v8a/check` or `tests/x86_64/check` and the corresponding library from `jniLibs/`.
 - **Android Compact Terminal.** Choose the arm64 or x86-64 ZIP. [Set the directory and library path](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md), then run `./lmx check`. Before installing online, refresh the catalogue with `./lmx install list --online --yes`.
 
 [Using the library](c-api.en.md#availability) · [Examples by language](read.html?doc=language&lang=en#adapters)

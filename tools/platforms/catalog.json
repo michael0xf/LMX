@@ -26,10 +26,10 @@
     },
     {
       "name": "macOS arm64", "loader": ["macos-arm64"],
-      "window": "LMX-233-r18-macos-arm64.zip",
-      "terminal": "LMX-Terminal-233-r18-macos-arm64.zip",
-      "sdk": "LMX-Embedded-233-abi1-r6-macos-arm64.zip", "compact": "233-r18",
-      "clients": {"window": "LMX-Compact-233-r18-macos-arm64.zip", "terminal": "LMX-Compact-Terminal-233-r18-macos-arm64.zip"},
+      "window": "LMX-233-r28-macos-arm64.zip",
+      "terminal": "LMX-Terminal-233-r28-macos-arm64.zip",
+      "sdk": "LMX-Embedded-233-abi1-r7-macos-arm64.zip", "compact": "233-r28",
+      "clients": {"window": "LMX-Compact-233-r28-macos-arm64.zip", "terminal": "LMX-Compact-Terminal-233-r28-macos-arm64.zip"},
       "tested": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Swift", "Ruby", "Dart", "VB.NET", "Zig", "Julia"]
     },
     {
@@ -42,18 +42,18 @@
     },
     {
       "name": "Android 11+ arm64", "loader": ["android-arm64"],
-      "window": "LMX-233-r19-android.apk",
-      "terminal": "LMX-Terminal-233-r19-android-arm64.zip",
-      "sdk": "LMX-Embedded-233-abi1-r6-android.zip", "compact": "233-r19",
-      "clients": {"window": "LMX-Compact-233-r19-android.apk", "terminal": "LMX-Compact-Terminal-233-r19-android-arm64.zip"},
+      "window": "LMX-233-r28-android.apk",
+      "terminal": "LMX-Terminal-233-r28-android-arm64.zip",
+      "sdk": "LMX-Embedded-233-abi1-r7-android.zip", "compact": "233-r28",
+      "clients": {"window": "LMX-Compact-233-r28-android.apk", "terminal": "LMX-Compact-Terminal-233-r28-android-arm64.zip"},
       "tested": [], "linked": ["C", "C++"], "note": "ndk"
     },
     {
       "name": "Android 11+ x86-64", "loader": ["android-x86_64"],
-      "window": "LMX-233-r19-android.apk",
-      "terminal": "LMX-Terminal-233-r19-android-x86_64.zip",
-      "sdk": "LMX-Embedded-233-abi1-r6-android.zip", "compact": "233-r19",
-      "clients": {"window": "LMX-Compact-233-r19-android.apk", "terminal": "LMX-Compact-Terminal-233-r19-android-x86_64.zip"},
+      "window": "LMX-233-r28-android.apk",
+      "terminal": "LMX-Terminal-233-r28-android-x86_64.zip",
+      "sdk": "LMX-Embedded-233-abi1-r7-android.zip", "compact": "233-r28",
+      "clients": {"window": "LMX-Compact-233-r28-android.apk", "terminal": "LMX-Compact-Terminal-233-r28-android-x86_64.zip"},
       "tested": [], "linked": ["C", "C++"], "note": "ndk"
     },
     {

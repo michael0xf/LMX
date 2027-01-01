@@ -216,4 +216,6 @@ Compact — библиотека языка LMX с ABI 1 и загрузчико
 - [233-abi1-r31 · Android 11+ arm64 / Android 11+ x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-android.zip)
 - [233-abi1-r31 · Linux RISC-V 64 musl](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-linux-riscv64-musl.zip)
 
+<a id="access"></a>В промышленности до сих пор обслуживают оборудование под управлением Windows 3.11. У миллионов студентов сто долларов в кармане бывают примерно так же часто, как день рождения. И те, кто обслуживает эти машины, и те, кто только учится, должны иметь возможность писать и дорабатывать программы без дорогих подписок и новейшего железа. Причём уже сегодня, не дожидаясь, пока все передовые технологии хором упадут из-за одной опечатки.
+
 <a id="author"></a>[Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)

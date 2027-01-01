@@ -304,7 +304,7 @@ def render(path, text):
             file = t['standalone'][view]
             label = ' · '.join([version(file), t['name'], words[view][0 if ru else 1], t['display'][view]])
             compact.append(f'- [{label}]({BASE}{file})' + size_label(file, lang))
-    text = section(text, '<a id="compact"></a>', '<a id="author"></a>', compact + [''])
+    text = section(text, '<a id="compact"></a>', '<a id="access"></a>', compact + [''])
     adapter_list = text.split('<a id="adapters"></a>')[1].split('<a id="compact"></a>')[0]
     labels = re.findall(r'^- \*\*(.+?)\*\* · ', adapter_list, re.M)
     labels = [name.split(' · ')[0].replace('Visual Basic .NET','VB.NET') for name in labels]

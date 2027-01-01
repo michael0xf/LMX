@@ -116,6 +116,8 @@
   "nm:_ftell": ["terminal/lmx_commander"],
   "nm:_ftello": ["terminal/lmx_commander"],
   "nm:_ftruncate": ["terminal/lmx_commander", "tree/lmx"],
+  "nm:_freopen": ["terminal/lmx_commander"],
+  "nm:_futimens": ["terminal/lmx_commander"],
   "nm:_futimes": ["terminal/lmx_commander"],
   "nm:_fwrite": ["terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx", "mix"],
   "nm:_gai_strerror": ["terminal/lmx_commander"],

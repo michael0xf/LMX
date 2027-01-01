@@ -51,9 +51,16 @@ def desktop():
         if app.poll() is not None:
             raise RuntimeError(f"Application quit early ({app.returncode})")
         if not window:
-            try:
-                window = xdo('search', '--onlyvisible', '--name', '^LMX Commander').splitlines()[-1]
-            except sp.CalledProcessError:
+            # SDL reports UTF-8 _NET_WM_NAME. Openbox reparents the client
+            # below a frame, so searching by legacy WM_NAME can miss it.
+            clients = sp.run(['wmctrl', '-lp'], text=True, capture_output=True, timeout=10)
+            for line in clients.stdout.splitlines():
+                fields = line.split(None, 4)
+                if len(fields) == 5 and ('LMX Commander' in fields[4] or fields[2] == str(app.pid)):
+                    print('Commander X11 window:', line, flush=True)
+                    window = fields[0]
+                    break
+            if not window:
                 return None
             xdo('windowactivate', '--sync', window)
             time.sleep(1)
@@ -64,9 +71,15 @@ def desktop():
     wm = sp.Popen(['openbox'])
     time.sleep(1)
     cmd = ['wine', 'lmx.exe'] if os.environ['TARGET'] == 'windows-nt4-x86' else ['./lmx']
-    app = sp.Popen(cmd, cwd='kit/LMX', env=dict(os.environ, LMX_KIT_FOREGROUND='1'))
+    app = sp.Popen(cmd, cwd='kit/LMX', stdin=sp.DEVNULL,
+                   env=dict(os.environ, LMX_KIT_FOREGROUND='1'))
     try:
         exercise(frame, lambda: xdo('key', 'Tab'), 140)
+    except Exception:
+        sp.run(['wmctrl', '-lp'], timeout=10)
+        sp.run(['xwininfo', '-root', '-tree'], timeout=10)
+        ImageGrab.grab(xdisplay=os.environ['DISPLAY']).save(out / 'desktop.png')
+        raise
     finally:
         app.terminate()
         wm.terminate()

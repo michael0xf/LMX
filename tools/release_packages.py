@@ -10,6 +10,7 @@ REPO = 'michael0xf/LMX'
 TAG = 'lmx-downloads'
 ROOT = Path(__file__).resolve().parents[1]
 BASE = f'https://github.com/{REPO}/releases/download/{TAG}/'
+PACKAGE = r'LMX-(?:[\w.-]+\.(?:zip|apk)|Libraries-\d+-r\d+\.tar\.gz)'
 
 
 def gh(*args):
@@ -25,7 +26,7 @@ def inventory():
         if not subprocess.check_output(['git', '-C', ROOT, 'ls-files', '--', name]):
             continue
         for line in path.read_text().splitlines():
-            digest, filename = re.fullmatch(r'([a-f0-9]{64})  (LMX-[\w.-]+\.(?:zip|apk))', line).groups()
+            digest, filename = re.fullmatch(r'([a-f0-9]{64})  (' + PACKAGE + ')', line).groups()
             if filename in expected:
                 raise SystemExit(f'Duplicate package: {filename}')
             expected[filename] = digest
@@ -33,7 +34,7 @@ def inventory():
     for doc in ['index.html','html/index.html','html/index.en.md','html/index.ru.md',
                 'html/language.en.md','html/language.ru.md']:
         text = (ROOT/doc).read_text()
-        url = re.escape(BASE) + r'(?P<file>LMX-[\w.-]+\.(?:zip|apk))'
+        url = re.escape(BASE) + r'(?P<file>' + PACKAGE + ')'
         pattern = (r'\[(?P<label>[^\]\n]+)\]\(' + url + r'\)' if doc.endswith('.md')
                    else r'<a\b[^>]*href="' + url + r'"[^>]*>(?P<label>[^<]+)</a>')
         matches = list(re.finditer(pattern, text))
@@ -41,7 +42,7 @@ def inventory():
             raise SystemExit(f'{doc}: missing or unrecognized package link')
         for match in matches:
             filename = match['file']
-            version = re.search(r'-(\d+(?:-abi\d+)?-r\d+)-', filename)
+            version = re.search(r'-(\d+(?:-abi\d+)?-r\d+)(?:-|\.)', filename)
             labels = re.findall(r'\b\d+(?:-abi\d+)?-r\d+\b', match['label'])
             if not version or labels != [version[1]]:
                 raise SystemExit(f"{doc}: check label '{match['label']}' for {filename}")
@@ -53,7 +54,7 @@ def inventory():
 
 def sync():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('directory', type=Path, nargs='?', default=Path('.'), help='folder with new ZIP and APK files')
+    parser.add_argument('directory', type=Path, nargs='?', default=Path('.'), help='folder with new packages')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--retire', action='store_true', help='delete replaced assets after Pages deploys')
     mode.add_argument('--publish', action='store_true', help='upload missing packages')
@@ -68,7 +69,11 @@ def sync():
                 raise SystemExit(f'Use a new version for changed bytes: {name}')
             continue
         path = args.directory/name
-        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        data_hash = hashlib.sha256()
+        with path.open('rb') as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+                data_hash.update(chunk)
+        if data_hash.hexdigest() != digest:
             raise SystemExit(f'Invalid SHA-256: {name}')
         missing.append(path)
     if args.retire:
@@ -88,7 +93,7 @@ def sync():
             raise SystemExit('Inconsistent manifest history')
         diff = git('diff', '--no-renames', '-U0', release+'^', release, '--', manifest)
         old = {name: sha for sha, name in re.findall(
-            r'^-([a-f0-9]{64})  (LMX-[\w.-]+\.(?:zip|apk))$', diff, re.M)}
+            r'^-([a-f0-9]{64})  (' + PACKAGE + ')$', diff, re.M)}
         # An approved pair of Android APKs or a set of previews can be
         # superseded while staging, before the site ever links to them.
         # Require both approvals from first-parent history and an exact

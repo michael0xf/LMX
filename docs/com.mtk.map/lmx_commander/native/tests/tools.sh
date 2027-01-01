@@ -16,7 +16,6 @@ cp "$here/tools_ui.lm2" "$here/../playlist.lm2" "$here/tests/tools.lm2" "$here/t
 sound=enabled
 dl=-ldl
 set -- -I"$vendor/miniaudio" -DLMX_TEST_AUDIO
-if [ "${LMX_NO_AUDIO:-0}" = 1 ]; then sound=disabled; dl=; set --; fi
 cat "$here/audio/$sound.lm2" >> "$work/src/modules/tools_ui.lm2"
 printf '%s\n' 'CommanderCheck.start\run()' > "$work/program.lm2"
 "$tool" "$here/../../validation/native/recipe.lm2" "$work/src" "$work/program.lm2" "$work/bin"

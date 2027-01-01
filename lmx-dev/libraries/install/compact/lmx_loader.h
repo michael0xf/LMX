@@ -19,6 +19,7 @@ LI_API int lmx_loader_check(void);
 /* "about" writes the complete MIT license to stdout. Pass NULL for all
    strings after action, 0 for online and consent.
    "list" takes NULL for name and version. "add" and "remove" require both.
+   Use "name@platform" to select the same foreign variant shown by "list".
    folder is optional. Only online && consent permits a network request.
    No installed code runs in this call. */
 LI_API int lmx_loader_apply(const char *action, const char *name,

@@ -2,7 +2,6 @@
 # Native build. Only install a complete GUI with a desktop video driver.
 set -eu
 . "$(dirname "$0")/../../../lmx_commander/native/build_options.sh"
-require_graphics
 fail() { echo "$*" >&2; exit 2; }
 usage() { fail 'usage: sh window.sh --runtime OUT | KIT GUI_DIR | [--no-audio] KIT --build TOOL'; }
 [ "$#" -eq 2 ] || [ "$#" -eq 3 ] || usage
@@ -30,9 +29,6 @@ else
         mode=build
     else
         [ "$#" -eq 2 ] || usage
-        if [ "${LMX_NO_AUDIO:-0}" = 1 ] && ! window_without_audio "$2"; then
-            fail 'Use noaudio KIT --build TOOL to rebuild a window without playback.'
-        fi
         mode=copy
     fi
     kit=$(cd "$1" && pwd -P)

@@ -10,6 +10,7 @@ LMX_SERIAL=$(awk '$1=="serial:" {print $2+1;exit}' "$here/modules.v2.lmx")
 export LMX_SERIAL
 cd "$work"
 python3 - <<'PY'
+import tarfile
 from zipfile import ZipFile
 description = '''package:
     name: "lmx"
@@ -30,6 +31,14 @@ with ZipFile('LMX-Compact-233-r4-windows-x64.zip','w') as z:
 with ZipFile('LMX-Compact-233-r4-macos-arm64.zip','w') as z:
     z.writestr('LMX/lmx',b'fixture')
 
+for name in ('LMX-233-r4-android.apk', 'LMX-Compact-233-r4-android.apk',
+             'LMX-Compact-Terminal-233-r4-android-arm64.zip',
+             'LMX-Preview-233-r4-wasm-wasi-node.zip', 'LMX-Embedded-233-abi1-r4-macos-arm64.zip'):
+    with ZipFile(name,'w') as z:
+        z.writestr('fixture',b'fixture')
+with tarfile.open('LMX-Libraries-233-r4.tar.gz','w:gz') as archive:
+    archive.add('custom.zip')
+
 # macos_launch.sh places the CLI outside the application, while older kits
 # used a single LMX directory. Keep both layouts in the same release.
 bundle = 'LMX Commander.app/Contents/'
@@ -48,17 +57,21 @@ for revision, missing in [('r15',None), ('nostub','lmx'),
             if f != missing:
                 z.writestr(f,b'fixture')
 PY
-sh "$here/prepare.sh" published custom.zip LMX-233-r15-macos-*.zip LMX-Compact-*.zip
+sh "$here/prepare.sh" published custom.zip LMX-233-r15-macos-*.zip LMX-Compact-*.zip LMX-*.apk LMX-Embedded-*.zip LMX-Preview-*.zip LMX-*.tar.gz
 grep -Fxq '        platform: "freedos-i386"' published/modules.unsigned
 grep -Fxq '        entry: "LMX/LMX.EXE"' published/modules.unsigned
 grep -Fxq '        path: "apps/custom.zip"' published/modules.unsigned
-grep -Fxq '        entry: "LMX/lmx.exe"' published/modules.unsigned
+grep -Fxq '        entry: "LMX-Compact-233-r4-windows-x64.zip"' published/modules.unsigned
+for module in lmx-compact-terminal lmx-apk lmx-compact-apk lmx-embedded lmx-preview lmx-libraries; do
+    grep -Fxq "        name: \"$module\"" published/modules.unsigned
+done
+test "$(grep -Fxc '        archive: "file"' published/modules.unsigned)" -ge 8
 awk -F '"' '
     /^        path:/ { path=$2 }
     /^        entry:/ {
         if (path=="apps/LMX-233-r15-macos-arm64.zip" && $2=="lmx") bundle++
         if (path=="apps/LMX-233-r15-macos-x86_64.zip" && $2=="LMX/lmx") flat++
-        if (path=="apps/LMX-Compact-233-r4-macos-arm64.zip" && $2=="LMX/lmx") compact++
+        if (path=="apps/LMX-Compact-233-r4-macos-arm64.zip" && $2=="LMX-Compact-233-r4-macos-arm64.zip") compact++
     }
     END { exit !(bundle==1 && flat==1 && compact==1) }
 ' published/modules.unsigned

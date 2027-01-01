@@ -4,7 +4,7 @@
 set -eu
 export LC_ALL=C
 . "$(dirname "$0")/../../../lmx_commander/native/build_options.sh"
-usage() { echo 'usage: LMX_VERSION=VERSION sh kit/release.sh [--no-graphics] [--no-audio] TOOL NEW_DIRECTORY' >&2; exit 2; }
+usage() { echo 'usage: LMX_VERSION=VERSION sh kit/release.sh TOOL NEW_DIRECTORY' >&2; exit 2; }
 [ "$#" = 2 ] || usage
 version=${LMX_VERSION:-}
 case "$version" in

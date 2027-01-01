@@ -2,7 +2,6 @@
 # Check the public codec API against a built runtime, without SDL or an LMX tool.
 set -eu
 . "$(dirname "$0")/../build_options.sh"
-require_graphics
 [ "$#" = 1 ] || { echo 'Usage: sh gui/image_roundtrip.sh RUNTIME_DIR' >&2; exit 2; }
 runtime=$(cd "$1" && pwd -P)
 here=$(cd "$(dirname "$0")" && pwd -P)

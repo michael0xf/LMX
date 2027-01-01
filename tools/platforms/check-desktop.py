@@ -80,7 +80,6 @@ def check_kit(path, archive, *, nt_full=False):
     reference = Path(__file__).resolve().parents[2] / "lmx-dev/libraries/api/bindings/files.txt"
     expected = reference.read_text().splitlines()
     if nt32:
-        expected = [s for s in expected if not s.startswith(("swift/", "dart/"))]
         required_hosts = {"pascal/lmx.pas", "pascal/checkpas.pas", "pascal/nt4rtl.py",
                           "fortran/lmx.f90", "fortran/example.f90"}
         if not required_hosts <= names:

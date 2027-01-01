@@ -81,7 +81,7 @@ target_compile_definitions(lmx_partial_ports PRIVATE _DEFAULT_SOURCE=1)
 target_link_libraries(lmx_partial_ports PRIVATE LMX::fatfs LMX::sodium
     LMX::mint LMX::utensil LMX::stb_headers)
 
-if(ANDROID AND TARGET LMX::mysql AND TARGET LMX::pq)
+if(TARGET LMX::mysql AND TARGET LMX::pq)
     include("${CMAKE_CURRENT_LIST_DIR}/../android-clients.cmake")
 endif()
 

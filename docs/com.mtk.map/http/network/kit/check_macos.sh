@@ -2,8 +2,7 @@
 # From a macOS terminal, give a native Tool and a fresh output folder.
 set -eu
 . "$(dirname "$0")/../../../lmx_commander/native/build_options.sh"
-[ "$#" = 2 ] || [ "$#" = 3 ] || { echo 'Usage: sh kit/check_macos.sh [--no-graphics] [--no-audio] TOOL OUT [SDL_RUNTIME]' >&2; exit 2; }
-if [ "${LMX_NO_GRAPHICS:-0}" = 1 ]; then set -- "$1" "$2"; fi
+[ "$#" = 2 ] || [ "$#" = 3 ] || { echo 'Usage: sh kit/check_macos.sh TOOL OUT [SDL_RUNTIME]' >&2; exit 2; }
 [ "$(uname -s)" = Darwin ] || { echo 'Run this check on macOS.' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd -P)
 network=$(cd "$here/.." && pwd -P)

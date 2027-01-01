@@ -2,7 +2,7 @@
 # Native with Git Bash or cross-build on a POSIX host. Only run PE on Windows.
 set -eu
 . "$(dirname "$0")/build_options.sh"
-[ "$#" = 2 ] || { echo "usage: sh win_check.sh [--no-graphics] [--no-audio] TOOL NEW_DIRECTORY" >&2; exit 2; }
+[ "$#" = 2 ] || { echo "usage: sh win_check.sh TOOL NEW_DIRECTORY" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
 case $(uname -s) in
     MINGW*|MSYS*|CYGWIN*) native=1; CC=${CC:-tcc} ;;

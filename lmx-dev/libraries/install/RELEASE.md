@@ -11,7 +11,7 @@ export CC=gcc HOSTCC=gcc LMX_VERSION=233-r2
 D=lmx-dev/libraries/install
 K=docs/com.mtk.map/http/network/kit
 export INSTALL_LIST="$PWD/$D/modules.lmx" INSTALL_PUB="$PWD/$D/modules.pub"
-LMX_KIT_WINDOW=1 LMX_DB_CLIENTS=1 sh "$K/release.sh" "$TOOL" out-full
+LMX_KIT_WINDOW=1 sh "$K/release.sh" "$TOOL" out-full
 LMX_PRODUCT=loader sh "$D/compact/release.sh" "$TOOL" out-compact
 
 # Дополнительные цели для разработчиков
@@ -20,7 +20,7 @@ LMX_PRODUCT=tool sh "$D/compact/release.sh" "$TOOL" out-translator
 sh docs/com.mtk.map/lmx_commander/native/player/release.sh "$TOOL" out-player
 ```
 
-Полная сборка LMX открывает Commander и включает SQLite и клиенты MySQL, PostgreSQL и MongoDB. Перед упаковкой проверяются уведомления о лицензиях и ответ программы на `--db-clients`. Для нативного ARM64 с glibc используется суффикс `linux-arm64-gnu`. Не выдавайте этот архив за совместимый с musl. Для выпуска без серверных клиентов нужно явно указать `LMX_DB_CLIENTS=0` и подписать его на сайте как вариант с SQLite.
+Полная сборка LMX открывает Commander и включает SQLite и клиенты MySQL, PostgreSQL и MongoDB. Перед упаковкой проверяются уведомления о лицензиях и ответ программы на `--db-clients`. Для нативного ARM64 с glibc используется суффикс `linux-arm64-gnu`. Не выдавайте этот архив за совместимый с musl.
 
 Встраиваемый комплект содержит одну динамическую библиотеку, заголовок и проверочный пример. Отдельный загрузчик выпускается по запросу `LMX_PRODUCT=loader`. Переводчик распространяется отдельным ZIP. Для него `prepare.sh` выбирает пакет GCC той же платформы из каталога. Если в каталоге нет подходящего GCC, создание записи останавливается. Встроенный список должен предшествовать списку с суммами готовых программ. После публикации обновите список командой `./lmx install list --online --yes`.
 

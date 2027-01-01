@@ -5,7 +5,7 @@ player=$(cd "$(dirname "$0")" && pwd -P)
 native=$(dirname "$player")
 root=$(cd "$native/../../../.." && pwd -P)
 . "$native/build_options.sh"
-[ "$#" = 2 ] || { echo 'usage: sh player/build.sh [nographics] [noaudio] TOOL NEW_DIRECTORY' >&2; exit 2; }
+[ "$#" = 2 ] || { echo 'usage: sh player/build.sh TOOL NEW_DIRECTORY' >&2; exit 2; }
 tool=$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")
 parent=$(cd "$(dirname "$2")" && pwd -P)
 out=$parent/$(basename "$2")
@@ -33,10 +33,6 @@ cp "$root/LICENSE" "$stage/out/licenses/LMX.txt"
 set --
 if [ "$target" = mac ]; then set -- -D_DARWIN_C_SOURCE -I"$native/mac"; fi
 if [ "$target" = win ]; then set -- -I"$native/win"; fi
-if [ "${LMX_NO_AUDIO:-0}" = 1 ]; then
-    cat "$native/audio/disabled.lm2" >> "$modules/tools_ui.lm2"
-    cp "$player/list_only.lm2" "$modules/check.lm2"
-else
     cat "$native/audio/enabled.lm2" >> "$modules/tools_ui.lm2"
     cp "$player/decode.lm2" "$modules/check.lm2"
     set -- "$@" -I"$vendor/miniaudio" -DNC_AUDIO
@@ -44,7 +40,6 @@ else
     awk '/^This software is available as a choice/ {copy=1}
         copy {print} copy && /^SOFTWARE[.]/ {done=1; exit}
         END {if (!done) exit 1}' "$vendor/miniaudio/miniaudio.h" > "$stage/out/licenses/miniaudio.txt"
-fi
 # The terminal port includes the application asset declarations. This
 # executable has no menus, layout or example document to bind.
 : > "$stage/assets.h"
@@ -74,7 +69,7 @@ elif [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; th
     ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
 fi
 lmx_target "$row" "${ATOMIC:-}"
-if [ "$target" = linux ] && [ "${LMX_NO_AUDIO:-0}" != 1 ]; then LIBS="-ldl $LIBS"; fi
+if [ "$target" = linux ]; then LIBS="-ldl $LIBS"; fi
 "$cc" $CFLAGS -std=c99 "$@" -I"$stage" -I"$native" -o "$stage/out/lmx_player$suffix" "$stage/product/lmx.c" $LIBS
 mv "$stage/product/lmx.lmx" "$stage/out/lmx_player.lmx"
 mv "$stage/out" "$out"

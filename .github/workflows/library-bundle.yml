@@ -1,0 +1,28 @@
+name: All LMX library sources and platform archives
+on:
+  push:
+    branches: [main]
+    paths: ['.github/library-inputs.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  libraries:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Assemble and publish the shared all-platform development archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name=$(jq -er .name .github/library-inputs.json)
+          [[ "$name" =~ ^LMX-Libraries-[0-9]+-r[0-9]+\.tar\.gz$ ]]
+          python3 -Bu tools/platforms/universal.py assemble
+          sha256sum "$name" | tee SHA256SUMS
+          gh release upload lmx-downloads "$name"
+          gh release download lmx-downloads -p "$name" -D check
+          (cd check && sha256sum -c ../SHA256SUMS)

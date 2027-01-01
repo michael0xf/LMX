@@ -7,6 +7,9 @@ import sys
 
 def producer(workflow, name):
     if workflow == 'release-kits':
+        legacy = re.fullmatch(r'LMX-(?:Compact-)?(?:Terminal-)?\d+-r\d+-(freedos-x86|windows-nt4-x86)\.zip', name)
+        if legacy:
+            return [f'bundle ({legacy[1]})']
         preview = re.fullmatch(r'LMX-Preview-\d+-r\d+-(linux-riscv64-musl-graphics|mir-linux-x86_64-(?:terminal|graphics)|wasm-wasi-node)\.zip', name)
         if preview:
             return ['bundle (linux-riscv64-musl)' if preview[1].startswith('linux-riscv64') else 'bundle (linux-x86_64)']

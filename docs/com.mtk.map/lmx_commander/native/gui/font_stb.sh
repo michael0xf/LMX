@@ -2,7 +2,6 @@
 # Called by the three native font builders only for an explicitly supplied TTF.
 set -eu
 . "$(dirname "$0")/../build_options.sh"
-require_graphics
 : "${NC_FONT_TTF:?set NC_FONT_TTF to a trusted monospaced TrueType font}"
 [ -f "$NC_FONT_TTF" ] || { echo "No font file: $NC_FONT_TTF" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd -P)

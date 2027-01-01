@@ -27,8 +27,7 @@ static void start_command(int id)
     STARTUPINFOA startup = {0};
     PROCESS_INFORMATION process;
     HANDLE copy = NULL, writer = NULL, input = INVALID_HANDLE_VALUE;
-    char exe[MAX_PATH], command[256], tag[40];
-    const char *name;
+    char exe[MAX_PATH], command[384], tag[97], name[194];
     DWORD len;
     BOOL ok = FALSE;
 
@@ -40,13 +39,18 @@ static void start_command(int id)
     case ABOUT: strcpy(command, "lmx.exe about"); break;
     case PREVIEW:
     case INSTALL:
+        GetWindowTextA(module, name, sizeof(name));
+        if (!*name || strspn(name, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.-_+@") != strlen(name)
+            || strchr("-_.+@", name[0])) {
+            MessageBoxA(window, "Enter a module name or name@platform from the list.", "LMX", MB_OK);
+            return;
+        }
         GetWindowTextA(version, tag, sizeof(tag));
-        if (!*tag || strspn(tag, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.-") != strlen(tag)
+        if (!*tag || strspn(tag, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.-_+") != strlen(tag)
             || tag[0] == '-' || tag[0] == '.') {
             MessageBoxA(window, "Enter a version from the signed list.", "LMX", MB_OK);
             return;
         }
-        name = SendMessageA(module, CB_GETCURSEL, 0, 0) == 1 ? "lmx-terminal" : "lmx";
         wsprintfA(command, "lmx.exe install add %s %s --online%s", name, tag,
                   id == INSTALL ? " --yes" : "");
         if (id == INSTALL && MessageBoxA(window, command, "Download and install?",
@@ -137,16 +141,17 @@ static LRESULT CALLBACK dispatch(HWND h, UINT msg, WPARAM w, LPARAM l)
         control("BUTTON", "&List modules", LIST, 114, 8, 116, 25, 0);
         control("BUTTON", "&Update list online", UPDATE, 236, 8, 152, 25, 0);
         control("BUTTON", "&About", ABOUT, 394, 8, 100, 25, 0);
-        module = control("COMBOBOX", "", 0, 8, 42, 142, 100, CBS_DROPDOWNLIST);
+        module = control("COMBOBOX", "", 0, 8, 42, 142, 120, CBS_DROPDOWN | CBS_AUTOHSCROLL);
+        SendMessageA(module, CB_LIMITTEXT, 193, 0);
         SendMessageA(module, CB_ADDSTRING, 0, (LPARAM)"lmx");
         SendMessageA(module, CB_ADDSTRING, 0, (LPARAM)"lmx-terminal");
         SendMessageA(module, CB_SETCURSEL, 0, 0);
         version = control("EDIT", "", 0, 157, 42, 102, 22, WS_BORDER | ES_AUTOHSCROLL);
-        SendMessageA(version, EM_LIMITTEXT, 39, 0);
+        SendMessageA(version, EM_LIMITTEXT, 96, 0);
         control("BUTTON", "&Preview", PREVIEW, 266, 40, 102, 25, 0);
         control("BUTTON", "&Install...", INSTALL, 375, 40, 119, 25, 0);
         output = control("EDIT", "Check the loader or list modules. Update the list online before installing.\r\n"
-            "Select a module and enter its version from the list, then choose Preview.",
+            "Enter a module (name or name@platform) and version from the list, then choose Preview.",
             0, 8, 74, 480, 230, WS_BORDER | ES_MULTILINE | ES_READONLY |
             WS_VSCROLL | WS_HSCROLL | ES_AUTOHSCROLL);
         SendMessageA(output, WM_SETFONT, (WPARAM)GetStockObject(ANSI_FIXED_FONT), TRUE);

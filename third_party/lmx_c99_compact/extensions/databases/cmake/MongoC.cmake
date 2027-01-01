@@ -5,6 +5,9 @@ get_filename_component(_lmx_db_bundle "${_lmx_db_root}/../.." ABSOLUTE)
 if(NOT TARGET LMX::zlib)
     message(FATAL_ERROR "Database group requires the root LMX::zlib target.")
 endif()
+if(TARGET LMX::DBSSL AND TARGET LMX::DBCrypto)
+    set(LMX_DB_OPENSSL ON)
+endif()
 function(_lmx_mongo_static)
     # Do not enable C++, even for optional header checks or upstream tests.
     set(CMAKE_CXX_COMPILER NOTFOUND)
@@ -88,7 +91,23 @@ function(_lmx_mongo_static)
         string(REPLACE "find_package(OpenSSL)" "" _cmake "${_cmake}")
         string(REPLACE "if(OpenSSL_FOUND)" "if(TARGET LMX::DBSSL)" _cmake "${_cmake}")
         string(REPLACE "find_package(OpenSSL REQUIRED)" "" _cmake "${_cmake}")
-        string(REPLACE "OpenSSL::SSL OpenSSL::Crypto" "LMX::DBSSL LMX::DBCrypto" _cmake "${_cmake}")
+        if(CMAKE_CROSSCOMPILING AND TARGET lmx_ssl)
+            # A normal target cannot be linked by CMake's configure-time
+            # try_compile. Probe the target declaration now, and link the
+            # implementation with the final image after the archives exist.
+            include(CheckSymbolExists)
+            include(CMakePushCheckState)
+            cmake_push_check_state(RESET)
+            get_target_property(CMAKE_REQUIRED_INCLUDES lmx_ssl INTERFACE_INCLUDE_DIRECTORIES)
+            set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+            check_symbol_exists(ASN1_STRING_get0_data "openssl/asn1.h" LMX_DB_HAVE_ASN1_STRING_GET0_DATA)
+            cmake_pop_check_state()
+            unset(CMAKE_TRY_COMPILE_TARGET_TYPE)
+            string(REPLACE "OpenSSL::SSL OpenSSL::Crypto"
+                "$<BUILD_INTERFACE:LMX::DBSSL> $<BUILD_INTERFACE:LMX::DBCrypto>" _cmake "${_cmake}")
+        else()
+            string(REPLACE "OpenSSL::SSL OpenSSL::Crypto" "LMX::DBSSL LMX::DBCrypto" _cmake "${_cmake}")
+        endif()
         string(REPLACE "set_property(DIRECTORY PROPERTY _mongoc-tls-package OpenSSL)" "" _cmake "${_cmake}")
         # A build directory may still cache the result from the former SDK.
         string(REGEX REPLACE "([^_])HAVE_ASN1_STRING_GET0_DATA" "\\1LMX_DB_HAVE_ASN1_STRING_GET0_DATA"

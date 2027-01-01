@@ -10,13 +10,10 @@ root=$(cd "$native/../../../.." && pwd -P)
 stage=$(mktemp -d "${TMPDIR:-/tmp}/lmx-player.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 trap 'exit 1' HUP TERM INT
-unset TARGET LMX_TEST_AUDIO NC_SDL LMX_NO_AUDIO LMX_NO_GRAPHICS
+unset TARGET LMX_TEST_AUDIO NC_SDL
 cd "$root"
-LMX_TEST_AUDIO=1 sh "$player/build.sh" nographics "$tool" "$stage/audio"
-sh "$player/build.sh" nographics noaudio "$tool" "$stage/silent"
+LMX_TEST_AUDIO=1 sh "$player/build.sh" "$tool" "$stage/audio"
 "$stage/audio/lmx_player" --check
-"$stage/silent/lmx_player" --check
-test ! -e "$stage/silent/licenses/miniaudio.txt"
 test -s "$stage/audio/licenses/miniaudio.txt"
 home="$stage/"'Test home $ player'
 mkdir -p "$home/Left" "$home/Right"
@@ -29,7 +26,7 @@ cp "$home/Left/2.mp3" "$home/Left/10.MP3"
 ln -s 2.mp3 "$home/Left/alias.mp3"
 touch "$home/Left/Left.txt" "$home/Right/other.mp3"
 printf '%s\n' '1  2.mp3' '2  10.MP3' > "$stage/expected"
-for exe in "$stage/audio/lmx_player" "$stage/silent/lmx_player"; do
+for exe in "$stage/audio/lmx_player"; do
     "$exe" --list "$home/Left" > "$stage/list"
     cmp "$stage/list" "$stage/expected"
 done
@@ -71,7 +68,7 @@ player_screen() {
 }
 player_screen "$stage/audio/lmx_player" direct
 INSTALL_LIST="$stage/modules.lmx" INSTALL_PUB="$stage/public.hex" \
-    sh "$native/build.sh" nographics "$tool" "$stage/commander"
+    sh "$native/build.sh" "$tool" "$stage/commander"
 exe=$stage/commander/lmx_commander
 player_screen "$exe" missing
 test ! -e "$home/data/modules/player@1"

@@ -3,7 +3,6 @@
 # directory for the two BMP captures. Do not replace a normal executable.
 set -eu
 . "$(dirname "$0")/../build_options.sh"
-require_graphics
 [ "$#" = 3 ] || { echo 'usage: sh gui/check.sh TOOL RUNTIME NEW_CAPTURE_DIR' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd -P)
 mkdir "$3"

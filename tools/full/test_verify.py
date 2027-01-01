@@ -72,6 +72,34 @@ class TestKit(TestCase):
         self.report['target'] = 'linux-arm64'
         self.assertRaises(ValueError, self.check, package='LMX-233-r32-linux-arm64.zip')
 
+    def test_android_images_and_reported_missing_archives(self):
+        from contextlib import redirect_stderr
+        from io import StringIO
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'LMX-233-r32-android.apk'
+
+            def package(claim=False, corrupt=False):
+                with ZipFile(path, 'w') as out:
+                    for abi, target, arch in [('arm64-v8a', 'android-arm64', 183),
+                                              ('x86_64', 'android-x86_64', 62)]:
+                        binary = self.binary[:18] + struct.pack('<H', arch)
+                        digest = sha256(binary).hexdigest()
+                        rows = [dict(library=r['path'], members=1) for r in self.report['libraries']]
+                        rows[-1] = dict(library=rows[-1]['library'], reason='target compiler failed')
+                        shared = dict(linked=True, sha256=digest, image='liblmx_full.so', strong=197)
+                        report = dict(target=target, binary='liblmx_full.so', sha256=digest,
+                                      full=claim, built=197, expected=198, shared=shared, libraries=rows)
+                        out.writestr(f'assets/full/{abi}/inventory.json', json.dumps(report))
+                        out.writestr(f'lib/{abi}/liblmx_full.so', binary + (b'x' if corrupt else b''))
+            with redirect_stderr(StringIO()) as errors:
+                package()
+                verify.verify(path)
+                self.assertEqual(errors.getvalue().count('target compiler failed'), 2)
+                package(claim=True)
+                self.assertRaises(ValueError, verify.verify, path)
+                package(corrupt=True)
+                self.assertRaises(ValueError, verify.verify, path)
+
     def test_compact_and_embedded_independent(self):
         for filename in ('LMX-Compact-233-r32-linux-x86_64.zip',
                          'LMX-Embedded-233-abi1-r32-linux-x86_64.zip'):

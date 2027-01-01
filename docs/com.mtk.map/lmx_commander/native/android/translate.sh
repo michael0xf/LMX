@@ -45,7 +45,7 @@ else
     cp "$here/keyboard_off.lm2" "$dir/src/modules/keyboard.lm2"
 fi
 sound=disabled
-if [ "${LMX_NO_AUDIO:-0}" != 1 ] && { [ "${NC_SDL:-0}" = 1 ] || [ "${LMX_TEST_AUDIO:-0}" = 1 ]; }; then
+if [ "${NC_SDL:-0}" = 1 ] || [ "${LMX_TEST_AUDIO:-0}" = 1 ]; then
     sound=enabled
 fi
 cat "$here/audio/$sound.lm2" >> "$dir/src/modules/tools_ui.lm2"

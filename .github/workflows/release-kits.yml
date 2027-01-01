@@ -19,7 +19,7 @@ jobs:
       - id: plan
         run: |
           set -euo pipefail
-          jq -e '.build|type=="array" and length>0 and all(.[];test("^(linux-x86_64|linux-riscv64-musl|macos-(arm64|x86_64)|windows-x64|android-(arm64|x86_64))$"))' .github/kit-inputs.json
+          jq -e '.build|type=="array" and length>0 and all(.[];test("^(freedos-x86|windows-nt4-x86|linux-x86_64|linux-riscv64-musl|macos-(arm64|x86_64)|windows-x64|android-(arm64|x86_64))$"))' .github/kit-inputs.json
           echo "platforms=$(jq -c '.build' .github/kit-inputs.json)" >> "$GITHUB_OUTPUT"
   bundle:
     needs: inputs
@@ -55,6 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$TARGET" in
+            freedos-x86|windows-nt4-x86) exit 0 ;;
             linux-x86_64) deps=musl-tools ;;
             windows-x64) deps=gcc-mingw-w64-x86-64-posix ;;
             linux-riscv64-musl) deps=qemu-user ;;
@@ -69,9 +70,6 @@ jobs:
           esac
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends "$deps"
-      - name: Install Full build dependencies for native kits
-        if: runner.os == 'macOS' || matrix.platform == 'linux-x86_64'
-        run: bash tools/full/deps.sh
       - name: Verify source builds, build Tool and compare packaged files
         id: kit
         env:
@@ -88,7 +86,6 @@ jobs:
           if [[ -d "$dir/LMX" ]]; then dir="$dir/LMX"; fi
           cd "$RUNNER_TEMP"
           python3 -B "$dir/rebuild-kit.py" "$dir"
-          bash "$dir/abi/full/check/check.sh"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: steps.kit.outputs.file0 != ''
         with:

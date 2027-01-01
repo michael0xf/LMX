@@ -44,10 +44,14 @@ sign "$work/media/modules.unsigned" "$work/signature"
     cat "$work/media/modules.unsigned"
 } > "$out/modules.lmx"
 . "$root/docs/com.mtk.map/http/network/kit/digest.sh"
-mv "$work"/media/apps/*.zip "$out/"
+mv "$work"/media/apps/* "$out/"
 cd "$out"
-for f in *.zip; do sign "$f" "$f.sig"; done
-for f in *.zip *.zip.sig modules.lmx modules.pub LMX-Ed25519.pem; do
+for f in *.zip *.apk *.tar.gz; do
+    [ -f "$f" ] || continue
+    sign "$f" "$f.sig"
+done
+for f in *.zip *.apk *.tar.gz *.sig modules.lmx modules.pub LMX-Ed25519.pem; do
+    [ -f "$f" ] || continue
     hash=$(digest "$f")
     [ "${#hash}" -eq 64 ] || fail 'Expected SHA-256.'
     printf '%s  %s\n' "$hash" "$f"

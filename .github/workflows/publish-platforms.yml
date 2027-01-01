@@ -19,7 +19,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -70,9 +70,13 @@ jobs:
             unzip -tqq "packages/$file"
             upload+=("packages/$file")
           done < requested
-          if (( ${#upload[@]} )); then gh release upload lmx-downloads "${upload[@]}"; fi
+          for path in "${upload[@]}"; do
+            gh release upload lmx-downloads "$path"
+            rm "$path"
+          done
           mkdir verified
           while read -r file id digest; do
             gh release download lmx-downloads -p "$file" -D verified
             echo "$digest  verified/$file" | sha256sum -c -
+            rm "verified/$file"
           done < requested

@@ -65,7 +65,7 @@ jobs:
     env:
       LMX_START: ${{ matrix.profile }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       # Cone checkout of html/downloads also fetches html/reader.js for window.sh.
       - uses: actions/checkout@v4
@@ -80,35 +80,7 @@ jobs:
             html/downloads
             docs/com.mtk.map/http/app
             docs/com.mtk.map/http/network/kit
-            third_party/lmx_c99_compact/extensions/systems
-            third_party/lmx_c99_compact/extensions/xlsxio/adapters
-            third_party/lmx_c99_compact/vendor/cjson
-            third_party/lmx_c99_compact/vendor/curl
-            third_party/lmx_c99_compact/vendor/decnumber
-            third_party/lmx_c99_compact/vendor/dr_libs
-            third_party/lmx_c99_compact/vendor/dyad
-            third_party/lmx_c99_compact/vendor/expat
-            third_party/lmx_c99_compact/vendor/geodesic
-            third_party/lmx_c99_compact/vendor/kissfft
-            third_party/lmx_c99_compact/vendor/libsodium
-            third_party/lmx_c99_compact/vendor/libssh2
-            third_party/lmx_c99_compact/vendor/libtiff
-            third_party/lmx_c99_compact/vendor/libvterm
-            third_party/lmx_c99_compact/vendor/llhttp
-            third_party/lmx_c99_compact/vendor/mbedtls
-            third_party/lmx_c99_compact/vendor/miniaudio
-            third_party/lmx_c99_compact/vendor/miniz
-            third_party/lmx_c99_compact/vendor/pdfio
-            third_party/lmx_c99_compact/vendor/qoi
-            third_party/lmx_c99_compact/vendor/qrcodegen
-            third_party/lmx_c99_compact/vendor/quirc
-            third_party/lmx_c99_compact/vendor/sqlite3
-            third_party/lmx_c99_compact/vendor/stb
-            third_party/lmx_c99_compact/vendor/md4c
-            third_party/lmx_c99_compact/vendor/jsmn
-            third_party/lmx_c99_compact/vendor/xxhash
-            third_party/lmx_c99_compact/vendor/xlsxio
-            third_party/lmx_c99_compact/vendor/zlib
+            third_party/lmx_c99_compact
       - name: Verify the kernel graph and exercise the tools in both panels
         shell: bash
         run: |

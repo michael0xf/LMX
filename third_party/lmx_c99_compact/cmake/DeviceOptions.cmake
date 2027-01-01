@@ -1,4 +1,5 @@
-# Environment values supply initial defaults only. A CMake cache entry or
-# explicit -D value takes precedence, including an explicit OFF.
-option(LMX_NO_GRAPHICS "Omit native rendering, windows, dialogs and SDL dependencies" "$ENV{LMX_NO_GRAPHICS}")
-option(LMX_NO_AUDIO "Omit audio device drivers but retain CPU codecs and signal processing" "$ENV{LMX_NO_AUDIO}")
+# Full always builds the device libraries. Selection of a video or audio
+# backend is a property of the target toolchain.
+set(LMX_NO_GRAPHICS OFF)
+set(LMX_NO_AUDIO OFF)
+set(LMX_HEADLESS OFF)

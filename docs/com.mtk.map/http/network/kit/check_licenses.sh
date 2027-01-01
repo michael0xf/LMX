@@ -52,13 +52,13 @@ cmp "$tmp/old/licenses/NOTICES.txt" "$tmp/new/licenses/NOTICES.txt"
 
 # The window installer stages just the new window, without the terminal.
 printf '\000Trilogy sample\000Unknown frame descriptor\000' > "$tmp/mac/window/lmx"
-LMX_NO_AUDIO=1 sh "$here/licenses.sh" "$tmp/mac" mac
+sh "$here/licenses.sh" "$tmp/mac" mac
 test -s "$tmp/mac/licenses/miniaudio.txt"
 mkdir -p "$tmp/quiet/window"
 printf '%s\n' 'Audio playback is disabled in this build' > "$tmp/quiet/window/lmx.lmx"
 mkdir "$tmp/quiet/terminal"
 cp "$tmp/quiet/window/lmx.lmx" "$tmp/quiet/terminal/"
-LMX_NO_AUDIO=0 sh "$here/licenses.sh" "$tmp/quiet" win
+sh "$here/licenses.sh" "$tmp/quiet" win
 test ! -e "$tmp/quiet/licenses/miniaudio.txt"
 test -s "$tmp/quiet/licenses/SDL3.txt"
 grep -Fxq 'OpenSSL 3' "$tmp/mac/licenses/DB-NOTICES.txt"

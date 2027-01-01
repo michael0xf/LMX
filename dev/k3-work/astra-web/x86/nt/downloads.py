@@ -32,7 +32,7 @@ if len((args.compact/"exports.txt").read_text().splitlines()) != 34:
 
 
 def compact_files():
-    # Only ship bindings with a matching Windows i686 host.
+    # Host runtime availability is separate from the portable adapter sources.
     names = ("lmx.dll", "lmx.def", "liblmx.dll.a", "lmx.h", "lmx_module.h",
              "lmx_loader.h", "check.exe", "check.c", "exports.txt")
     files = {name: (args.compact/name).read_bytes() for name in names}
@@ -52,15 +52,13 @@ def compact_files():
     }.items():
         for source in sources:
             files[folder+"/"+source] = (api/folder/source).read_bytes()
-    manifest = [name for name in (bindings/"files.txt").read_text().splitlines()
-                if not name.startswith(("swift/", "dart/"))]
-    files["bindings/files.txt"] = ("\n".join(manifest)+"\n").encode()
+    files["bindings/files.txt"] = (bindings/"files.txt").read_bytes()
+    manifest = files["bindings/files.txt"].decode().splitlines()
     for name in manifest:
         if not name or "\\" in name or ".." in Path(name).parts or Path(name).is_absolute():
             raise SystemExit("Invalid binding manifest entry")
         files["bindings/"+name] = (bindings/name).read_bytes()
     index = files["bindings/README.md"].decode().splitlines()
-    index = [line for line in index if not line.startswith(("- **Swift**", "- **Dart "))]
     pos = index.index("## One request from any host")
     index[pos:pos] = ["- **Free Pascal** · [Unit and example](../pascal/README.md)",
                       "- **Fortran** · [ISO_C_BINDING](../fortran/README.md)", ""]

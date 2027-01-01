@@ -4,7 +4,7 @@ set -eu
 . "$(dirname "$0")/build_options.sh"
 case $# in
     1|2) ;;
-    *) echo 'usage: sh check.sh [--no-graphics] [--no-audio] TOOL [NEW_FRAME_DIRECTORY]' >&2; exit 2 ;;
+    *) echo 'usage: sh check.sh TOOL [NEW_FRAME_DIRECTORY]' >&2; exit 2 ;;
 esac
 tool=$(realpath "$1")
 here=$(cd "$(dirname "$0")" && pwd)
@@ -32,11 +32,8 @@ run_check() {
 }
 run_check roots-posix "$work/roots-posix"
 sh "$here/build.sh" "$tool" "$work/normal"
-silent=
-if [ "${LMX_NO_AUDIO:-0}" != 1 ]; then
-    LMX_TEST_AUDIO=1 sh "$here/build.sh" "$tool" "$work/silent"
-    silent=$work/silent/lmx_commander
-fi
+LMX_TEST_AUDIO=1 sh "$here/build.sh" "$tool" "$work/silent"
+silent=$work/silent/lmx_commander
 script_case='scripts ide'
 if [ "${LMX_START:-full}" = compact ]; then script_case=; fi
 CHECK_FAILURES="$work/pty-failures" CHECK_SILENT="$silent" CHECK_FRAMES="${1:-}" \

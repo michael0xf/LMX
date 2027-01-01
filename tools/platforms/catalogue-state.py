@@ -39,6 +39,10 @@ for t in catalog['targets']:
 if not expected:
     raise SystemExit('Expected at least one Commander module')
 real = set()
+# APKs, SDKs, Compact, Preview and portable libraries are signed as
+# downloadable files, with no native entry point for the loader to run.
+downloads = set(hashes.items()) - {(name, digest) for name, digest, _, _ in expected}
+listed = set()
 # The cleanup job checks out only this script, catalog.json and the digests.
 def identity(row):
     return tuple(str(row[k]) for k in ('platform','name','version','path','sha256','bytes','entry','license'))
@@ -58,6 +62,8 @@ for row in body.decode().split('    module:\n')[1:]:
         if identity(fields) not in pending:
             update_tools = True
         pending.discard(identity(fields))
+    if fields.get('archive') == 'file' and fields['path'].startswith('apps/'):
+        listed.add((fields['path'].removeprefix('apps/'), fields['sha256']))
     if fields.get('kind') == 'app':
         real.add((fields['path'].removeprefix('apps/'), fields['sha256'], fields['platform'], fields['name']))
-print('changed=' + ('yes' if pending or update_tools or expected != real else 'no'))
+print('changed=' + ('yes' if pending or update_tools or expected != real or listed != downloads else 'no'))

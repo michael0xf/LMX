@@ -9,19 +9,10 @@
 
 Команда `./lmx help` показывает доступные команды. Передать вызов можно и одной строкой LMX, например `./lmx 'run: "My file.lmx"'` в Linux.
 
-## Графика и звук
+## Состав Full
 
-Ключи можно сочетать и ставить в любом порядке перед позиционными аргументами
-[build.sh](build.sh), [release.sh](release.sh) и [сборщика Commander](../../../lmx_commander/native/build.sh).
-Если имя первого пути совпало с ключом, укажите перед ним `--`. Равнозначные переменные окружения — `LMX_NO_GRAPHICS=1` и `LMX_NO_AUDIO=1`.
-
-```sh
-CC=cc sh docs/com.mtk.map/http/network/kit/build.sh nographics noaudio "$TOOL" "$PWD/out"
-```
-
-* `nographics` оставляет терминал. Сборщик пропускает окно, даже если передан каталог SDL. Весь выбор шрифтов, включая `NC_FONT_TTF`, относится к окну.
-* `noaudio` отключает воспроизведение в окне и преобразование частоты и числа каналов в обеих версиях редактора звука. В терминале для монтажа и анализа звуковое устройство не требуется. Для окна без звука передайте только этот ключ и укажите каталог SDL после каталога результата.
-* Эти параметры не меняют выбор баз данных. Для SQLite без трёх сетевых клиентов укажите `LMX_DB_CLIENTS=0`.
+В Full входят исходники всех библиотек и адаптеров для всех платформ.
+Оконный и терминальный интерфейсы используют один набор клиентов баз данных.
 
 ## Проверка упаковки Commander
 
@@ -70,7 +61,7 @@ HOSTCC=gcc LMX_VERSION=233-r2 sh docs/com.mtk.map/http/network/kit/release.sh "$
 можно выбирать другие компиляторы.
 
 По умолчанию получается один архив для машины сборки с SQLite и клиентами
-MySQL, PostgreSQL и MongoDB. Включён режим `LMX_DB_CLIENTS=1`.
+MySQL, PostgreSQL и MongoDB.
 Для клиентов нужен CMake от 3.26. На Linux x86-64 сборщик использует
 `musl-gcc` для приложений и клиентов. `MUSL_CC` и `LMX_DB_CC` позволяют
 задать путь к нему. `HOSTCC` собирает проверки на машине разработчика.
@@ -155,7 +146,7 @@ AArch64 с musl. На самой ARM64 эта цель использует `mus
 ```sh
 K=docs/com.mtk.map/http/network/kit
 HOSTCC=gcc ARM64_CC=aarch64-linux-musl-gcc RELEASE_TARGET=arm64 LMX_VERSION=233-r2 \
-    LMX_DB_CLIENTS=0 sh "$K/release.sh" "$TOOL" "$PWD/arm-out"
+    sh "$K/release.sh" "$TOOL" "$PWD/arm-out"
 ```
 
 Для сборок на musl под ARM64 и x86-64 сборщик копирует в `licenses/musl.txt`
@@ -214,7 +205,7 @@ Commander без открытия окна. Проверку вывода на �
 K=docs/com.mtk.map/http/network/kit
 HOSTCC=gcc WINDOWS_CC=x86_64-w64-mingw32-gcc RELEASE_TARGET=win \
     LMX_VERSION=233-r2 LMX_KIT_WINDOW=1 SDL_RUNTIME="$PWD/win-runtime" \
-    LMX_DB_CLIENTS=1 LMX_DB_BUILD="$PWD/db-win-x64" LMX_DB_JOBS=3 \
+    LMX_DB_BUILD="$PWD/db-win-x64" LMX_DB_JOBS=3 \
     sh "$K/release.sh" "$TOOL" "$PWD/windows-out"
 ```
 
@@ -324,15 +315,7 @@ CC=cc sh kit/build.sh "$TOOL" "$HOME/LMX"
 или Clang на Mac. В `kit/build.sh` его выбирает `CC`, в `kit/release.sh`
 для собственной платформы — `HOSTCC`. TinyCC 0.9.27 не поддерживает
 используемый в этих архивах способ обращения к данным потока в Linux
-(`Unknown relocation type for got: 19`). Для проверки без серверных
-клиентов укажите `LMX_DB_CLIENTS=0`. SQLite при этом остаётся доступной.
-
-```sh
-LMX_DB_CLIENTS=0 CC=tcc sh kit/build.sh "$TOOL" "$HOME/LMX-small"
-```
-
-При прямом запуске `kit/build.sh` в Windows x64 (MSYS2) серверные клиенты
-по умолчанию отключены. Если `CC`
+(`Unknown relocation type for got: 19`). Если `CC`
 указывает на обёртку TinyCC, вызов `-ar rcs` из [сборщика HTTPS](../../../../../lmx-dev/libraries/install/https/win.sh)
 передавайте компилятору без дополнительных ключей. Так TinyCC упаковывает
 объектные файлы в библиотеку. Для кросс-сборки из Linux укажите отдельный

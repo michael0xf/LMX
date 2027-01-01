@@ -56,7 +56,6 @@ case "$target" in
     *) exit 2 ;;
 esac
 lmx_target "$row" "${ATOMIC:-}"
-if [ "${LMX_NO_AUDIO:-0}" = 1 ]; then CFLAGS="$CFLAGS -DSC_NO_AUDIO"; fi
 "${CC:-tcc}" $CFLAGS -std=c99 -I"$here" -I"$work" -I"$v" -I"$lib/process" \
     -o "$work/lmx$suffix" "$work/product/lmx.c" "$v/cJSON.c" "$@" $LIBS
 mv "$work/lmx$suffix" "$out/lmx$suffix"

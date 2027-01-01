@@ -9,7 +9,7 @@ kit=$(cd "$player/../../../http/network/kit" && pwd -P)
 root=$(cd "$kit/../../../../.." && pwd -P)
 . "$player/../build_options.sh"
 . "$kit/digest.sh"
-[ "$#" = 2 ] || { echo 'usage: LMX_VERSION=VERSION sh player/release.sh [nographics] [noaudio] TOOL OUT' >&2; exit 2; }
+[ "$#" = 2 ] || { echo 'usage: LMX_VERSION=VERSION sh player/release.sh TOOL OUT' >&2; exit 2; }
 version=${LMX_VERSION:-}
 case "$version" in ''|[!a-zA-Z0-9]*|*[!a-zA-Z0-9._-]*) echo 'Set LMX_VERSION explicitly.' >&2; exit 2 ;; esac
 [ "${#version}" -le 64 ] || exit 2

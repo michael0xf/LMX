@@ -2,7 +2,6 @@
 # Build only the SDL3 runtime, out of tree. Commander itself uses TinyCC.
 set -eu
 . "$(dirname "$0")/../build_options.sh"
-require_graphics
 [ "$#" = 1 ] || { echo 'usage: sh gui/build_sdl.sh OUT' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd -P)
 src=$(cd "$here/../../../../../third_party/lmx_c99_compact/vendor/sdl3" && pwd -P)

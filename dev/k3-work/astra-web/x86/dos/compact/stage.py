@@ -27,24 +27,38 @@ source = change(source, 'c.li_join(root @data[0] "modules")', 'c.li_dos_root(roo
 # Keep the v2 cache separate on 8.3 FAT. The offline media file is still
 # MODULES.LMX and the HTTPS endpoint keeps its full name.
 source = change(source, '"modules.v2.lmx"', '"MODULES2.LMX"', 2)
-# Identify module tags only at the loader's five module path joins. Ordinary
-# file names containing @ must keep their original meaning.
+# Only module path joins use FAT aliases. Ordinary names containing @
+# must keep their original meaning.
 for args in (r"@path[0] req\root one", r"req\dest req\root @toolLabel[0]",
-             r"@gccDest[0] req\root r\needs", r"req\dest req\root @label[0]",
-             r"@path[0] @root[0] @tag[0]"):
+             r"@gccDest[0] req\root r\needs", r"@path[0] req\root @tag[0]"):
     source = change(source, f"c.li_join({args})", f"c.li_dos_module({args})")
+source = change(source, r"c.li_join(req\dest req\root @label[0])",
+                r"c.li_dos_module(req\dest req\root @label[0])", 2)
+source = change(source,
+                r"c.li_join(path req\root @label[0]) = 0 || (create = 0 && c.li_folder(path) = 0) || (create >= 0 && c.li_private(path) = 0)",
+                r"c.li_dos_target(path req\root req\target create) = 0")
+# FAT cannot represent a foreign installation's entire tree. Keep the
+# verified original payload intact, under an 8.3 entry in its own directory.
+source = change(source, "            r :@Row wanted", r"""            r :@Row wanted
+            if: c.strcmp(r\platform "any") != 0 && c.strcmp(r\platform c.LI_PLATFORM) != 0
+                r\archive := "file"
+                r\kind := "lmx"
+                r\binary := c.li_dos_payload(r\path)
+            else:
+                if: c.strcmp(r\archive "file") = 0 && c.li_dos_component(r\binary c.strlen(r\binary)) = 0
+                    r\binary := c.li_dos_payload(r\path)""")
 source = change(source, r"&& c.li_save(@path[0] r\hash)",
                 r"&& c.li_save(@path[0] r\hash) && c.li_dos_mark(dir r\name r\version)")
 # Plans and diagnostics must name the same local file as the reader.
 before, after = source.split("    payload:\n", 1)
 source = before + "    payload:\n" + change(
-    after, r"r\path", r"c.li_dos_source(req\folder r\name r\path)", 4)
+    after, r"r\path", r"c.li_dos_source(req\folder r\name r\path)", 6)
 # Only the three public verification paths use this port. As in the DOS
 # data test, call the portable libsodium Ed25519 and SHA-256 routines
 # directly. They require no secret, salt, secure allocator or random seed.
 # mbedTLS still obtains its entropy from RANDOM$ and fails closed without it.
+source = change(source, r" || crypto.sodium\start\init() < 0 || loader\session", r" || loader\session")
 source = change(source, r" || crypto.sodium\start\init() < 0", "")
-source = change(source, r"crypto.sodium\start\init() < 0 || loader\session", r"loader\session")
 if "\nstandalone:\n" in source:
     source = change(source, "        if: crypto.sodium\\start\\init() < 0\n            return: 2\n", "")
 public_calls = {

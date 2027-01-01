@@ -3,7 +3,6 @@
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 . "$here/../build_options.sh"
-require_graphics
 [ "$#" = 1 ] || { echo "usage: sh gui/prepare-musl.sh SDL_RUNTIME" >&2; exit 2; }
 [ "$(uname -sm)" = "Linux x86_64" ] || { echo "Linux x86-64 required" >&2; exit 2; }
 export LC_ALL=C

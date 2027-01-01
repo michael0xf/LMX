@@ -26,6 +26,12 @@ int main(int argc,char **argv)
     REQUIRE(li_join(busy,root,"BUSY") && li_mkdir(busy));
     REQUIRE(li_join(stage,busy,"M"));
     REQUIRE(li_dos_module(test,root,"toy@1") && strstr(test,"/toy@1"));
+    REQUIRE(li_dos_target(test,root,"android-arm64",-1) && !li_kind(test));
+    REQUIRE(li_dos_target(test,root,"android-arm64",1) && li_folder(test));
+    REQUIRE(li_dos_target(dir,root,"android-arm64",0) && !strcmp(dir,test));
+    REQUIRE(li_dos_target(dir,root,"android-x86_64",1) && strcmp(dir,test));
+    REQUIRE(!strcmp(li_dos_payload("apps/LMX-Libraries-233-r32.tar.gz"),"PACK.TGZ"));
+    REQUIRE(!strcmp(li_dos_payload("apps/LMX-233-r32-android.apk"),"PACK.APK"));
     for (int i=0;i<4;++i) {
         char tag[200];
         snprintf(tag,sizeof tag,"%s@233-r15",apps[i]);

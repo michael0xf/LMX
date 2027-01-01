@@ -64,7 +64,7 @@ exec "$ANDROID_REAL_CC" "$@"
 CC
 chmod +x "$CC"
 cd "$src"
-sh "$native/build.sh" --no-graphics "$tool" "$out"
+sh "$native/build.sh" "$tool" "$out"
 exe=$out/lmx_commander
 "$bin/llvm-strip" --strip-unneeded "$exe"
 readelf -h "$exe" | grep -F 'Machine:' | grep -F -- "$machine"

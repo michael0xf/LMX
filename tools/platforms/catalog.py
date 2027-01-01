@@ -12,6 +12,7 @@ from release_packages import BASE, inventory
 
 catalog = json.loads(Path(__file__).with_suffix('.json').read_text(encoding='utf8'))
 targets, adapters = catalog['targets'], catalog['adapters']
+libraries = catalog.get('libraries')
 views = ('window', 'terminal')
 words = {
     'window': ('графика', 'graphics'), 'terminal': ('терминал', 'terminal'),
@@ -24,7 +25,7 @@ words = {
     'ndk': ('APK в эмуляторе Android x86-64, клиенты arm64 и x86-64 в QEMU', 'APK on the Android x86-64 emulator, command-line tests on both architectures'),
     'nt32checks': ('XP SP3 и Windows 7 SP1 в ВМ не проверены', 'XP SP3 and Windows 7 SP1 have not been tested in VMs'),
     'qemu': ('в QEMU', 'under QEMU'),
-    # Preview ZIPs are standalone downloads, outside the module loader catalogue.
+    # The loader offers Preview ZIPs as intact files.
     'rv64-graphics': ('musl и SDL3 в архиве', 'includes musl and SDL3'),
     'commander-mir': ('musl и библиотеки в архиве', 'bundled musl and libraries'),
     'commander-wasi': ('панели Commander · общий ZIP', 'Commander panels · shared ZIP'),
@@ -35,7 +36,7 @@ def check(ok, message):
         raise SystemExit(message)
 
 def version(file):
-    found = re.search(r'-(\d+(?:-abi1)?-r\d+)-', file)
+    found = re.search(r'-(\d+(?:-abi1)?-r\d+)(?:-|\.)', file)
     check(found, f'Missing version in {file}')
     return found[1]
 
@@ -85,7 +86,16 @@ def validate():
                 loader = t['standalone'][view]
                 check(loader == file.replace('LMX-', 'LMX-Loader-', 1), loader)
                 files.add(loader)
+    if libraries:
+        check(re.fullmatch(r'LMX-Libraries-\d+-r\d+\.tar\.gz', libraries), libraries)
+        files.add(libraries)
     return files
+
+def libraries_link(lang, fallback=False):
+    title = 'Исходники библиотек и адаптеры для всех платформ' if lang == 'ru' else 'Library sources and adapters for all platforms'
+    label = version(libraries) + ' · ' + title + ' (tar.gz)'
+    return (f'<a download href="{BASE}{libraries}">{label}</a>' if fallback
+            else f'[{label}]({BASE}{libraries})')
 
 def rows(lang, compact, fallback=False, *, interface=None):
     ru = lang == 'ru'
@@ -128,6 +138,8 @@ def groups(lang, compact):
         yield view, ('compact' if compact else 'full') + '-' + view, title
 
 def download_list(lang, compact, indent=''):
+    if libraries and not compact:
+        yield f'{indent}- {libraries_link(lang)}'
     for view, anchor, title in groups(lang, compact):
         yield f'{indent}- <a id="{anchor}"></a>**{title}**'
         for item in rows(lang, compact, interface=view):
@@ -178,6 +190,8 @@ def render(path, text):
     if path.suffix == '.html':
         prefix = 'html/' if path.parent == ROOT else ''
         lines = ['      <h3 id="downloads">Full</h3>']
+        if libraries:
+            lines.append(f'      <p>{libraries_link("en", True)}</p>')
         for view, anchor, title in groups('en', False):
             lines.append(f'      <h4 id="{anchor}">{title}</h4>')
             lines.append('      <ul>')
@@ -205,6 +219,8 @@ def render(path, text):
              if ru else 'Compact is the LMX language library with ABI 1 and the module loader. Both clients use the same library, `lmx.dll` on Windows NT x86 and `LIBLMX.A` on FreeDOS. To embed LMX in a program, choose the SDK with headers, adapters and examples.')
     compact = [f'<a id="compact"></a>{heading} · {info} · [SHA-256](verify-downloads.{lang}.md#commander)',
                '', intro, ''] + list(download_list(lang,True))
+    if libraries:
+        compact.extend(['', libraries_link(lang)])
     sdk_title = 'SDK для встраивания' if ru else 'SDKs for embedding'
     compact.extend(['', f'<a id="compact-sdk"></a>**{sdk_title}**', ''])
     for file in dict.fromkeys(t['sdk'] for t in targets if 'sdk' in t):

@@ -2,7 +2,6 @@
 # Build only the graphical Commander's image codecs. No changes to vendored sources.
 set -eu
 . "$(dirname "$0")/../build_options.sh"
-require_graphics
 [ "$#" = 1 ] || { echo "usage: sh build_image.sh OUT" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../../../.." && pwd)

@@ -129,7 +129,7 @@ row() {
         sha256: "$hash"
         license: "$8"
         lmx: 226
-        archive: "zip"
+        archive: "${9:-zip}"
         entry: "$7"
 ROW
 }
@@ -223,6 +223,47 @@ for file do
     word "$base" || fail "Bad release filename: $base"
     [ ! -e "$out/apps/$base" ] || fail "Duplicate asset: $base"
     cp "$file" "$out/apps/$base"
+    # Non-application variants are signed, intact downloads. Format 1
+    # already supports a plain file as the entry of an LMX or C99 module.
+    # Do not unpack an APK or mark a foreign SDK as a host application.
+    if [ "$site_only" = 1 ]; then
+        name=
+        kind=lmx
+        case "$base" in
+            LMX-Libraries-*.tar.gz) name=lmx-libraries; kind=c99; stem=${base#LMX-Libraries-} ;;
+            LMX-Compact-*-android.apk) name=lmx-compact-apk; stem=${base#LMX-Compact-} ;;
+            LMX-*-android.apk) name=lmx-apk; stem=${base#LMX-} ;;
+            LMX-Compact-Terminal-*.zip) name=lmx-compact-terminal; stem=${base#LMX-Compact-Terminal-} ;;
+            LMX-Compact-*.zip) name=lmx-compact; stem=${base#LMX-Compact-} ;;
+            LMX-Loader-*.zip) name=lmx-loader; stem=${base#LMX-Loader-} ;;
+            LMX-Embedded-*.zip) name=lmx-embedded; stem=${base#LMX-Embedded-} ;;
+            LMX-Preview-*.zip) name=lmx-preview; stem=${base#LMX-Preview-} ;;
+        esac
+        if [ -n "$name" ]; then
+            if [ "$kind" = c99 ]; then
+                rev=${stem%.tar.gz}
+                platform=any
+                gzip -t "$out/apps/$base"
+            else
+                stem=${stem%.*}
+                rev=$(printf '%s\n' "$stem" | sed -nE 's/^([0-9]+(-abi1)?-r[0-9]+)-.+$/\1/p')
+                platform=${stem#"$rev"-}
+                case "$platform" in
+                    linux-x86_64) platform=linux-x86_64-gnu ;;
+                    windows-x64) platform=windows-x86_64 ;;
+                    windows-nt4-x86) platform=windows-i686 ;;
+                    freedos-x86) platform=freedos-i386 ;;
+                esac
+                unzip -tqq "$out/apps/$base"
+                if unzip -Z1 "$out/apps/$base" | grep -Eq '(^|/)TEST-ONLY[.]txt$' && [ "${LMX_TEST_RELEASE:-0}" != 1 ]; then
+                    fail "Test archive in a production catalogue: $base"
+                fi
+            fi
+            word "$rev" && word "$platform" || fail "Invalid package version or platform: $base"
+            row "$name" "$rev" "$kind" "$platform" - "apps/$base" "$base" "MIT + notices" file
+            continue
+        fi
+    fi
     unzip -tqq "$out/apps/$base"
     unzip -Z1 "$out/apps/$base" >"$work/entries"
     system=

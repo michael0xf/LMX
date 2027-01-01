@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 env:
-  LMX_VERSION: 226-r2
+  LMX_VERSION: 233-r32
   HOSTCC: gcc
   CC: gcc
   LMX_DB_JOBS: "3"
@@ -29,7 +29,7 @@ jobs:
           cmake --version
           tool="$RUNNER_TEMP/tool"
           mkdir "$tool"
-          echo "80d2e0d757f5389af9f59988b95ac6955a1b27129300640601fdbeff69c27982  seed/linux/lmx.lmx" | sha256sum -c -
+          echo "052c208f6ad497bbe53267f36bf8f989931b79f192b393882db8e78b37dc0c4f  seed/linux/lmx.lmx" | sha256sum -c -
           cp seed/linux/lmx.{c,lmx,build} "$tool/"
           sh tools/lmx_dev/about.sh "$tool/lmx_about.h"
           . tools/lmx_dev/target_row.sh
@@ -46,16 +46,16 @@ jobs:
           sh "$K/release.sh" "$TOOL" "$RUNNER_TEMP/dist"
           cd "$RUNNER_TEMP/dist"
           sha256sum -c SHA256SUMS
-          unzip -q "LMX-Commander-$LMX_VERSION-linux-arm64-gnu.zip" -d "$RUNNER_TEMP/check"
-          cd "$RUNNER_TEMP/check/LMX-Commander"
-          ./mix check
-          ./mix about | cmp "$GITHUB_WORKSPACE/LICENSE" -
+          unzip -q "LMX-$LMX_VERSION-linux-arm64-gnu.zip" -d "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check/LMX"
+          ./lmx check
+          ./lmx about | cmp "$GITHUB_WORKSPACE/LICENSE" -
           test -s licenses/DB-NOTICES.txt
-          ./terminal/lmx_commander --db-clients | tee "$RUNNER_TEMP/clients.txt"
+          ./terminal/lmx --db-clients | tee "$RUNNER_TEMP/clients.txt"
           grep -E '^MySQL .*PostgreSQL .*MongoDB ' "$RUNNER_TEMP/clients.txt"
       - uses: actions/upload-artifact@v4
         with:
-          name: commander-arm64-gnu-226-r2
+          name: commander-arm64-gnu-233-r32
           path: ${{ runner.temp }}/dist
           if-no-files-found: error
           compression-level: 0

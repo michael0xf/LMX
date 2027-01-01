@@ -2,8 +2,7 @@
 # TOOL, new folder, optional directory of *target* SDL3 runtime files.
 set -eu
 . "$(dirname "$0")/../../../lmx_commander/native/build_options.sh"
-[ "$#" = 2 ] || [ "$#" = 3 ] || { echo 'usage: sh kit/build.sh [--no-graphics] [--no-audio] TOOL OUT [SDL_RUNTIME]' >&2; exit 2; }
-if [ "${LMX_NO_GRAPHICS:-0}" = 1 ]; then set -- "$1" "$2"; fi
+[ "$#" = 2 ] || [ "$#" = 3 ] || { echo 'usage: sh kit/build.sh TOOL OUT [SDL_RUNTIME]' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd -P)
 network=$(cd "$here/.." && pwd -P)
 cmd=$network/../../lmx_commander/native

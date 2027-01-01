@@ -36,11 +36,7 @@ application "$src/pair" mix-pair pair lmx-pair
 application "$src/net/tree/product" lmx tree lmx
 application "$src/net/client" lmx client lmx
 application "$src/terminal" lmx_commander terminal lmx
-if [ "${LMX_NO_GRAPHICS:-0}" != 1 ] && [ -d "$src/window" ]; then
-    if [ "${LMX_NO_AUDIO:-0}" = 1 ] && ! window_without_audio "$src/window"; then
-        echo 'Rebuild the window with noaudio before repacking it.' >&2
-        exit 2
-    fi
+if [ -d "$src/window" ]; then
     application "$src/window" lmx_commander window lmx
     sh "$here/runtime.sh" "$src/window" "$tmp/window"
     if [ "${LMX_KIT_TARGET:-}" = linux ]; then

@@ -2,7 +2,7 @@
 # Build one distributable executable from the seed Tool and the Mix documents.
 set -eu
 . "$(dirname "$0")/build_options.sh"
-[ "$#" = 2 ] || { echo "usage: build.sh [--no-graphics] [--no-audio] TOOL OUT" >&2; exit 2; }
+[ "$#" = 2 ] || { echo "usage: build.sh TOOL OUT" >&2; exit 2; }
 if command -v realpath >/dev/null; then
     tool=$(realpath "$1")
 else

@@ -46,6 +46,29 @@ static int li_dos_mark(const char *dir,const char *name,const char *version)
            (li_join(mark,dir,"LMXTAG.DAT") && li_save(mark,tag));
 }
 
+/* A separate namespace prevents collision with any valid module name.
+   Like ordinary module tags, the receipt disambiguates short FAT names. */
+static int li_dos_target(char *path,const char *root,const char *platform,int create)
+{
+    char tag[112];
+    int n=snprintf(tag,sizeof tag,"!target@%s",platform);
+    if (n<0 || (size_t)n>=sizeof tag || !li_dos_module(path,root,tag)) return 0;
+    if (create<0 || li_folder(path)) return 1;
+    if (!create || !li_mkdir(path)) return 0;
+    if (li_dos_mark(path,"!target",platform)) return 1;
+    li_remove(path);
+    return 0;
+}
+
+static char *li_dos_payload(const char *source)
+{
+    const char *suffix=strrchr(source,'.');
+    if (suffix && !strcasecmp(suffix,".zip")) return "PACK.ZIP";
+    if (suffix && !strcasecmp(suffix,".apk")) return "PACK.APK";
+    if (suffix && !strcasecmp(suffix,".gz")) return "PACK.TGZ";
+    return "PACK.BIN";
+}
+
 /* The publisher signs the original path and URLs. Only the offline copy
    under --from has a short alias. Its signed byte count and digest still
    have to match the exact release requested by the user. */

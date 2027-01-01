@@ -61,11 +61,10 @@ collect() {
     while read -r sha name extra || [[ -n $sha ]]; do
         [[ $sha =~ ^[a-f0-9]{64}$ && $name =~ ^[A-Za-z0-9][A-Za-z0-9_.+-]*$ && -z $extra ]] ||
             fail "Invalid row in $manifest."
-        case $name in *.apk|LMX-Loader-*.zip|LMX-Compact-*.zip|LMX-Embedded-*.zip|LMX-Preview-*.zip) continue ;; esac
-        [[ $name =~ ^LMX-(Terminal-)?([0-9]+-r[0-9]+)-.+[.]zip$ ]] || fail "Unknown entry in $manifest: $name"
+        [[ $name =~ ^LMX-(Terminal-|Compact-(Terminal-)?|Loader-|Embedded-|Preview-|Libraries-)?([0-9]+(-abi1)?-r[0-9]+)(-[a-z0-9_-]+[.](zip|apk)|[.]tar[.]gz)$ ]] || fail "Unknown entry in $manifest: $name"
         # prepare.sh requires a release label even in site mode. Individual
         # records use each ZIP's own revision, checked below against its name.
-        if (( ${#files[@]} == 0 )); then export LMX_VERSION=${BASH_REMATCH[2]}; fi
+        if (( ${#files[@]} == 0 )); then export LMX_VERSION=${BASH_REMATCH[3]}; fi
         file=$work/files/$name
         [[ ! -e $file ]] || fail "Duplicate in $manifest: $name"
         if [[ -n $cache ]]; then
@@ -102,7 +101,9 @@ python3 - "$body" "${files[@]}" <<'PY'
 import json, re, sys
 from pathlib import Path
 
-paths = {Path(f).name: set() for f in sys.argv[2:]}
+files = {Path(f).name for f in sys.argv[2:]}
+paths = {f: set() for f in files if re.fullmatch(r'LMX-(?:Terminal-)?\d+-r\d+-.+\.zip', f)}
+downloads = files - paths.keys()
 expected = {}
 pairs = {}
 for target in json.loads(Path('tools/platforms/catalog.json').read_text())['targets']:
@@ -121,6 +122,12 @@ if paths.keys() != expected.keys():
                      f'Missing from catalog.json: {sorted(paths.keys() - expected.keys())}')
 for block in Path(sys.argv[1]).read_text().split('    module:\n')[1:]:
     row = dict(re.findall(r'^        (\w+): "([^"]*)"$', block, re.M))
+    if row['path'].startswith('apps/') and row.get('archive') == 'file':
+        name = row['path'].removeprefix('apps/')
+        if name not in downloads or row['entry'] != name or row['kind'] not in ('lmx','c99'):
+            raise SystemExit(f'Unexpected download record for {name}')
+        downloads.remove(name)
+        continue
     if row.get('kind') != 'app':
         continue
     name = row['path'].removeprefix('apps/')
@@ -128,6 +135,8 @@ for block in Path(sys.argv[1]).read_text().split('    module:\n')[1:]:
     if not match or name not in paths or row['name'] != expected[name][0] or row['version'] != match[1]:
         raise SystemExit(f'Unexpected application record for {name}')
     paths[name].add(row['platform'])
+if downloads:
+    raise SystemExit(f'Missing download records: {sorted(downloads)}')
 for name, systems in paths.items():
     if systems != expected[name][1]:
         raise SystemExit(f'Platform mismatch for {name}: {systems} != {expected[name][1]}')
@@ -138,7 +147,7 @@ for name, systems in paths.items():
 PY
 manifests --stage | cmp "$work/tracked" -
 sha256sum --quiet -c "$work/inputs"
-printf 'Validated %d Full ZIPs for serial %s.\n' "${#files[@]}" "$LMX_SERIAL"
+printf 'Validated %d packages for serial %s.\n' "${#files[@]}" "$LMX_SERIAL"
 if [[ -n $output ]]; then
     # Publish only a complete, byte-for-byte copy. Never overwrite an existing file.
     next=$(mktemp "$directory/.modules.unsigned.XXXXXXXX")

@@ -2,7 +2,7 @@ name: LMX platform preparation and test packages
 on:
   push:
     branches: [main]
-    paths: ['dev/k3-work/astra-web/x86/dos/full/**', 'tools/platforms/*.sh', '.github/workflows/platforms.yml']
+    paths: ['dev/k3-work/astra-web/x86/**', 'tools/platforms/*.sh', '.github/workflows/platforms.yml']
   workflow_dispatch:
     inputs:
       target:
@@ -53,7 +53,7 @@ jobs:
       fail-fast: false
       matrix:
         # A Win64-only change to the curl port needs no NT4 cross build.
-        target: ${{ fromJSON(contains(github.event.head_commit.message, '[win64-only]') && '["windows"]' || contains(github.event.head_commit.message, '[windows-only]') && '["windows","nt4"]' || contains(github.event.head_commit.message, '[nt-only]') && '["nt4"]' || contains(github.event.head_commit.message, '[sdk-only]') && '["linux-sdk","windows-sdk"]' || contains(github.event.head_commit.message, '[full-only]') && '["linux","windows"]' || contains(github.event.head_commit.message, '[build-freedos]') && '["freedos"]' || contains(github.event.head_commit.message, '[build-linux]') && '["linux"]' || github.event_name == 'push' && '["linux","windows","linux-sdk","windows-sdk","nt4","freedos"]' || inputs.target == 'all' && '["linux","linux-sdk","windows","windows-sdk","mac","mac-sdk","mac-intel","android","freedos"]' || format('["{0}"]', inputs.target)) }}
+        target: ${{ fromJSON(contains(github.event.head_commit.message, '[legacy]') && '["freedos","nt4"]' || contains(github.event.head_commit.message, '[win64-only]') && '["windows"]' || contains(github.event.head_commit.message, '[windows-only]') && '["windows","nt4"]' || contains(github.event.head_commit.message, '[nt-only]') && '["nt4"]' || contains(github.event.head_commit.message, '[sdk-only]') && '["linux-sdk","windows-sdk"]' || contains(github.event.head_commit.message, '[full-only]') && '["linux","windows"]' || contains(github.event.head_commit.message, '[build-freedos]') && '["freedos"]' || contains(github.event.head_commit.message, '[build-linux]') && '["linux"]' || github.event_name == 'push' && '["linux","windows","linux-sdk","windows-sdk","nt4","freedos"]' || inputs.target == 'all' && '["linux","linux-sdk","windows","windows-sdk","mac","mac-sdk","mac-intel","android","freedos"]' || format('["{0}"]', inputs.target)) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

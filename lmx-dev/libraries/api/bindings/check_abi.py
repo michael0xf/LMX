@@ -15,8 +15,7 @@ def check():
     metadata = HERE.parent / "PACKAGE.LMX"
     win32 = metadata.exists() and 'platform: "windows-i686"' in metadata.read_text()
     generated = list(generate())
-    if not win32:
-        generated.append(("dart/lib/abi.dart", list(dart())))
+    generated.append(("dart/lib/abi.dart", list(dart())))
     for name, lines in generated:
         if (HERE / name).read_text(encoding="utf8") != '\n'.join(lines) + '\n':
             raise SystemExit(f"Stale generated declarations: {name}")
@@ -26,9 +25,6 @@ def check():
                 "jvm/src/lmx/Abi.java", "rust/src/ffi.rs", "swift/LMX.swift",
                 "zig/lmx.zig", "dart/lib/abi.dart", "node/abi.js", "ruby/abi.rb",
                 "php/abi.h", "luajit/lmx_abi.lua", "julia/abi.jl"]
-    if win32:
-        packages.remove("swift/LMX.swift")
-        packages.remove("dart/lib/abi.dart")
     paths = {name: [HERE / name] for name in packages}
     for name in ("pascal/lmx.pas", "fortran/lmx.f90"):
         if win32 or (HERE.parent / name).is_file():

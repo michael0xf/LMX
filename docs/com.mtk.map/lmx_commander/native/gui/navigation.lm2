@@ -548,7 +548,7 @@ NcNav:
             if: k = 0 || k = 1201 || k < 0
                 return: k
             if: k = c.NC_NAV_TAP + c.NC_NAV_TURN
-                c.nc_gui_orient(NcConsole\device\pixelsX() >= NcConsole\device\pixelsY())
+                c.nc_gui_orient()
                 return: 0
             if: c.nc_app_graphics = 0 && k = 1202
                 k := c.nc_nav_hit(NcConsole\Screen\mouseX NcConsole\Screen\mouseY)

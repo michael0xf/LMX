@@ -118,6 +118,8 @@ MixaShell:
         width :int
         height :int
         return: int
-        # Compare screen pixels, never font cells or the available list rows.
+        # Keep the workspace side by side at every aspect ratio. Klava
+        # chooses its own split inside the active pane.
         stacked:
-            return: width > 0 && height > width
+            # return: width > 0 && height > width
+            return: 0

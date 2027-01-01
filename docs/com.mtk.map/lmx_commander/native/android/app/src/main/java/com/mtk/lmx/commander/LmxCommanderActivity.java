@@ -155,6 +155,10 @@ public class LmxCommanderActivity extends SDLActivity {
                 : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE));
     }
 
+    public boolean lmxHasTouchscreen() {
+        return getPackageManager().hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN);
+    }
+
     // SDL supplies the current window width in pixels, including in split screen.
     // The logical density is only an estimate when the panel reports invalid DPI.
     public float lmxHorizontalDpi() {

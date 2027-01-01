@@ -71,6 +71,10 @@
                     if: action <= 3
                         x := Touch\startX
                         y := Touch\startY
+                    if: action = 8
+                        # Both positions include the viewport offset at the
+                        # time of contact. Keep the grabbed pixel under us.
+                        x := Touch\startX - x
                     pointer :int c.nc_gui_pointer(action x y @(Screen\mouseX) @(Screen\mouseY))
                     if: k = 0
                         k := pointer

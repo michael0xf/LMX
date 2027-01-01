@@ -129,12 +129,12 @@ static int nc_event(int timeout, char *text, int *x, int *y) {
     if (!ReadConsoleInputW(nc_in,&rec,1,&got) || !got) return -1;
     if (rec.EventType == MOUSE_EVENT) {
         MOUSE_EVENT_RECORD *m = &rec.Event.MouseEvent;
-        if (m->dwEventFlags == MOUSE_WHEELED) return nc_wheel_key((SHORT)HIWORD(m->dwButtonState));
-        if ((m->dwButtonState & 1) || !m->dwEventFlags) {
+        if ((m->dwButtonState & 1) || !m->dwEventFlags || m->dwEventFlags == MOUSE_WHEELED) {
             CONSOLE_SCREEN_BUFFER_INFO info;
             if (!GetConsoleScreenBufferInfo(nc_out,&info)) return 0;
             *x = m->dwMousePosition.X-info.srWindow.Left;
             *y = m->dwMousePosition.Y-info.srWindow.Top;
+            if (m->dwEventFlags == MOUSE_WHEELED) return nc_wheel_key((SHORT)HIWORD(m->dwButtonState));
             if (m->dwEventFlags==MOUSE_MOVED) return 1211;
             return (m->dwButtonState & 1) ? 1202 : 1212;
         }

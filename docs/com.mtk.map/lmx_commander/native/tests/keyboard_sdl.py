@@ -325,7 +325,8 @@ def panels(ui):
     assert 'demo.txt' in ui.frame()
     ui.event('Down')
     press(ui, 'Ins')
-    ui.wait('*other.txt', 5)
+    marked = ui.wait('1 selected', 5)
+    assert any(row.startswith('*') and 'other.txt' in row for row in marked.splitlines()), marked
     press(ui, 'RU', 'Alt', 'и')  # B on the physical US keyboard.
     ui.wait('Bookmark saved', 5)
     ui.event('Alt+K')
@@ -473,10 +474,10 @@ def layouts(ui):
     ui.wait('a!хвост', 5)
     press(ui, '⌫', '⇧', 'B', '␣', 'RU', 'я')
     ui.wait('aB яхвост', 5)
+    menu = ui.frame().splitlines()[0]
     ui.event('portrait')
-    assert ui.wait('Panel', 5).splitlines()[0].split() == [
-        'Panel', 'Files', 'Cmd', 'Apps', 'Proc', 'Opts']
-    small = check_grid(ui, 2, side_block=True)
+    assert ui.wait('Panel', 5).splitlines()[0] == menu
+    small = check_grid(ui, 2)
     press(ui, 'F3')
     large = check_grid(ui, 2)
     assert large[0].radius > small[0].radius
@@ -489,8 +490,8 @@ def layouts(ui):
     lower = frame.splitlines()[-1]
     assert lower.index('F3 Expand') < lower.index('Fα Quit'), lower
     assert 'F5 Copy' not in frame and 'F8 Delete' not in frame, frame
-    ui.event('snapshot')
-    bmp = (ui.tmp / 'sdl.bmp').read_bytes()
+    ui.event('viewport')
+    bmp = (ui.tmp / 'view.bmp').read_bytes()
     assert bmp[:2] == b'BM'
     width = int.from_bytes(bmp[18:22], 'little')
     assert width < int.from_bytes(bmp[22:26], 'little', signed=True)
@@ -722,7 +723,9 @@ def key_stagger(exe):
         root = Path(tmp)
         for side in ('Left', 'Right'):
             (root / side).mkdir()
-        ui = Sdl(str(exe), root)
+        # Use a 48-column canvas to exercise the exact original key spacing
+        # across heights. A window resize alone no longer sets the column count.
+        ui = Sdl(str(exe), root, LMX_SDL_COLS='48', LMX_SDL_TEST_FONT='20')
         try:
             ui.wait('Panel', 8)
             tap(ui, '[+]')
@@ -751,6 +754,7 @@ def key_stagger(exe):
             assert ui.frame().splitlines()[0] == '> as'
             press(ui, '⌫', '⌫')
             engineering_digits(ui)
+            ui.event('columns 72')
             ui.event('resize 720 480')
             assert key(ui, 'a').y == key(ui, 's').y
         finally:

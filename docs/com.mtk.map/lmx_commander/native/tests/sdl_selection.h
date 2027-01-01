@@ -6,7 +6,7 @@ static int nc_test_selection(void) {
     SDL_Event e={0};
     /* Menu, prompt, title, navigation strip (2) and first line of Vim. */
     const int second=2+1+2+1;
-    float x=3.5f*ui.cw*ui.logicalW/ui.px,y=(second+0.5f)*ui.ch*ui.logicalH/ui.py;
+    float x=nc_window_x(3.5f*ui.cw),y=nc_window_y((second+0.5f)*ui.ch);
     switch (step) {
     case 0:
         if (!nc_test_has("漢字")) return 1;
@@ -25,12 +25,12 @@ static int nc_test_selection(void) {
     case 2:
         nc_test_assert(ui.select==1 && ui.anchor==second*f->cols+2,"wide cell");
         e.type=SDL_EVENT_MOUSE_MOTION;
-        e.motion.x=1; e.motion.y=y-ui.ch*ui.logicalH/ui.py;
+        e.motion.x=nc_window_x(1); e.motion.y=y-nc_window_y(ui.ch);
         nc_test_assert(SDL_PushEvent(&e),"extend selection");
         break;
     case 3:
         e.type=SDL_EVENT_MOUSE_BUTTON_UP; e.button.button=SDL_BUTTON_LEFT;
-        e.button.x=1; e.button.y=y-ui.ch*ui.logicalH/ui.py;
+        e.button.x=nc_window_x(1); e.button.y=y-nc_window_y(ui.ch);
         nc_test_assert(SDL_PushEvent(&e),"copy selection");
         break;
     case 4: {

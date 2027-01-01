@@ -7,6 +7,7 @@
                 c.free(Screen\keys)
                 Screen\keys := 0
                 return: 0
+            c.nc_gui_columns(c.atoi(NcWindow\literal\read(font "columns")))
             c.nc_gui_details(c.atoi(NcWindow\literal\read(font "detailHeight")))
             if: NcConsole\device\typeface() = 0
                 closed :int NcConsole\device\leave()

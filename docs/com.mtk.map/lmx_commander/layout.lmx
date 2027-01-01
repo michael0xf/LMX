@@ -38,6 +38,7 @@ document:
             kind: "button"
             caption: "⎘"
     font:
+        columns: "80"
         height: "20"
         detailHeight: "10"
         item:

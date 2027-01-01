@@ -26,6 +26,10 @@ typedef struct {
     void *font;
     int requested,initial,height,details,cw,ch,px,py,cols,rows,logicalW,logicalH;
     int backW,backH,lastW,lastH;
+    struct {
+        int width,height,columns,left,scroll,bar,drag,grab,vertical;
+        SDL_FingerID finger;
+    } view;
     const NcFrame *frame;
     char *input,*editing;
     int offset,editStart,editLength,terminalSelection;
@@ -146,24 +150,7 @@ int nc_gui_pixels(int height) {
 #endif
     return SDL_max(1,(int)(height*scale+.5f));
 }
-static int nc_size(void) {
-    int w,h;
-    if (!SDL_GetWindowSize(ui.window,&ui.logicalW,&ui.logicalH) ||
-        !SDL_GetWindowSizeInPixels(ui.window,&w,&h) || w<=0 || h<=0 ||
-        w>33554432/h || ui.logicalW<=0 || ui.logicalH<=0) return 0;
-    if (w!=ui.px || h!=ui.py) {
-        SDL_Surface *next=SDL_CreateSurface(w,h,SDL_PIXELFORMAT_ARGB8888);
-        if (!next) return 0;
-        if (ui.canvas) SDL_DestroySurface(ui.canvas);
-        ui.canvas=next; ui.px=w; ui.py=h;
-        ui.canvas_fresh=ui.window_dirty=1;
-    }
-    ui.cols=w/ui.cw; ui.rows=h/ui.ch;
-    if (!ui.cols) ui.cols=1;
-    if (!ui.rows) ui.rows=1;
-    ui.press=ui.select=0;
-    return 1;
-}
+#include "screen_view.h"
 static void nc_close_labels(void);
 static void nc_close_small_faces(void);
 int nc_gui_use_font(void *face,int w,int h) {
@@ -199,7 +186,7 @@ int nc_gui_width_mm(void) {
     if (id && SDL_GetDisplayBounds(id,&bounds) && bounds.w>0 && bounds.h>0) {
         /* Window and monitor bounds use the same units, including Retina points. */
         double mm=nc_monitor_mm(&bounds);
-        if (mm>=10 && mm<=10000) return (int)(mm*ui.logicalW/bounds.w+0.5);
+        if (mm>=10 && mm<=10000) return (int)(mm*ui.logicalW/bounds.w*ui.px/ui.view.width+0.5);
     }
     /* No physical dimensions. Approximate a desktop inch by 96 scaled pixels. */
     return nc_mm_from_dpi(ui.px,96.0*SDL_GetWindowDisplayScale(ui.window));
@@ -426,8 +413,8 @@ static void nc_caret(const NcFrame *f) {
             nc_fill(x,y,ui.cw,ui.ch,nc_pixel(NC_YELLOW));
         else nc_fill(x,y+ui.ch-2,ui.cw,2,nc_pixel(NC_YELLOW));
     }
-    SDL_Rect r={x*ui.logicalW/ui.px,y*ui.logicalH/ui.py,
-        ui.cw*ui.logicalW/ui.px,ui.ch*ui.logicalH/ui.py};
+    SDL_Rect r={(int)nc_window_x(x),(int)nc_window_y(y),
+        ui.cw*ui.logicalW/ui.view.width,ui.ch*ui.logicalH/ui.view.height};
     SDL_SetTextInputArea(ui.window,&r,0);
 }
 #include "item_faces.h"
@@ -737,11 +724,13 @@ static void nc_paint_scene(const NcFrame *f) {
     nc_grip_draw();
     if (f->dialog.w) nc_present_dialog(f);
     else nc_caret(f);
+    nc_view_pages(f);
 }
 /* Draw on the presentation surface only. The cached scene and its damage
    history stay intact, including when the tapped control opens a new view. */
 static void nc_feedback_draw(SDL_Surface *dest) {
     SDL_Rect r=ui.feedback;
+    r.x+=nc_view_origin();
     if (!r.w || !r.h) return;
     int line=SDL_clamp(ui.ch/12,1,4);
     for (int i=0;i<2;i++) {
@@ -780,10 +769,10 @@ static void nc_overlays(SDL_Surface *dest) {
     int r=nc_busy_radius(),phase=ui.busy-1;
     Uint32 edge=SDL_MapSurfaceRGB(dest,10,28,66);
     /* Keep the centre divider and its bright grip out of the exit ring. */
-    if (ui.exiting) nc_busy_dot(dest,ui.px/2,ui.py/2,nc_busy_extent(r),edge);
+    if (ui.exiting) nc_busy_dot(dest,ui.view.width/2,ui.py/2,nc_busy_extent(r),edge);
     for (int i=0;i<8;++i) {
         int x=nc_busy_x(i),y=nc_busy_y(i),d=(x && y)?(707*r+500)/1000:r;
-        int px=ui.px/2+x*d,py=ui.py/2+y*d;
+        int px=ui.view.width/2+x*d,py=ui.py/2+y*d;
         int age=(phase+8-i)%8,dot=SDL_max(2,r*(12-age)/48);
         unsigned rgb=nc_busy_rgb(phase,i);
         Uint32 ink=SDL_MapSurfaceRGB(dest,rgb>>16,(rgb>>8)&255,rgb&255);
@@ -792,21 +781,33 @@ static void nc_overlays(SDL_Surface *dest) {
     }
 }
 static void nc_blit_window(SDL_Surface *dest,const SDL_Rect *rects,int count) {
-    int i;
     if (!dest) return;
-    if (!rects || count<1) {
-        if (SDL_BlitSurface(ui.canvas,NULL,dest,NULL)) {
+    SDL_Rect visible={ui.view.scroll,0,SDL_min(ui.view.width,ui.px),ui.py};
+    int origin=nc_view_origin();
+    if (!rects || count<1 || count>NC_DAMAGE_MAX) {
+        SDL_Rect to={ui.view.left,0,visible.w,visible.h};
+        if (visible.w<dest->w)
+            SDL_FillSurfaceRect(dest,NULL,SDL_MapSurfaceRGB(dest,0,0,44));
+        if (SDL_BlitSurface(ui.canvas,&visible,dest,&to)) {
             nc_overlays(dest);
+            nc_view_draw(dest);
             SDL_UpdateWindowSurface(ui.window);
         }
         return;
     }
-    for (i=0;i<count;i++) {
-        SDL_Rect r=rects[i];
-        SDL_BlitSurface(ui.canvas,&r,dest,&r);
+    SDL_Rect dirty[NC_DAMAGE_MAX];
+    int n=0;
+    for (int i=0;i<count;i++) {
+        SDL_Rect src;
+        if (!SDL_GetRectIntersection(rects+i,&visible,&src)) continue;
+        SDL_Rect to=src;
+        to.x+=origin;
+        if (SDL_BlitSurface(ui.canvas,&src,dest,&to)) dirty[n++]=to;
     }
-    nc_overlays(dest);
-    SDL_UpdateWindowSurfaceRects(ui.window,rects,count);
+    if (n) {
+        nc_overlays(dest);
+        SDL_UpdateWindowSurfaceRects(ui.window,dirty,n);
+    }
 }
 int nc_gui_loading(void) { return photo.worker!=NULL; }
 void nc_gui_busy(int phase) {
@@ -820,7 +821,7 @@ void nc_gui_busy(int phase) {
         return;
     }
     int half=nc_busy_extent(nc_busy_radius());
-    SDL_Rect box={ui.px/2-half,ui.py/2-half,2*half+1,2*half+1};
+    SDL_Rect box={ui.view.width/2-nc_view_origin()-half,ui.py/2-half,2*half+1,2*half+1};
     SDL_Rect bounds={0,0,ui.px,ui.py},dirty;
     if (SDL_GetRectIntersection(&box,&bounds,&dirty)) nc_blit_window(dest,&dirty,1);
 }
@@ -1051,9 +1052,9 @@ int nc_key_shortcut(int code,int ascii,int shift,int chord,char *out) {
     return nc_key_event(&key,out);
 }
 static int nc_hit(float x,float y,int *col,int *row) {
-    if (x<0 || y<0 || x>=ui.logicalW || y>=ui.logicalH) return 0;
-    *col=(int)(x*ui.px/ui.logicalW)/ui.cw;
-    *row=(int)(y*ui.py/ui.logicalH)/ui.ch;
+    if (x<0 || y<0 || x>=ui.px || y>=ui.py) return 0;
+    *col=(int)x/ui.cw;
+    *row=(int)y/ui.ch;
     if (*col>=ui.cols || *row>=ui.rows) return 0;
     const NcFrame *f=ui.frame;
     if (f && !f->failed && *row<f->rows && *col<f->cols && *col>0 &&
@@ -1093,7 +1094,7 @@ static int nc_finger_pixel(float value,int size) {
 int nc_gui_key_at(int x,int y) {
     if (!ui.frame || ui.frame->failed || ui.frame->dialog.w ||
         x<0 || y<0 || x>=ui.px || y>=ui.py) return 0;
-    return nc_key_hit((x+0.5f)*ui.logicalW/ui.px,(y+0.5f)*ui.logicalH/ui.py);
+    return nc_key_hit(x,y);
 }
 static int nc_direct_at(int x,int y) {
     const NcFrame *f=ui.frame;
@@ -1101,7 +1102,10 @@ static int nc_direct_at(int x,int y) {
     if (nc_window_chrome && nc_grip_at(x,y)) return 1;
     if (brush.active && f->imageHeight && x>=f->imageX*ui.cw && y>=f->imageY*ui.ch &&
         x<(f->imageX+f->imageWidth)*ui.cw && y<(f->imageY+f->imageHeight)*ui.ch) return 1;
-    return nc_table_active && nc_panel_zoom>=11;
+    /* Only Audio and GPS consume direct plot drags. Keep the header
+       and bottom strip available for a full-screen swipe in either. */
+    return nc_table_active && (nc_panel_zoom==11 || nc_panel_zoom==12) &&
+           y>=2*ui.ch && y<(f->rows-1)*ui.ch;
 }
 int nc_gui_contact(int *x,int *y,uint64_t *id,int *line,int *direct) {
     if (!ui.contact) return 0;
@@ -1136,6 +1140,10 @@ void nc_gui_feedback(int x,int y) {
 }
 static int nc_dispatch(SDL_Event e,char *out,int *x,int *y);
 int nc_gui_pointer(int action,int px,int py,int *x,int *y) {
+    if (action==8) {
+        nc_view_scroll(ui.view.scroll+px,0);
+        return 0;
+    }
     if (action==7) {
         ui.press=ui.select=brush.stroke=brush.pan=0;
         if (ui.drag) return 1214;
@@ -1158,7 +1166,7 @@ int nc_gui_pointer(int action,int px,int py,int *x,int *y) {
             return 1521;
         }
     }
-    float fx=(px+0.5f)*ui.logicalW/ui.px, fy=(py+0.5f)*ui.logicalH/ui.py;
+    float fx=px+0.5f, fy=py+0.5f;
     SDL_Event e;
     SDL_zero(e);
     if (action==2 || action==3) {
@@ -1215,22 +1223,35 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
         ui.contact=5; break;
     }
+    if (ui.contact==5) ui.view.drag=0;
+    int consumed=nc_view_mouse(&e,x,y);
+    if (consumed) {
+        ui.contact=5;
+        return consumed==1?0:consumed;
+    }
     /* Physical mouse events still go through nc_dispatch. Expose only
        their hold/release state to the same LMX key timer as finger input. */
     if (e.type==SDL_EVENT_MOUSE_BUTTON_DOWN && e.button.button==SDL_BUTTON_LEFT) {
         ui.contact=6;
-        ui.contactX=(int)(e.button.x*ui.px/ui.logicalW);
-        ui.contactY=(int)(e.button.y*ui.py/ui.logicalH);
+        ui.contactX=(int)e.button.x;
+        ui.contactY=(int)e.button.y;
     } else if (e.type==SDL_EVENT_MOUSE_MOTION) {
         ui.contact=(e.motion.state&SDL_BUTTON_LMASK)?7:8;
-        ui.contactX=(int)(e.motion.x*ui.px/ui.logicalW);
-        ui.contactY=(int)(e.motion.y*ui.py/ui.logicalH);
+        ui.contactX=(int)e.motion.x;
+        ui.contactY=(int)e.motion.y;
     } else if ((e.type==SDL_EVENT_MOUSE_BUTTON_UP && e.button.button==SDL_BUTTON_LEFT) ||
                e.type==SDL_EVENT_WINDOW_MOUSE_LEAVE) ui.contact=8;
     if (ui.contact>0 && ui.contact<5) {
         ui.finger=e.tfinger.fingerID;
-        ui.contactX=nc_finger_pixel(e.tfinger.x,ui.px);
-        ui.contactY=nc_finger_pixel(e.tfinger.y,ui.py);
+        int px=nc_finger_pixel(e.tfinger.x,ui.view.width);
+        int py=nc_finger_pixel(e.tfinger.y,ui.view.height);
+        consumed=nc_view_drag(ui.contact,px,py,2,ui.finger,x,y);
+        if (consumed) {
+            ui.contact=5;
+            return consumed==1?0:consumed;
+        }
+        ui.contactX=px-nc_view_origin();
+        ui.contactY=py;
         return 0;
     }
     return nc_dispatch(e,out,x,y);
@@ -1252,8 +1273,8 @@ static int nc_dispatch(SDL_Event e,char *out,int *x,int *y) {
             if (modal->dialogList) return 1202;
             unsigned id=modal->cells[*y*modal->cols+*x].pill;
             if (id<=modal->dialogPills || id>modal->pillCount) return 0;
-            int px=(int)(e.button.x*ui.px/ui.logicalW);
-            int py=(int)(e.button.y*ui.py/ui.logicalH);
+            int px=(int)e.button.x;
+            int py=(int)e.button.y;
             return nc_pill_inside(nc_pill_box(modal->pills+id-1),px,py)?1202:0;
         }
     }
@@ -1282,6 +1303,7 @@ static int nc_dispatch(SDL_Event e,char *out,int *x,int *y) {
         return nc_zoom(ui.height);
     case SDL_EVENT_DISPLAY_ORIENTATION: case SDL_EVENT_DISPLAY_CURRENT_MODE_CHANGED:
         return e.display.displayID==SDL_GetDisplayForWindow(ui.window)?1201:0;
+    case SDL_EVENT_WINDOW_ENTER_FULLSCREEN: case SDL_EVENT_WINDOW_LEAVE_FULLSCREEN:
     case SDL_EVENT_WINDOW_DISPLAY_CHANGED:
     case SDL_EVENT_WINDOW_RESIZED: case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
         return nc_size()?1201:0;
@@ -1343,8 +1365,8 @@ static int nc_dispatch(SDL_Event e,char *out,int *x,int *y) {
             if (frame && !frame->failed && *x<frame->cols && *y<frame->rows) {
                 const NcCell *target=frame->cells+*y*frame->cols+*x;
                 if (target->pill) {
-                    int px=(int)(e.button.x*ui.px/ui.logicalW);
-                    int py=(int)(e.button.y*ui.py/ui.logicalH);
+                    int px=(int)e.button.x;
+                    int py=(int)e.button.y;
                     if (!nc_pill_inside(nc_pill_box(frame->pills+target->pill-1),px,py)) break;
                 }
                 int role=target->role;

@@ -8,6 +8,7 @@ static inline void nc_key_frame(void) { nc_frame.keypad=1; }
 int nc_gui_pixels(int height);
 int nc_gui_use_font(void *face,int w,int h);
 int nc_gui_open(int height);
+void nc_gui_columns(int columns);
 void nc_gui_details(int height);
 void nc_gui_close(void);
 void nc_gui_editor(int editor);
@@ -18,7 +19,7 @@ void nc_panel_grip(int shown,int focused,int dragging);
 #define nc_panel_press(x,y) 1210
 int nc_gui_geometry(int *w,int *h,int *px,int *py);
 int nc_gui_width_mm(void);
-int nc_gui_orient(int portrait);
+int nc_gui_orient(void);
 int nc_gui_key_at(int x,int y);
 int nc_gui_contact(int *x,int *y,uint64_t *id,int *line,int *direct);
 int nc_gui_pointer(int action,int px,int py,int *x,int *y);

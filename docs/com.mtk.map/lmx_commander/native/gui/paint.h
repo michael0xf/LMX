@@ -23,7 +23,7 @@ static int nc_paint_mouse(const SDL_Event *e,int *col,int *row) {
     if (e->type==SDL_EVENT_MOUSE_BUTTON_UP) return nc_paint_pointer(0,0,NC_POINT_RELEASE,0,0);
     float fx=motion?e->motion.x:wheel?e->wheel.mouse_x:e->button.x;
     float fy=motion?e->motion.y:wheel?e->wheel.mouse_y:e->button.y;
-    int x=(int)(fx*ui.px/ui.logicalW),y=(int)(fy*ui.py/ui.logicalH);
+    int x=(int)(fx),y=(int)(fy);
     *col=x/ui.cw; *row=y/ui.ch;
     if (down && e->button.button==SDL_BUTTON_LEFT && (!ui.frame || !ui.frame->imageHeight ||
             *col<ui.frame->imageX || *col>=ui.frame->imageX+ui.frame->imageWidth ||

@@ -143,8 +143,8 @@ static int nc_grip_event(const SDL_Event *e,int *col,int *row) {
     int down=e->type==SDL_EVENT_MOUSE_BUTTON_DOWN;
     if (!nc_window_chrome || (!motion && !down && e->type!=SDL_EVENT_MOUSE_BUTTON_UP)) return -1;
     if (!motion && e->button.button!=SDL_BUTTON_LEFT) return -1;
-    int x=(int)((motion?e->motion.x:e->button.x)*ui.px/ui.logicalW);
-    int y=(int)((motion?e->motion.y:e->button.y)*ui.py/ui.logicalH);
+    int x=(int)((motion?e->motion.x:e->button.x));
+    int y=(int)((motion?e->motion.y:e->button.y));
     int release=!motion || !(e->motion.state&SDL_BUTTON_LMASK);
     if (ui.drag) {
         *col=SDL_clamp(x/ui.cw,0,ui.cols-1);

@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 from keyboard_sdl import press
 from navigation_sdl import Sdl, buttons, click, grid_resizer, tap
+from orientation_sdl import touch, viewport
 
 
 def frames(ui, density, focused=None):
@@ -143,13 +144,13 @@ def opposite(ui, prefix):
 
 
 def divider(ui, density, resize):
-    # Measure the two rendered navigation bars. A half-width first panel
-    # ends just before column cut, a stacked panel has a dedicated gap row.
-    def check(cut, stacked=False):
+    # Measure the distance between the two rendered navigation bars.
+    # Turning the window to portrait must leave the bars side by side.
+    def check(cut):
         y, first = buttons(ui, 0)
         bottom, second = buttons(ui, 1)
         actual = (second[0] - first[0], bottom - y)
-        assert actual == ((0, cut + 1) if stacked else (cut, 0)), (actual, cut, ui.frame())
+        assert actual == (cut, 0), (actual, cut, ui.frame())
         frame = ui.frame()
         assert 'L000.txt' in frame and 'R000.txt' in frame, frame
 
@@ -187,36 +188,38 @@ def divider(ui, density, resize):
     assert 'R000.txt' not in ui.wait('[−]', 5)
     tap(ui, '[−]')
     check(44)
-    # Keep the 40/60 division when resizing and turning to portrait.
+    # A new grid width scales the 40/60 division. Narrowing the physical
+    # window and extending it vertically leaves that same division intact.
+    ui.event('columns 120')
     resize(120, 39)
     check(48)
-    resize(62, 55)
-    check(20, stacked=True)
+    resize(94, 55)
+    check(48)
     ui.event('Ctrl+Down')
-    check(21, stacked=True)
+    check(48)
     ui.event('Ctrl+Up')
-    check(20, stacked=True)
-    # The keyboard can collapse its own search bar from two rows to one.
-    # Measure the actual pane titles, which stay above the search bars.
-    def title_gap():
-        titles = [n for n, row in enumerate(ui.frame().splitlines()) if '[+]' in row]
-        assert len(titles) == 2, ui.frame()
-        return titles[1] - titles[0] - 1
-
+    check(48)
+    ui.event('Ctrl+Right')
+    check(49)
+    ui.event('Ctrl+Left')
+    check(48)
+    # The keyboard still adjusts the outer divider on the horizontal
+    # axis, independently of its own internal split.
     ui.event('Alt+K')
-    assert title_gap() == 20
-    press(ui, 'Ctrl', '↓')
-    assert title_gap() == 21
-    press(ui, '↑', 'Ctrl')
-    assert title_gap() == 20
+    check(48)
+    press(ui, 'Ctrl', '→')
+    check(49)
+    press(ui, '←', 'Ctrl')
+    check(48)
     ui.event('Alt+K')
-    for cut in (30, 20):
+    for cut in (72, 48):
         ui.event(f'divider {cut}')
-        check(cut, stacked=True)
+        check(cut)
         frames(ui, density)
     ui.event('divider reset')
-    check(25, stacked=True)
-    ui.event('divider 30')
+    check(60)
+    ui.event('divider 72')
+    ui.event('columns 110')
     resize(110, 38)
     check(66)
     ui.event('divider reset')
@@ -230,6 +233,7 @@ def divider(ui, density, resize):
     check(55)
     ui.event('Escape')
     ui.event('Tab')
+    ui.event('columns 102')
     resize(102, 36)
 
 
@@ -244,8 +248,24 @@ def exercise(exe, density):
                 (pane / name).write_bytes(('contents ' + name).encode())
         ui = Sdl(str(exe), root, LMX_SDL_HIDPI=str(density - 1))
         try:
+            # The default 80-character canvas has one list per pane.
+            frame = ui.wait('1 360 bytes in 80 files', 8, occurrences=2)
+            assert frame.count('Name') == 2, frame
+            y, first = buttons(ui, 0)
+            y2, second = buttons(ui, 1)
+            assert y == y2 and second[0] - first[0] == 40, frame
+            default = viewport(ui)
+            assert default.canvas_width == 80 * default.cw, default
+            frames(ui, density)
+
+            # Request two file columns in each pane without changing
+            # the physical window or the current selections.
+            ui.event('columns 110')
             frame = ui.wait('1 360 bytes in 80 files', 8, occurrences=2)
             assert frame.count('Name') == 4, frame
+            wide = viewport(ui)
+            assert wide.canvas_width == 110 * wide.cw, wide
+            assert (wide.width, wide.height) == (default.width, default.height), (wide, default)
             frames(ui, density)
             header_focus(ui, density)
             resize = grid_resizer(ui, density)
@@ -258,6 +278,7 @@ def exercise(exe, density):
             click(ui, 0, 'prev')
             ui.wait('L000.txt', 5)
             # Below 40 cells per pane the unmeasured display uses one column.
+            ui.event('columns 64')
             resize(64, 29)
             frame = ui.frame()
             assert frame.count('Name') == 2, frame
@@ -268,15 +289,28 @@ def exercise(exe, density):
             # itself has to be displayed in the list and in the field.
             ui.wait('L071.txt', 5)
             assert ui.frame().count('L071') >= 2
+            ui.event('columns 102')
             resize(102, 36)
             assert ui.frame().count('Name') == 4
             opposite(ui, 'R')
             ui.event('portrait')
             assert ui.wait('Panel', 5).count('Name') == 4
+            y, first = buttons(ui, 0)
+            y2, second = buttons(ui, 1)
+            assert y == y2 and second[0] - first[0] == 51, ui.frame()
+            # Expose the right pane before exercising its second column.
+            # Horizontal scrolling must preserve both directory listings.
+            before = ui.frame()
+            view = viewport(ui)
+            assert view.bar > 0 and view.canvas_width == 102 * view.cw, view
+            touch(ui, view.width - 2, view.height - view.bar // 2)
+            view = viewport(ui)
+            assert view.offset == view.canvas_width - view.width > 0, view
+            assert ui.frame() == before
             opposite(ui, 'R')
         finally:
             ui.close()
-    print(f'PASS SDL {density}x double file frames, columns, clicks, paging, divider drag and double click')
+    print(f'PASS SDL {density}x side-by-side file panes, columns, clicks, paging, divider drag and double click')
 
 
 if __name__ == '__main__':

@@ -54,7 +54,8 @@ def geometry(exe):
         ui = Sdl(str(exe), root, XKB_DEFAULT_LAYOUT='us')
         try:
             frame = ui.wait('Left.txt', 8)
-            assert frame.splitlines()[0].split() == [
+            menu = frame.splitlines()[0].split()
+            assert menu == [
                 'Panel', 'Files', 'Commands', 'Applications', 'Processes', 'Options'], frame
             tap(ui, 'Panel')
             frame = ui.wait('Left > Панель', 5)
@@ -108,8 +109,8 @@ def geometry(exe):
             frame = ui.wait('pane-log', 5)
             assert 'Right.txt' in frame and 'Left.txt' not in frame
             ui.event('portrait')
-            assert ui.wait('Panel', 5).splitlines()[0].split() == [
-                'Panel', 'Files', 'Cmd', 'Apps', 'Proc', 'Opts']
+            # The physical display turns. The fixed-width menu keeps its labels.
+            assert ui.wait('Panel', 5).splitlines()[0].split() == menu
             tap(ui, '[+]')
             ui.wait('[−]', 5)
             ui.event('Alt+K')
@@ -126,26 +127,27 @@ def geometry(exe):
             ui.event('Alt+Return')
             ui.wait('Right.txt', 5)
             ui.event('Alt+K')
-            # The active terminal needs only one function row. Its reclaimed
-            # row joins the workspace before the keyboard is measured.
+            # The terminal and its keyboard share the left pane. Moving
+            # their inner divider changes the height of the keyboard.
             ui.event('resize 620 640')
             short, cols, rows, cw, ch = bounds(ui)
-            width = cols*cw
-            assert short == (width-cols//2*cw, 2*ch, cols//2*cw, (rows - 4)//2*ch), short
+            width, half = (cols//2 - 1)*cw, (rows - 3)//2
+            assert short == (0, (rows - 1 - half)*ch, width, half*ch), short
             ui.event('inner 1 14')
-            assert bounds(ui)[0] == (15*cw, 2*ch, (cols-15)*cw, short[3])
+            assert bounds(ui)[0] == (0, 17*ch, width, (rows - 18)*ch)
             ui.event('inner 1 reset')
             assert bounds(ui)[0] == short
-            # On a taller screen both outer panels remain equal. The
-            # keyboard now occupies the lower half of the top panel.
+            # A taller viewport adds rows to both panes. Dragging the
+            # outer divider now only changes the keyboard's width.
             ui.event('resize 540 1280')
-            box, cols, rows, cw, ch = bounds(ui)
-            height = (rows - 4)//2
-            assert box == (0, (2+height-height//2)*ch, cols*cw, height//2*ch), box
+            box, tall_cols, tall_rows, cw, ch = bounds(ui)
+            assert tall_cols == cols and tall_rows > rows
+            half = (tall_rows - 3)//2
+            assert box == (0, (tall_rows - 1 - half)*ch, width, half*ch), box
             for cut in (20, 36):
                 ui.event(f'divider {cut}')
                 moved = bounds(ui)[0]
-                assert moved == (0, (2+cut-cut//2)*ch, cols*cw, cut//2*ch), moved
+                assert moved == (0, box[1], (cut-1)*cw, box[3]), moved
                 assert 'pane-log' in ui.frame()
             ui.event('divider reset')
             assert bounds(ui)[0] == box

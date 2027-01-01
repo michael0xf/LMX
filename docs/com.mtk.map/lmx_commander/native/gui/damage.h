@@ -16,6 +16,7 @@ static struct {
     int keypad,paneCount,imageX,imageY,imageWidth,imageHeight;
     unsigned dialogPills,pillCount,itemCount;
     NcPaneRect dialog,panes[2];
+    NcScrollTrack scroll[3];
     NcCell *cells;
     NcItemBox *items;
     unsigned itemRoom;
@@ -216,6 +217,12 @@ static void nc_damage_collect(const NcFrame *f) {
             if (row>=0) nc_damage_add(0,row*ui.ch,ui.px,ui.ch);
         }
     }
+    for (int j=0;j<3;j++) {
+        const NcScrollTrack *a=f->scroll+j,*b=nc_seen.scroll+j;
+        if (!memcmp(a,b,sizeof *a) && ui.select==nc_seen.select && !!f->dialog.w==!!nc_seen.dialog.w) continue;
+        if (a->h) nc_damage_add(a->x*ui.cw,a->y*ui.ch,ui.cw,a->h*ui.ch);
+        if (b->h) nc_damage_add(b->x*ui.cw,b->y*ui.ch,ui.cw,b->h*ui.ch);
+    }
     if (f->dialog.x!=nc_seen.dialog.x || f->dialog.y!=nc_seen.dialog.y ||
         f->dialog.w!=nc_seen.dialog.w || f->dialog.h!=nc_seen.dialog.h) {
         nc_damage_add(nc_seen.dialog.x*ui.cw,nc_seen.dialog.y*ui.ch,
@@ -350,6 +357,7 @@ static int nc_damage_save(const NcFrame *f) {
         memcpy(nc_seen.items,f->items,f->itemCount*sizeof *f->items);
     nc_seen.itemCount=f->itemCount;
     nc_seen.dialog=f->dialog;
+    memcpy(nc_seen.scroll,f->scroll,sizeof nc_seen.scroll);
     memcpy(nc_seen.panes,f->panes,sizeof nc_seen.panes);
     memcpy(nc_seen.tracks,ui.tracks,sizeof ui.tracks);
     nc_seen.qr=qrLayer.pixels; nc_seen.qr_x=qrLayer.x; nc_seen.qr_y=qrLayer.y;

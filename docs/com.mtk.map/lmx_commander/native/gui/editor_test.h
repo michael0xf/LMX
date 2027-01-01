@@ -22,7 +22,8 @@ static void nc_test_editor_frame(void) {
    for ordinary snapshots must stay unchanged throughout the animation. */
 static unsigned nc_test_busy_pixel(SDL_Surface *surface,int i) {
     int r=nc_busy_radius(),d=(i&1)?(707*r+500)/1000:r;
-    int x=ui.px/2+nc_busy_x(i)*d,y=ui.py/2+nc_busy_y(i)*d;
+    int x=ui.view.width/2+nc_busy_x(i)*d,y=ui.py/2+nc_busy_y(i)*d;
+    if (surface==ui.canvas) x-=nc_view_origin();
     Uint8 red,green,blue;
     nc_test_assert(surface && SDL_ReadSurfacePixel(surface,x,y,&red,&green,&blue,NULL),
                    "read busy ring pixel");
@@ -83,6 +84,40 @@ static void nc_test_shared(void) {
         e.type=SDL_EVENT_WINDOW_RESIZED;
         nc_test_assert(SDL_PushEvent(&e),"resize event");
     }
+    else if (!strncmp(command,"columns ",8)) {
+        ui.view.columns=SDL_clamp(atoi(command+8),32,512);
+        SDL_Event e={0};
+        e.type=SDL_EVENT_WINDOW_RESIZED;
+        nc_test_assert(SDL_PushEvent(&e),"resize canvas");
+    }
+    else if (!strcmp(command,"viewport")) {
+        SDL_Surface *dest=SDL_GetWindowSurface(ui.window);
+        nc_test_assert(dest && SDL_SaveBMP(dest,"view.bmp"),"save window");
+        FILE *out=fopen("view.txt","wb");
+        nc_test_assert(out!=NULL,"view geometry");
+        fprintf(out,"%d %d %d %d %d %d %d %d\n",ui.view.width,ui.view.height,
+                ui.view.scroll,ui.view.bar,ui.px,ui.py,ui.cw,ui.ch);
+        nc_test_assert(fclose(out)==0,"close view geometry");
+    }
+    else if (!strncmp(command,"mouse ",6)) {
+        int x,y; char op[12]; SDL_Event e={0};
+        nc_test_assert(sscanf(command+6,"%11s %d %d",op,&x,&y)==3,"physical mouse position");
+        float fx=(x+0.5f)*ui.logicalW/ui.view.width,fy=(y+0.5f)*ui.logicalH/ui.view.height;
+        if (!strcmp(op,"move")) {
+            e.type=SDL_EVENT_MOUSE_MOTION;
+            e.motion.x=fx; e.motion.y=fy; e.motion.state=SDL_BUTTON_LMASK;
+        } else if (!strcmp(op,"left") || !strcmp(op,"right") || !strcmp(op,"wheel")) {
+            e.type=SDL_EVENT_MOUSE_WHEEL;
+            e.wheel.x=!strcmp(op,"left")?-1:!strcmp(op,"right")?1:0;
+            e.wheel.y=e.wheel.x?0:-1;
+            e.wheel.mouse_x=fx; e.wheel.mouse_y=fy;
+        } else {
+            e.type=!strcmp(op,"down")?SDL_EVENT_MOUSE_BUTTON_DOWN:SDL_EVENT_MOUSE_BUTTON_UP;
+            e.button.button=SDL_BUTTON_LEFT; e.button.down=e.type==SDL_EVENT_MOUSE_BUTTON_DOWN;
+            e.button.x=fx; e.button.y=fy;
+        }
+        nc_test_assert(SDL_PushEvent(&e),"physical mouse event");
+    }
     else if (!strcmp(command,"snapshot")) {
         nc_test_assert(ui.canvas && SDL_SaveBMP(ui.canvas,"sdl.bmp"),"save keyboard frame");
     }
@@ -116,12 +151,12 @@ static void nc_test_shared(void) {
         nc_test_assert(sscanf(command+7,"%d %d %d %d",&x,&y,&u,&v)==4,"selection coordinates");
         SDL_Event e={0};
         e.type=SDL_EVENT_MOUSE_BUTTON_DOWN; e.button.button=SDL_BUTTON_LEFT;
-        e.button.x=(x+0.5f)*ui.cw*ui.logicalW/ui.px;
-        e.button.y=(y+0.5f)*ui.ch*ui.logicalH/ui.py;
+        e.button.x=nc_window_x((x+0.5f)*ui.cw);
+        e.button.y=nc_window_y((y+0.5f)*ui.ch);
         nc_test_assert(SDL_PushEvent(&e),"selection start");
         e.type=SDL_EVENT_MOUSE_MOTION; e.motion.state=SDL_BUTTON_LMASK;
-        e.motion.x=(u+0.5f)*ui.cw*ui.logicalW/ui.px;
-        e.motion.y=(v+0.5f)*ui.ch*ui.logicalH/ui.py;
+        e.motion.x=nc_window_x((u+0.5f)*ui.cw);
+        e.motion.y=nc_window_y((v+0.5f)*ui.ch);
         nc_test_assert(SDL_PushEvent(&e),"selection drag");
         e.type=SDL_EVENT_MOUSE_BUTTON_UP; e.button.button=SDL_BUTTON_LEFT;
         nc_test_assert(SDL_PushEvent(&e),"selection release");
@@ -165,14 +200,14 @@ static void nc_test_shared(void) {
         int x,y;
         char op[12];
         nc_test_assert(sscanf(command+7,"%11s %d %d",op,&x,&y)==3 &&
-                       x>=0 && x<ui.px && y>=0 && y<ui.py,"finger position");
+                       x>=0 && x<ui.view.width && y>=0 && y<ui.view.height,"finger position");
         SDL_Event e={0};
         if (!strcmp(op,"down")) e.type=SDL_EVENT_FINGER_DOWN;
         if (!strcmp(op,"move")) e.type=SDL_EVENT_FINGER_MOTION;
         if (!strcmp(op,"up")) e.type=SDL_EVENT_FINGER_UP;
         if (!strcmp(op,"cancel")) e.type=SDL_EVENT_FINGER_CANCELED;
         e.tfinger.touchID=1; e.tfinger.fingerID=1;
-        e.tfinger.x=(float)x/(ui.px-1); e.tfinger.y=(float)y/(ui.py-1);
+        e.tfinger.x=(float)x/(ui.view.width-1); e.tfinger.y=(float)y/(ui.view.height-1);
         nc_test_assert(e.type && SDL_PushEvent(&e),"send finger event");
     }
     else if (!strncmp(command,"tap ",4) || !strncmp(command,"righttap ",9) || !strncmp(command,"tapkey ",7) ||
@@ -195,8 +230,8 @@ static void nc_test_shared(void) {
         SDL_Event e={0};
         e.type=SDL_EVENT_MOUSE_BUTTON_DOWN;
         e.button.button=right?SDL_BUTTON_RIGHT:SDL_BUTTON_LEFT;
-        e.button.x=(x+0.5f)*ui.logicalW/ui.px;
-        e.button.y=(y+0.5f)*ui.logicalH/ui.py;
+        e.button.x=nc_window_x((x+0.5f));
+        e.button.y=nc_window_y((y+0.5f));
         nc_test_assert(SDL_PushEvent(&e),"tap key");
         e.type=SDL_EVENT_MOUSE_BUTTON_UP;
         nc_test_assert(SDL_PushEvent(&e),"release key");
@@ -206,7 +241,7 @@ static void nc_test_shared(void) {
         SDL_Surface *s=SDL_GetWindowSurface(ui.window);
         nc_test_assert(s && f->imageY==2 && f->imageWidth>0 && f->imageHeight>0,
                        "image between two document lines");
-        int x=(f->imageX+f->imageWidth/2)*ui.cw,y=(f->imageY+f->imageHeight/2)*ui.ch;
+        int x=(f->imageX+f->imageWidth/2)*ui.cw+nc_view_origin(),y=(f->imageY+f->imageHeight/2)*ui.ch;
         Uint8 r,g,b;
         nc_test_assert(SDL_ReadSurfacePixel(s,x-ui.cw,y,&r,&g,&b,NULL)
                        && r==255 && g==0 && b==5,"Mix BMP red half");

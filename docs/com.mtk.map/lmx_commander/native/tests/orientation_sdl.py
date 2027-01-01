@@ -1,31 +1,95 @@
-"""Use the displayed orientation button with live panel and keyboard state."""
+"""Rotate the physical viewport while the two panes and Klava share one canvas."""
 from pathlib import Path
+from struct import unpack_from
 import sys
 from tempfile import TemporaryDirectory
 from time import monotonic
-from struct import unpack_from
-from keyboard_sdl import Sdl, cell_row, keycaps, press
+from typing import NamedTuple
+
+from keyboard_sdl import Sdl, cell_row, key, keycaps
+from panes_sdl import bounds
 
 
-def dimensions(ui):
-    ui.event('snapshot')
-    with (ui.tmp / 'sdl.bmp').open('rb') as img:
+class View(NamedTuple):
+    width: int
+    height: int
+    offset: int
+    bar: int
+    canvas_width: int
+    canvas_height: int
+    cw: int
+    ch: int
+
+
+def viewport(ui):
+    ui.event('viewport')
+    view = View(*map(int, (ui.tmp / 'view.txt').read_text().split()))
+    with (ui.tmp / 'view.bmp').open('rb') as img:
         w, h = unpack_from('<ii', img.read(26), 18)
-    return w, abs(h)
+    assert (w, abs(h)) == (view.width, view.height), view
+    return view
 
 
-def rotate(ui, portrait, upper=False):
-    frame = ui.wait('↻', 4)
-    rows = [(y, cell_row(row)) for y, row in enumerate(frame.splitlines()) if '↻' in row]
-    y, row = rows[-1]
-    x = row.rindex('↻') + 1
-    ui.event(f'tap {x} {y - int(upper)}')
-    deadline = monotonic() + 4
+def touch(ui, x, y):
+    for phase in ('down', 'up'):
+        ui.event(f'finger {phase} {x} {y}')
+
+
+def hit(ui, x, y):
+    # Keycaps and header cells are on the canvas. Reach an offscreen
+    # target using the real scrollbar, then touch its visible coordinates.
+    view = viewport(ui)
+    if not view.offset <= x < view.offset + view.width:
+        assert view.bar > 0, view
+        touch(ui, x * view.width // view.canvas_width, view.height - view.bar // 2)
+        view = viewport(ui)
+    assert 0 <= x - view.offset < view.width and y < view.height - view.bar, (x, y, view)
+    touch(ui, x - view.offset, y)
+
+
+def type_key(ui, label):
+    cap = key(ui, label)
+    hit(ui, cap.x, cap.y)
+
+
+def split(ui, cols):
+    frame = ui.wait('[+]', 5, occurrences=2)
+    # A short pane above Klava can use a one-line navigation strip while
+    # its neighbour still draws a double-height strip. Titles stay aligned.
+    buttons = sorted((x, y) for y, line in enumerate(frame.splitlines())
+                     for x, char in enumerate(cell_row(line)) if char == '↻')
+    assert len(buttons) == 2 and buttons[0][0] < cols // 2 <= buttons[1][0], frame
+    assert any(row.count('[+]') == 2 and 'Left' in row and 'Right' in row and
+               row.index('Left') < row.index('Right') for row in frame.splitlines()), frame
+    view = viewport(ui)
+    assert view.canvas_width == cols * view.cw and view.canvas_height + view.bar == view.height, view
+    assert view.canvas_height // view.ch == len(frame.splitlines()), (view, frame)
+    assert 0 < view.bar < view.height and view.canvas_width > view.width, view
+    return view, buttons
+
+
+def rotate(ui, cols, portrait, side, upper=False):
+    view, buttons = split(ui, cols)
+    x, y = buttons[side]
+    upper = upper and y > 3
+    hit(ui, x * view.cw + view.cw // 2, (y - int(upper)) * view.ch + view.ch // 2)
+    deadline = monotonic() + 5
     while monotonic() < deadline:
-        w, h = dimensions(ui)
-        if (h > w) == portrait and w != h:
-            return w, h
-    raise AssertionError((x, y, portrait, w, h, ui.frame()))
+        after = viewport(ui)
+        if (after.height > after.width) == portrait and after.width != after.height:
+            assert after.canvas_width == view.canvas_width and after.canvas_height != view.canvas_height
+            return split(ui, cols)[0]
+    raise AssertionError((x, y, portrait, view, after, ui.frame()))
+
+
+def keyboard(ui, side):
+    box, cols, _, cw, _ = bounds(ui)
+    x, _, width, _ = box
+    if side:
+        assert x >= cols * cw // 2, box
+    else:
+        assert x + width <= cols * cw // 2, box
+    return box
 
 
 def exercise(exe, scale):
@@ -33,28 +97,58 @@ def exercise(exe, scale):
         root = Path(tmp)
         for folder in ('Left', 'Right'):
             (root / folder).mkdir()
-        (root / 'Left/test.txt').touch()
-        ui = Sdl(exe, root, LMX_SDL_HIDPI=str(scale - 1))
+            (root / folder / (folder[0] + '.txt')).touch()
+        # Check both the default and an explicitly selected logical width.
+        cols = 80 if scale == 1 else 100
+        config = {} if scale == 1 else {'LMX_SDL_COLS': str(cols)}
+        ui = Sdl(exe, root, LMX_SDL_HIDPI=str(scale - 1), LMX_SDL_TEST_FONT='20', **config)
         try:
-            ui.wait('test.txt', 6)
-            ui.event('resize 780 500')
-            ui.send('aб')
-            ui.wait('> aб', 4)
-            original = dimensions(ui)
-            rotate(ui, True, True)
-            assert '> aб' in ui.wait('test.txt', 4)
-            back = rotate(ui, False)
-            print('dimensions', scale, original, back, flush=True)
-            assert back == original
-            ui.event('Alt+K')
-            press(ui, 'US', 'z')
-            ui.wait('> aбz', 4)
-            rotate(ui, True)
-            assert keycaps(ui)
-            press(ui, 'x')
-            ui.wait('> aбzx', 4)
-            rotate(ui, False)
-            assert '> aбzx' in ui.frame() and keycaps(ui)
+            ui.wait('L.txt', 6)
+            width = min(700, cols * viewport(ui).cw // scale - 80)
+            ui.event(f'resize {width} {min(540, width - 80)}')
+            draft = 'aб'
+            ui.send(draft)
+            ui.wait('> ' + draft, 4)
+            original, _ = split(ui, cols)
+            rotate(ui, cols, True, 0, upper=True)
+            assert '> ' + draft in ui.wait('R.txt', 4)
+            back = rotate(ui, cols, False, 0)
+            assert (back.width, back.height) == (original.width, original.height)
+            for side in (0, 1):
+                if side:
+                    ui.event('Tab')
+                ui.event('Alt+K')
+                if not side:
+                    type_key(ui, 'US')
+                before = keyboard(ui, side)
+                type_key(ui, 'z')
+                draft += 'z'
+                ui.wait('> ' + draft, 4)
+                rotate(ui, cols, True, side)
+                portrait = keyboard(ui, side)
+                type_key(ui, 'x')
+                draft += 'x'
+                ui.wait('> ' + draft, 4)
+                # Swap expands the peer, then reconnects the original pane.
+                type_key(ui, '⇄')
+                frame = ui.wait('[−]', 4)
+                peer, owner = ('Left', 'Right') if side else ('Right', 'Left')
+                assert peer in frame and owner not in frame, frame
+                # Klava still chooses its own bottom or side dock according
+                # to the available space inside the expanded page.
+                (x, y, w, h), _, rows, cw, ch = bounds(ui)
+                assert x + w == cols * cw and y + h == rows * ch, (x, y, w, h)
+                type_key(ui, 'c')
+                draft += 'c'
+                ui.wait('> ' + draft, 4)
+                type_key(ui, '⇄')
+                split(ui, cols)
+                assert keyboard(ui, side) == portrait
+                rotate(ui, cols, False, side, upper=True)
+                assert keyboard(ui, side) == before
+                assert '> ' + draft in ui.frame()
+                ui.event('Alt+K')
+                assert not keycaps(ui)
         finally:
             ui.close()
 
@@ -62,4 +156,4 @@ def exercise(exe, scale):
 if __name__ == '__main__':
     for scale in (1, 2):
         exercise(str(Path(sys.argv[1]).resolve()), scale)
-        print(f'PASS SDL {scale}x manual rotation, both header rows, draft and Klava')
+        print(f'PASS SDL {scale}x physical rotation, side-by-side panes, draft, Klava and swap')

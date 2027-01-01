@@ -35,6 +35,12 @@ NcFileList:
             if: enabled()
                 return: p\y + 1
             return: p\y + p\h - 1
+        # The left border of a pane can be off the screen after a
+        # horizontal pan. Keep the up target near the middle of its header.
+        upX:
+            if: c.nc_app_graphics && enabled()
+                return: p\x + (p\w - 4) / 2 - 5
+            return: p\x
         columns:
             n :int NcColumns.layout\columns(p\w (p\h - 4) p\count)
             if: c.nc_app_graphics
@@ -48,6 +54,16 @@ NcFileList:
             if: NcConsole.Screen\large && width() - NcColumns.more\space(p) >= 5
                 return: 3
             return: 1
+        scrollable:
+            if: p\h < 3 || (p != NcWindow\State\left && p != NcWindow\State\right)
+                return: 0
+            # A child may retain its host's directory while using the
+            # same rectangle for a viewer, terminal or another application.
+            if: p\menu != 0 || p\terminalId != 0 || p\chat || p\tables != 0 || p\database != 0 || p = NcWindow\State\reader || p = NcChild\State\graphic || NcWindow.pair\ownsInput(p)
+                return: 0
+            if: p\mode = 11 || p\mode = 12
+                return: p\machine != 0
+            return: p\mode = 0 && p\folder != 0
         capacity:
             return: page\after(p p\top) - p\top
         split:
@@ -503,10 +519,8 @@ NcFileList:
                         NcConsole.line\put((p\y + line) (x - 1) 1 40 "│")
                         line += 1
                 labelX :int (w - 4) / 2
-                if: col = 0 && view\upRow(p) >= 0
-                    NcConsole.line\put((p\y + 1) x 4 42 "[..]")
-                    if: labelX < 5
-                        labelX := 5
+                if: c.nc_app_graphics = 0 && col = 0 && view\upRow(p) >= 0 && labelX < 5
+                    labelX := 5
                 NcConsole\line\put((p\y + 1) (x + labelX) 4 44 "Name")
                 row :int 0
                 while: index < stop
@@ -516,6 +530,8 @@ NcFileList:
                     index += 1
                 col += 1
                 stop := column\after(p index)
+            if: view\upRow(p) >= 0
+                NcConsole.line\put((p\y + 1) view\upX(p) 4 42 "[..]")
             footer\draw(p @catalogue)
             if: catalogue != 0
                 CommanderTools\rows\close(catalogue)

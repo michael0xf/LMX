@@ -147,7 +147,7 @@ static inline void nc_nav_lift(int x,int y,int w,int rows,int height,int active,
 #define nc_nav_paint() nc_paint_active()
 #define nc_nav_picture() nc_picture_active()
 #else
-#define nc_gui_orient(portrait) 0
+#define nc_gui_orient() 0
 #define nc_nav_panels(shown) ((void)(shown))
 #define nc_nav_paint() 0
 #define nc_nav_picture() 0

@@ -207,6 +207,7 @@ NcWindow:
         ink :@char 0
         query :@char 0
         detached :int 0
+        seekLine :int -1
         results :int 0
         inkSize :int 0
         diagnostic :int 0
@@ -737,6 +738,13 @@ NcWindow:
             ok :int MixaList\move\apply(@(MixaList\View) key)
             p\top := MixaList\View\top
             p\focus := MixaList\View\focus
+            # Compact lists use the same reveal-on-redraw as the file
+            # cards. Leave the cursor in view so the wheel can move them.
+            if: (key = 7 || key = 8) && p\count > 0
+                if: p\focus < p\top
+                    p\focus := p\top
+                if: p\focus >= p\top + MixaList\View\height
+                    p\focus := p\top + MixaList\View\height - 1
             return: ok
     side:
         index :int
@@ -1880,6 +1888,95 @@ NcWindow:
                 State\inputMode := 3
                 return: findAll\stop()
             return: 1
+    # Keep the line index lazy. Short files have an exact range, while a
+    # large file uses the measured line density until EOF is indexed.
+    reading:
+        p :@Page
+        visible :int
+        return: int
+        extent:
+            bytes :longlong CmdText\progress\size()
+            if: CmdText\State\scanned < bytes && CmdText\State\rows <= visible + 1
+                probe :longlong CmdText\line\start(4096)
+            count :int CmdText\State\rows
+            read :longlong CmdText\State\scanned
+            if: read >= bytes
+                if: count > 0 && CmdText\line\start(count - 1) = bytes
+                    count -= 1
+            else:
+                if: read > 0 && count > 1
+                    total :double (cast: (double) bytes) / read * (count - 1)
+                    if: total > 2147483646.0
+                        return: 2147483646
+                    if: total > count
+                        count := (cast: (int) total)
+            return: count
+        track:
+            if: c.nc_app_graphics = 0 || State\editable || visible <= 0 || p != State\reader || c.nc_nav_picture()
+                return: 0
+            total :int extent()
+            if: CmdText\State\scanned >= CmdText\progress\size() && p\top > total - visible
+                p\top := total - visible
+                if: p\top < 0
+                    p\top := 0
+            if: total <= visible
+                return: 0
+            if: total < p\top + visible
+                total := p\top + visible
+            c.nc_scroll_track((p = State\right) (p\x + p\w - 1) (p\y + 1) visible p\top visible total c.NC_SCROLL_TEXT)
+            return: 1
+    # A seek may need more than one index pass. Yield between chunks,
+    # so a subsequent gesture or keystroke can cancel it immediately.
+    readSeek:
+        return: int
+        step:
+            p :@Page State\reader
+            position :int State\seekLine
+            State\seekLine := -1
+            if: p = 0 || State\editable || position < 0
+                return: 0
+            h :int viewport\height(p 0)
+            if: h <= 0
+                return: 0
+            if: position > 2147483646 - h
+                position := 2147483646 - h
+            before :longlong CmdText\State\scanned
+            at :longlong CmdText\line\start(position + h)
+            if: at = -2 && CmdText\State\failed = 0 && CmdText\State\scanned > before
+                State\seekLine := position
+            if: at < 0 || at = CmdText\progress\size()
+                last :int CmdText\State\rows
+                if: last > 0 && CmdText\line\start(last - 1) = CmdText\progress\size()
+                    last -= 1
+                if: position > last - h
+                    position := last - h
+                if: position < 0
+                    position := 0
+            State\detached := 1
+            p\top := position
+            return: 1
+    pageScroll:
+        key :int
+        index :int
+        position :int
+        return: int
+        seek:
+            target :@Page (cast: (@Page) State\overlay)
+            if: index < 2
+                target := side\get(index)
+            if: key = c.NC_SCROLL_TEXT
+                if: target != State\reader || State\editable
+                    return: 1
+                # The bottom stop means EOF even if line density varies.
+                h :int viewport\height(target 0)
+                if: position > 0 && CmdText\State\scanned < CmdText\progress\size() && position >= reading\extent(target h) - h
+                    position := 2147483646 - h
+                State\seekLine := position
+                return: readSeek\step()
+            if: key = c.NC_SCROLL_GRID
+                target\focus := position
+            target\top := position
+            return: 1
     reader:
         p :@Page
         selected :int
@@ -1912,6 +2009,7 @@ NcWindow:
                     p\top := row
                 if: row >= p\top + visible
                     p\top := row - visible + 1
+            rail :int reading\track(p visible)
             i :int 0
             if: selected
                 State\caretY := -1
@@ -1941,8 +2039,8 @@ NcWindow:
                     State\caretX := p\x + 6 + width
                     State\caretY := p\y + 1 + i
                 NcConsole\line\put(p\y + 1 + i p\x 6 2 @digits[0])
-                sourceLine\paint((p\y + 1 + i) (p\x + 6) (p\w - 6) n s start style)
-                NcQrEditor.selection\paint((p\y + 1 + i) (p\x + 6) (p\w - 6) n s start)
+                sourceLine\paint((p\y + 1 + i) (p\x + 6) (p\w - 6 - rail) n s start style)
+                NcQrEditor.selection\paint((p\y + 1 + i) (p\x + 6) (p\w - 6 - rail) n s start)
                 i += 1
             if: p = NcIde\State\owner
                 return: NcIde\paint\draw(p selected)
@@ -3601,6 +3699,11 @@ NcWindow:
             if: NcFileList\view\enabled(p)
                 return: NcFileList\panel\draw(p selected)
             if: p\menu != 0 || p\mode = 15 || p\mode = 5 || (p\mode >= 7 && p\mode <= 10)
+                if: p\mode = 15 || (p = State\overlay && p\menu = State\bottom)
+                    slot :int (p = State\right)
+                    if: p = State\overlay
+                        slot := 2
+                    c.nc_scroll_track(slot (p\x + p\w - 1) (p\y + 1) (p\h - 2) p\top NcDesk.grid\capacity(p) p\count c.NC_SCROLL_GRID)
                 return: NcDesk.grid\draw(p)
             NcColumns.box\rule(p\x (p\y + 1) p\w (p\h - 2))
             i :int p\top
@@ -4056,6 +4159,7 @@ NcWindow:
     # address. Keep blank lines. The original byte string stays read-only.
     licenseRows:
         p :@Page
+        columns :int
         text :@char
         draw :int
         return: int
@@ -4067,7 +4171,7 @@ NcWindow:
                     end[0] := 0
                 while: 1
                     part :@char text
-                    width :int NcConsole\span\cells(@text part p\w 0)
+                    width :int NcConsole\span\cells(@text part columns 0)
                     if: text[0] != 0
                         cut :@char text
                         while: cut != part && cut[0] != 32
@@ -4077,7 +4181,7 @@ NcWindow:
                     if: draw && row >= p\top && row < p\top + p\h - 2
                         saved :char text[0]
                         text[0] := 0
-                        NcConsole\line\put(p\y + 1 + row - p\top p\x p\w 40 part)
+                        NcConsole\line\put(p\y + 1 + row - p\top p\x columns 40 part)
                         text[0] := saved
                     row += 1
                     while: text[0] = 32
@@ -4097,12 +4201,17 @@ NcWindow:
             if: text = 0
                 NcConsole\line\put(p\y + 1 p\x p\w 5 "Out of memory    Esc")
                 return: 1
-            p\count := licenseRows\layout(p text 0)
+            columns :int p\w
+            p\count := licenseRows\layout(p columns text 0)
+            if: c.nc_app_graphics && columns > 1 && p\count > p\h - 2
+                columns -= 1
+                p\count := licenseRows\layout(p columns text 0)
             if: p\top > p\count - p\h + 2
                 p\top := p\count - p\h + 2
             if: p\top < 0
                 p\top := 0
-            licenseRows\layout(p text 1)
+            c.nc_scroll_track(2 (p\x + p\w - 1) (p\y + 1) (p\h - 2) p\top (p\h - 2) p\count c.NC_SCROLL_ABOUT)
+            licenseRows\layout(p columns text 1)
             c.free(text)
             NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 "PgUp/PgDn   Home/End   ↑/↓ Scroll")
             return: 1
@@ -4398,6 +4507,29 @@ NcWindow:
                     return: 1
                 return: action\choose(p "F3")
             return: 0
+    # SDL reports the start of the gesture for every wheel step. A
+    # directory under that point scrolls independently of keyboard focus.
+    pointerWheel:
+        k :int
+        return: int
+        route:
+            if: State\shown = 0 || State\popup || State\phase || State\inputMode || State\results || NcDbEditor\State\prompt || NcIde\State\prompt
+                return: 0
+            x :int NcConsole.device\mouseX()
+            y :int NcConsole.device\mouseY()
+            i :int 0
+            while: i < 2
+                p :@Page side\get(i)
+                if: (State\full = 0 || i = State\side) && x >= p\x && x < p\x + p\w && y >= p\y && y < p\y + p\h
+                    if: NcFileList.view\scrollable(p)
+                        shift\move(p k - 1196)
+                        return: 1
+                    # Never forward the peer's wheel into a focused
+                    # directory. A focused application handles its own input.
+                    return: i != State\side && NcFileList.view\scrollable(side\get(State\side))
+                i += 1
+            # The divider and button strips have no list of their own.
+            return: 1
     mouse:
         x :int
         y :int
@@ -4435,7 +4567,8 @@ NcWindow:
                     if: p\mode = 4 && y = p\y + p\h - 1
                         CommanderTools\slider\click(p\provider p\w x - p\x)
                         return: 1
-                    if: x < p\x + 4 && y = NcFileList.view\upRow(p)
+                    upX :int NcFileList.view\upX(p)
+                    if: x >= upX && x < upX + 4 && y = NcFileList.view\upRow(p)
                         if: p\mode = 12
                             p\focus := 0
                             return: entry\open(p)
@@ -4452,8 +4585,10 @@ NcWindow:
                             part :int c.nc_item_part(x y)
                             if: part = 3
                                 return: NcMore.row\open(p)
-                            if: part = 2
-                                if: p\mode = 0 && n > 0
+                            # The parent cannot be marked. Its number belongs
+                            # to the same tap target as the icon and name.
+                            if: part = 2 && (p\mode != 0 || n > 0)
+                                if: p\mode = 0
                                     return: collection\toggle(p)
                                 return: 1
                         else:
@@ -4482,6 +4617,8 @@ NcWindow:
         k :int
         return: int
         press:
+            if: k >= c.NC_SCROLL_TEXT && k <= c.NC_SCROLL_GRID
+                return: pageScroll\seek(k NcConsole.device\mouseX() NcConsole.device\mouseY())
             # Soft keys must use the same focus, menus and modal routing as hardware keys.
             if: k = 1202 && c.nc_app_graphics = 0 && State\popup = 0 && State\phase = 0 && State\shown
                 k := c.nc_terminal_key_hit(NcConsole\Screen\mouseX NcConsole\Screen\mouseY)
@@ -4496,6 +4633,8 @@ NcWindow:
                 return: 1
             if: k >= 1210 && k <= 1214
                 return: 0
+            if: (k = 1203 || k = 1204) && pointerWheel\route(k)
+                return: 1
             # Keep ordinary navigation for text editors and terminal clients.
             if: k >= 1215 && k <= 1218
                 k := k - 114 + 4 * (k >= 1217)
@@ -4985,6 +5124,8 @@ NcWindow:
                     pause := 1
                 if: State\results && NcFind\State\running
                     pause := 0
+                if: State\seekLine >= 0
+                    pause := 0
                 pause := NcActivity.scheduler\wait(pause)
                 k :int c.nm_take(NcConsole\Screen\keys @(NcConsole\Screen\mouseX) @(NcConsole\Screen\mouseY))
                 if: k = 0
@@ -4995,6 +5136,7 @@ NcWindow:
                 if: k = 1201
                     NcDesk.gridSize\refresh()
                 if: k != 0
+                    State\seekLine := -1
                     dirty := event\press(k)
                     # Keyboard, mouse, reader and confirmation dialogs may
                     # all request exit. Check both sheets at one boundary.
@@ -5012,6 +5154,8 @@ NcWindow:
                 else:
                     if: State\phase = 2
                         dirty := operation\step()
+                if: k = 0 && State\seekLine >= 0 && readSeek\step()
+                    dirty := 1
                 if: k = 0 && State\results && NcFind\State\running
                     dirty := NcFind\drive\step()
                 left :@Page side\get(0)

@@ -18,6 +18,8 @@ typedef struct { unsigned off; unsigned short len; unsigned char width, role, st
     int trail;
 } NcCell;
 typedef struct { int x,y,w,h,active,firstRow,focusRow,files; } NcPaneRect;
+typedef struct { int x,y,h,top,visible,count,kind; } NcScrollTrack;
+enum { NC_SCROLL_TEXT=1596, NC_SCROLL_ABOUT, NC_SCROLL_GRID };
 typedef struct { int x,y,w,h,first,lines,widest,role,focus; } NcPill;
 /* One box is shared by both rows. Its cells are also the hit map, so a
    modal overlay removes the covered targets through nc_frame_line. */
@@ -25,6 +27,7 @@ typedef struct { int pos,w,side,lines,number; char info[64]; } NcItemBox;
 typedef struct {
 #if defined(NC_GUI) || defined(NC_MIRROR)
     NcPaneRect panes[2],dialog;
+    NcScrollTrack scroll[3];
     unsigned dialogPills,dialogList;
     int paneCount;
     NcPill *pills;
@@ -69,6 +72,7 @@ static void nc_frame_begin(int w,int h,int light) {
         f->capacity=n;
     }
 #if defined(NC_GUI) || defined(NC_MIRROR)
+    memset(f->scroll,0,sizeof f->scroll);
     f->imageWidth=f->imageHeight=f->keypad=f->paneCount=0;
     f->pillCount=f->itemCount=f->dialog.w=f->dialogList=0;
     ++f->serial;
@@ -82,6 +86,16 @@ static void nc_frame_begin(int w,int h,int light) {
 /* Each glyph stays in the ordinary text frame for copying, TTY output
    and accessibility. A later overlay clears the covered cells' IDs. */
 #ifdef NC_GUI
+/* Two panes plus a modal help page. The logical page is authoritative
+   for both the position and the visible amount, in rows or whole items. */
+static inline void nc_scroll_track(int index,int x,int y,int h,int top,int visible,int count,int kind) {
+    NcFrame *f=&nc_frame;
+    if (f->failed || index<0 || index>2 || x<0 || x>=f->cols || y<0 ||
+        h<1 || h>f->rows-y || visible<1 || count<=visible) return;
+    if (top<0) top=0;
+    if (top>count-visible) top=count-visible;
+    f->scroll[index]=(NcScrollTrack){x,y,h,top,visible,count,kind};
+}
 static inline void nc_frame_dialog(int x,int y,int w,int h) {
     NcFrame *f=&nc_frame;
     if (f->failed || x<0 || y<0 || w<=0 || h<=0 || w>f->cols-x || h>f->rows-y) return;
@@ -105,6 +119,7 @@ static inline void nc_frame_pill(int x,int y,int w,int h,int first,int lines,int
         for (int j=0;j<w;j++) f->cells[(y+i)*f->cols+x+j].pill=f->pillCount;
 }
 #else
+#define nc_scroll_track(index,x,y,h,top,visible,count,kind) ((void)0)
 #define nc_dialog_list() ((void)0)
 #define nc_frame_dialog(x,y,w,h) ((void)0)
 #define nc_frame_pill(x,y,w,h,first,lines,widest,ink) ((void)0)

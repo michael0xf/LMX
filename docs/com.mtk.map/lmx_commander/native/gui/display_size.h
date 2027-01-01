@@ -11,7 +11,8 @@ static int nc_mm_from_dpi(int pixels,double dpi) {
 #if !defined(SDL_PLATFORM_ANDROID)
 /* A resizable host exchanges its client axes, constrained by the current
    monitor. Remember the unscaled pair so a return trip does not shrink it. */
-int nc_gui_orient(int portrait) {
+int nc_gui_orient(void) {
+    int portrait=ui.view.width>=ui.view.height;
     int w,h;
     if (!SDL_GetWindowSize(ui.window,&w,&h) || w<1 || h<1) return 0;
     if (SDL_GetWindowFlags(ui.window)&SDL_WINDOW_MAXIMIZED) SDL_RestoreWindow(ui.window);
@@ -35,7 +36,8 @@ int nc_gui_orient(int portrait) {
 
 #if defined(SDL_PLATFORM_ANDROID)
 #include <jni.h>
-int nc_gui_orient(int portrait) {
+int nc_gui_orient(void) {
+    int portrait=ui.view.width>=ui.view.height;
     JNIEnv *env=(JNIEnv *)SDL_GetAndroidJNIEnv();
     if (!env || (*env)->ExceptionCheck(env)) return 0;
     jobject activity=(jobject)SDL_GetAndroidActivity();

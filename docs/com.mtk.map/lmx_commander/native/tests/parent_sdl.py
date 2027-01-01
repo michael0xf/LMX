@@ -4,6 +4,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from navigation_sdl import Sdl, grid_resizer, tap
+from orientation_sdl import hit, touch, viewport
 
 
 def enter_last(ui, side):
@@ -55,12 +56,88 @@ def check(exe, density):
             assert '[..]' not in frame and '[−]' in frame, frame
             # Coming back focused the child, so .. is visible but unfocused.
             # One tap on the actual first row must move up another level.
-            tap(ui, '..')
+            if density == 1:
+                tap(ui, '..')
+            else:
+                # There is no mark on the parent entry. Its entire number
+                # square, including the lower half, should go up as well.
+                y, line = next((y, row) for y, row in enumerate(frame.splitlines())
+                               if '..' in row and '…' in row)
+                ui.event(f'tap {line.index("..") - 2} {y + 1}')
             frame = ui.wait('Right', 5)
             assert 'Left.txt' not in frame, frame
         finally:
             ui.close()
     print(f'PASS SDL {density}x parent in single and split panes, scroll, resize, tap')
+
+
+def swipe_peer(exe, density):
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for name in ('Left', 'Right'):
+            sub = root / name / 'sub'
+            sub.mkdir(parents=True)
+            (sub.parent / f'{name}.txt').touch()
+            for index in range(90):
+                (sub / f'{name[0]}{index:03d}.txt').touch()
+        ui = Sdl(str(exe), root, LMX_SDL_COLS='100', LMX_SDL_HIDPI=str(density - 1),
+                 LMX_SDL_TEST_FONT='20', LMX_LEFT='Left/sub', LMX_RIGHT='Right/sub')
+        try:
+            ui.wait('R000.txt', 8)
+            resize = grid_resizer(ui, density)
+            resize(100, 30)
+            frame = ui.wait('R000.txt', 5)
+            assert 'L000.txt' in frame and frame.count('Name') == 4, frame
+            # The pointer starts in the second column of the inactive pane.
+            # A vertical gesture must move both of its columns as a unit.
+            view = viewport(ui)
+            x = 87 * view.cw - view.offset
+            y = 12 * view.ch
+            assert 0 < x < view.width, view
+            for phase, dy in (('down', 0), ('move', -3), ('up', -3)):
+                ui.event(f'finger {phase} {x} {y + dy * view.ch}')
+            frame = ui.wait('[..]', 5)
+            assert 'R000.txt' not in frame and 'L000.txt' in frame, frame
+            assert frame.count('[..]') == 1, frame
+            assert any(line.index('[..]') >= 50 for line in frame.splitlines() if '[..]' in line), frame
+            # Pan the entire display on a narrow surface. Touch the real
+            # header target rather than sending a synthetic directory key.
+            resize(38, 26)
+            frame = ui.wait('[..]', 5)
+            y, line = next((y, row) for y, row in enumerate(frame.splitlines()) if '[..]' in row)
+            view = viewport(ui)
+            assert view.width < view.canvas_width // 2 and view.bar, view
+            touch(ui, view.width - 2, view.height - view.bar // 2)
+            view = viewport(ui)
+            assert view.offset >= view.canvas_width // 2, view
+            # The same physical x now addresses the right pane. A desktop
+            # wheel over its contents must not move the bar or the left list.
+            assert ui.frame() == frame
+            first = next(row[50:] for row in frame.splitlines() if '.txt' in row[50:])
+            ui.event(f'mouse wheel {view.width // 2} {11 * view.ch}')
+            frame = ui.frame()
+            assert 'L000.txt' in frame and first not in frame, frame
+            assert viewport(ui).offset == view.offset
+            hit(ui, (line.index('[..]') + 2) * view.cw, y * view.ch + view.ch // 2)
+            frame = ui.wait('Right.txt', 5)
+            assert 'L000.txt' in frame and '[..]' not in frame and 'R000.txt' not in frame, frame
+
+            # The shortest usable window uses the compact file grid. Its
+            # redraw must not immediately reveal the old cursor again.
+            resize(100, 10)
+            frame = ui.wait('L000.txt', 5)
+            assert 'Name' not in frame and '[..]' not in frame, frame
+            view = viewport(ui)
+            for phase, row in (('down', 6), ('move', 3), ('up', 3)):
+                ui.event(f'finger {phase} {12 * view.cw} {row * view.ch}')
+            frame = ui.wait('[..]', 5)
+            assert 'L000.txt' not in frame and 'Right.txt' in frame, frame
+            tap(ui, '[..]')
+            frame = ui.wait('Left.txt', 5)
+            assert 'Right.txt' in frame and '[..]' not in frame, frame
+        finally:
+            ui.close()
+    print(f'PASS SDL {density}x swipe, pan, wheel and touch pinned parent')
 
 
 def restored_volume(exe):
@@ -98,7 +175,10 @@ def restored_volume(exe):
             frame = ui.wait('[..]', 5)
             assert 'D164.txt' in frame and 'D000.txt' not in frame, frame
             assert 'untouched.txt' in frame, frame
-            tap(ui, '[..]')
+            assert any(line.count('[+]') == 2 for line in frame.splitlines()), frame
+            y, line = next((y, row) for y, row in enumerate(frame.splitlines()) if '[..]' in row)
+            view = viewport(ui)
+            hit(ui, (line.index('[..]') + 2) * view.cw, y * view.ch + view.ch // 2)
             frame = ui.wait('Local /', 5)
             assert 'Downloads' in frame and 'physical.txt' not in frame, frame
             assert 'D164.txt' not in frame and 'untouched.txt' in frame, frame
@@ -113,5 +193,6 @@ def restored_volume(exe):
 if __name__ == '__main__':
     for scale in (1, 2):
         check(Path(sys.argv[1]).resolve(), scale)
+        swipe_peer(Path(sys.argv[1]).resolve(), scale)
     if sys.platform.startswith('linux'):
         restored_volume(Path(sys.argv[1]).resolve())

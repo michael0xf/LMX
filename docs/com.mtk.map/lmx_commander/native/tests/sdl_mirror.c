@@ -19,7 +19,9 @@ void nc_compare_pixels(const NcFrame *f) {
         require_sdl(face && nc_gui_use_font(face,w,h));
         atexit(nc_gui_close);
     }
-    if (f->cols!=ui.cols || f->rows!=ui.rows) {
+    if (f->cols!=ui.cols || f->rows!=ui.rows || ui.view.width!=f->cols*ui.cw) {
+        /* This test mirrors the terminal's grid, including narrow TTYs. */
+        ui.view.columns=f->cols;
         require_sdl(SDL_SetWindowSize(ui.window,f->cols*ui.cw,f->rows*ui.ch));
         require_sdl(SDL_SyncWindow(ui.window));
         SDL_PumpEvents();

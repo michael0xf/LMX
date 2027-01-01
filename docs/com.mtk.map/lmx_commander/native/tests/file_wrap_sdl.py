@@ -134,7 +134,7 @@ def previews(exe):
         png(left / '!1.png', 64, 192, pink)
         for i in range(80):
             (left / f'item{i:02}.txt').touch()
-        ui = Sdl(str(exe), root, LMX_SDL_TEST_FONT='20')
+        ui = Sdl(str(exe), root, LMX_SDL_TEST_FONT='20', LMX_SDL_COLS='120')
         try:
             grid_resizer(ui)(120, 38)
             check(ui, (green, pink))
@@ -203,7 +203,7 @@ def fill_down(exe):
         names = [f'item{i}.txt' for i in range(9)]
         for name in names:
             (root / 'Left' / name).touch()
-        ui = Sdl(str(exe), root, LMX_SDL_TEST_FONT='20')
+        ui = Sdl(str(exe), root, LMX_SDL_TEST_FONT='20', LMX_SDL_COLS='120')
         try:
             resize = grid_resizer(ui)
             for height in (38, 22, 38):
@@ -238,12 +238,18 @@ def exercise(exe):
             path.write_text(content, encoding='utf-8')
             stamp = 946684800 if i != 4 else 1530494200
             os.utime(path, (stamp, stamp))
-        ui = Sdl(str(exe), root, LMX_SDL_TEST_FONT='20')
+        ui = Sdl(str(exe), root, LMX_SDL_TEST_FONT='20', LMX_SDL_COLS='120')
         try:
             resize = grid_resizer(ui)
             resize(120, 38)
             narrow = layout(ui)
+            # The physical viewport can expose more or less of the
+            # same names. Only a new column count should reflow them.
+            resize(60, 38)
+            assert layout(ui) == narrow
             resize(148, 38)
+            assert layout(ui) == narrow
+            ui.event('columns 148')
             wide = layout(ui)
             x, dots, folder, first, parts = wide
             assert narrow[2:4] == wide[2:4] and cells(narrow[-1][0]) < cells(parts[0]), (narrow, wide)
@@ -296,7 +302,7 @@ def words(exe):
         token = '02' + 'e\u0301' * 11 + '界' * 9
         for name in (sentence, archive, token, '03.txt'):
             (left / name).touch()
-        ui = Sdl(str(exe), root, LMX_SDL_TEST_FONT='20')
+        ui = Sdl(str(exe), root, LMX_SDL_TEST_FONT='20', LMX_SDL_COLS='120')
         try:
             grid_resizer(ui)(120, 38)
             frame = ui.wait('03.txt', 5)
@@ -328,7 +334,7 @@ def overflow(exe):
         name = 'AAA' + ''.join(f'-{i:02d}-XYZABC' for i in range(23)) + '-DONE.txt'
         (left / name).write_text('yes')
         (left / 'b.txt').write_text('no')
-        ui = Sdl(str(exe), root)
+        ui = Sdl(str(exe), root, LMX_SDL_COLS='46')
         try:
             resize = grid_resizer(ui)
             resize(46, 17)

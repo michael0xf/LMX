@@ -144,7 +144,7 @@ void nc_keycap(int row,int col,int role,const char *label) {
 }
 static int nc_key_hit(float x,float y) {
     if (!ui.keyboard || !ui.frame || !ui.frame->keypad || !pad.n) return 0;
-    int px=(int)(x*ui.px/ui.logicalW), py=(int)(y*ui.py/ui.logicalH);
+    int px=(int)(x), py=(int)(y);
     if (px<pad.x || px>=pad.x+pad.w || py<pad.y || py>=pad.y+pad.h) return 0;
     for (int i=0;i<pad.n;++i) {
         const NcFace *b=&pad.face[i];

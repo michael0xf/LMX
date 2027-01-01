@@ -16,8 +16,8 @@ static void nc_test_paint_click(int lens,int x,int y,int button) {
     SDL_Event e={0};
     e.type=SDL_EVENT_MOUSE_BUTTON_DOWN;
     e.button.button=button;
-    e.button.x=(v.left+x*v.zoom+v.zoom*.5f)*ui.logicalW/ui.px;
-    e.button.y=(v.top+y*v.zoom+v.zoom*.5f)*ui.logicalH/ui.py;
+    e.button.x=nc_window_x(v.left+x*v.zoom+v.zoom*.5f);
+    e.button.y=nc_window_y(v.top+y*v.zoom+v.zoom*.5f);
     nc_test_assert(SDL_PushEvent(&e),"Paint click");
     e.type=SDL_EVENT_MOUSE_BUTTON_UP;
     nc_test_assert(SDL_PushEvent(&e),"Paint release");

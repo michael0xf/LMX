@@ -39,6 +39,7 @@ static void nc_test_grip_button(Uint32 type,int clicks,float x,float y) {
     nc_test_assert(SDL_PushEvent(&e),"divider button");
 }
 static void nc_test_band(float x,float y,float u,float v,int mode) {
+    x=nc_window_x(x); u=nc_window_x(u); y=nc_window_y(y); v=nc_window_y(v);
     if (mode==NC_GRIP_RESET) {
         for (int click=1;click<=2;click++) {
             nc_test_grip_button(SDL_EVENT_MOUSE_BUTTON_DOWN,click,x,y);
@@ -59,7 +60,7 @@ static void nc_test_band(float x,float y,float u,float v,int mode) {
 }
 static void nc_test_divider(int cut,int mode) {
     nc_test_assert(ui.grip && ui.px>0 && ui.py>0,"visible divider");
-    const float sx=(float)ui.cw*ui.logicalW/ui.px, sy=(float)ui.ch*ui.logicalH/ui.py;
+    const float sx=ui.cw,sy=ui.ch;
     const float x=(ui.stacked ? ui.cols/2+0.5f : ui.divider-0.5f)*sx;
     const float y=(ui.stacked ? ui.divider+2.5f : ui.rows/2+0.5f)*sy;
     nc_test_band(x,y,ui.stacked?x:(cut-0.5f)*sx,ui.stacked?(cut+2.5f)*sy:y,mode);
@@ -68,10 +69,9 @@ static void nc_test_inner(int kind,int cut,int mode) {
     for (int i=NC_OUTER+kind;i<NC_TRACKS;i+=NC_SPLITS) {
         const NcGrip *g=&ui.tracks[i];
         if (!g->visible) continue;
-        const float sx=(float)ui.logicalW/ui.px, sy=(float)ui.logicalH/ui.py;
-        const float x=(g->box.x+g->box.w*0.5f)*sx, y=(g->box.y+g->box.h*0.5f)*sy;
+        const float x=(g->box.x+g->box.w*0.5f), y=(g->box.y+g->box.h*0.5f);
         const float edge=g->origin+cut+0.5f;
-        nc_test_band(x,y,g->stacked?x:edge*ui.cw*sx,g->stacked?edge*ui.ch*sy:y,mode);
+        nc_test_band(x,y,g->stacked?x:edge*ui.cw,g->stacked?edge*ui.ch:y,mode);
         return;
     }
     nc_test_assert(0,"visible internal divider");
@@ -270,10 +270,10 @@ static void nc_test_drive(void) {
         e.type=SDL_EVENT_WINDOW_RESIZED;
         nc_test_assert(SDL_PushEvent(&e),"resize event"); break;
     case 9:
-        nc_test_assert(ui.stacked && nc_test_has("Panel") && nc_test_has("Files"),"portrait");
+        nc_test_assert(!ui.stacked && nc_test_has("Panel") && nc_test_has("Files"),"portrait");
         nc_test_assert(SDL_SaveBMP(ui.canvas,"portrait.bmp"),"portrait snapshot");
         e.type=SDL_EVENT_MOUSE_BUTTON_DOWN; e.button.button=SDL_BUTTON_LEFT;
-        e.button.x=2; e.button.y=3;
+        e.button.x=nc_window_x(2); e.button.y=nc_window_y(3);
         nc_test_assert(SDL_PushEvent(&e),"press panel menu");
         e.type=SDL_EVENT_MOUSE_BUTTON_UP;
         nc_test_assert(SDL_PushEvent(&e),"release panel menu"); break;
@@ -281,19 +281,19 @@ static void nc_test_drive(void) {
         nc_test_assert(nc_test_has("По имени") && nc_test_has("По расширению"),"panel menu");
         nc_test_key(SDLK_ESCAPE,0); break;
     case 11:
-        nc_test_assert(ui.panels && ui.stacked && ui.divider==(ui.rows-5)/2,"equal vertical panels");
-        nc_test_divider((ui.rows-5)/2-3,NC_GRIP_HOLD); break;
+        nc_test_assert(ui.panels && !ui.stacked && ui.divider==ui.cols/2,"equal panels after rotation");
+        nc_test_divider(ui.cols/2-3,NC_GRIP_HOLD); break;
     case 12:
-        nc_test_assert(ui.drag && ui.divider==(ui.rows-5)/2-3,"drag divider up");
+        nc_test_assert(ui.drag && ui.divider==ui.cols/2-3,"drag divider left");
         nc_test_divider(ui.divider,NC_GRIP_RELEASE); break;
     case 13:
-        nc_test_assert(!ui.drag && ui.divider==(ui.rows-5)/2-3,"retain divider after release");
-        nc_test_divider((ui.rows-5)/2+2,NC_GRIP_DRAG); break;
+        nc_test_assert(!ui.drag && ui.divider==ui.cols/2-3,"retain divider after release");
+        nc_test_divider(ui.cols/2+2,NC_GRIP_DRAG); break;
     case 14:
-        nc_test_assert(ui.stacked && ui.divider==(ui.rows-5)/2+2,"drag divider down");
+        nc_test_assert(!ui.stacked && ui.divider==ui.cols/2+2,"drag divider right");
         nc_test_divider(0,NC_GRIP_RESET); break;
     case 15:
-        nc_test_assert(ui.stacked && ui.divider==(ui.rows-5)/2,"double click restores halves");
+        nc_test_assert(!ui.stacked && ui.divider==ui.cols/2,"double click restores halves");
         puts("PASS SDL panels, menu, IME, clipboard, zoom, portrait, drag and reset");
         nc_test_key(SDLK_F10,0); break;
     default: nc_test_assert(0,"Fα");

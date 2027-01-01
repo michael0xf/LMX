@@ -23,7 +23,7 @@ TouchCheck:
             if: NcConsole.gesture\step(4 3U 8 70 20 0 511U) || NcConsole\Touch\count
                 return: 8
             k := NcConsole.gesture\step(1 3U 8 70 20 0 520U)
-            if: NcConsole.gesture\step(3 3U 58 70 20 0 521U)
+            if: NcConsole.gesture\step(3 3U 58 70 20 0 521U) != 8
                 return: 9
             k := NcConsole.gesture\step(1 5U 8 70 20 0 530U)
             k := NcConsole.gesture\step(1 6U 8 75 20 0 531U)
@@ -55,4 +55,13 @@ TouchCheck:
             NcConsole\Held\key := 0
             if: NcConsole.hold\next(2500U)
                 return: 20
+            # Once horizontal, even a steep continuation cannot scroll a list.
+            k := NcConsole.gesture\step(1 1U 60 30 20 0 2600U)
+            if: NcConsole.gesture\step(2 1U 10 34 20 0 2610U) != 8
+                return: 21
+            if: NcConsole.gesture\step(3 1U 0 96 20 0 2620U) != 8 || NcConsole\Touch\count
+                return: 22
+            k := NcConsole.gesture\step(1 1U 60 30 20 0 2630U)
+            if: NcConsole.gesture\step(3 1U 58 80 20 0 2640U) != 2
+                return: 23
             return: 0

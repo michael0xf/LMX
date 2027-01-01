@@ -1,34 +1,34 @@
 {
-  "LMX-Terminal-233-r30-freedos-x86.zip": {
-    "run": 53102662910,
-    "sha256": "54c59e336924e1c870ecc98c6b29f352db6c70200a78c805c3fb37a4b70c0f8d"
+  "LMX-Compact-Terminal-233-r31-windows-nt4-x86.zip": {
+    "run": 53111377193,
+    "sha256": "5cb1a67ed94575266f0ba58c6f4e865b6fda0ef9826cbca73ba46a666e8a565f"
   },
-  "LMX-Compact-233-r30-freedos-x86.zip": {
-    "run": 53102662910,
-    "sha256": "5016a39edd4abbffc6cc89462fdf74c3649c60ae03e3d005f7181538a8a19aa7"
+  "LMX-Compact-233-r31-freedos-x86.zip": {
+    "run": 53111377193,
+    "sha256": "9c0d1b5ca41eb6ef7f95cfb2ea17d1cedd4e38f917b40454e0c563a36d481320"
   },
-  "LMX-Compact-Terminal-233-r30-freedos-x86.zip": {
-    "run": 53102662910,
-    "sha256": "70cd0d7c728ba17c354d0a9530876f31ad0db03023287100c92ef7f917f791be"
+  "LMX-Compact-Terminal-233-r31-freedos-x86.zip": {
+    "run": 53111377193,
+    "sha256": "8bff22c453c66f2245cbe2e256d2717f0075ea88cfca793090a778c6882a4d65"
   },
-  "LMX-233-r30-freedos-x86.zip": {
-    "run": 53102662910,
-    "sha256": "7564ea67b85415dd0ce15039bae49263ede27fdf37a8895ec9aaa10cd4309b49"
+  "LMX-Terminal-233-r31-freedos-x86.zip": {
+    "run": 53111377193,
+    "sha256": "ff136538e33cf1ec34a9b34c9d57fd402e5ac40747ce0c8e2b99c55dabf55653"
   },
-  "LMX-Compact-233-r30-windows-nt4-x86.zip": {
-    "run": 53102794308,
-    "sha256": "529bea007b0275e3ddcd635a2b0b4db4e026c5996d5237a0041f3dcd76b2536f"
+  "LMX-Terminal-233-r31-windows-nt4-x86.zip": {
+    "run": 53111377193,
+    "sha256": "fcb85c86a2b08fcd8aef802e7f6e9ed195d3138db5a473d3580b440e51bc781d"
   },
-  "LMX-Compact-Terminal-233-r30-windows-nt4-x86.zip": {
-    "run": 53102794308,
-    "sha256": "11bae1157225b4fbb93d641fae2f2711229aa3a73694193add702f17d36cf8ac"
+  "LMX-233-r31-freedos-x86.zip": {
+    "run": 53111377193,
+    "sha256": "f54eea8591bc420ad1212377c61f62ab739432154be41ddad120555f75bcaaa7"
   },
-  "LMX-Terminal-233-r30-windows-nt4-x86.zip": {
-    "run": 53102794308,
-    "sha256": "c7a32884912ddab19b99d069a4277438385b91a3f696f5358b07997eda482213"
+  "LMX-Compact-233-r31-windows-nt4-x86.zip": {
+    "run": 53111377193,
+    "sha256": "483d2c6cb0570c37783d46e848a88c9b40fcf154439b6263193ab0866a00f901"
   },
-  "LMX-233-r30-windows-nt4-x86.zip": {
-    "run": 53102794308,
-    "sha256": "c67387b08f5dedb2d7e81d97a527f0461f5360e2ce4ce5f65cd52c4f0d76427f"
+  "LMX-233-r31-windows-nt4-x86.zip": {
+    "run": 53111377193,
+    "sha256": "870fe677acaa9236c6230b020c10f2a98cd2918c2bc83e5949709c7becc1bd25"
   }
 }

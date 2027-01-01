@@ -59,7 +59,11 @@ def link_command(compiler, binary, ports, archives, system):
     if sys.platform == 'darwin':
         command.extend(['-dynamiclib', '-Wl,-install_name,@rpath/' + binary.name,
                         '-Wl,-undefined,error', '-Wl,-map,native/LINK.map'])
-        # Dead stripping is opt-in on Darwin. Pass only the selected archives.
+        # Resolve MPI next to the library or from its native SDK directory.
+        command.append('-Wl,-rpath,@loader_path')
+        for directory in dict.fromkeys(str(Path(f).parent) for f in system
+                                       if Path(f).name.startswith('libmpi') and f.endswith('.dylib')):
+            command.extend(['-Xlinker', '-rpath', '-Xlinker', directory])
         for archive in archives:
             command.extend(['-Xlinker', '-force_load', '-Xlinker', str(archive)])
     else:

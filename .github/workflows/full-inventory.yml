@@ -40,6 +40,7 @@ jobs:
           set -euo pipefail
           bash tools/full/build.sh "$RUNNER_TEMP/full" > full.log 2>&1 || {
             grep -Ei 'FAILED:|error:|CMake Error|undefined reference|fatal error' full.log | cut -c1-300 | head -100 || true
+            find "$RUNNER_TEMP/full" -path '*/pnetcdf-build/config.log' -exec grep -B 12 -A 2 'cannot run C compiled' {} \; || true
             tail -40 full.log
             exit 1
           }

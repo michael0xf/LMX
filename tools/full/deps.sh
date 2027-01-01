@@ -16,6 +16,16 @@ if [[ $(uname -s) == Darwin ]]; then
         echo "$prefix/bin" >> "$GITHUB_PATH"
         echo "CMAKE_PREFIX_PATH=$prefix" >> "$GITHUB_ENV"
         echo "MPICH_CC=clang" >> "$GITHUB_ENV"
+        # Conda MPICH loads @rpath/libmpi on Intel. Keep the search path
+        # on configure's compiled probes when the system shell clears DYLD_*.
+        echo "LDFLAGS=-Wl,-rpath,$prefix/lib" >> "$GITHUB_ENV"
+        cat > "$RUNNER_TEMP/mpi-probe.c" <<'PROBE'
+#include <mpi.h>
+int main(void) { int v, minor; return MPI_Get_version(&v, &minor); }
+PROBE
+        MPICH_CC=clang "$prefix/bin/mpicc" "-Wl,-rpath,$prefix/lib" \
+            "$RUNNER_TEMP/mpi-probe.c" -o "$RUNNER_TEMP/mpi-probe"
+        "$RUNNER_TEMP/mpi-probe"
         exit 0
     fi
     brew install open-mpi ninja autoconf automake libtool pkgconf bison flex m4

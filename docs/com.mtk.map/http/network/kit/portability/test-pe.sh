@@ -24,7 +24,7 @@ reject() {
     fi
     grep -F "Forbidden dependency in terminal/lmx_commander: $1!$2" "$work/result"
 }
-for name in fabs fabsf fabsl cabsf fegetround isblank strtoumax vsscanf wcsftime; do
+for name in _wfreopen_s _wstat64 fabs fabsf fabsl cabsf fegetround isblank strtoumax vsscanf wcsftime; do
     inspect msvcrt.dll "$name" >/dev/null
 done
 reject kernel32.dll fabs

@@ -11,8 +11,10 @@ esac
 [[ "$out" == /* ]]
 mkdir -p "$out"
 # Ask the Linux recipe for the whole source list and C99 rewrites. No host
-# objects are built or copied. Host feature checks are not target probes.
+# objects are built or copied. Both targets have a 32-bit size_t. Use the
+# bundled generator for this actual width instead of the host's width.
 env -u CC -u AR -u NM -u CFLAGS -u LDFLAGS cmake -S tools/full -B "$out/recipe" -G Ninja \
+    -DHAVE_LMX_MPDEC_SIZEOF_SIZE_T:INTERNAL=TRUE -DLMX_MPDEC_SIZEOF_SIZE_T:INTERNAL=4 \
     -DCMAKE_C_COMPILER=/usr/bin/cc -DCMAKE_BUILD_TYPE=MinSizeRel \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
     >"$out/configure.log" 2>&1 || { tail -60 "$out/configure.log"; exit 1; }

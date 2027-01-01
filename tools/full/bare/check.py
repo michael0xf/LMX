@@ -80,6 +80,18 @@ def compile_object(row, obj, log):
             inc = Path(next(fields) if system else part[2:]).resolve()
             if inc == build or build in inc.parents or Path.cwd() in inc.parents:
                 args.extend(['-isystem', str(inc)] if system else [part])
+    if target == 'wasm-wasi-node':
+        # wasi-libc's actual emulation interfaces, including EH-based setjmp.
+        # A final WASI image needs these companion archives and engine features.
+        args.extend(['-D_WASI_EMULATED_SIGNAL', '-D_WASI_EMULATED_MMAN',
+                     '-D_WASI_EMULATED_PROCESS_CLOCKS'])
+        if obj.parent.name in ('liblmx_minizip.a', 'liblmx_ns_svgtiny.a',
+                               'liblmx_stc.a', 'liblmx_tess2.a'):
+            args.extend(['-mexception-handling', '-mllvm', '-wasm-enable-sjlj'])
+    elif obj.parent.name == 'liblmx_ns_parserutils.a':
+        args.append('-DWITHOUT_ICONV_FILTER')
+    elif obj.parent.name in ('liblmx_wavelib.a', 'liblmx_documents_pdfgen.a'):
+        args.extend(['-include', str(Path(__file__).resolve().with_name('dos-math.h'))])
     run([*args, '-c', row['file'], '-o', obj], log)
     with obj.open('rb') as stream:
         if stream.read(len(expected)) != expected:
@@ -119,6 +131,7 @@ def check(name):
                 compile_object(unit, obj, log)
                 objects.append(obj)
                 row['compiled'] += 1
+            archive.unlink(missing_ok=True)
             run([ar, 'rcs', archive, *objects], log)
             if run([ar, 't', archive], log) != [p.name for p in objects]:
                 raise ValueError('ar member inventory mismatch')

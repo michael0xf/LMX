@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cross-compile diagnostics only. Do not package these archives.
+# Retain every compiled archive for the corresponding Full distribution.
 set -euo pipefail
 target=${1:?target}
 out=${2:?absolute build directory}

@@ -1,8 +1,0 @@
-{
-  "name": "LMX-Libraries-233-r32.tar.gz",
-  "sha256": "9e57455b86b657dc27517f12988b4631fc9f4208582e0c52aab210373ff7c3ab",
-  "androidNative": {
-    "run": 53142726353,
-    "commit": "eb5268d26306e792f74f854bbfff769a92c44362"
-  }
-}

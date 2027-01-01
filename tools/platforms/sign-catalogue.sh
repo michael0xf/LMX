@@ -61,7 +61,7 @@ collect() {
     while read -r sha name extra || [[ -n $sha ]]; do
         [[ $sha =~ ^[a-f0-9]{64}$ && $name =~ ^[A-Za-z0-9][A-Za-z0-9_.+-]*$ && -z $extra ]] ||
             fail "Invalid row in $manifest."
-        [[ $name =~ ^LMX-(Terminal-|Compact-(Terminal-)?|Loader-|Embedded-|Preview-|Libraries-)?([0-9]+(-abi1)?-r[0-9]+)(-[a-z0-9_-]+[.](zip|apk)|[.]tar[.]gz)$ ]] || fail "Unknown entry in $manifest: $name"
+        [[ $name =~ ^LMX-(Terminal-|Compact-(Terminal-)?|Loader-|Embedded-|Preview-)?([0-9]+(-abi1)?-r[0-9]+)-[a-z0-9_-]+[.](zip|apk)$ ]] || fail "Unknown entry in $manifest: $name"
         # prepare.sh requires a release label even in site mode. Individual
         # records use each ZIP's own revision, checked below against its name.
         if (( ${#files[@]} == 0 )); then export LMX_VERSION=${BASH_REMATCH[3]}; fi

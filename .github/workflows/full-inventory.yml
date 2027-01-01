@@ -28,7 +28,7 @@ jobs:
             tools/open-kits
             tools/lmx_dev
             seed/linux
-            html/downloads/233-r31
+            html/downloads
             docs/core_catalog/bindings
             third_party/lmx_c99_compact
             lmx-dev/libraries
@@ -61,15 +61,18 @@ jobs:
         run: |
           set -euo pipefail
           if [[ $RUNNER_OS == Linux ]]; then ulimit -s 65536; fi
-          file="LMX-233-r31-$TARGET.zip"
+          file=$(jq -er --arg suffix "-$TARGET.zip" '.targets[].window | strings | select(endswith($suffix))' tools/platforms/catalog.json)
+          [[ "$file" =~ ^LMX-([0-9]+-r[0-9]+)-$TARGET[.]zip$ ]]
+          sums=html/downloads/${BASH_REMATCH[1]}/SHA256SUMS
+          echo "TEST_KIT=$file" >> "$GITHUB_ENV"
           gh release download lmx-downloads -p "$file"
-          python3 -B tools/full/candidate.py "$file" html/downloads/233-r31/SHA256SUMS \
+          python3 -B tools/full/candidate.py "$file" "$sums" \
             "$RUNNER_TEMP/full" "$RUNNER_TEMP/candidate" "$TARGET"
       - name: Open Commander and switch panels in the repacked kit
         if: matrix.runner == 'ubuntu-24.04'
         run: |
           set -euo pipefail
-          file="LMX-233-r31-$TARGET.zip"
+          file=$TEST_KIT
           sudo apt-get install -y --no-install-recommends xvfb xauth xdotool openbox wmctrl x11-utils python3-pil
           mkdir kit evidence
           unzip -q "$RUNNER_TEMP/candidate/$file" -d kit

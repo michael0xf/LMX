@@ -1,15 +1,17 @@
-"""Add the readable kernel to each distribution, plus a native Tool and modules to Full."""
+"""Package the same loader, kernel and Tool in Compact and Full. Full adds all modules."""
 from copy import copy
 from hashlib import sha256
+from io import BytesIO
 import json
 import os
 from pathlib import Path
 import re
+import runpy
 import shutil
 import subprocess
 import sys
-from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
-import universal
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+import full_libraries
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/embedded"))
@@ -62,43 +64,82 @@ def write_file(archive, name, data, executable=False):
     info = ZipInfo(name, (2000, 1, 1, 0, 0, 0))
     info.create_system = 3
     info.external_attr = (0o100755 if executable else 0o100644) << 16
-    if name.endswith((".tar.gz", "LIBS.TGZ")):
-        archive.writestr(info, data, ZIP_STORED)
-    else:
-        archive.writestr(info, data, ZIP_DEFLATED, compresslevel=7)
+    archive.writestr(info, data, ZIP_DEFLATED, compresslevel=6)
+
+
+def sdk_source(name):
+    """SDK examples and foreign-language bindings belong in Embedded."""
+    rel = name.lower()
+    if rel.endswith((".lm1", ".lm2", ".lm3", ".lmx")):
+        return False
+    return (rel.startswith(("bindings/", "lmx/", "fortran/", "pascal/", "python24/", "mpy/"))
+            and not rel.endswith((".a", ".exe", ".o", ".so", ".dll", ".dylib", ".pyd", ".lib"))
+            or rel.endswith((".c", ".cpp", ".h", ".hpp", ".py", ".pas", ".f90")))
+
+
+def loader_graph(image):
+    """Read the contiguous graph embedded by install/compact/graph.sh."""
+    marker = b'include: "<stdlib.h>"\ninclude: "<stdint.h>"\ninclude: "<string.h>"\n'
+    start = image.find(marker)
+    if start < 0:
+        return None
+    stop = image.find(b"\0", start)
+    graph = image[start:stop if stop >= 0 else len(image)]
+    graph.decode("utf-8")
+    return graph
+
+
+def runtime_file(rel):
+    # A CLI may be an executable with no filename extension.
+    return (not sdk_source(rel) and rel.lower() not in {"abi.md", "readme.md", "package.lmx"}
+            and not rel.startswith("licenses/"))
 
 
 def package(target, src, compact, work, out):
-    full = not src.name.startswith(("LMX-Compact-", "LMX-Embedded-"))
+    sdk = src.name.startswith("LMX-Embedded-")
+    full = not sdk and not src.name.startswith("LMX-Compact-")
     folder = out / src.stem
     folder.mkdir(parents=True, exist_ok=False)
     dest = folder / src.name
     tree = work / ("full" if full else "compact")
-    if src.name.endswith("-wasm-wasi-node.zip"):
+    wasi = src.name.endswith("-wasm-wasi-node.zip")
+    if wasi:
         tree = work / "wasm"
         if not tree.exists():
             tree.mkdir()
             for path in (work / "full").iterdir():
-                if path.name != "abi":
+                if path.name == "core":
                     (shutil.copytree if path.is_dir() else shutil.copy2)(path, tree/path.name)
-            universal.deliver(tree, "wasm-wasi-node")
+            full_libraries.deliver(tree, "wasm-wasi-node")
     expected = {}
     with ZipFile(src) as old, ZipFile(dest, "x") as new:
         names = old.namelist()
         root = next((p for p in ("LMX/", "LMX-Embedded/", "LMX-MIR/") if all(n.startswith(p) for n in names)), "")
         abi = root + ("abi/" if full else "")
-        require(abi + "bindings/files.txt" in names, src.name)
+        if sdk:
+            require(abi + "bindings/files.txt" in names, src.name)
         for item in old.infolist():
             name = item.filename
             require(name not in expected and not name.startswith("/") and ".." not in name.split("/"), name)
-            require(name.rsplit("/", 1)[-1].lower() not in ("c2m", "python", "python.exe", "gcc", "gcc.exe", "clang", "clang.exe", "tcc", "tcc.exe"), name)
+            if not sdk and name.startswith(abi):
+                # Foreign-language SDK examples are published in Embedded.
+                # WASI has no native Linux host ABI.
+                rel = name[len(abi):]
+                if wasi or sdk_source(rel) or rel == "ABI.md":
+                    continue
             data = old.read(item)
+            if not full and not sdk and name == root + "README.md":
+                data = (data.split(b"\n")[0] + b"\n\n" +
+                        b"Keep the LMX graphs with the native files. See core/README.md and LMX-Tool/README.md.\n"
+                        b"Use the loader with install list --online --yes to refresh the signed module list.\n"
+                        b"Language bindings and host examples are in the separate Embedded SDK.\n")
             if name == "LMX/PACKAGE.LMX" and src.name.startswith("LMX-Preview-"):
-                data = data.replace(b'233-r18', b'233-r19')
+                version = re.search(r"-(\d+-r\d+)-", src.name)[1].encode()
+                data = re.sub(rb'(version: ")[0-9]+-r[0-9]+(")', lambda m: m[1]+version+m[2], data)
             expected[name] = (sha256(data).digest(), item.external_attr)
             new.writestr(copy(item), data, compresslevel=7)
         for file in sorted(tree.rglob("*")):
-            if file.is_dir():
+            if file.is_dir() or (sdk and "LMX-Tool" in file.relative_to(tree).parts):
                 continue
             require(file.is_file() and not file.is_symlink(), file)
             name = root + file.relative_to(tree).as_posix()
@@ -110,22 +151,31 @@ def package(target, src, compact, work, out):
             executable = bool(file.stat().st_mode & 0o111)
             write_file(new, name, data, executable)
             expected[name] = (sha256(data).digest(), new.getinfo(name).external_attr)
-        if full:
+        if not wasi and not sdk:
             suffix = ".exe" if target == "windows-x64" else ""
             require(root + "LMX-Tool/lmx" + suffix in expected, dest.name)
-            require(root + "core/lmx-dev/libraries/api/table.lm2" in expected, dest.name)
-            if not target.startswith("android") and target != "linux-riscv64-musl":
-                cli = "lmx-cli" + suffix
-                lib = "lmx.dll" if suffix else "liblmx.dylib" if target.startswith("macos") else "liblmx.so"
+            require(root + "LMX-Tool/lmx.lmx" in expected, dest.name)
+        if not wasi:
+            # Both editions use the same Compact image. Retain all the
+            # launchers, including the Android CLI and RISC-V client.
+            if full:
                 with ZipFile(compact) as client:
-                    if not src.name.startswith("LMX-Preview-"):
-                        require(client.read("LMX/" + lib) == old.read(abi + lib), lib)
-                    data = client.read("LMX/" + cli)
-                require(abi + cli not in expected, cli)
-                write_file(new, abi + cli, data, True)
-                expected[abi + cli] = (sha256(data).digest(), new.getinfo(abi + cli).external_attr)
-        else:
-            require(not any(n.startswith((root + "LMX-Tool/", root + "core/lmx-dev/libraries/")) for n in expected), src.name)
+                    for item in client.infolist():
+                        rel = item.filename.removeprefix("LMX/")
+                        if not runtime_file(rel) or abi + rel in expected:
+                            continue
+                        name = abi + rel
+                        data = client.read(item)
+                        write_file(new, name, data, bool((item.external_attr >> 16) & 0o111))
+                        expected[name] = (sha256(data).digest(), new.getinfo(name).external_attr)
+            for entry in names:
+                if entry.startswith(abi) and entry.endswith(("/lmx.dll", "/liblmx.so", "/liblmx.dylib")):
+                    graph = loader_graph(old.read(entry))
+                    if graph is not None:
+                        name = entry.rsplit("/", 1)[0] + "/loader.lmx"
+                        write_file(new, name, graph)
+                        expected[name] = (sha256(graph).digest(), new.getinfo(name).external_attr)
+                        print(dest.name, name, len(graph), "bytes from", entry)
     with ZipFile(dest) as archive:
         for item in archive.infolist():
             require((sha256(archive.read(item)).digest(), item.external_attr) == expected.pop(item.filename), item.filename)
@@ -134,6 +184,11 @@ def package(target, src, compact, work, out):
         tracked = subprocess.check_output(["git", "ls-files", "-z", "--", *paths]).decode().split("\0")
         for file in filter(None, tracked):
             require(archive.read(root + "core/" + file) == Path(file).read_bytes(), file)
+        if full:
+            staged = archive.read(root + "core/FILES.TSV").decode().splitlines()[1:]
+            names = {row.split("\t")[1] for row in staged}
+            require(root+"abi/full/contents.json" in archive.namelist(), dest.name)
+            print(dest.name, len(names)-1, "LMX sources", tree.name)
         print(dest.name, len(tracked)-1, "kernel and recipe files checked")
     digest = sha256(dest.read_bytes()).hexdigest()
     line = f"{digest}  {dest.name}\n"
@@ -141,20 +196,85 @@ def package(target, src, compact, work, out):
     print(line, end="", flush=True)
 
 
-def legacy(inputs, work):
-    payload = universal.deliver(work / "libs")
+def legacy(inputs, work, target):
+    from lmx_sources import developer_sources
+    dos = target == "freedos-x86"
+    code = full_libraries.deliver(work / "native", target)
+    sources = developer_sources()
+    # DOS can access these files without long-name support. Keep the
+    # original linker names in a plain-text map beside the objects.
+    extra, mapping = {}, []
+    prefix = "LMX/ABI/FULL/" if dos else "LMX/abi/full/"
+    for i, path in enumerate(sorted(code.iterdir()), 1):
+        leaf = path.name
+        if dos:
+            suffix = ".JSN" if path.suffix == ".json" else path.suffix.upper()
+            leaf = f"L{i:07d}" + suffix
+            mapping.append(f"{leaf}  {path.name}\r\n")
+        extra[prefix + leaf] = path.read_bytes()
+    if mapping:
+        extra["LMX/ABI/FULL/FILES.TXT"] = "".join(mapping).encode("ascii")
+    # Preserve the same executable/graph pairs in both starting sets.
+    export = runpy.run_path(str(ROOT / "tools/platforms/lmx-sources.py"))
+    initial = set(export["starter"]())
+    if not dos:
+        for group in ("api", "door", "db", "mcp", "door/json", "mcp/actions", "mcp/agent"):
+            initial.update(path.relative_to(ROOT).as_posix()
+                           for path in (ROOT / "lmx-dev/libraries" / group).glob("*.lm2"))
+        initial.add("docs/com.mtk.map/http/app/http.lm2")
     for src in inputs:
         folder = Path("dist") / src.stem
         folder.mkdir(parents=True)
         dest = folder / src.name
-        shutil.copyfile(src, dest)
-        if not src.name.startswith("LMX-Compact-"):
-            with ZipFile(dest, "a") as archive:
-                write_file(archive, "LMX/LIBS.TGZ", payload.read_bytes())
-            with ZipFile(dest) as archive:
-                require(archive.testzip() is None, dest.name)
-                require(sha256(archive.read("LMX/LIBS.TGZ")).hexdigest() == universal.digest(payload), dest.name)
-        line = f"{universal.digest(dest)}  {dest.name}\n"
+        compact = src.name.startswith("LMX-Compact-")
+        paired = src.with_name(src.name.replace("LMX-Compact-", "LMX-", 1))
+        additions = {}
+        with ZipFile(paired) as pair:
+            if compact:
+                for name in pair.namelist():
+                    if name.startswith(("LMX/TOOL/", "LMX/REBUILD.")):
+                        additions[name] = pair.read(name)
+            else:
+                additions.update(extra)
+                additions["LMX/SOURCE.ZIP"] = sources
+        rows = ["SHA256\tfile\tsource"]
+        with ZipFile(BytesIO(sources)) as originals:
+            for index, path in enumerate(sorted(originals.namelist())):
+                if path not in initial and (compact or not path.startswith("lmx-dev/libraries/")):
+                    continue
+                leaf = path.removeprefix("lmx-dev/libraries/")
+                if dos:
+                    leaf = f"m{index:07d}" + Path(path).suffix
+                rel = "MODULES/" + leaf
+                data = additions["LMX/" + rel] = originals.read(path)
+                rows.append(f"{sha256(data).hexdigest()}\t{rel}\t{path}")
+        additions["LMX/MODULES/FILES.TSV"] = ("\r\n".join(rows) + "\r\n").encode("ascii")
+        with ZipFile(src) as old, ZipFile(dest, "x") as archive:
+            for item in old.infolist():
+                name = item.filename
+                if name in additions or name.startswith("LMX/MODULES/"):
+                    continue
+                rel = re.sub("^(?:abi|compact)/", "", name[4:], flags=re.I)
+                # The legacy Python runtime uses these modules after GET PYTHON.
+                if not name.startswith(("LMX/TOOL/", "LMX/SRC/")) and sdk_source(rel):
+                    if not (rel.lower().endswith(".py") and
+                            rel.lower().startswith(("mpy/", "python24/", "lmx/"))):
+                        continue
+                data = old.read(item)
+                if name.lower().endswith(("/lmx.dll", "/liblmx.a")):
+                    graph = loader_graph(data)
+                    if graph:
+                        additions["LMX/LOADER.LMX"] = graph
+                if compact and name == "LMX/README.TXT":
+                    data += b"\r\nTOOL/LMX.EXE and TOOL/LMX.LMX translate the kernel. Run GET GCC, then REBUILD.\r\n"
+                archive.writestr(copy(item), data, compresslevel=6)
+            for name, data in additions.items():
+                write_file(archive, name, data)
+        with ZipFile(dest) as archive:
+            require(archive.testzip() is None, dest.name)
+            for name, data in additions.items():
+                require(archive.read(name) == data, name)
+        line = f"{full_libraries.digest(dest)}  {dest.name}\n"
         (folder / "SHA256SUMS").write_text(line, encoding="ascii")
         print(line, end="", flush=True)
 
@@ -173,7 +293,7 @@ def main():
     work.mkdir()
     inputs = acquire(target, request, work)
     if target in ("freedos-x86", "windows-nt4-x86"):
-        legacy(inputs, work)
+        legacy(inputs, work, target)
         return outputs(inputs)
     compact, = [p for p in inputs if p.name.startswith("LMX-Compact-Terminal-")]
     for flavor in ("compact", "full"):
@@ -183,11 +303,12 @@ def main():
         subprocess.run([sys.executable, "-B", "tools/platforms/source-kit.py", work / flavor / "core", *args], check=True)
     tool = "linux-riscv64" if target == "linux-riscv64-musl" else target
     subprocess.run(["bash", "tools/platforms/kit-tool.sh", tool, work / "full/LMX-Tool"], check=True)
-    if target in ("linux-x86_64", "windows-x64", "macos-arm64", "macos-x86_64"):
-        shutil.copyfile("tools/platforms/rebuild-kit.py", work / "full/rebuild-kit.py")
-    universal.deliver(work / "full", target)
+    shutil.copytree(work / "full/LMX-Tool", work / "compact/LMX-Tool")
+    full_libraries.deliver(work / "full", target)
     for src in inputs:
-        package(target, src, compact, work, Path("dist"))
+        match = src.name.replace("LMX-", "LMX-Compact-", 1)
+        client = next((item for item in inputs if item.name == match), compact)
+        package(target, src, client, work, Path("dist"))
     outputs(inputs)
 
 

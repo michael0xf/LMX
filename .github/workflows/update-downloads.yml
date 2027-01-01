@@ -21,7 +21,6 @@ jobs:
             /.github/kit-publication.json
             /.github/platform-publication.json
             /.github/android-publication.json
-            /.github/library-payload.json
             /tools/release_packages.py
             /tools/platforms/catalog.json
             /tools/platforms/catalog.py

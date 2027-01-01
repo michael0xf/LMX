@@ -83,7 +83,7 @@ def verify(folder, dos):
             check(not source.testzip(), full)
             import runpy
             exporter = runpy.run_path(str(HERE.parents[3] / "tools/platforms/lmx-sources.py"))
-            check(set(source.namelist()) == {name for name, _ in exporter["tracked"]()}, full)
+            check(set(source.namelist()) == ({name for name, _ in exporter["tracked"]()} | {exporter["MATH"]}), full)
         code = {k: v for k, v in kit.items() if k not in (exe, "PACKAGE.LMX", "README.TXT")}
         check(reference is None or code == reference, "Different platform libraries or adapters")
         reference = code

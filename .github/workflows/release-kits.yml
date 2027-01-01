@@ -36,20 +36,6 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          sparse-checkout: |
-            .github
-            src/kernel
-            src/tool
-            seed/linux
-            tools
-            html/c-api
-            lmx-dev/kernel-3/kernel
-            lmx-dev/libraries
-            docs/com.mtk.map
-            docs/runtime_server
-            third_party/lmx_c99_compact
-            docs/core_catalog/bindings
-            dev/k3-work/astra-web/port-checks
       - name: Select the native or cross toolchain
         if: runner.os == 'Linux'
         run: |
@@ -85,7 +71,7 @@ jobs:
           unzip -q "${found[0]}" -d "$dir"
           if [[ -d "$dir/LMX" ]]; then dir="$dir/LMX"; fi
           cd "$RUNNER_TEMP"
-          python3 -B "$dir/rebuild-kit.py" "$dir"
+          python3 -B "$GITHUB_WORKSPACE/tools/platforms/rebuild-kit.py" "$dir"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: steps.kit.outputs.file0 != ''
         with:
@@ -156,6 +142,12 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 35
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/platforms
+            seed/linux
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: LMX-[0-9]*-windows-x64
@@ -168,4 +160,4 @@ jobs:
           cd input
           sha256sum -c SHA256SUMS
           python -m zipfile -e LMX-*.zip out
-          python -B out/LMX/rebuild-kit.py out/LMX
+          python -B ../tools/platforms/rebuild-kit.py out/LMX

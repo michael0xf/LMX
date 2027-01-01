@@ -7,6 +7,10 @@
     "run": 53150360056,
     "sha256": "b76e389f5da8645e65c5bca3a5e691b9b17a446c61314642b605943902b7d993"
   },
+  "LMX-233-r33-macos-x86_64.zip": {
+    "run": 53151022693,
+    "sha256": "55306957f1101a36a4b745e4d2ed5879550dc431cdbaa63c624531524f78b424"
+  },
   "LMX-233-r33-windows-x64.zip": {
     "run": 53149190565,
     "sha256": "a96c93ba9442d81e3e057d6a4147520f1bbc38107a2495ed1bcc84c54635279a"
@@ -22,6 +26,10 @@
   "LMX-Compact-233-r33-macos-arm64.zip": {
     "run": 53150360056,
     "sha256": "d4f3b039a842c319842d56251f7eea914e37eab8bee129ceec027caf36f82943"
+  },
+  "LMX-Compact-233-r33-macos-x86_64.zip": {
+    "run": 53151022693,
+    "sha256": "17a33f885fbca42fdc240a95d5de8e2143001c1133ee11825007178a72dc6737"
   },
   "LMX-Compact-233-r33-windows-x64.zip": {
     "run": 53149190565,
@@ -47,6 +55,10 @@
     "run": 53150360056,
     "sha256": "f8f9685de8d970926aaf24a3295c69bcc123834f9d29bd7f1d946ff026487fad"
   },
+  "LMX-Compact-Terminal-233-r33-macos-x86_64.zip": {
+    "run": 53151022693,
+    "sha256": "16490e9b366d04a68911d6773877a32d150560a84a5173edfa4ee56334393f68"
+  },
   "LMX-Compact-Terminal-233-r33-windows-x64.zip": {
     "run": 53149190565,
     "sha256": "85101ae1828f8573e8febf18e9426fe9131fcb9e6fad3d7da0635220c023acc4"
@@ -66,6 +78,10 @@
   "LMX-Embedded-233-abi1-r33-macos-arm64.zip": {
     "run": 53150360056,
     "sha256": "7774de42a96bbeac5911003e2b37db3846c5f5d619c99e9d9b5a504e64a761b6"
+  },
+  "LMX-Embedded-233-abi1-r33-macos-x86_64.zip": {
+    "run": 53151022693,
+    "sha256": "024120fc7119e47411bdb05e01ea46e4a9e16722882dcfdce01faeeb6aad65c7"
   },
   "LMX-Embedded-233-abi1-r33-windows-x64.zip": {
     "run": 53149190565,
@@ -106,6 +122,10 @@
   "LMX-Terminal-233-r33-macos-arm64.zip": {
     "run": 53150360056,
     "sha256": "1c38d6c5a1cf402b797c8aa6f58e7d6e6d412325a6b936573f74eab40f21052b"
+  },
+  "LMX-Terminal-233-r33-macos-x86_64.zip": {
+    "run": 53151022693,
+    "sha256": "6c7fe0d75731c432798030a9f26575c2b289ae9c392ad98ff9366660fdf6385a"
   },
   "LMX-Terminal-233-r33-windows-x64.zip": {
     "run": 53149190565,

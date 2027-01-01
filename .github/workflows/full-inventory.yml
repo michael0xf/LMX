@@ -106,13 +106,13 @@ jobs:
           path: ${{ runner.temp }}/full/native/package
           if-no-files-found: error
   ports:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[cross]') || contains(github.event.head_commit.message, '[clients]') || contains(github.event.head_commit.message, '[win-libs]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[cross]') || contains(github.event.head_commit.message, '[clients]') || contains(github.event.head_commit.message, '[win-libs]') || contains(github.event.head_commit.message, '[win64]')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(contains(github.event.head_commit.message, '[win-libs]') && '["windows-x64","windows-nt4-x86"]' || contains(github.event.head_commit.message, '[clients]') && '["android-arm64","android-x86_64","windows-x64","linux-riscv64-musl"]' || '["android-arm64","android-x86_64","windows-x64","windows-nt4-x86","linux-riscv64-musl"]') }}
+        target: ${{ fromJSON(contains(github.event.head_commit.message, '[win64]') && '["windows-x64"]' || contains(github.event.head_commit.message, '[win-libs]') && '["windows-x64","windows-nt4-x86"]' || contains(github.event.head_commit.message, '[clients]') && '["android-arm64","android-x86_64","windows-x64","linux-riscv64-musl"]' || '["android-arm64","android-x86_64","windows-x64","windows-nt4-x86","linux-riscv64-musl"]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

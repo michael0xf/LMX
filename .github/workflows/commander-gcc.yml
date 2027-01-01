@@ -37,7 +37,7 @@ jobs:
           gcc $CFLAGS -I"$tool" -o "$tool/lmx" tools/lmx_dev/tool_main.c $LIBS
           "$tool/lmx" about | cmp LICENSE -
           echo "TOOL=$tool/lmx" >> "$GITHUB_ENV"
-      - name: Assemble and check the native kit, all three server clients enabled
+      - name: Report native imports, exercise the kit and its database clients
         shell: bash
         run: |
           set -eu

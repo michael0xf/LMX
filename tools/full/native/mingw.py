@@ -142,6 +142,17 @@ def main():
         probe(root, result)
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         result['error'] = str(exc)[:300]
+        log = output / 'build.log'
+        if log.is_file():
+            # A failed whole-archive linker command may span many kilobytes.
+            # Surface actual diagnostics in both the job and its inventory.
+            lines = log.read_text(errors='replace').splitlines()
+            causes = [line for line in lines if re.search(
+                r'undefined reference|multiple definition|cannot find|error:|too many exports', line, re.I)]
+            if causes:
+                result['error'] = causes[0][:500]
+            for line in (causes[:24] or lines[-12:]):
+                print(line[:600], file=sys.stderr)
     inventory = root / 'inventory.json'
     report = json.loads(inventory.read_text())
     if result['ok']:

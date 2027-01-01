@@ -23,10 +23,15 @@ jobs:
             [[ "$run" =~ ^[0-9]+$ && "$target" =~ ^[a-z0-9_-]+$ ]]
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .path | grep -Fx .github/workflows/full-inventory.yml
             tmp=$(mktemp -d)
-            gh run download "$run" -n "port-$target" -D "$tmp"
+            for retry in {1..20}; do
+              gh run download "$run" -n "port-$target" -D "$tmp" && break
+              sleep 15
+            done
+            test -n "$(ls -A "$tmp")"
             echo "$run $target"
             find "$tmp" -name '*.log' -type f | while read -r file; do
               echo "  ${file#"$tmp"/}"
+              grep -A7 'CMake Error' "$file" | head -40 | cut -c1-320 | sed 's/^/    /' || true
               grep -E -i 'error:|undefined reference|duplicate symbol|multiple definition|cannot find|failed:|undefined symbol|unresolved external' "$file" | head -35 | cut -c1-320 | sed 's/^/    /' || true
             done
             rm -rf "$tmp"

@@ -19,9 +19,9 @@ I’m scratching my head. I need to read a report, find the departments that sen
 
 For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
 
-Let’s start by downloading [LMX Embedded for Linux x86-64](read.html?doc=language&lang=en#compact). Open the `LMX-Embedded` folder in the 233-abi1-r30 kit and run `./lmx-cli install list --online --yes` to see the available modules.
+Let’s start by downloading [LMX Embedded for Linux x86-64](read.html?doc=language&lang=en#compact). Open the `LMX-Embedded` folder in the 233-abi1-r31 kit and run `./lmx-cli install list --online --yes` to see the available modules.
 
-The [full windowed LMX build](index.html?lang=en#downloads) 233-r30 for the same system includes [spreadsheets](operators/document-sheet.en.md), [satellite orbit calculations](operators/orbit.en.md) and even [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). The archive doesn’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
+The [full windowed LMX build](index.html?lang=en#downloads) 233-r31 for the same system includes [spreadsheets](operators/document-sheet.en.md), [satellite orbit calculations](operators/orbit.en.md) and even [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). The archive doesn’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>
@@ -150,7 +150,7 @@ The LMX program determines which actions are available. In the [adapter example]
 
 The [C example](c-api/example.c) and [Python example](c-api/example.py) use the same library with the functions declared in [lmx.h](c-api/lmx.h). The application binary interface (ABI) specifies how a program calls these functions and receives the results. This guide covers version 1. Use [`lmx_abi`](#lmx_abi) to check the version.
 
-Choose a [kit for your system](read.html?doc=language&lang=en#compact). The Embedded kits for macOS arm64, Linux x86-64, Windows x64 and Intel Macs (233-abi1-r30) include modules for [Free Pascal](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) and [Fortran 2008](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md). Check [adapter availability by platform](read.html?doc=language&lang=en#embedded) and [verify the archive](verify-downloads.en.md#abi1).
+Choose a [kit for your system](read.html?doc=language&lang=en#compact). The Embedded kits for macOS arm64, Linux x86-64, Windows x64 and Intel Macs (233-abi1-r31) include modules for [Free Pascal](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) and [Fortran 2008](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md). Check [adapter availability by platform](read.html?doc=language&lang=en#embedded) and [verify the archive](verify-downloads.en.md#abi1).
 
 The counter only needs the Compact library. The `lmx_message` examples require an application with a message handler, such as the [SDK demo application](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/README.md). In Compact without a handler, a valid message returns `NULL` with the error code `LMX_UNAVAILABLE`.
 

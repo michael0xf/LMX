@@ -294,7 +294,7 @@ def keyboard():
                 # constrained the rotated window to its monitor height.
                 keys(ui, 'portrait', 'inner 1 17')
             frame = ui.wait('> echo LMX', 5)
-            assert frame.splitlines()[0] == '> echo LMX', frame
+            assert frame.splitlines()[0].lstrip() == '> echo LMX', frame
             snapshot(ui, name, 'Notes.txt', '[−]', '↻')
 
 

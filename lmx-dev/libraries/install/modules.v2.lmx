@@ -1,8 +1,8 @@
-# ed25519 629ddc68315d81fd6c38f1ee370c24aacbd2303425f34f93d0ba68679b68edf21d94c7f54eea2d38a6f7997b05589c8d8fe468db57ce76d9ed5ff25b69295504
+# ed25519 8bbe47b0c0cd4e1a2fe54daa53ab70c9f2d8a002f78496eabe4021f17162143b305850d7a6812613d466183036b4da5839e1b70584470a1da887d8c2d97a280b
 catalogue:
     format: 1
-    serial: 26
-    date: "2026-12-31"
+    serial: 27
+    date: "2027-01-01"
     module:
         name: "toy"
         version: "1"
@@ -487,21 +487,6 @@ catalogue:
         name: "lmx"
         version: "233-r18"
         kind: "app"
-        platform: "macos-arm64"
-        needs: "-"
-        bytes: 41454143
-        path: "apps/LMX-233-r18-macos-arm64.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r18-macos-arm64.zip"
-        mirror: "-"
-        sha256: "736a1a69ab34c98e37586cf3d0498e7479cdac2709787670eb1a511bbbdb8372"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "lmx"
-    module:
-        name: "lmx"
-        version: "233-r18"
-        kind: "app"
         platform: "macos-x86_64"
         needs: "-"
         bytes: 41265790
@@ -577,21 +562,6 @@ catalogue:
         name: "lmx-terminal"
         version: "233-r18"
         kind: "app"
-        platform: "macos-arm64"
-        needs: "-"
-        bytes: 30570098
-        path: "apps/LMX-Terminal-233-r18-macos-arm64.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-macos-arm64.zip"
-        mirror: "-"
-        sha256: "2a59dbc3da99ffaded2f373b6523ab0e96f6a68bc1b728831ad7209f38b3b5c8"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX/lmx"
-    module:
-        name: "lmx-terminal"
-        version: "233-r18"
-        kind: "app"
         platform: "macos-x86_64"
         needs: "-"
         bytes: 30517482
@@ -618,36 +588,6 @@ catalogue:
         lmx: 226
         archive: "zip"
         entry: "LMX/lmx.exe"
-    module:
-        name: "lmx-terminal"
-        version: "233-r19"
-        kind: "app"
-        platform: "android-arm64"
-        needs: "-"
-        bytes: 22910299
-        path: "apps/LMX-Terminal-233-r19-android-arm64.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r19-android-arm64.zip"
-        mirror: "-"
-        sha256: "e4941766eb5a68ba5cafbc708250777a85f609f52911f1beac9db73f0f3e18a5"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX/lmx_commander"
-    module:
-        name: "lmx-terminal"
-        version: "233-r19"
-        kind: "app"
-        platform: "android-x86_64"
-        needs: "-"
-        bytes: 22905957
-        path: "apps/LMX-Terminal-233-r19-android-x86_64.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r19-android-x86_64.zip"
-        mirror: "-"
-        sha256: "b89cdc940fdaa9bc8923fd3272905898058fbc39031d0fdbe7a5bcd94ac7b0c9"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX/lmx_commander"
     module:
         name: "lmx"
         version: "233-r25"
@@ -708,3 +648,63 @@ catalogue:
         lmx: 226
         archive: "zip"
         entry: "LMX/lmx.exe"
+    module:
+        name: "lmx"
+        version: "233-r28"
+        kind: "app"
+        platform: "macos-arm64"
+        needs: "-"
+        bytes: 41782201
+        path: "apps/LMX-233-r28-macos-arm64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r28-macos-arm64.zip"
+        mirror: "-"
+        sha256: "ac5e2a5e7663355a07e6efc395b4551fe93569464e9177df844a884537af671d"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "lmx"
+    module:
+        name: "lmx-terminal"
+        version: "233-r28"
+        kind: "app"
+        platform: "android-arm64"
+        needs: "-"
+        bytes: 22989483
+        path: "apps/LMX-Terminal-233-r28-android-arm64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r28-android-arm64.zip"
+        mirror: "-"
+        sha256: "2245ad06fb64f7022427d9888dfc2a57a9265e56ee4887538f2af7671fd65c56"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/lmx_commander"
+    module:
+        name: "lmx-terminal"
+        version: "233-r28"
+        kind: "app"
+        platform: "android-x86_64"
+        needs: "-"
+        bytes: 22984009
+        path: "apps/LMX-Terminal-233-r28-android-x86_64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r28-android-x86_64.zip"
+        mirror: "-"
+        sha256: "fe6fddd3814d5cb51abd7829470da51b1b7b69faa52bb7b3095fef685c3b737b"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/lmx_commander"
+    module:
+        name: "lmx-terminal"
+        version: "233-r28"
+        kind: "app"
+        platform: "macos-arm64"
+        needs: "-"
+        bytes: 30742975
+        path: "apps/LMX-Terminal-233-r28-macos-arm64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r28-macos-arm64.zip"
+        mirror: "-"
+        sha256: "d9aba42bb190754d04e7e5aceca4920a49228a1c1c459e218ce6c0c1b3aae301"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/lmx"

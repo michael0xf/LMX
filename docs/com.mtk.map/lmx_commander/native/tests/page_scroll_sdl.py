@@ -26,6 +26,8 @@ def column_x(view, col):
 
 
 def exercise_track(ui, device, col, first, last, stop):
+    from time import sleep
+    sleep(.30)  # Read the physical track after the dialog scrolls into view.
     lines = ui.wait(first, 5).splitlines()
     start = next(y for y, line in enumerate(lines) if first in line)
     end = next(y for y, line in enumerate(lines) if stop in line)

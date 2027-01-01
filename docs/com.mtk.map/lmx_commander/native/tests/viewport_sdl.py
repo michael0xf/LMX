@@ -3,7 +3,7 @@ from pathlib import Path
 from struct import unpack_from
 import sys
 from tempfile import TemporaryDirectory
-from time import sleep
+from time import monotonic, sleep
 
 from keyboard_sdl import Sdl
 from orientation_sdl import viewport
@@ -26,6 +26,17 @@ def pixels(path, left, width, height, top=0):
 
 
 def check_blit(ui, offset):
+    # The filename can advance between two separate SDL capture events.
+    # Compare an exact frame pair during the pause at either edge.
+    deadline = monotonic() + 12
+    while monotonic() < deadline:
+        shown, source = frame_pair(ui, offset)
+        if shown == source:
+            return shown
+    raise AssertionError(('unstable blit', offset, next(i for i in range(len(shown)) if shown[i]!=source[i])))
+
+
+def frame_pair(ui, offset):
     # Read the actual window and the independent logical surface. Compare
     # all content pixels, excluding the OS margin or the horizontal bar.
     view = viewport(ui)
@@ -35,9 +46,7 @@ def check_blit(ui, offset):
     left = (view.width - width) // 2
     shown = pixels(ui.tmp / 'view.bmp', left, width, view.canvas_height)
     source = pixels(ui.tmp / 'sdl.bmp', offset, width, view.canvas_height)
-    for y, (actual, expected) in enumerate(zip(shown, source)):
-        assert actual == expected, ('canvas mismatch on row', y, view)
-    return shown
+    return shown, source
 
 
 def resize(ui, scale, cols, width, height, hide_bar):

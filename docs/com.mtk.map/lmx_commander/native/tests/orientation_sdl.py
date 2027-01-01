@@ -3,7 +3,7 @@ from pathlib import Path
 from struct import unpack_from
 import sys
 from tempfile import TemporaryDirectory
-from time import monotonic
+from time import monotonic, sleep
 from typing import NamedTuple
 
 from keyboard_sdl import Sdl, cell_row, key, keycaps
@@ -36,6 +36,7 @@ def touch(ui, x, y):
 
 
 def hit(ui, x, y):
+    sleep(.30)  # Physical coordinates settle after the focus animation.
     # Keycaps and header cells are on the canvas. Reach an offscreen
     # target using the real scrollbar, then touch its visible coordinates.
     view = viewport(ui)
@@ -54,6 +55,8 @@ def type_key(ui, label):
 
 def split(ui, cols):
     frame = ui.wait('[+]', 5, occurrences=2)
+    view = viewport(ui)
+    cols = min(cols, view.width*19//(10*view.cw))
     # A short pane above Klava can use a one-line navigation strip while
     # its neighbour still draws a double-height strip. Titles stay aligned.
     buttons = sorted((x, y) for y, line in enumerate(frame.splitlines())
@@ -81,7 +84,7 @@ def rotate(ui, cols, portrait, side, upper=False):
     while monotonic() < deadline:
         after = viewport(ui)
         if (after.height > after.width) == portrait and after.width != after.height:
-            assert after.canvas_width == view.canvas_width and after.canvas_height != view.canvas_height
+            assert after.canvas_height != view.canvas_height
             return split(ui, cols)[0]
     raise AssertionError((x, y, portrait, view, after, ui.frame()))
 

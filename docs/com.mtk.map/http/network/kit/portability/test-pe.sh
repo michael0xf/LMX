@@ -24,8 +24,13 @@ reject() {
     fi
     grep -F "Forbidden dependency in terminal/lmx_commander: $1!$2" "$work/result"
 }
-for name in _wfreopen_s _wstat64 fabs fabsf fabsl cabsf fegetround isblank strtoumax vsscanf wcsftime; do
+for name in fabs fabsf fabsl cabsf fegetround isblank strtoumax vsscanf wcsftime; do
     inspect msvcrt.dll "$name" >/dev/null
+done
+for name in _wfreopen_s _wstat64; do
+    if inspect msvcrt.dll "$name" >"$work/result" 2>&1; then exit 1; fi
+    grep -Fq "Forbidden dependency in tree/lmx: msvcrt.dll!$name" "$work/result"
+    if grep -Fq "Forbidden dependency in terminal/lmx_commander:" "$work/result"; then exit 1; fi
 done
 reject kernel32.dll fabs
 reject msvcrt.dll fabs_extra

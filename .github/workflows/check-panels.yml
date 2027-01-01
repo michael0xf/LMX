@@ -135,6 +135,18 @@ jobs:
           fi
           CC=gcc sh "$n/tests/rename_journal.sh" "$out/tool/lmx"
           CC=gcc LMX_DB_CLIENTS=0 sh "$n/build.sh" "$out/tool/lmx" "$out/bin"
+          # The graph may call an operation which the UI never uses directly.
+          # Compare the complete public surface for this build configuration,
+          # including writers, archive validation and in-place updates.
+          gcc -std=c99 -D_GNU_SOURCE -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
+            -I"$v/miniz" -c "$v/miniz/miniz_zip.c" -o "$out/miniz_zip.o"
+          export LC_ALL=C
+          nm -g --defined-only "$out/miniz_zip.o" | awk '$2=="T" {print $3}' | sort -u > "$out/zip-api"
+          grep -Fx mz_zip_writer_init_from_reader "$out/zip-api"
+          nm --defined-only "$out/bin/lmx_commander" | awk '$2~/^[Tt]$/ {print $3}' | sort -u > "$out/functions"
+          comm -23 "$out/zip-api" "$out/functions" > "$out/missing"
+          if test -s "$out/missing"; then cat "$out/missing"; exit 1; fi
+          echo "Verified $(wc -l < "$out/zip-api") miniz ZIP functions"
           python3 - "$out/bin/lmx_commander.lmx" <<'PY'
           from pathlib import Path
           import sys

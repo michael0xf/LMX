@@ -239,33 +239,57 @@ void nc_gui_file_icon(NcFrame *f,int y,int x,int width,const char *path,int fold
 #endif
 #endif
 }
-static void nc_draw_icon(unsigned slot,int x,int y,unsigned ink) {
+/* The footer has a two-cell slot. A list item supplies a pixel square
+   spanning both lines. Both use the same cached surface or font glyph. */
+static void *nc_small_face(int pixels,int *cw,int *ch);
+static void nc_draw_icon_box(unsigned slot,int x,int y,int width,int height,unsigned ink) {
+    if (!slot || slot>SDL_arraysize(nc_icons) || width<=0 || height<=0 ||
+        x<0 || y<0 || x>ui.px-width || y>ui.py-height) return;
     NcCachedIcon *icon=nc_icons+slot-1;
-    int side=SDL_min(2*ui.cw,ui.ch);
-    int width=2*ui.cw;
+    if (!icon->key) return;
+    int side=SDL_min(width,height);
     if (icon->surface) {
         SDL_Surface *s=icon->surface;
-        int size=SDL_max(1,side),longer=SDL_max(s->w,s->h);
-        int w=SDL_max(1,s->w*size/longer),h=SDL_max(1,s->h*size/longer);
-        SDL_Rect dst={x+(width-w)/2,y+(ui.ch-h)/2,w,h};
+        int longer=SDL_max(s->w,s->h);
+        int w=SDL_max(1,s->w*side/longer),h=SDL_max(1,s->h*side/longer);
+        SDL_Rect dst={x+(width-w)/2,y+(height-h)/2,w,h};
         SDL_BlitSurfaceScaled(s,NULL,ui.canvas,&dst,SDL_SCALEMODE_NEAREST);
         return;
     }
-    /* Let the host draw each caption first, including its font cascade.
-       A missing theme icon and a missing font glyph are different cases. */
     const char *s=icon->kind==NC_BUILTIN_ICON?nc_builtin_glyph(icon->key):
                   icon->kind==NC_FOLDER_ICON?"📁":icon->kind==NC_FILE_ICON?"📄":"🖥";
-    if (icon->kind==NC_FILE_ICON && strchr(icon->key,'/')) {
-        const char *symbol=nc_file_symbol(icon->key);
-        if (symbol) s=symbol;
+    if (icon->kind==NC_FILE_ICON) {
+        if (!strcmp(icon->key,"audio-x-generic")) s="♫";
+        else if (!strcmp(icon->key,"package-x-generic")) s="▦";
+        else if (!strcmp(icon->key,"text-x-generic")) s="▤";
+        else if (strchr(icon->key,'/') || *icon->key=='.') {
+            const char *symbol=nc_file_symbol(icon->key);
+            if (symbol) s=symbol;
+        }
     }
-    if (x<0 || y<0 || x+width>ui.px || y+ui.ch>ui.py) return;
     int bytes=(int)strlen(s),stride=ui.canvas->pitch/4;
-    unsigned *dst=(unsigned *)ui.canvas->pixels+y*stride+x;
+    void *font=ui.font;
+    int ch=ui.ch;
+    if (height!=ui.ch) {
+        int w,h;
+        void *face=nc_small_face(SDL_min(256,side)&~1,&w,&h);
+        if (face && h>0 && h<=height) {
+            font=face;
+            ch=h;
+        }
+    }
+    if (ch>height) return;
+    unsigned *dst=(unsigned *)ui.canvas->pixels+(y+(height-ch)/2)*stride+x;
     if (bytes==2 && (unsigned char)s[0]<128) {
-        nc_font_draw(ui.font,s,1,dst,stride,ui.cw,ui.ch,ink);
-        nc_font_draw(ui.font,s+1,1,dst+ui.cw,stride,ui.cw,ui.ch,ink);
-    } else if (!nc_font_draw(ui.font,s,bytes,dst,stride,width,ui.ch,ink))
-        nc_font_draw(ui.font,"?",1,dst,stride,width,ui.ch,ink);
+        nc_font_draw(font,s,1,dst,stride,width/2,ch,ink);
+        nc_font_draw(font,s+1,1,dst+width/2,stride,width-width/2,ch,ink);
+    } else if (!nc_font_draw(font,s,bytes,dst,stride,width,ch,ink))
+        nc_font_draw(font,"?",1,dst,stride,width,ch,ink);
+}
+static void nc_draw_icon(unsigned slot,int x,int y,unsigned ink) {
+    nc_draw_icon_box(slot,x,y,2*ui.cw,ui.ch,ink);
+}
+static void nc_draw_item_icon(unsigned slot,int x,int y,int side,unsigned ink) {
+    nc_draw_icon_box(slot,x,y,side,side,ink);
 }
 #endif

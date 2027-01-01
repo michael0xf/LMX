@@ -14,11 +14,11 @@ static struct {
     int x,y,select,anchor,extent,keyboard,hot,held,grip,focused,drag;
     int firstCol,lastCol,firstRow,lastRow,terminalSelection,panels,stacked,divider;
     int keypad,paneCount,imageX,imageY,imageWidth,imageHeight;
-    unsigned dialogPills,pillCount,captionCount;
+    unsigned dialogPills,pillCount,itemCount;
     NcPaneRect dialog,panes[2];
     NcCell *cells;
-    NcCaption *captions;
-    unsigned captionRoom;
+    NcItemBox *items;
+    unsigned itemRoom;
     char *text;
     size_t cell_n,text_n,used;
     const unsigned *qr,*photo,*paint;
@@ -42,7 +42,7 @@ static void nc_damage_reset(void) {
 
 static void nc_damage_close(void) {
     free(nc_seen.cells);
-    free(nc_seen.captions);
+    free(nc_seen.items);
     free(nc_seen.text);
     free(nc_seen.editing);
     memset(&nc_seen,0,sizeof nc_seen);
@@ -123,7 +123,7 @@ static int nc_cell_same(const NcFrame *f,int i) {
     const NcCell *a=f->cells+i,*b=nc_seen.cells+i;
     if (a->len!=b->len || a->width!=b->width || a->role!=b->role || a->start!=b->start ||
         a->attrs!=b->attrs || a->appIcon!=b->appIcon || a->pill!=b->pill ||
-        a->caption!=b->caption || a->fg!=b->fg || a->bg!=b->bg || a->trail!=b->trail)
+        a->itemBox!=b->itemBox || a->fg!=b->fg || a->bg!=b->bg || a->trail!=b->trail)
         return 0;
     if (!a->len) return 1;
     if ((size_t)a->off+a->len>f->used || (size_t)b->off+b->len>nc_seen.used) return 0;
@@ -188,21 +188,21 @@ static void nc_damage_collect(const NcFrame *f) {
         int was=nc_seen_contains(i,f->cols);
         if (!nc_cell_same(f,i) || now!=was) nc_damage_cell(f,i);
     }
-    /* A small run can show more characters than its backing cells.
-       A changed suffix (e.g. minutes) must repaint the entire run. */
-    if (f->captionCount==nc_seen.captionCount) {
-        for (unsigned j=0;j<f->captionCount;j++) {
-            const NcCaption *a=f->captions+j,*b=nc_seen.captions+j;
-            if (a->pos==b->pos && a->w==b->w && ui.select==nc_seen.select &&
-                !strcmp(f->text+a->text,nc_seen.text+b->text)) {
-                int k=0;
-                while (k<a->w && nc_caption_visible(f->cells+a->pos+k,j+1)==
-                                 nc_caption_visible(nc_seen.cells+b->pos+k,j+1)) k++;
-                if (k==a->w) continue;
-            }
-            nc_damage_add((a->pos%f->cols)*ui.cw,(a->pos/f->cols)*ui.ch,a->w*ui.cw,ui.ch);
+    /* A number, picture or centred name straddles two rows. Damage both
+       when its content, focus or visibility changes, including partial menus. */
+    if (f->itemCount==nc_seen.itemCount) {
+        for (unsigned j=0;j<f->itemCount;j++) {
+            const NcItemBox *a=f->items+j,*b=nc_seen.items+j;
+            int same=a->pos==b->pos && a->w==b->w && a->side==b->side &&
+                a->lines==b->lines && a->number==b->number && ui.select==nc_seen.select &&
+                !strcmp(a->info,b->info);
+            for (int r=0;same && r<2;r++)
+                for (int k=0;k<a->w;k++)
+                    if (!nc_cell_same(f,a->pos+r*f->cols+k)) { same=0; break; }
+            if (same) continue;
+            nc_damage_add((a->pos%f->cols)*ui.cw,(a->pos/f->cols)*ui.ch,a->w*ui.cw,2*ui.ch);
             if (a->pos!=b->pos || a->w!=b->w)
-                nc_damage_add((b->pos%f->cols)*ui.cw,(b->pos/f->cols)*ui.ch,b->w*ui.cw,ui.ch);
+                nc_damage_add((b->pos%f->cols)*ui.cw,(b->pos/f->cols)*ui.ch,b->w*ui.cw,2*ui.ch);
         }
     }
     if (f->x!=nc_seen.x || f->y!=nc_seen.y ||
@@ -227,9 +227,9 @@ static void nc_damage_collect(const NcFrame *f) {
         memcmp(f->panes,nc_seen.panes,sizeof nc_seen.panes) ||
         f->imageX!=nc_seen.imageX || f->imageY!=nc_seen.imageY ||
         f->imageWidth!=nc_seen.imageWidth || f->imageHeight!=nc_seen.imageHeight ||
-        f->captionCount!=nc_seen.captionCount || f->pillCount!=nc_seen.pillCount ||
+        f->itemCount!=nc_seen.itemCount || f->pillCount!=nc_seen.pillCount ||
         f->dialogPills!=nc_seen.dialogPills) {
-        if (f->captionCount!=nc_seen.captionCount || f->pillCount!=nc_seen.pillCount ||
+        if (f->itemCount!=nc_seen.itemCount || f->pillCount!=nc_seen.pillCount ||
             f->dialogPills!=nc_seen.dialogPills)
             nc_damage_all_screen();
         else {
@@ -341,14 +341,14 @@ static int nc_damage_save(const NcFrame *f) {
     nc_seen.imageX=f->imageX; nc_seen.imageY=f->imageY;
     nc_seen.imageWidth=f->imageWidth; nc_seen.imageHeight=f->imageHeight;
     nc_seen.dialogPills=f->dialogPills; nc_seen.pillCount=f->pillCount;
-    if (f->captionCount>nc_seen.captionRoom) {
-        NcCaption *next=realloc(nc_seen.captions,f->captionRoom*sizeof *next);
+    if (f->itemCount>nc_seen.itemRoom) {
+        NcItemBox *next=realloc(nc_seen.items,f->itemRoom*sizeof *next);
         if (!next) { nc_seen.valid=0; return 0; }
-        nc_seen.captions=next; nc_seen.captionRoom=f->captionRoom;
+        nc_seen.items=next; nc_seen.itemRoom=f->itemRoom;
     }
-    if (f->captionCount)
-        memcpy(nc_seen.captions,f->captions,f->captionCount*sizeof *f->captions);
-    nc_seen.captionCount=f->captionCount;
+    if (f->itemCount)
+        memcpy(nc_seen.items,f->items,f->itemCount*sizeof *f->items);
+    nc_seen.itemCount=f->itemCount;
     nc_seen.dialog=f->dialog;
     memcpy(nc_seen.panes,f->panes,sizeof nc_seen.panes);
     memcpy(nc_seen.tracks,ui.tracks,sizeof ui.tracks);

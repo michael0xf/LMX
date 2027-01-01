@@ -12,14 +12,16 @@ typedef struct { unsigned off; unsigned short len; unsigned char width, role, st
     unsigned char attrs;
 #if defined(NC_GUI) || defined(NC_MIRROR)
     unsigned short appIcon;
-    unsigned pill,caption;
+    unsigned pill,itemBox;
     unsigned fg,bg;
 #endif
     int trail;
 } NcCell;
 typedef struct { int x,y,w,h,active,firstRow,focusRow,files; } NcPaneRect;
 typedef struct { int x,y,w,h,first,lines,widest,role,focus; } NcPill;
-typedef struct { int pos,w; unsigned text; } NcCaption;
+/* One box is shared by both rows. Its cells are also the hit map, so a
+   modal overlay removes the covered targets through nc_frame_line. */
+typedef struct { int pos,w,side,lines,number; char info[64]; } NcItemBox;
 typedef struct {
 #if defined(NC_GUI) || defined(NC_MIRROR)
     NcPaneRect panes[2],dialog;
@@ -27,8 +29,8 @@ typedef struct {
     int paneCount;
     NcPill *pills;
     unsigned pillCount,pillRoom;
-    NcCaption *captions;
-    unsigned captionCount,captionRoom;
+    NcItemBox *items;
+    unsigned itemCount,itemRoom;
     unsigned long long serial;
     int imageX,imageY,imageWidth,imageHeight,keypad;
 #endif
@@ -49,7 +51,7 @@ static inline int nc_terminal_key_hit(int x,int y) { (void)x; (void)y; return 12
 static void nc_frame_close(void) {
 #if defined(NC_GUI) || defined(NC_MIRROR)
     free(nc_frame.pills);
-    free(nc_frame.captions);
+    free(nc_frame.items);
 #endif
     free(nc_frame.cells);
     free(nc_frame.text);
@@ -68,7 +70,7 @@ static void nc_frame_begin(int w,int h,int light) {
     }
 #if defined(NC_GUI) || defined(NC_MIRROR)
     f->imageWidth=f->imageHeight=f->keypad=f->paneCount=0;
-    f->pillCount=f->captionCount=f->dialog.w=f->dialogList=0;
+    f->pillCount=f->itemCount=f->dialog.w=f->dialogList=0;
     ++f->serial;
 #endif
     f->cols=w; f->rows=h; f->light=light;
@@ -138,35 +140,34 @@ static inline int nc_frame_trail_at(int x,int y) {
 #endif
 #ifdef NC_GUI
 #define nc_app_graphics 1
-int nc_metadata_piece(char *out,const char *s,int width,int offset);
-/* Keep a full copy separate from the clipped terminal cells. A repaint may
-   outlive the source directory. An overlay invalidates the covered cells. */
-static inline void nc_metadata_caption(int y,int x,int w,const char *text) {
+int nc_item_cells(int width);
+int nc_item_tail(int width,const char *info);
+static inline void nc_frame_item(int y,int x,int w,int side,int lines,int number,const char *info) {
     NcFrame *f=&nc_frame;
-    if (f->failed || x<0 || y<0 || w<1 || w>f->cols-x || y>=f->rows || !text || !*text) return;
-    if (f->captionCount==f->captionRoom) {
-        if (f->captionRoom>=4194304U) return;
-        unsigned room=f->captionRoom?f->captionRoom*2:64;
-        NcCaption *items=realloc(f->captions,room*sizeof *items);
-        if (!items) return;
-        f->captions=items; f->captionRoom=room;
-    }
-    size_t len=strlen(text)+1;
-    size_t need=f->used+len;
-    if (need>64u*1024*1024) return;
-    if (need>f->room) {
-        size_t room=f->room?f->room*2:8192;
-        if (room<need) room=need;
-        char *next=realloc(f->text,room);
+    if (f->failed || x<0 || y<0 || side<1 || w<=3*side || w>f->cols-x || y>=f->rows-1) return;
+    if (f->itemCount==f->itemRoom) {
+        unsigned room=f->itemRoom?f->itemRoom*2:64;
+        NcItemBox *next=realloc(f->items,room*sizeof *next);
         if (!next) return;
-        f->text=next; f->room=room;
+        f->items=next; f->itemRoom=room;
     }
     int pos=y*f->cols+x;
-    unsigned off=(unsigned)f->used;
-    memcpy(f->text+off,text,len);
-    f->used=need;
-    f->captions[f->captionCount++]=(NcCaption){pos,w,off};
-    for (int j=0;j<w;j++) f->cells[pos+j].caption=f->captionCount;
+    NcItemBox *box=&f->items[f->itemCount++];
+    *box=(NcItemBox){pos,w,side,lines,number};
+    if (info) snprintf(box->info,sizeof box->info,"%s",info);
+    for (int row=0;row<2;row++) {
+        NcCell *cells=f->cells+pos+row*f->cols;
+        for (int j=0;j<w;j++) cells[j].itemBox=f->itemCount;
+    }
+}
+static inline int nc_item_part(int x,int y) {
+    const NcFrame *f=&nc_frame;
+    if (f->failed || x<0 || y<0 || x>=f->cols || y>=f->rows) return 0;
+    unsigned id=f->cells[y*f->cols+x].itemBox;
+    if (!id || id>f->itemCount) return 0;
+    const NcItemBox *box=&f->items[id-1];
+    int i=x-box->pos%f->cols;
+    return i<box->side?1:i<2*box->side?2:i>=box->w-box->side?3:4;
 }
 int nc_gui_cached_icon(NcFrame *f,int y,int x,const char *path);
 static inline int nc_cached_icon(int y,int x,const char *path) {
@@ -187,8 +188,10 @@ static inline void nc_file_icon(int y,int x,int width,const char *path,int folde
 }
 #else
 #define nc_app_graphics 0
-#define nc_metadata_piece(out,s,width,offset) 0
-#define nc_metadata_caption(y,x,w,text) ((void)0)
+#define nc_item_cells(width) 0
+#define nc_item_tail(width,info) (width)
+#define nc_frame_item(y,x,w,side,lines,number,info) ((void)0)
+#define nc_item_part(x,y) 0
 #define nc_cached_icon(y,x,path) 0
 #define nc_builtin_icon(y,x,key) ((void)0)
 #define nc_app_icon(y,x,width,path,name) 1

@@ -1,4 +1,5 @@
-"""Check variable-height file cards in an NC_SDL_CHECK build."""
+"""Check two-line file items in the logical and rendered SDL frames."""
+import os
 from pathlib import Path
 import re
 from struct import pack, unpack_from
@@ -39,23 +40,47 @@ def bitmap(ui):
     return cw, ch, pixel
 
 
-def snapshot(ui):
+def alignment(ui, x, dots, short, long, files):
     cw, ch, pixel = bitmap(ui)
 
-    def ink(x, y, length=1):
-        # Compare glyphs independently of the focus colour.
-        pixels = []
-        for py in range(y * ch, (y + 1) * ch):
-            for px in range(x * cw, (x + length) * cw):
-                pixels.append(pixel(px, py))
-        return [p != pixels[0] for p in pixels]
+    def ink(left, row, right):
+        # Test the actual pixels. The logical frame records a label only
+        # at the upper left of its box, without alignment or small text.
+        x0, y0 = left * cw, row * ch
+        background = pixel(x0, y0)
+        return {(i, j) for j in range(2 * ch) for i in range((right - left) * cw)
+                if pixel(x0 + i, y0 + j) != background}
 
-    def ink_height(x, y, length=1):
-        pixels = ink(x, y, length)
-        pitch = cw * length
-        return sum(any(pixels[i:i + pitch]) for i in range(0, len(pixels), pitch))
+    def bounds(points):
+        assert points, 'empty label'
+        xs, ys = zip(*points)
+        return min(xs), min(ys), max(xs) + 1, max(ys) + 1
 
-    return ink, ink_height
+    for left in (x - 4, dots):
+        points = ink(left, short, left + 4)
+        x0, y0, x1, y1 = bounds(points)
+        assert abs(x0 + x1 - 4 * cw) <= cw, (left, x0, x1)
+        assert abs(y0 + y1 - 2 * ch) <= ch // 2, (left, y0, y1)
+        if left == dots:
+            columns = {px for px, _ in points}
+            assert sum(px - 1 not in columns for px in columns) == 3, columns
+    # The first digit has the same size whether the name takes one line
+    # or two. Only the one-line name moves to the vertical centre.
+    _, t, _, b = bounds(ink(x, short, x + 1))
+    assert abs(t + b - 2 * ch) <= ch // 2, (t, b)
+    _, top, _, bottom = bounds([(i, j) for i, j in ink(x, long, x + 1) if j < ch])
+    assert top < t and bottom - top == b - t, (top, bottom, t, b)
+
+    # Three files in a single frame. First only the size changes,
+    # then only the date. Read left to right and keep both at bottom right.
+    details = [ink(x + 6, row, dots) for row in files]
+    left, top, right, bottom = bounds(details[0])
+    assert (dots - x - 6) * cw - right <= cw, (left, right)
+    assert 2 * ch - bottom <= ch // 3 and top >= ch, (top, bottom)
+    assert 0 < bottom - top < b - t, (bottom - top, b - t)
+    size = bounds(details[0] ^ details[1])
+    stamp = bounds(details[1] ^ details[2])
+    assert size[2] < stamp[0], (size, stamp)
 
 
 def previews(exe):
@@ -80,17 +105,18 @@ def previews(exe):
         positions = []
         for name in ('!0.png', '!1.png'):
             y = next(i for i, row in enumerate(rows) if name in row)
-            positions.append((rows[y].index(name) - 2, y))
+            positions.append((rows[y].index(name) - 8, y))
         # Decode happens off the display thread. Wait for both results and
         # inspect each item's actual icon, independently of the footer.
         deadline = monotonic() + 6
         while True:
             cw, ch, pixel = bitmap(ui)
-            side = min(2 * cw, ch)
+            side = 2 * ch
+            assert abs(4 * cw - side) <= 2, (cw, ch)
             squares = []
             for col, row in positions:
-                x = col * cw + (2 * cw - side) // 2
-                y = row * ch + (ch - side) // 2
+                x = col * cw + (4 * cw - side) // 2
+                y = row * ch
                 squares.append([pixel(x + i, y + j) for j in range(side) for i in range(side)])
             if all(square.count(c) >= side * side * 9 // 10 for square, c in zip(squares, colours)):
                 assert all(orange not in square for square in squares), 'uncropped orange bars'
@@ -110,7 +136,7 @@ def previews(exe):
             (left / f'item{i:02}.txt').touch()
         ui = Sdl(str(exe), root, LMX_SDL_TEST_FONT='20')
         try:
-            grid_resizer(ui)(84, 38)
+            grid_resizer(ui)(120, 38)
             check(ui, (green, pink))
             ui.event('End')
             assert '!0.png' not in ui.wait('item79.txt', 5)
@@ -126,86 +152,39 @@ def previews(exe):
     print('PASS SDL square image previews, scroll and refresh with unchanged filenames')
 
 
-def card_text(rows, x, name):
-    # Find the end of the name even when its last row also contains facts.
-    # The logical frame can show fewer characters than the small pixel font.
-    parts = []
-    rest = name
-    for line in rows:
-        text = line[x:].partition('…')[0].rstrip()
-        if text.startswith(rest):
-            parts.append(rest)
-            tail = text[len(rest):]
-            assert not tail or tail.startswith(' '), (name, rows)
-            extra = [row[x:].strip() for row in rows[len(parts):]]
-            assert all(extra), (name, rows)
-            return parts, tail.strip(), extra
-        assert text and rest.startswith(text), (name, rows)
-        parts.append(text)
-        rest = rest[len(text):].lstrip(' ')
-    raise AssertionError((name, rows))
+def card_text(rows, x):
+    assert len(rows) == 2 and '…' in rows[0] and '…' not in rows[1], rows
+    return [line[x:].partition('…')[0].rstrip() for line in rows]
 
 
 def layout(ui):
-    frame = ui.wait('03.txt', 5)
+    frame = ui.wait('04.txt', 5)
     column = [row.partition('│')[0] for row in frame.splitlines()]
-    ink, ink_height = snapshot(ui)
 
     def row(label):
         return next(i for i, line in enumerate(column) if label in line)
 
-    short = row('00.txt')
+    parent, folder, short, first, *files = [
+        row(label) for label in ('..', DIRECTORY[:8], '00.txt', NAME[:8], '02.txt', '03.txt', '04.txt')]
     x = column[short].index('00.txt')
     dots = column[short].index('…')
-    zero = ink(x, short)
-    # The last cell belongs to the double border. Both action cells
-    # must remain tappable, with the glyph in the inner one.
-    assert any(zero) and column[short][dots:] == '… ', frame
-    width = dots - x
-    assert '00.txt 5 B' in column[short], frame
-    assert 0 < ink_height(x + len('00.txt '), short, 3) < ink_height(x, short), frame
-    short_height = row(NAME[:8]) - short
-    assert short_height in (1, 2) and row('03.txt') - row('02.txt') == short_height, frame
-    if width >= 24:
-        assert short_height == 1, frame
-
-    def card(name, following, info):
-        first, after = row(name[:8]), row(following)
-        # The action is at the right of the first name line. It never
-        # receives a separate row or moves into the continuation or date.
-        assert column[first].rstrip().endswith('…'), frame
-        assert cells(column[first].split('…')[0]) == dots, frame
-        assert all('…' not in line for line in column[first + 1:after]), frame
-        parts, tail, extra = card_text(column[first:after], x, name)
-        assert len(parts) >= 2 and all(parts) and ''.join(parts) == name, (parts, frame)
-        room = width - cells(parts[-1]) - 1
-        if name == NAME:
-            # The size fits after the name. The complete date and time
-            # move together to the next line, with no blank spacer row.
-            assert tail == info[:room].rstrip(), frame
-            assert len(extra) == 1 and re.fullmatch(r'\d\d-\d\d-\d\d \d\d:\d\d', extra[0]), frame
-            assert 0 < ink_height(x, after - 1, 3) < ink_height(x, short), frame
-        elif room >= len(info):
-            assert tail.startswith(info), frame
-        else:
-            # Do not split 'Folder' across a short tail and the next row.
-            assert not tail and extra and extra[0].startswith(info), frame
-        # Both long labels start with the same digit as the short file.
-        # Fitting a smaller face over the cells would change its bitmap.
-        assert ink(x, first) == zero, (name, 'unexpected font size', frame)
-        for i, part in enumerate(parts):
-            assert any(ink(x, first + i, cells(part))), (part, 'blank line', frame)
-            if i:
-                # Each component of these hyphenated names fits. Break
-                # only after a separator and use the last one that fits.
-                previous = parts[i - 1]
-                word = re.match(r'[^-.]+[-.]?', part).group()
-                assert previous.endswith(('-', '.')) and cells(previous + word) > dots - x, frame
-        return first, len(parts), after - 1
-
-    directory = card(DIRECTORY, '00.txt', 'Folder')
-    file = card(NAME, '02.txt', f'{len(CONTENTS)} B')
-    return x, dots, directory, file
+    # One cell for the marker and one to protect the right border.
+    assert x == 9 and column[short][dots:] == '…    ', frame
+    for i, start in enumerate((parent, folder, short, first, *files)):
+        assert start == parent + 2 * i, frame
+        line = column[start]
+        assert cells(line.split('…')[0]) == dots, frame
+        assert '…' not in column[start + 1], frame
+        assert line[x - 4:x].strip() == str(i + 1), line
+    assert card_text(column[short:short + 2], x) == ['00.txt', ''], frame
+    for start, name in ((folder, DIRECTORY), (first, NAME)):
+        parts = card_text(column[start:start + 2], x)
+        assert all(parts) and name.startswith(''.join(parts)) and ''.join(parts) != name, (name, parts)
+        assert max(map(cells, parts)) <= dots - x, parts
+        assert parts[0].endswith('-'), parts
+    if dots - x >= 20:
+        alignment(ui, x, dots, short, first, files)
+    return x, dots, folder, first, card_text(column[first:first + 2], x)
 
 
 def copy_name(ui, x, y, expected):
@@ -228,7 +207,7 @@ def fill_down(exe):
         try:
             resize = grid_resizer(ui)
             for height in (38, 22, 38):
-                resize(84, height)
+                resize(120, height)
                 frame = ui.wait(names[-1], 5)
                 rows = frame.splitlines()
                 split = next(row.index('│') for row in rows if 'Name' in row)
@@ -254,35 +233,34 @@ def exercise(exe):
         (root / 'Right').mkdir()
         for i in range(40):
             name = NAME if i == 1 else f'{i:02d}.txt'
-            (left / name).write_text(CONTENTS if i == 1 else 'short', encoding='utf-8')
+            content = CONTENTS if i == 1 else 'longer!!' if i in (3, 4) else 'short'
+            path = left / name
+            path.write_text(content, encoding='utf-8')
+            stamp = 946684800 if i != 4 else 1530494200
+            os.utime(path, (stamp, stamp))
         ui = Sdl(str(exe), root, LMX_SDL_TEST_FONT='20')
         try:
             resize = grid_resizer(ui)
-            resize(84, 38)
-            narrow = layout(ui)
             resize(120, 38)
+            narrow = layout(ui)
+            resize(148, 38)
             wide = layout(ui)
-            x, dots, (folder, folder_lines, _), (first, lines, last) = wide
-            assert narrow[2][1] > folder_lines and narrow[3][1] > lines, (narrow, wide)
-            # The visible action and the blank continuation of the same
-            # hit area both select the right item without changing its size.
+            x, dots, folder, first, parts = wide
+            assert narrow[2:4] == wide[2:4] and cells(narrow[-1][0]) < cells(parts[0]), (narrow, wide)
+            # The entire actions square, including the blank lower
+            # half, addresses the original untruncated name.
             copy_name(ui, dots, folder, DIRECTORY)
             assert layout(ui) == wide
-            copy_name(ui, dots + 1, first + 1, NAME)
+            copy_name(ui, dots + 3, first + 1, NAME)
             assert layout(ui) == wide
             ui.event('Down')
             ui.wait('02.txt', 5, occurrences=2)
-            copy_name(ui, dots + 1, last, NAME)
+            copy_name(ui, dots + 1, first, NAME)
             assert layout(ui) == wide
 
-            # Coming back from the opposite column on a continuation
-            # row must select the long file, not the short file after it.
+            # The opposite column aligns exactly, even for long names.
             ui.event('Right')
-            ui.event('Down')
-            # The first line in the opposite column may align with any
-            # part of the long item, including the other card's details.
-            opposite = next(row.split('│')[1] for row in ui.frame().splitlines()[first + 1:first + 3]
-                            if re.search(r'\d{2}\.txt', row.split('│')[1]))
+            opposite = ui.frame().splitlines()[first].split('│')[1]
             short = re.search(r'\d{2}\.txt', opposite).group()
             ui.wait(short, 5, occurrences=2)
             ui.event('Left')
@@ -293,9 +271,9 @@ def exercise(exe):
             ui.wait(CONTENTS, 5)
             ui.event('Escape')
             ui.wait('03.txt', 5)
-            # The name, the small size beside its suffix and the date
-            # on the following row must all open the very same file.
-            for col, y in ((x + 1, first + 1), (dots - 2, first + lines - 1), (x + 1, last)):
+            # The first line, second line and bottom-right facts all open
+            # the same item, even after the preceding keyboard navigation.
+            for col, y in ((x + 1, first), (x + 1, first + 1), (dots - 1, first + 1)):
                 ui.event(f'tap {col} {y}')
                 ui.wait(CONTENTS, 5)
                 ui.event('Escape')
@@ -315,12 +293,12 @@ def words(exe):
         (root / 'Right').mkdir()
         sentence = '00 Большая синяя машина фото.png'
         archive = '01_архив_документов_2026.zip'
-        token = '02' + 'e\u0301' * 26 + '界' * 9
+        token = '02' + 'e\u0301' * 11 + '界' * 9
         for name in (sentence, archive, token, '03.txt'):
             (left / name).touch()
         ui = Sdl(str(exe), root, LMX_SDL_TEST_FONT='20')
         try:
-            grid_resizer(ui)(84, 38)
+            grid_resizer(ui)(120, 38)
             frame = ui.wait('03.txt', 5)
             column = [row.partition('│')[0] for row in frame.splitlines()]
             starts = [next(y for y, text in enumerate(column) if name in text)
@@ -328,13 +306,11 @@ def words(exe):
             x = column[starts[0]].index('00 Большая')
             dots = column[starts[0]].index('…')
             assert dots - x == 15, frame
-            lines = [card_text(column[start:stop], x, name)[0]
-                     for start, stop, name in zip(starts, starts[1:], (sentence, archive, token))]
-            assert lines[0] == ['00 Большая', 'синяя машина', 'фото.png'], frame
-            assert lines[1] == ['01_архив_', 'документов_', '2026.zip'], frame
-            assert ''.join(lines[2]) == token, frame
-            assert [cells(s) for s in lines[2]] == [15, 15, 14, 2], frame
-            assert all(not combining(s[0]) for s in lines[2]), frame
+            lines = [card_text(column[start:stop], x) for start, stop in zip(starts, starts[1:])]
+            assert lines[0][0] == '00 Большая' and lines[0][1].startswith('синяя'), lines
+            assert lines[1][0] == '01_архив_' and lines[1][1].startswith('доку'), lines
+            assert token.startswith(''.join(lines[2])) and cells(lines[2][0]) == 15, lines
+            assert all(s and not combining(s[0]) for s in lines[2]), lines
             copy_name(ui, dots, starts[0], sentence)
         finally:
             ui.close()
@@ -342,8 +318,8 @@ def words(exe):
 
 
 def overflow(exe):
-    # A name spanning more than the entire pane stays readable by scrolling.
-    # Verify the actual sequence, including the suffix split across rows.
+    # A long name is clipped to two rows. Down advances to the next
+    # item immediately. The underlying name must stay intact.
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         left = root / 'Left'
@@ -359,26 +335,17 @@ def overflow(exe):
             ui.event('Down')
             rows = ui.wait('AAA', 5).splitlines()
             top = next(i for i, line in enumerate(rows) if 'AAA' in line)
-            x = rows[top].index('AAA')
-            found = ''
-            for _ in range(len(name)):
-                line = ui.frame().splitlines()[top]
-                part = line[x:].partition('…')[0].rstrip()
-                assert part and name.startswith(found + part), (part, found, line)
-                found += part
-                if name[len(found):] in ''.join(
-                        s[x:].partition('│')[0].strip()
-                        for s in ui.frame().splitlines()[top + 1:-3]):
-                    break
-                ui.event('Down')
-            assert found != name and len(found) > 10, found
-            ui.event('Home')
+            assert 'b.txt' in rows[top + 2] and 'DONE.txt' not in ''.join(rows[top:top + 2]), rows
             ui.event('Down')
+            ui.wait('b.txt', 5, occurrences=2)
+            ui.event('Up')
+            ui.event('Return')
+            ui.wait('yes', 5)
+            ui.event('Escape')
             ui.wait('AAA', 5)
         finally:
             ui.close()
-    print('PASS SDL scrolling a filename taller than a column')
-
+    print('PASS SDL clipped long filename, selection and opening')
 
 
 if __name__ == '__main__':

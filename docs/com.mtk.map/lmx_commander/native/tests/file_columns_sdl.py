@@ -83,27 +83,33 @@ def opposite(ui, prefix):
     pattern = prefix + r'\d{3}\.txt'
     pairs = []
     rows = frame.splitlines()
-    # The parent has no metadata. A title on the right may face the
-    # second line of the card on the left. Test both alignments.
+    # Two rows per item, including "..". Names in both columns
+    # start on the same line, after the mark, picture and number.
     for y, line in enumerate(rows):
         for second in re.finditer(pattern, line):
             sep = line.rfind('│', 0, second.start())
-            if sep < 0 or second.start() - sep > 6 or '…' not in line[second.end():]:
+            if sep < 0 or second.start() != sep + 10 or '…' not in line[second.end():]:
                 continue
-            for top in (y, y-1):
-                first = re.search(pattern, rows[top])
-                if first and first.end() < sep:
-                    pairs.append((y, line, first, second))
-                    break
+            first = re.search(pattern, line[:sep])
+            if first:
+                pairs.append((y, line, first, second))
     assert len(pairs) >= 4, frame
-    # Open a text item in place and return to the same selection.
+    assert all(b[0] - a[0] == 2 for a, b in zip(pairs, pairs[1:])), frame
     y, line, first, second = next(pair for pair in pairs[2:] if frame.count(pair[3].group()) == 1)
     sep = line.index('│', first.end(), second.start())
     x = second.start() + 2
-    # Row actions belong to the pointed card, even when another card or
-    # the opposite panel had focus. The text itself must still open it.
+    # Both halves of the number toggle this item even when the other
+    # pane had focus. The actions square must not change the mark.
+    number = second.start() - 4
+    assert line[number:second.start()].strip().isdigit(), line
+    ui.event(f'tap {number} {y}')
+    marked = ui.wait('1 selected', 5)
+    assert marked.splitlines()[y][sep + 1] == '*', marked
+    ui.event(f'tap {number + 3} {y + 1}')
+    unmarked = ui.wait('bytes in 80 files', 5, occurrences=2)
+    assert unmarked.splitlines()[y][sep + 1] != '*' and '1 selected' not in unmarked, unmarked
     more = line.index('…', second.end())
-    ui.event(f'tap {more} {y}')
+    ui.event(f'tap {more + 3} {y + 1}')
     actions = ui.wait('Копировать имя', 5)
     assert all(label in actions for label in ('Открыть в системе', 'Текстовый редактор',
                'Вставить путь', 'В закладки', 'Контрольные суммы', 'Байты файла')), actions

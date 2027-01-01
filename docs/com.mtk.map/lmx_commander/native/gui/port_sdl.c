@@ -635,7 +635,7 @@ static void nc_present_dialog(const NcFrame *f) {
             if (p->len) nc_draw(x,y,w,f->text+p->off,p->len,nc_pixel(ink.fg));
         }
     }
-    if (!ui.select) nc_draw_captions(f,1);
+    if (!ui.select) nc_draw_items(f,1);
     for (unsigned id=f->dialogPills+1;id<=f->pillCount;id++) nc_pill_draw(f,id);
 }
 #include "damage.h"
@@ -683,7 +683,7 @@ static void nc_paint_scene(const NcFrame *f) {
         }
         {
             int extra=nc_nav_field(p->role)?nc_nav_extra(f,i):0;
-            int wide=p->appIcon && i%f->cols+1<f->cols && p[1].appIcon==p->appIcon?2*ui.cw:w;
+            int wide=!p->itemBox && p->appIcon && i%f->cols+1<f->cols && p[1].appIcon==p->appIcon?2*ui.cw:w;
             if (!nc_visible(x,y-extra,wide,ui.ch+extra)) {
                 if (wide>w) ++i;
                 continue;
@@ -700,7 +700,11 @@ static void nc_paint_scene(const NcFrame *f) {
         }
         if (p->attrs&NC_NAV_MATCH) ink=(NcInk){NC_BLACK,NC_YELLOW};
         if (ui.select && i>=lo && i<=hi && nc_selection_contains(f,i)) ink=(NcInk){NC_BLACK,NC_BRIGHT_CYAN};
-        if (p->appIcon && i%f->cols+1<f->cols && p[1].appIcon==p->appIcon) {
+        if (p->itemBox && !ui.select) {
+            nc_fill(x,y,w,ui.ch,nc_pixel(ink.bg));
+            continue;
+        }
+        if (!p->itemBox && p->appIcon && i%f->cols+1<f->cols && p[1].appIcon==p->appIcon) {
             nc_fill(x,y,2*ui.cw,ui.ch,nc_pixel(ink.bg));
             nc_draw_icon(p->appIcon,x,y,nc_pixel(ink.fg));
             ++i;
@@ -724,7 +728,7 @@ static void nc_paint_scene(const NcFrame *f) {
         if (p->attrs&NC_UNDERLINE) nc_fill(x,y+ui.ch-2,w,1,nc_pixel(ink.fg));
         if (p->attrs&NC_STRIKE) nc_fill(x,y+ui.ch/2,w,1,nc_pixel(ink.fg));
     }
-    if (!ui.select) nc_draw_captions(f,0);
+    if (!ui.select) nc_draw_items(f,0);
     if (brush.active) nc_blit_paint(f);
     else nc_blit_picture(f);
     nc_math_blit();

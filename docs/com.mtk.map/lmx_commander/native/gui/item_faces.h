@@ -21,25 +21,15 @@ static void *nc_small_face(int pixels,int *cw,int *ch) {
     *cw=f->cw; *ch=f->ch;
     return f->font;
 }
-static int nc_item_cluster(const char **s) {
-    int cols=vterm_unicode_width(SDL_StepUTF8(s,NULL));
-    while (**s) {
-        const char *next=*s;
-        if (vterm_unicode_width(SDL_StepUTF8(&next,NULL))) break;
-        *s=next;
-    }
-    return SDL_max(cols,1);
-}
-/* Cache actual metrics, not a ratio of the requested font heights.
-   Card height, touch targets and the final glyphs all use this face. */
+/* A centred one-line title leaves half a row free below it. */
 static const NcSmallFace *nc_detail_face(void) {
     if (!nc_detail.attempted) {
         int px=nc_gui_pixels(ui.details?ui.details:ui.initial/2);
         nc_detail=(NcSmallFace){ui.font,ui.cw,ui.ch,1};
-        for (px=SDL_min(px,ui.ch-2)&~1;px>=4;px-=2) {
+        for (px=SDL_min(px,ui.ch/2)&~1;px>=4;px-=2) {
             int w,h;
             void *font=nc_small_face(px,&w,&h);
-            if (font && w>0 && h>0 && h<=ui.ch) {
+            if (font && w>0 && h>0 && h<=ui.ch/2) {
                 nc_detail=(NcSmallFace){font,w,h,1};
                 break;
             }
@@ -48,95 +38,135 @@ static const NcSmallFace *nc_detail_face(void) {
     return &nc_detail;
 }
 
-/* File facts come from NcFileCard.lines[][64]. Return bytes consumed,
-   including the spaces at the break. Never split a word just to fill
-   a short tail after a name. Split only if even a full row is too narrow. */
-int nc_metadata_piece(char *out,const char *s,int width,int offset) {
-    if (!s || !*s || width<=offset || offset<0) return 0;
-    const NcSmallFace *face=nc_detail_face();
-    if (face->cw<1) return 0;
-    int left=(width-offset)*ui.cw/face->cw;
-    /* Thousands separators and the byte unit belong to one number.
-       NcFileCard separates that value from the timestamp with two spaces. */
-    const char *stamp=strstr(s,"  ");
-    if (offset && stamp && stamp-s>left && stamp-s<=width*ui.cw/face->cw) return 0;
-    const char *end=s,*space=NULL;
-    while (*end) {
-        const char *next=end;
-        int cells=nc_item_cluster(&next);
-        if (*end==' ') space=end;
-        if (cells>left) {
-            if (space) end=space;
-            else if (offset) return 0;
-            break;
-        }
-        left-=cells;
-        end=next;
-    }
-    if (end==s || end-s>=64) return 0;
-    memcpy(out,s,(size_t)(end-s));
-    out[end-s]=0;
-    while (*end==' ') end++;
-    return (int)(end-s);
+/* The three button slots share the same pitch. Round up to whole grid
+   cells for hit testing, then centre a true pixel square inside the slot. */
+int nc_item_cells(int width) {
+    int cells=(2*ui.ch+ui.cw-1)/ui.cw;
+    return SDL_max(2,SDL_min(cells,(width-5)/3));
 }
 
-static int nc_caption_visible(const NcCell *p,unsigned id) {
-    return p->caption==id && !(p->attrs&NC_NAV_MATCH) && !p->pill;
+typedef struct {
+    const char *line[2];
+    int len[2],width;
+    NcSmallFace face;
+} NcFacts;
+
+/* The card stores an ASCII byte count and timestamp separated by two
+   spaces. When necessary, stack those two fields at the right edge.
+   A single centred name leaves half a row below it. */
+static NcFacts nc_facts(const char *s,int width,int lines) {
+    NcFacts m={0};
+    if (!s || !*s || width<=0) return m;
+    m.face=*nc_detail_face();
+    m.line[1]=s;
+    int n=(int)strlen(s);
+    int maxWidth=width*ui.cw;
+    const char *split=strstr(s,"  ");
+    /* Keep the size before the date on a single baseline when that
+       still leaves at least six letters and a gap on the second row. */
+    if (lines==2 && split && n*m.face.cw>maxWidth-7*ui.cw) {
+        m.line[0]=s;
+        m.len[0]=(int)(split-s);
+        m.line[1]=split+2;
+        n-=m.len[0]+2;
+    }
+    m.len[1]=n;
+    int longest=SDL_max(n,m.len[0]);
+    if (lines==2) maxWidth=SDL_max(ui.cw,maxWidth-3*ui.cw);
+    for (int size=(m.face.ch-1)&~1;size>=4 && longest*m.face.cw>maxWidth;size-=2) {
+        int w,h;
+        void *font=nc_small_face(size,&w,&h);
+        if (font && w>0 && h>0 && h<=ui.ch/2 && w<m.face.cw)
+            m.face=(NcSmallFace){font,w,h,1};
+    }
+    if (!m.face.font || m.face.ch>ui.ch/2 || m.face.cw<=0) return (NcFacts){0};
+    m.width=SDL_min(longest*m.face.cw,maxWidth);
+    return m;
 }
-static void nc_metadata_label(const char *s,int x,int y,int width,int height,unsigned fg,
-                              const NcCell *cells,unsigned id) {
-    int origin=x;
-    const NcSmallFace *face=nc_detail_face();
-    if (!face->font || face->ch>height) return;
-    /* Align the small text with the lower part of the name's line. */
-    y+=(height-face->ch)*3/4;
+int nc_item_tail(int width,const char *info) {
+    NcFacts m=nc_facts(info,width,2);
+    if (!m.width) return width;
+    return SDL_max(1,width-(m.width+ui.cw-1)/ui.cw-1);
+}
+
+static int nc_box_visible(const NcFrame *f,const NcCell *row,unsigned id,int n) {
+    for (int i=0;i<n;i++)
+        if (row[i].itemBox!=id || row[f->cols+i].itemBox!=id ||
+            row[i].pill || row[f->cols+i].pill) return 0;
+    return 1;
+}
+
+/* Both number and file facts are left-to-right ASCII. The caller places
+   the measured run at the centre or at the bottom right of its box. */
+static void nc_item_run(const NcSmallFace *font,const char *s,int n,int x,int y,unsigned ink) {
+    if (!n || !nc_visible(x,y,n*font->cw,font->ch)) return;
     int stride=ui.canvas->pitch/4;
-    while (*s) {
-        const char *first=s;
-        int w=nc_item_cluster(&s)*face->cw;
-        if (w>width) break;
-        int col=(x-origin)/ui.cw,last=(x+w-1-origin)/ui.cw;
-        while (col<=last && nc_caption_visible(cells+col,id)) col++;
-        if (col>last) {
-            unsigned *dst=(unsigned *)ui.canvas->pixels+y*stride+x;
-            if (!nc_font_draw(face->font,first,(int)(s-first),dst,stride,w,face->ch,fg))
-                nc_font_draw(face->font,"?",1,dst,stride,w,face->ch,fg);
+    unsigned *dst=(unsigned *)ui.canvas->pixels+y*stride+x;
+    for (int j=0;j<n;j++,dst+=font->cw)
+        nc_font_draw(font->font,s+j,1,dst,stride,font->cw,font->ch,ink);
+}
+
+/* A two-digit ordinal should stay legible beside the title. Keep the
+   same size as the list grows until the digits need a smaller face. */
+static void nc_item_number_label(int value,int x,int cy,int width,unsigned fg) {
+    char number[24];
+    int n=snprintf(number,sizeof number,"%d",value);
+    for (int size=(ui.ch*3/4)&~1;size>=4;size-=2) {
+        NcSmallFace face={0};
+        face.font=nc_small_face(size,&face.cw,&face.ch);
+        int length=n*face.cw;
+        if (face.font && face.cw>0 && length<=width && face.ch>0 && face.ch<=ui.ch) {
+            nc_item_run(&face,number,n,x+(width-length)/2,cy-face.ch/2,fg);
+            return;
         }
-        width-=w;
-        x+=w;
     }
 }
-/* Modal content is composited after the image, keyboard and pane outlines.
-   Paint each fitted label once, on the same layer as its original cells. */
-static void nc_draw_captions(const NcFrame *f,int modal) {
-    if (!f || !f->captions) return;
-    for (unsigned id=1;id<=f->captionCount;id++) {
-        const NcCaption *b=f->captions+id-1;
+
+static void nc_draw_items(const NcFrame *f,int modal) {
+    for (unsigned id=1;id<=f->itemCount;id++) {
+        const NcItemBox *b=f->items+id-1;
+        int col=b->pos%f->cols,row=b->pos/f->cols,w=b->w;
         const NcPaneRect *d=&f->dialog;
-        int col=b->pos%f->cols,row=b->pos/f->cols;
-        int inside=d->w && col>=d->x && row>=d->y && col+b->w<=d->x+d->w && row<d->y+d->h;
-        if (inside!=modal) continue;
+        int inside=d->w && col>=d->x && row>=d->y && col+w<=d->x+d->w && row+2<=d->y+d->h;
+        int x=col*ui.cw,y=row*ui.ch,h=2*ui.ch,cy=y+ui.ch;
+        if (inside!=modal || x+w*ui.cw>ui.px || y+h>ui.py || !nc_visible(x,y,w*ui.cw,h)) continue;
         const NcCell *cells=f->cells+b->pos;
-        /* A menu may hide just the middle of a caption. Keep both
-           exposed ends in the small face, even during a partial repaint. */
-        int first=0;
-        while (first<b->w && !nc_caption_visible(cells+first,id)) first++;
-        if (first==b->w) continue;
-        int x=col*ui.cw,y=row*ui.ch;
-        int w=SDL_min(b->w*ui.cw,ui.px-x);
-        int h=SDL_min(ui.ch,ui.py-y);
-        if (w<4 || h<4) continue;
-        if (!nc_visible(x,y,w,h)) continue;
-        NcInk ink=nc_window_ink(f,b->pos+first);
-        const char *meta=f->text+b->text;
-        unsigned color=ink.bg==NC_BLUE?NC_GRAY:ink.fg;
-        for (int j=first;j<b->w;) {
-            int start=j;
-            while (j<b->w && nc_caption_visible(cells+j,id)) j++;
-            nc_fill(x+start*ui.cw,y,SDL_min(w,j*ui.cw)-start*ui.cw,h,nc_pixel(ink.bg));
-            while (j<b->w && !nc_caption_visible(cells+j,id)) j++;
+        int s=b->side,pitch=s*ui.cw,side=SDL_min(pitch,h);
+        int start=2*s,end=w-s,right=x+end*ui.cw;
+        if (nc_box_visible(f,cells,id,s)) {
+            unsigned fg=nc_pixel(nc_window_ink(f,b->pos).fg);
+            nc_draw_item_icon(cells->appIcon,x+(pitch-side)/2,cy-side/2,side,fg);
         }
-        nc_metadata_label(meta,x,y,w,h,nc_pixel(color),cells,id);
+        if (nc_box_visible(f,cells+s,id,s)) {
+            unsigned fg=nc_pixel(nc_window_ink(f,b->pos+s).fg);
+            nc_item_number_label(b->number,x+pitch,cy,pitch,fg);
+        }
+        for (int line=0;line<b->lines;line++) {
+            int dy=y+(b->lines==1?ui.ch/2:line*ui.ch);
+            for (int j=start;j<end;j++) {
+                int i=b->pos+line*f->cols+j;
+                const NcCell *p=f->cells+i;
+                if (!p->len || !p->width || p->itemBox!=id || p->pill || j+p->width>end) continue;
+                if (b->lines==1 && !nc_box_visible(f,cells+j,id,p->width)) continue;
+                nc_draw(x+j*ui.cw,dy,p->width*ui.cw,f->text+p->off,p->len,
+                        nc_pixel(nc_window_ink(f,i).fg));
+            }
+        }
+        NcFacts m=nc_facts(b->info,end-start,b->lines);
+        int count=(m.width+ui.cw-1)/ui.cw;
+        if (count && nc_box_visible(f,cells+end-count,id,count)) {
+            NcInk ink=nc_window_ink(f,b->pos+end-1);
+            unsigned fg=nc_pixel(ink.bg==NC_BLUE?NC_GRAY:ink.fg);
+            for (int i=0;i<2;i++) {
+                int n=SDL_min(m.len[i],m.width/m.face.cw);
+                nc_item_run(&m.face,m.line[i],n,right-n*m.face.cw,y+h-(2-i)*m.face.ch,fg);
+            }
+        }
+        if (nc_box_visible(f,cells+end,id,s)) {
+            int dot=SDL_max(1,side/14),mid=right+pitch/2;
+            unsigned fg=nc_pixel(nc_window_ink(f,b->pos+end).fg);
+            for (int j=-1;j<=1;j++) nc_fill(mid+j*2*dot-dot/2,cy-dot/2,dot,dot,fg);
+        }
     }
 }
 #endif

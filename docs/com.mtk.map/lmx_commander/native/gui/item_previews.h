@@ -15,15 +15,17 @@ static struct {
     unsigned *pixels;
 } nc_preview;
 
+/* The bundled fallback strikes cover these UI symbols even on a host
+   with no music notation or emoji fonts. */
 static const char *nc_file_symbol(const char *path) {
     const char *base=strrchr(path,'/');
     const char *ext=strrchr(base?base+1:path,'.');
-    if (!ext || !ext[1] || !SDL_strcasecmp(ext,".txt")) return "📖";
-    if (!SDL_strcasecmp(ext,".var")) return "𝛘";
-    if (!SDL_strcasecmp(ext,".zip")) return "🗜";
+    if (!ext || !ext[1] || !SDL_strcasecmp(ext,".txt")) return "▤";
+    if (!SDL_strcasecmp(ext,".var")) return "x";
+    if (!SDL_strcasecmp(ext,".zip")) return "▦";
     static const char *const audio[]={".mp3",".ogg",".wav",".flac",".m4a",".aac",".amr",".opus",".wma",".mid",".midi"};
     for (size_t i=0;i<SDL_arraysize(audio);i++)
-        if (!SDL_strcasecmp(ext,audio[i])) return "𝄞";
+        if (!SDL_strcasecmp(ext,audio[i])) return "♫";
     return NULL;
 }
 
@@ -147,7 +149,7 @@ static void nc_preview_close(void) {
 }
 
 static int nc_preview_side(void) {
-    return SDL_min(512,SDL_min(2*ui.cw,ui.ch));
+    return SDL_min(512,2*ui.ch);
 }
 
 static void nc_preview_schedule(const NcFrame *f) {

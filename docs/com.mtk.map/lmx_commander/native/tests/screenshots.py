@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
+import time
 import re
 import sys
 
@@ -333,6 +334,8 @@ def panes():
         press(ui, 'US', 'RU')
 
         def keypad():
+            # Wait for the focus glide before comparing screen coordinates.
+            time.sleep(0.35)
             ui.event('keybounds')
             return tuple(map(int, (ui.tmp / 'sdl.bounds').read_text().split()[:4]))
 

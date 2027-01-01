@@ -1,0 +1,21 @@
+name: Retire superseded Android r29
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/retire-r29.yml']
+permissions:
+  contents: write
+jobs:
+  retire:
+    if: github.repository == 'michael0xf/LMX'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          base="repos/$GITHUB_REPOSITORY/releases"
+          gh api "$base/tags/lmx-downloads" | jq -e '.assets[] | select(.name=="LMX-233-r30-android.apk" and .state=="uploaded") | .id'
+          asset="$base/assets/982116460"
+          gh api "$asset" | jq -e '.name=="LMX-233-r29-android.apk" and .digest=="sha256:7eefdd152fe664bd16588aca9936304a9d00b3f50c2a4ba25b0a50104d1aee83"'
+          gh api --method DELETE "$asset"

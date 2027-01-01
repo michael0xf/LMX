@@ -54,26 +54,26 @@ ColumnCheck:
                 if: NcFileList.hit\index(p 24 3) != -1 || NcFileList.hit\index(p 25 2) != 2 || NcFileList.hit\index(p 25 3) != 2 || NcFileList.hit\index(p 25 4) != 3
                     return: 17
                 return: 0
-            if: NcFileList.page\after(p 0) != 9 || NcFileList.page\before(p 9) != 0
+            if: NcFileList.page\after(p 0) != 12 || NcFileList.page\before(p 12) != 0
                 return: 7
-            if: NcFileList.hit\index(p 39 3) != -1 || NcFileList.hit\index(p 80 4) != 7
+            if: NcFileList.hit\index(p 39 3) != -1 || NcFileList.hit\index(p 80 4) != 10
                 return: 8
             k :int NcFileList.horizontal\move(p 1)
-            if: p\focus != 4
+            if: p\focus != 5
                 return: 9
             k := NcFileList.horizontal\move(p 1)
-            if: p\focus != 7 || NcFileList.position\row(p) != 1
+            if: p\focus != 9 || NcFileList.position\row(p) != 1
                 return: 10
             k := NcFileList.horizontal\move(p 1)
-            if: p\focus != 7
+            if: p\focus != 9
                 return: 11
             k := NcFileList.horizontal\move(p 0)
-            if: p\focus != 4
+            if: p\focus != 5
                 return: 12
             NcConsole\Screen\widthMm := 360
-            if: NcFileList.page\after(p 0) != 12 || NcFileList.hit\index(p 90 2) != 9
+            if: NcFileList.page\after(p 0) != 16 || NcFileList.hit\index(p 90 2) != 12
                 return: 13
             NcConsole\Screen\widthMm := 75
-            if: NcFileList.page\after(p 0) != 3 || NcFileList.page\before(p 3) != 0
+            if: NcFileList.page\after(p 0) != 4 || NcFileList.page\before(p 4) != 0
                 return: 14
             return: 0

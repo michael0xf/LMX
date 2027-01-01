@@ -73,20 +73,20 @@ RootsCheck:
             check.screen\step("" "in-left.txt")
             check.screen\step("\033b" "Bookmark saved")
             earliest :size_t Clock\size_t\now() + 50000U
-            # At 180 columns, the three-column left pane gives the label
-            # 26 cells. Wrap after the slash so Documents stays together.
-            check.screen\step("\033[1;3P" " Documents ")
+            # A long Documents path stays on one terminal row even when clipped.
+            check.screen\step("\033[1;3P" " Local /")
             ScreenRows.content\both(3 "Left > Все корни" "/demo/Right")
             Panels.expect\that(ScreenRows.portion\has(5 89 "Name") "Expected a Roots header" "Name")
             ScreenRows.line\starts(6 " Local /")
             ScreenRows.line\starts(7 " /demo ")
-            ScreenRows.line\starts(8 " /demo/ ")
-            ScreenRows.line\starts(9 " Documents ")
-            # One key per item, including a wrapped item, on the same snapshot.
+            ScreenRows.line\starts(8 " /demo/")
+            check.line\lacks(9 " Documents ")
+            # One key per item on the same snapshot.
             check.screen\step("\033[B\033[B\033[B" " 4 / ")
             ScreenRows.line\starts(39 " 4 / ")
-            # A click on the continuation row belongs to Documents too.
-            check.screen\step("\033[<0;8;9M" " 3 / ")
+            # Select the clipped row and check the full path in the footer.
+            check.screen\step("\033[<0;8;8M" " 3 / ")
+            check.line\has(38 "/demo/Documents")
             ScreenRows.line\starts(39 " 3 / ")
             check.window\resize(220 40)
             check.screen\step("\033[H" "/demo/Documents")

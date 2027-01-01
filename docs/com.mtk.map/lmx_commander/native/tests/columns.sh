@@ -10,17 +10,14 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' INT TERM HUP
 mkdir -p "$work/src/modules" "$work/bin"
-# Supply screen geometry, page data and the number of wrapped terminal lines.
+# Use the same fixed heights for drawing, paging and hit testing.
 cp "$here/columns.lm2" "$work/src/modules/check.lm2"
 sed '/^    box:$/,$d' "$here/../extra_columns.lm2" > "$work/src/modules/layout.lm2"
 {
     echo 'NcFileList:'
     printf '%s\n' '    view:' '        p :@NcWindow.Page' '        return: int'
-    sed -n '/^        columns:$/,/^        inset:$/ { /^        inset:$/!p; }' "$here/../extra_file_list.lm2"
-    sed -n '/^    label:$/,/^        flow:$/p' "$here/../extra_file_list.lm2"
-    echo '            return: 1 + (index % 3 = 1)'
-    sed -n '/^    card:$/,/^    overflow:$/ { /^    overflow:$/!p; }
-            /^    extent:$/,/^    motion:$/ { /^    motion:$/!p; }
+    sed -n '/^        columns:$/,/^        scrollable:$/ { /^        scrollable:$/!p; }
+            /^    card:$/,/^    motion:$/ { /^    motion:$/!p; }
             /^    position:$/,/^    icon:$/ { /^    icon:$/!p; }' "$here/../extra_file_list.lm2"
 } > "$work/src/modules/files.lm2"
 printf '%s\n' 'recipe:' '    packages: modules' '    product: "lmx.c"' '    checks:' > "$work/recipe.lm2"

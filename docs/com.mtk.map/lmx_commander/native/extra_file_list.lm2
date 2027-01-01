@@ -48,10 +48,6 @@ NcFileList:
             return: n
         width:
             return: (p\w + 1) / columns() - 1
-        inset:
-            if: NcConsole.Screen\large && width() - NcColumns.more\space(p) >= 5
-                return: 3
-            return: 1
         scrollable:
             if: p\h < 3 || (p != NcWindow\State\left && p != NcWindow\State\right)
                 return: 0
@@ -84,7 +80,6 @@ NcFileList:
                     return: local
                 return: name()
             return: NcDirectory.child\join(p\folder name())
-    # A terminal keeps its variable-height text and in-name scrolling.
     label:
         p :@NcWindow.Page
         index :int
@@ -92,26 +87,6 @@ NcFileList:
         y :int
         role :int
         return: int
-        flow:
-            width :int view\width(p) - view\inset(p) - NcColumns.more\space(p)
-            rest :@char entry\name(p index)
-            skip :int 0
-            if: index = p\focus && index = p\nameRow
-                skip := p\nameOffset
-            rows :int 0
-            while: rest != 0 && rest[0] != 0
-                row :int rows - skip
-                draw :int y >= 0 && row >= 0 && row < p\h - 4
-                if: draw
-                    NcConsole.line\put((y + row) x width role "")
-                start :@char rest
-                NcConsole.span\words(@rest start width draw)
-                rows += 1
-                if: rest = start
-                    break
-            if: rows < 1
-                return: 1
-            return: rows
         # Only the first row needs a word boundary. The last one is
         # clipped on a character boundary, without shrinking the name.
         picture:
@@ -141,44 +116,8 @@ NcFileList:
         index :int
         return: int
         height:
-            if: c.nc_app_graphics
-                return: 2
-            h :int label\flow(p index 0 -1 0)
-            if: h > p\h - 4
-                return: p\h - 4
-            return: h
-    # A single file can be taller than a whole column. Scroll the text at
-    # its normal size before moving to another item. Keep the buttons fixed.
-    overflow:
-        p :@NcWindow.Page
-        key :int
-        return: int
-        scroll:
-            if: c.nc_app_graphics
-                return: 0
-            if: key = 10 || key = 5 || p\nameRow != p\focus
-                p\nameRow := p\focus
-                p\nameOffset := 0
-            if: p\focus < 0 || p\focus >= p\count
-                return: 0
-            maxRow :int label\flow(p p\focus 0 -1 0) - (p\h - 4)
-            if: maxRow < 0
-                maxRow := 0
-            if: p\nameOffset > maxRow
-                p\nameOffset := maxRow
-            if: key = 6 && p\focus + 1 = p\count
-                p\nameOffset := maxRow
-            if: (key = 2 || key = 8 || key = 4) && p\nameOffset < maxRow
-                p\nameOffset += 1
-                if: key = 4
-                    p\nameOffset := maxRow
-                return: 1
-            if: (key = 1 || key = 7 || key = 3) && p\nameOffset > 0
-                p\nameOffset -= 1
-                if: key = 3
-                    p\nameOffset := 0
-                return: 1
-            return: 0
+            # The terminal reserves exactly one row even for long UTF-8 names.
+            return: 1 + c.nc_app_graphics
     extent:
         p :@NcWindow.Page
         first :int
@@ -233,8 +172,6 @@ NcFileList:
         move:
             if: key != 9 || p\focus != p\acrossIndex
                 p\acrossIndex := -1
-            if: overflow\scroll(p key)
-                return: 1
             if: p\count = 0
                 p\focus := -1
                 p\top := 0
@@ -407,7 +344,6 @@ NcFileList:
         x :int
         y :int
         w :int
-        h :int
         selected :int
         catalogue :@@
         draw:
@@ -439,16 +375,14 @@ NcFileList:
                 label\picture(p index x y role)
                 return
             w -= NcColumns.more\space(p)
-            inset :int view\inset(p)
-            NcColumns.dots\draw((x + w) y h role)
-            j :int 0
-            while: j < h
-                NcConsole.line\put((y + j) x w role "")
-                j += 1
-            if: selected && index = p\focus && inset > 1
-                NcConsole.line\put(y x 1 role "▶")
-            NcConsole.line\put(y (x + inset - 1) 1 role prefix)
-            label\flow(p index (x + inset) y role)
+            # Only the mark or directory indicator precedes the terminal name.
+            # Fill the cell range first so large mode cannot insert another cursor.
+            NcColumns.dots\draw((x + w) y 1 role)
+            if: selected && index = p\focus && NcConsole.Screen\large && folder = 0 && marked = 0
+                prefix := "▶"
+            NcConsole.line\put(y x 1 role prefix)
+            NcConsole.line\put(y (x + 1) (w - 1) role "")
+            n :int NcConsole.glyphs\cells(name (w - 1) 1)
     footer:
         p :@NcWindow.Page
         catalogue :@@
@@ -523,7 +457,7 @@ NcFileList:
                 row :int 0
                 while: index < stop
                     h :int card\height(p index)
-                    item\draw(p index x (p\y + row + 2) w h selected @catalogue)
+                    item\draw(p index x (p\y + row + 2) w selected @catalogue)
                     row += h
                     index += 1
                 col += 1

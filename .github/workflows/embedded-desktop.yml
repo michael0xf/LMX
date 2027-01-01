@@ -30,7 +30,7 @@ jobs:
       MAC_ARCH: ${{ matrix.arch }}
       LMX_VERSION: ${{ matrix.arch == 'arm64' && '233-abi1-r7' || '233-abi1-r6' }}
       EMBEDDED_VERSION: ${{ matrix.arch == 'arm64' && '233-abi1-r7' || '233-abi1-r6' }}
-      COMMANDER_VERSION: ${{ matrix.arch == 'arm64' && '233-r27' || '233-r18' }}
+      COMMANDER_VERSION: ${{ matrix.arch == 'arm64' && '233-r28' || '233-r18' }}
       LMX_PRODUCT: embedded
       INSTALL: lmx-dev/libraries/install
       MACOSX_DEPLOYMENT_TARGET: "11.0"

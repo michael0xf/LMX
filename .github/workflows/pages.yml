@@ -10,6 +10,10 @@ on:
     # Do not rebuild Pages just to start a package build or approve an artifact.
     paths:
       - '**'
+      - '!.github/port-diagnostics.json'
+      - '!.github/compact-inputs.json'
+      - '!.github/library-inputs.json'
+      - '!.github/site-release.json'
       - '!.github/terminal-inputs.json'
       - '!.github/kit-inputs.json'
       - '!.github/android-publication.json'

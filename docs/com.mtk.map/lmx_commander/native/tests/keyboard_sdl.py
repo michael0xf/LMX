@@ -750,8 +750,8 @@ def key_stagger(exe):
                 a, s = key(ui, 'a'), key(ui, 's')
                 shifts.append(s.y - a.y)
                 check_grid(ui, 1, side_block=key(ui, 'F1').x > key(ui, 'Del').x)
-            assert shifts[0] == shifts[2] == shifts[3] == shifts[6] == 0, shifts
-            assert 0 < shifts[1] == shifts[4] < shifts[5] == shifts[7], shifts
+            assert shifts[0] == shifts[2] == shifts[6] == 0, shifts
+            assert 0 < shifts[3] < shifts[1] == shifts[4] < shifts[5] == shifts[7], shifts
             # The new outer tips used to miss. The first pixel beyond
             # the opposite edge used to hit. Test both directions.
             for button, direction in ((a, -1), (s, 1)):

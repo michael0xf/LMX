@@ -20,8 +20,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      VERSION: 233-r30
-      NAME: LMX-Terminal-233-r30-${{ matrix.target }}
+      VERSION: 233-r31
+      NAME: LMX-Terminal-233-r31-${{ matrix.target }}
       PLATFORM: ${{ matrix.target }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:

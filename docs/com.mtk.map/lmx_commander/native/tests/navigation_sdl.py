@@ -5,8 +5,10 @@ from pathlib import Path
 from struct import unpack_from
 import sys
 from tempfile import TemporaryDirectory
+from time import monotonic, sleep
 
 from keyboard_sdl import Sdl, cell_row, keycaps, press, tap
+from orientation_sdl import viewport
 
 
 def grid_resizer(ui, density=1):
@@ -209,6 +211,14 @@ def history(exe):
             ui.event('text абвг')
             frame = ui.wait('абвг', 5)
             y, _ = buttons(ui, 1)
+            # The first click also moved focus to the right. A tap queued
+            # mid-glide may reach a different cell by the next SDL event.
+            deadline = monotonic() + 3
+            view = viewport(ui)
+            while view.offset != view.canvas_width - view.width and monotonic() < deadline:
+                sleep(.015)
+                view = viewport(ui)
+            assert view.offset == view.canvas_width - view.width > 0, view
             x = cell_row(frame.splitlines()[y]).index('абвг')
             ui.event(f'tap {x + 2} {y}')
             ui.event('text X')

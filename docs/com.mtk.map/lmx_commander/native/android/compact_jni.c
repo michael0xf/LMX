@@ -9,7 +9,7 @@
 int lmx_compact_run(int argc, char **argv);
 
 JNIEXPORT void JNICALL
-Java_com_mtk_lmx_compact_LmxCompactActivity_nativeHome(JNIEnv *env, jobject self, jstring home) {
+Java_com_mtk_lmx_compact_LmxCompactActivity_nativeHome(JNIEnv *env, jclass self, jstring home) {
     (void)self;
     const char *path = (*env)->GetStringUTFChars(env, home, NULL);
     if (!path) return;
@@ -18,7 +18,7 @@ Java_com_mtk_lmx_compact_LmxCompactActivity_nativeHome(JNIEnv *env, jobject self
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_mtk_lmx_compact_LmxCompactActivity_nativeRun(JNIEnv *env, jobject self, jobjectArray args) {
+Java_com_mtk_lmx_compact_LmxCompactActivity_nativeRun(JNIEnv *env, jclass self, jobjectArray args) {
     (void)self;
     if (!nc_android_program[0])
         return (*env)->NewStringUTF(env, "LMX Compact: the Android data directory is not available.\n");
@@ -38,58 +38,55 @@ Java_com_mtk_lmx_compact_LmxCompactActivity_nativeRun(JNIEnv *env, jobject self,
     char templ[PATH_MAX + sizeof "/lmx-compact-XXXXXX"];
     snprintf(templ, sizeof templ, "%s/lmx-compact-XXXXXX", nc_android_data);
     int fd = mkstemp(templ);
-    setvbuf(stdout, NULL, _IONBF, 0);
-    setvbuf(stderr, NULL, _IONBF, 0);
-    int saved_out = dup(STDOUT_FILENO);
-    int saved_err = dup(STDERR_FILENO);
-    if (fd >= 0) {
-        dup2(fd, STDOUT_FILENO);
-        dup2(fd, STDERR_FILENO);
-    }
-    int status = lmx_compact_run(argc + 1, argv);
+    // Only the :loader service enters this section. Keep both streams
+    // together, including diagnostics, and never redirect the graphics process.
+    if (fd >= 0) unlink(templ);
     fflush(stdout);
     fflush(stderr);
-    if (saved_out >= 0) dup2(saved_out, STDOUT_FILENO);
-    if (saved_err >= 0) dup2(saved_err, STDERR_FILENO);
-    if (saved_out >= 0) close(saved_out);
-    if (saved_err >= 0) close(saved_err);
-
-    char *text = NULL;
-    size_t used = 0;
-    if (fd >= 0) {
-        lseek(fd, 0, SEEK_SET);
-        size_t cap = 4096;
-        text = malloc(cap);
-        if (text) {
-            for (;;) {
-                if (used + 1024 >= cap) {
-                    cap *= 2;
-                    char *next = realloc(text, cap);
-                    if (!next) break;
-                    text = next;
-                }
-                ssize_t n = read(fd, text + used, 1024);
-                if (n <= 0) break;
-                used += (size_t)n;
-            }
-            text[used] = 0;
-        }
-        close(fd);
-        unlink(templ);
+    int saved_out = dup(STDOUT_FILENO);
+    int saved_err = dup(STDERR_FILENO);
+    int status = 0;
+    int captured = fd >= 0 && saved_out >= 0 && saved_err >= 0 &&
+                   dup2(fd, STDOUT_FILENO) >= 0 && dup2(fd, STDERR_FILENO) >= 0;
+    if (captured) {
+        status = lmx_compact_run(argc + 1, argv);
+        fflush(stdout);
+        fflush(stderr);
+    }
+    if (saved_out >= 0) {
+        dup2(saved_out, STDOUT_FILENO);
+        close(saved_out);
+    }
+    if (saved_err >= 0) {
+        dup2(saved_err, STDERR_FILENO);
+        close(saved_err);
     }
     for (int i = 1; i <= argc; ++i) free(argv[i]);
     free(argv);
-    if (!text) {
-        char fallback[80];
-        snprintf(fallback, sizeof fallback, "LMX Compact finished with status %d.\n", status);
-        return (*env)->NewStringUTF(env, fallback);
+    if (!captured) {
+        if (fd >= 0) close(fd);
+        return (*env)->NewStringUTF(env, "LMX Compact: cannot capture command output.\n");
     }
-    if (!used) {
+
+    off_t length = lseek(fd, 0, SEEK_CUR);
+    char *text = length > 0 ? malloc((size_t)length + 1) : NULL;
+    size_t used = 0;
+    while (text && used < (size_t)length) {
+        ssize_t n = pread(fd, text + used, (size_t)length - used, (off_t)used);
+        if (n < 0 && errno == EINTR) continue;
+        if (n <= 0) break;
+        used += (size_t)n;
+    }
+    close(fd);
+    if (!text || used != (size_t)length) {
         free(text);
-        char fallback[80];
-        snprintf(fallback, sizeof fallback, "LMX Compact finished with status %d.\n", status);
+        char fallback[96];
+        snprintf(fallback, sizeof fallback, length == 0
+                 ? "LMX Compact finished with status %d.\n"
+                 : "LMX Compact: failed to read output (status %d).\n", status);
         return (*env)->NewStringUTF(env, fallback);
     }
+    text[used] = 0;
     jstring result = (*env)->NewStringUTF(env, text);
     free(text);
     return result;

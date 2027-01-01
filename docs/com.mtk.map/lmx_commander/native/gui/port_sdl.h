@@ -13,6 +13,7 @@ void nc_gui_details(int height);
 void nc_gui_close(void);
 void nc_gui_editor(int editor);
 void nc_gui_panels(int panels);
+int nc_gui_prompt_span(int pane,int *width,int keypad);
 void nc_panel_grid(int stacked,int edge,int reclaimed);
 int nc_panel_split(int page,int kind,int x,int y,int w,int h,int stacked,int min_first,int min_second,int flipped);
 void nc_panel_grip(int shown,int focused,int dragging);

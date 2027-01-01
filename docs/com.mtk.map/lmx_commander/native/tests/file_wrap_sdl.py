@@ -9,6 +9,8 @@ from time import monotonic
 from unicodedata import combining, east_asian_width
 from zlib import compress, crc32
 
+from file_columns_sdl import selected
+from orientation_sdl import viewport
 from navigation_sdl import Sdl, grid_resizer, tap
 
 
@@ -243,9 +245,13 @@ def exercise(exe):
             resize = grid_resizer(ui)
             resize(120, 38)
             narrow = layout(ui)
-            # The physical viewport can expose more or less of the
-            # same names. Only a new column count should reflow them.
+            # With a 60-cell viewport, 120 columns exceed the 1.9x cap.
+            # Within the cap a narrower viewport preserves the text layout.
             resize(60, 38)
+            view = viewport(ui)
+            assert view.canvas_width == 114 * view.cw == view.width * 19 // 10, view
+            assert layout(ui)[1] < narrow[1]
+            resize(64, 38)
             assert layout(ui) == narrow
             resize(148, 38)
             assert layout(ui) == narrow
@@ -260,7 +266,7 @@ def exercise(exe):
             copy_name(ui, dots + 3, first + 1, NAME)
             assert layout(ui) == wide
             ui.event('Down')
-            ui.wait('02.txt', 5, occurrences=2)
+            selected(ui, '02.txt', '5 B')
             copy_name(ui, dots + 1, first, NAME)
             assert layout(ui) == wide
 
@@ -268,10 +274,10 @@ def exercise(exe):
             ui.event('Right')
             opposite = ui.frame().splitlines()[first].split('│')[1]
             short = re.search(r'\d{2}\.txt', opposite).group()
-            ui.wait(short, 5, occurrences=2)
+            selected(ui, short, '5 B')
             ui.event('Left')
             ui.event('Down')
-            ui.wait('02.txt', 5, occurrences=2)
+            selected(ui, '02.txt', '5 B')
             ui.event('Up')
             ui.event('Return')
             ui.wait(CONTENTS, 5)
@@ -344,7 +350,7 @@ def overflow(exe):
             top = next(i for i, line in enumerate(rows) if 'AAA' in line)
             assert 'b.txt' in rows[top + 2] and 'DONE.txt' not in ''.join(rows[top:top + 2]), rows
             ui.event('Down')
-            ui.wait('b.txt', 5, occurrences=2)
+            selected(ui, 'b.txt', None)
             ui.event('Up')
             ui.event('Return')
             ui.wait('yes', 5)

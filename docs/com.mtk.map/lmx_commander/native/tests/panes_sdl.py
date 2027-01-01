@@ -117,7 +117,10 @@ def geometry(exe):
             ui.wait('[−]', 5)
             ui.event('Alt+K')
             box, cols, rows, cw, ch = bounds(ui)
-            width, half = cols*cw, (rows-1)//2*ch
+            ui.event('viewport')
+            screen = int((ui.tmp / 'view.txt').read_text().split()[0])
+            assert screen < cols*cw
+            width, half = screen - 2*cw, (rows-1)//2*ch
             assert box == (0, rows*ch-half, width, half), box
             assert 'Right.txt' not in ui.frame()
             ui.event(f'inner 1 {rows - 13}')

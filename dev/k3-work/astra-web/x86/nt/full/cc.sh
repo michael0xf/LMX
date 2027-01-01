@@ -7,4 +7,4 @@ if [ "${1:-}" = -dM ]; then
     "$cc" "$@" | sed 's/^#define __MINGW32__ /#define __MINGW64__ /'
     exit
 fi
-exec "$cc" -m32 -march=i686 -ffunction-sections -fdata-sections "$@"
+exec "$cc" -m32 -march=i686 "$@"

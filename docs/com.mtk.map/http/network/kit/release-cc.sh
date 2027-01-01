@@ -35,13 +35,13 @@ fi
 if [ "$LMX_KIT_TARGET" = linux ]; then
     # gui/link.sh supplies the flags for the bundled dynamic loader.
     if [ "${LMX_BUNDLED_MUSL:-0}" != 1 ]; then set -- -static "$@"; fi
-    set -- -Os -ffunction-sections -fdata-sections -Wl,--gc-sections -s "$@"
+    set -- -Os -s "$@"
 fi
 if [ "$LMX_KIT_TARGET" = host ] || [ "$LMX_KIT_TARGET" = arm64-gnu ]; then
     set -- -include "$here/linux-c99.h" "$@"
     # Object-only C99 probes do not need link flags or optimization.
     if [ "${LMX_C99_PROBE:-0}" != 1 ]; then
-        set -- -Os -ffunction-sections -fdata-sections -Wl,--gc-sections -s "$@"
+        set -- -Os -s "$@"
     fi
 fi
 if [ "$LMX_KIT_TARGET" = static ]; then
@@ -52,4 +52,22 @@ if [ "$LMX_KIT_TARGET" = static ]; then
     done
     set -- -static -s "$@"
 fi
+# Commander links two archives of LMX adapters. Their entry points may
+# be reached later by an LMX program even without a direct C reference.
+# Scope retention to these archives, never to system or compiler libraries.
+case " $* " in
+    *"/lmx_commander "*|*"/lmx_commander.exe "*)
+        for arg do
+            shift
+            case "$arg" in
+                */https.a|*/liblmx_server_clients.a)
+                    if [ "$LMX_KIT_TARGET" = mac ]; then
+                        set -- "$@" -Xlinker -force_load -Xlinker "$arg"
+                    else
+                        set -- "$@" -Wl,--whole-archive "$arg" -Wl,--no-whole-archive
+                    fi ;;
+                *) set -- "$@" "$arg" ;;
+            esac
+        done ;;
+esac
 exec "$LMX_KIT_CC" "$@"

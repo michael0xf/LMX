@@ -45,7 +45,7 @@ for name in blocking buffer builder charset client error packet_parser protocol 
         blocking|socket) file="$out/obj/$name.c" ;;
         *) file="$src/src/$name.c" ;;
     esac
-    "$cc" -std=c99 -pedantic-errors -Os -ffunction-sections -fdata-sections \
+    "$cc" -std=c99 -pedantic-errors -Os \
         -D_WIN32_WINNT=0x0601 -DWIN32_LEAN_AND_MEAN -DNOMINMAX \
         -I"$here" -I"$out/include" -I"$ssl/include" \
         -c "$file" -o "$out/obj/$name.o"

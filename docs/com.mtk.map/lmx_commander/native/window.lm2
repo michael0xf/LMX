@@ -518,6 +518,10 @@ NcWindow:
                     if: c.nc_link_path(@apps[0]) && c.strcmp(@apps[0] key) = 0
                         return: "Приложения"
                 return: leaf + 1
+            if: c.strcmp(key "TERMINALS") = 0
+                if: index = p\trailAt && p\mode = 1
+                    return: "Processes F5 Refresh"
+                return: "Processes"
             if: c.strcmp(key "PLANS") = 0
                 return: "Планы"
             if: c.strcmp(key "HISTORY") = 0
@@ -4115,15 +4119,21 @@ NcWindow:
             # cover that application's last line. The Ctrl+O log still
             # echoes its own input at the bottom while a command is typed.
             panelOwner :@Page side\get(State\side)
+            commandX :int -1
             pending :int panelOwner\terminalId < 0 && (State\line[0] != 0 || NcDesk\State\focus = 50)
             if: reserve || State\full = 0 || State\shown = 0 || State\inputMode != 0 || pending
                 ink :int 3
                 if: NcDesk\State\focus = 50
                     ink := 4
-                NcConsole\line\put(prompt 0 2 ink "> ")
-                NcConsole\line\put(prompt 2 w - 2 3 State\line)
+                commandWidth :int w
+                origin :int 0
+                if: State\shown && State\inputMode = 0 && State\popup = 0
+                    origin := c.nc_prompt_span(panelOwner\x @commandWidth)
+                NcConsole\line\put(prompt origin 2 ink "> ")
+                commandX := NcControls.field\place(State\line State\suffix (origin + 2) prompt (commandWidth - 2) 3 -1)
                 if: State\shown && State\full = 0 && State\inputMode = 0 && State\line[0] = 0 && State\phase = 0 && State\results = 0 && State\popup = 0 && NcIde\State\prompt = 0 && NcDbEditor\State\prompt = 0
-                    NcConsole\line\put(prompt (w - 18) 17 6 "Ctrl+Tab Controls")
+                    if: commandWidth >= 22
+                        NcConsole\line\put(prompt (origin + commandWidth - 18) 17 6 "Ctrl+Tab Controls")
             if: State\machineJob && State\phase = 2
                 NcConsole\line\put(prompt 0 w 1 c.nb_status())
                 NcConsole\cursor\finish(-1 0)
@@ -4168,6 +4178,9 @@ NcWindow:
             n :int (cast: (int) c.strlen(State\line))
             if: State\suffix > n || State\inputMode != 0
                 State\suffix := 0
+            if: commandX >= 0 && State\inputMode = 0
+                NcConsole\cursor\finish(prompt commandX)
+                return: 0
             reverse :int NcConsole\measure\length(State\line + n - State\suffix)
             NcConsole\cursor\finish(prompt 2 + NcConsole\measure\length(State\line) - reverse)
             return: 0

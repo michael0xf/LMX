@@ -1,0 +1,46 @@
+name: Keep library code in LMX builds
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.sh'
+      - '**.py'
+      - '**.build'
+      - '**.cmake'
+      - '**/CMakeLists.txt'
+      - '.github/workflows/*.yml'
+      - '!third_party/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            *.sh
+            *.py
+            *.build
+            *.cmake
+            CMakeLists.txt
+            /.github/workflows/*.yml
+            !/third_party/
+      - name: Reject section pruning in project build commands
+        shell: bash
+        run: |
+          # A function may first be referenced by an LMX program after startup.
+          # Symbol stripping and the public ABI export list are independent.
+          flags='--gc-sections|-dead_strip([^_[:alnum:]]|$)|/opt:ref([^[:alnum:]]|$)'
+          test -f docs/com.mtk.map/http/network/kit/release-cc.sh
+          if git grep -inE -- "$flags" -- '*.sh' '*.py' '*.build' '*.cmake' 'CMakeLists.txt' \
+            '.github/workflows/*.yml' ':!third_party/' ':!.github/workflows/check-library-link.yml'; then
+            echo '::error::Remove linker options that discard library code.'
+            exit 1
+          else
+            test "$?" = 1
+          fi

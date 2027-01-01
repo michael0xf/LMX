@@ -24,7 +24,7 @@ for variant in console gdi; do
     esac
     "$cc" -Os -std=gnu99 $draw -I"$dir/headers" -I"$native/gui" -c "$full/picture.c" -o "$dir/picture.o"
     "$cc" -Os -std=gnu99 -c "$full/$variant.c" -o "$dir/$variant.o"
-    "$cc" $flags "$subsystem" -static-libgcc -Wl,--gc-sections -s \
+    "$cc" $flags "$subsystem" -static-libgcc -s \
         -o "$dir/$variant.exe" "$dir/nt.o" "$dir/terminal.o" "$dir/picture.o" "$dir/$variant.o" "$dir/compat.o" \
         $document -Wl,-Map,"$dir/$variant.map" \
         -Wl,--start-group "$dir/libs/local.a" "$dir/packages.a" "$dir/https/https.a" -Wl,--end-group \

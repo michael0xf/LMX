@@ -53,8 +53,7 @@ set -- -I"$sdk" "$@"
 binary=$sdk/$dll
 vf="$vf -DSODIUM_STATIC"
 if [ "$mode" = compact-sdk ]; then
-    vf="$vf -DLMX_COMPACT_SDK=1 -Os -ffunction-sections -fdata-sections"
-    if [ "$target" != mac ]; then set -- "$@" -Wl,--gc-sections; fi
+    vf="$vf -DLMX_COMPACT_SDK=1 -Os"
     if [ "$target" = linux ]; then set -- "$@" "-Wl,-soname,$dll"; fi
 else
     vf="$vf -I$PWD/docs/com.mtk.map/http/app -I$LMX_LIBRARIES/llhttp/include -I$LMX_LIBRARIES/dyad/src"

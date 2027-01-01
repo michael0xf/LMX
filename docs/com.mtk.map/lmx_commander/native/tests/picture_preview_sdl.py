@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase, main
 from zlib import compress, crc32
 
+from file_columns_sdl import selected
 from keyboard_sdl import Sdl, keycaps, tap
 
 
@@ -82,7 +83,7 @@ def press(ui, side, action):
     # A real keypress must still move the file cursor. The second occurrence
     # is the selected file's status row, independent of the preview title.
     ui.event('Down')
-    ui.wait('list.txt', 5, occurrences=2)
+    selected(ui, 'list.txt', None)
     ui.event('Escape')
     frame = ui.wait('peer.txt', 5)
     assert 'list.txt' in frame and 'F4 Paint' not in frame and '?PNG' not in frame, frame
@@ -125,7 +126,7 @@ class PicturePreview(TestCase):
                 ui.event('Escape')
                 self.assertIn('90 x 80', ui.wait('peer.txt', 5))
                 ui.event('Escape')
-                ui.wait('b.png', 5, occurrences=2)
+                selected(ui, 'b.png', None)
                 # Klava stays with its panel. The pending command survives.
                 ui.event('Alt+K')
                 ui.send('abc')
@@ -134,7 +135,8 @@ class PicturePreview(TestCase):
                 self.assertIn('peer.txt', ui.wait('100 x 60', 5))
                 self.assertTrue(keycaps(ui))
                 ui.event('Escape')
-                self.assertIn('> abc', ui.wait('a.png', 5, occurrences=2))
+                selected(ui, 'a.png', None)
+                self.assertIn('> abc', ui.frame())
             finally:
                 ui.close()
 

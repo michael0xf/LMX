@@ -254,6 +254,16 @@ if [ "$target" = win ] && "${CC:-tcc}" -dM -E -x c - </dev/null 2>/dev/null | gr
 fi
 # The terminal PDF port already includes tdef. The GUI image library keeps it private.
 if [ -z "$photo_flags" ]; then objects="$objects $vendor/miniz/miniz_tdef.c"; fi
+# Replace only miniz's private Windows path helpers in the temporary copy.
+# Keep the full reader/writer API, including file and caller-owned streams.
+zip_source=$vendor/miniz/miniz_zip.c
+if [ "$target" = win ]; then
+    sed '/^static FILE [*]mz_freopen(/,/^#ifndef MINIZ_NO_TIME/c\
+#include <port_zip_io.h>\
+#ifndef MINIZ_NO_TIME' "$zip_source" > "$dir/miniz_zip.c"
+    grep -qx '#include <port_zip_io.h>' "$dir/miniz_zip.c" || { echo 'Check miniz Windows path helpers' >&2; exit 2; }
+    zip_source=$dir/miniz_zip.c
+fi
 entry=$dir/product/lmx.c
 set --
 if [ "${NC_SDL:-0}" = 1 ]; then
@@ -272,7 +282,7 @@ ${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 -DDECNUMDIGITS=34 \
     -I"$vendor/cjson" "$vendor/cjson/cJSON.c" \
     -I"$vendor/miniz" \
     -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
-    "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/miniz_zip.c" \
+    "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$zip_source" \
     "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" \
     -I"$dir" -I"$dir/https" -I"$here" -o "$dir/lmx_commander$suffix" "$entry" $objects $vt_sources "$@" $(cat "$dir/https/libs") $LIBS
 sh "$root/docs/com.mtk.map/http/network/kit/catalogue.sh" "$tool" "$dir/product" "$out/lmx.sqlite"

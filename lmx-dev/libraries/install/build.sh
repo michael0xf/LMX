@@ -116,7 +116,7 @@ packages_apply "$out/rows"
 vf=-DLMX_INSTALL_STANDALONE
 for flag in $CFLAGS; do [ "$flag" = -Werror ] || vf="$vf $flag"; done
 if [ "$static_loader" = 1 ]; then
-    vf="$vf -static -Os -ffunction-sections -fdata-sections -Wl,--gc-sections -s"
+    vf="$vf -static -Os -s"
 fi
 [ "$target" != mac ] || vf="$vf -D_DARWIN_C_SOURCE"
 suffix=

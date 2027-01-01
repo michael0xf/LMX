@@ -29,13 +29,11 @@ test "$(grep -c 'nc_pdfio_seek(pdf,' "$nc_d/pdfio-common.c")" = 2
 for nc_u in aes array content crypto dict md5 object page rc4 sha256 stream string token value; do
     cp "$nc_p/pdfio-$nc_u.c" "$nc_d/"
 done
-# Only the PDFio API reachable from image.c is needed in the shared object.
+# Keep the full PDFio implementation in the image library.
 { echo '#define _DEFAULT_SOURCE 1'; cat "$nc_p/ttf.c"; } >"$nc_d/ttf.c"
-set -- "$@" "-I$nc_d" "-I$here" -ffunction-sections -fdata-sections "$nc_d"/pdfio-*.c "$nc_d/ttf.c"
+set -- "$@" "-I$nc_d" "-I$here" "$nc_d"/pdfio-*.c "$nc_d/ttf.c"
 case $name in
-    *.dylib) set -- "$@" -Wl,-dead_strip ;;
-    *.dll)   libs="$libs -lbcrypt"; set -- "$@" -Wl,--gc-sections ;;
-    *)       set -- "$@" -Wl,--gc-sections ;;
+    *.dll) libs="$libs -lbcrypt" ;;
 esac
 cp "$nc_p/LICENSE" "$out/pdfio-LICENSE.txt"
 cp "$nc_p/NOTICE" "$out/pdfio-NOTICE.txt"

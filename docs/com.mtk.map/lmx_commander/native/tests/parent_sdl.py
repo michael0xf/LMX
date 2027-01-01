@@ -106,14 +106,16 @@ def swipe_peer(exe, density):
             frame = ui.wait('[..]', 5)
             y, line = next((y, row) for y, row in enumerate(frame.splitlines()) if '[..]' in row)
             view = viewport(ui)
-            assert view.width < view.canvas_width // 2 and view.bar, view
+            assert view.canvas_width == (view.width * 19 // (10 * view.cw)) * view.cw, view
+            assert view.width < view.canvas_width and view.bar, view
+            split = view.canvas_width // view.cw // 2
             touch(ui, view.width - 2, view.height - view.bar // 2)
             view = viewport(ui)
-            assert view.offset >= view.canvas_width // 2, view
+            assert view.offset == view.canvas_width - view.width, view
             # The same physical x now addresses the right pane. A desktop
             # wheel over its contents must not move the bar or the left list.
             assert ui.frame() == frame
-            first = next(row[50:] for row in frame.splitlines() if '.txt' in row[50:])
+            first = next(row[split:] for row in frame.splitlines() if '.txt' in row[split:])
             ui.event(f'mouse wheel {view.width // 2} {11 * view.ch}')
             frame = ui.frame()
             assert 'L000.txt' in frame and first not in frame, frame

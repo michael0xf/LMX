@@ -141,7 +141,7 @@ done
     "$out/android_entry.o" "$out/lmx.o" "$out/port_sdl.o" "$out/font_android.o" \
     "$out/audio_edit.o" "$out/kiss_fft.o" "$out/kiss_fftr.o" "$out/geodesic.o" \
     "$out/port_photo.o" "$out/port_photo_job.o" \
-    "$out"/obj/*.o "$out"/ssh/*.o "$out"/tables/*.o "$out/https/https.a" \
+    "$out"/obj/*.o "$out"/ssh/*.o "$out"/tables/*.o -Wl,--whole-archive "$out/https/https.a" -Wl,--no-whole-archive \
     -L"$out" -L"$android/app/src/main/jniLibs/$abi" -lSDL3 -lnc_image -landroid -llog -lOpenSLES -lm -ldl
 
 jni=$android/app/src/full/jniLibs/$abi

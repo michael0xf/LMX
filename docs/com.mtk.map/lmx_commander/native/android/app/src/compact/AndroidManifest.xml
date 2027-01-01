@@ -5,6 +5,10 @@
         android:label="LMX Compact"
         android:allowBackup="false"
         android:theme="@android:style/Theme.DeviceDefault">
+        <service
+            android:name="com.mtk.lmx.compact.LmxCompactActivity$Loader"
+            android:exported="false"
+            android:process=":loader" />
         <activity
             android:name="com.mtk.lmx.compact.LmxCompactActivity"
             android:exported="true">

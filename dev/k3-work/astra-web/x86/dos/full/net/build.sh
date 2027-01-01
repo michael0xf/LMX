@@ -42,7 +42,7 @@ build() {
         /*) name=${src##*/} ;;
         *) name=$(echo "$src"|tr / _) ;;
     esac
-    "$cc" -std=gnu99 -Os -march=i386 -DNDEBUG -ffunction-sections -fdata-sections \
+    "$cc" -std=gnu99 -Os -march=i386 -DNDEBUG \
         -I"$dir" $flags "$tls" "$@" -c "$src" -o "$dir/obj/$name.o"
 }
 . "$https/sources.sh"

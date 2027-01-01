@@ -35,16 +35,20 @@ def capture(ui):
     return cw, ch, frame, mask
 
 
-def captions(ui, scale, metadata, facts):
-    # Render the exact same size/date as ordinary 10-unit text. Compare
+def captions(ui, scale, height, facts):
+    # Render the exact same size/date as text at half the row height. Compare
     # foreground pixels, independent of the two captions' colours or origins.
     white, black = b'\xff\xff\xff', b'\0\0\0'
+    metadata = '4 B  14-11-23 22:13'
     ui.send(metadata)
-    for _ in range(10):
+    for _ in range(height // 2):
         ui.event('Ctrl+-')
     cw, ch, frame, mask = capture(ui)
-    assert ch == 10*scale and frame[1].startswith('> ' + metadata), frame[1]
-    assert mask(2*cw, ch, len(metadata)*cw, ch, white) == facts, 'File metadata face'
+    row = next(i for i, line in enumerate(frame) if line.startswith('> ' + metadata))
+    assert ch == height // 2 * scale, (ch, height, scale)
+    assert mask(2*cw, row*ch, len(metadata)*cw, ch, white) == facts, 'File metadata face'
+    if height == 16:
+        return
 
     # On a compact phone the label fits the full key diameter but not
     # the smaller inscribed rectangle. The panel button has a 1px inset
@@ -59,8 +63,9 @@ def captions(ui, scale, metadata, facts):
     cw, ch, frame, mask = capture(ui)
     assert ch == 20*scale and frame[0].startswith('> [−] Tab'), frame[0]
     assert 3*cw <= 2*tab.radius and ch <= 2*tab.radius + 1
-    left = frame[1].index('[−]')*cw
-    button = mask(left, ch, 4*cw, ch, black)
+    row = next(i for i, line in enumerate(frame) if i and "[−]" in line)
+    left = frame[row].index('[−]')*cw
+    button = mask(left, (row-1)*ch, 4*cw, 2*ch, black)
     assert button == mask(2*cw, 0, 3*cw, ch, white), 'Panel button face'
     r = tab.radius
     caption = mask(tab.x-r, tab.y-r, 2*r+1, 2*r+1, black)
@@ -68,7 +73,7 @@ def captions(ui, scale, metadata, facts):
 
 
 def sample(exe, root, scale, previous=False):
-    env = {'LMX_SDL_HIDPI': str(scale - 1)}
+    env = {'LMX_SDL_HIDPI': str(scale - 1), 'TZ': 'UTC'}
     if previous:
         env['LMX_SDL_TEST_FONT'] = '16'
     ui = Sdl(str(exe), root, **env)
@@ -76,12 +81,12 @@ def sample(exe, root, scale, previous=False):
         ui.wait('Abcxyz012.txt', 6)
         cw, ch, frame, mask = capture(ui)
         row = next(i for i, line in enumerate(frame) if 'Abcxyz012.txt' in line)
-        assert '4 B' in frame[row + 1], frame[row:row+2]
-        name = mask(3*cw, row*ch, 19*cw, ch, b'\xff\xff\x55')
-        facts = mask(3*cw, (row+1)*ch, 19*cw, ch, b'\xaa\xaa\xaa')
-        if not previous:
-            assert ch == 20*scale
-            captions(ui, scale, frame[row + 1].split('│')[0].strip(), facts)
+        # Names are centred across two rows. The size and timestamp are
+        # rasterized separately at the bottom right, outside sdl.frame.
+        start, end = frame[row].index('Abcxyz012.txt'), frame[row].index('…')
+        name = mask(start*cw, row*ch, 13*cw, 2*ch, b'\xff\xff\x55')
+        facts = mask(start*cw, (row+1)*ch+ch//2, (end-start)*cw, ch//2, b'\xaa\xaa\xaa')
+        captions(ui, scale, 16 if previous else 20, facts)
         return ch, name, facts
     finally:
         ui.close()
@@ -101,7 +106,7 @@ if __name__ == '__main__':
             new, name20, facts20 = sample(exe, root, scale)
             assert old == 16*scale and new == 20*scale
             assert max(x for x, _ in name16) < max(x for x, _ in name20)
-            assert facts16 == facts20, 'File metadata glyphs changed'
+            assert max(y for _, y in facts16) < 8*scale
             assert max(y for _, y in facts20) < 10*scale
             print(f'PASS {scale}x grid {old} to {new}, matching panel and Tab buttons, '
-                  f'identical 10-unit file info ({len(facts20)} pixels)')
+                  f'8- and 10-unit file info ({len(facts16)}, {len(facts20)} pixels)')

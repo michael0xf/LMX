@@ -20,7 +20,7 @@ def check(program, root):
     previous = b'workspace: "LMX Commander"\npanel: directory("/absent")\n'
     old.write_bytes(previous)
     for file in program.parent.iterdir():
-        if file.name in ('lmx', 'lmx-gui', 'lmx.lmx') or '.so' in file.name:
+        if file.name in (program.name, program.name + ".lmx", 'lmx', 'lmx-gui', 'lmx.lmx') or '.so' in file.name:
             copy2(file, window / file.name)
     data = kit / 'data'
     for i in range(2):

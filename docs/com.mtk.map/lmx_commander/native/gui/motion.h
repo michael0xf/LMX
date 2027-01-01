@@ -1,4 +1,16 @@
 void nc_present(const NcFrame *f);
+/* Keep the command and caret together on the same physical screen as
+   the active panel or keyboard. Do not chase intermediate glide frames. */
+int nc_gui_prompt_span(int pane,int *width,int keypad) {
+    if (ui.cw<=0 || !nc_view_limit()) return 0;
+    int x=ui.keyboard && keypad && pad.n ? pad.x-ui.cw : pane*ui.cw;
+    int start=SDL_clamp(x,0,nc_view_limit());
+    int left=(start+ui.cw-1)/ui.cw;
+    int cells=(start+ui.view.width)/ui.cw-left;
+    if (cells<4 || left+cells>*width) return 0;
+    *width=cells;
+    return left;
+}
 /* Follow changes of focus once, leaving manual scrolling alone afterwards. */
 static void nc_follow(const NcFrame *f,Uint64 now) {
     if (f->failed) return;

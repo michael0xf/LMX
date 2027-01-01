@@ -37,6 +37,13 @@ def check(ui):
         assert offsets == sorted(offsets, reverse=not right), offsets
         (x, _, w, _), *_ = bounds(ui)
         assert offsets[-1] <= x < x+w <= offsets[-1]+view.width
+        if right:
+            ui.send("abc")
+        frame = ui.wait("> abc", 4)
+        prompt = next(row for row in frame.splitlines() if "> abc" in row)
+        x = prompt.index("> abc") * view.cw
+        assert offsets[-1] <= x and x+6*view.cw <= offsets[-1]+view.width, prompt
+    ui.send("\x7f" * 3)
     ui.event('Alt+K')
     ui.event('resize 850 860')
     view = viewport(ui)

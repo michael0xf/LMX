@@ -5,6 +5,7 @@ import struct
 import sys
 from tempfile import TemporaryDirectory
 
+from font_sdl import capture
 from keyboard_sdl import press
 from navigation_sdl import Sdl, buttons, click, grid_resizer, tap
 from orientation_sdl import touch, viewport
@@ -70,11 +71,26 @@ def header_focus(ui, density):
     ui.event('Escape')
 
 
-def selected(ui, name):
-    frame = ui.wait(name, 5, occurrences=2)
-    rows = frame.splitlines()
-    info = [rows[i-1] for i, line in enumerate(rows) if 'bytes in 80 files' in line]
-    assert any(name in line and '17 B' in line for line in info), frame
+def selected(ui, name, size='17 B'):
+    # Animated filenames are drawn as a pixel overlay, outside sdl.frame.
+    # Match all glyphs of the highlighted item against that pane's footer.
+    ui.wait(name, 5)
+    cw, ch, rows, mask = capture(ui)
+    row = next(i for i, line in enumerate(rows) if name in line)
+    col = rows[row].index(name)
+    glyphs = mask(col*cw, row*ch + ch//2, len(name)*cw, ch, b'\0\0\0')
+    middle = len(rows[0]) // 2
+    start = middle if col >= middle else 0
+    end = start + middle - 1
+    footer = next(i-1 for i, line in enumerate(rows) if 'bytes in' in line[start:end])
+    detail = rows[footer][start:end].strip()
+    if size:
+        assert size in detail, (name, detail)
+    # Skip the square icon, upper border and right-aligned file details.
+    border = ch // 20
+    caption = mask((start+3)*cw, footer*ch+border,
+                   (end-start-len(detail)-4)*cw, ch-border, b'\xff\xff\x55')
+    assert caption == glyphs, (name, detail, rows[footer])
 
 
 def opposite(ui, prefix):

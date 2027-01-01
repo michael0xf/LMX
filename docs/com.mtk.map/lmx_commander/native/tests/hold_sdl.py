@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 from time import sleep
 
 from keyboard_sdl import Sdl, key, press
+from orientation_sdl import viewport
 
 
 def line(ui):
@@ -12,7 +13,11 @@ def line(ui):
 
 
 def finger(ui, action, cap):
-    ui.event(f'finger {action} {cap.x} {cap.y}')
+    view = viewport(ui)
+    # Key coordinates are on the canvas. Fingers use display pixels.
+    x = cap.x + max(0, (view.width - view.canvas_width) // 2) - view.offset
+    assert 0 <= x < view.width, (cap, view)
+    ui.event(f'finger {action} {x} {cap.y}')
 
 
 def exercise(exe, scale):
@@ -58,11 +63,12 @@ def exercise(exe, scale):
 def erase(exe):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
-        (root / 'Left').mkdir()
+        # Keep HOME caches and SDL fixture files out of the short parent list.
+        (root / 'parent/Left').mkdir(parents=True)
         (root / 'Right').mkdir()
-        (root / 'Left' / 'inside.txt').write_text('file')
-        (root / 'outside.txt').write_text('file')
-        ui = Sdl(str(exe), root)
+        (root / 'parent/Left/inside.txt').write_text('file')
+        (root / 'parent/outside.txt').write_text('file')
+        ui = Sdl(str(exe), root, LMX_LEFT='parent/Left')
         try:
             ui.wait('inside.txt', 8)
             ui.event('Alt+K')

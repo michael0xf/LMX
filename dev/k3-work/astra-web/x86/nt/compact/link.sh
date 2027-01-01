@@ -16,7 +16,7 @@ sh "$lib/install/embed.sh" "$out/install_list.h"
 cp "$root/html/c-api/lmx.h" "$lib/api/lmx_module.h" "$sdk/lmx_loader.h" "$sdk/check.c" .
 sed -n 's/^ *\(lmx_[A-Za-z0-9_]*\);$/\1/p' "$sdk/exports.map" >exports.txt
 { printf '%s\n' 'LIBRARY lmx.dll' EXPORTS; cat exports.txt; } >lmx.def
-flags="-std=gnu99 -Os -static-libgcc -Wl,--gc-sections,--no-insert-timestamp,--major-os-version,4,--minor-os-version,0,--major-subsystem-version,4,--minor-subsystem-version,0,--stack,8388608"
+flags="-std=gnu99 -Os -static-libgcc -Wl,--no-insert-timestamp,--major-os-version,4,--minor-os-version,0,--major-subsystem-version,4,--minor-subsystem-version,0,--stack,8388608"
 "$cc" -std=gnu99 -I"$out" $CFLAGS -include "$full/prefix.h" -include "$here/../../abi.h" \
         -include "$here/../files.h" -DLMX_INSTALL_STANDALONE -DCJSON_HIDE_SYMBOLS \
         -Os -fno-strict-aliasing -c "$sdk/host.c" -o host.o

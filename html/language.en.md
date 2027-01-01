@@ -216,6 +216,6 @@ Compact is the LMX language library with ABI 1 and the module loader. Both clien
 - [233-abi1-r31 · Android 11+ arm64 / Android 11+ x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-android.zip)
 - [233-abi1-r31 · Linux RISC-V 64 musl](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r31-linux-riscv64-musl.zip)
 
-<a id="access"></a>Some industrial equipment still runs on Windows 3.11, and someone has to keep it running. For millions of students, having a hundred dollars in their pocket is about as frequent an event as a birthday. Both the people who keep those machines running and those just learning to program should be able to write and improve software without expensive subscriptions or the latest hardware. They should be able to start today, without waiting for a single typo to bring all the world’s cutting-edge technology crashing down in unison.
+<a id="access"></a>Some industrial equipment still runs on Windows 3.11, and someone has to keep it running. For millions of students, a hundred dollars in their pocket comes around about as often as a birthday. All these people should be able to write and improve software without expensive subscriptions or the latest hardware. And if cutting-edge technology ever takes a day off, someone will be there to cover the shift. Windows 3.11, for one, has already clocked in.
 
 <a id="author"></a>[Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

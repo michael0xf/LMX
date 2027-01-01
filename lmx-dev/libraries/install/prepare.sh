@@ -250,6 +250,9 @@ for file do
                 windows-x64) platform=windows-x86_64 ;;
                 windows-nt4-x86) platform=windows-i686 ;;
                 freedos-x86) platform=freedos-i386 ;;
+                # The Full suffix distinguishes the ZIP, not the loader target.
+                wasm-wasi-node-full)
+                    if [ "$name" = lmx-preview ]; then platform=wasm-wasi-node; fi ;;
             esac
             unzip -tqq "$out/apps/$base"
             if unzip -Z1 "$out/apps/$base" | grep -Eq '(^|/)TEST-ONLY[.]txt$' && [ "${LMX_TEST_RELEASE:-0}" != 1 ]; then

@@ -25,6 +25,8 @@ def require(ok, label):
 
 
 def select(name):
+    if name.endswith("-wasm-wasi-node-full.zip"):
+        return "wasm-wasi-node"
     for platform in ("windows-nt4-x86", "freedos-x86"):
         if name.endswith("-" + platform + ".zip"):
             return platform
@@ -51,7 +53,8 @@ def acquire(target, request, work):
         inputs.append(path)
     for port, pin in request.get("ports", {}).items():
         require(port in previews.PORTS, port)
-        name = "LMX-Preview-" + request["previewVersion"] + "-" + port + ".zip"
+        suffix = "-full" if port == "wasm-wasi-node" else ""
+        name = "LMX-Preview-" + request["previewVersion"] + "-" + port + suffix + ".zip"
         if select(name) != target:
             continue
         path = work / name
@@ -103,15 +106,12 @@ def package(target, src, compact, work, out):
     folder.mkdir(parents=True, exist_ok=False)
     dest = folder / src.name
     tree = work / ("full" if full else "compact")
-    wasi = src.name.endswith("-wasm-wasi-node.zip")
+    wasi = target == "wasm-wasi-node"
     if wasi:
-        tree = work / "wasm"
-        if not tree.exists():
-            tree.mkdir()
-            for path in (work / "full").iterdir():
-                if path.name == "core":
-                    (shutil.copytree if path.is_dir() else shutil.copy2)(path, tree/path.name)
-            full_libraries.deliver(tree, "wasm-wasi-node")
+        # The native WASI Tool comes from the verified Node artifact.
+        # Only wasm32 library objects belong in the target ABI directory.
+        objects = full_libraries.deliver(tree, target)
+        subprocess.run([sys.executable, "-B", "tools/embedded/wasi/build.py", objects], check=True)
     replacements = launcher(src)
     expected = {}
     with ZipFile(src) as old, ZipFile(dest, "x") as new:
@@ -160,7 +160,14 @@ def package(target, src, compact, work, out):
             executable = bool(file.stat().st_mode & 0o111)
             write_file(new, name, data, executable)
             expected[name] = (sha256(data).digest(), new.getinfo(name).external_attr)
-        if not wasi and not sdk:
+        if wasi:
+            for leaf in ("lmx.wasm", "lmx.mjs", "lmx.lmx", "lmx.build", "lmx.header", "rebuild.mjs",
+                         "compile.mjs", "system.c", "tag.s", "sys/wait.h"):
+                require(new.getinfo("LMX-Tool/" + leaf).file_size > 0, leaf)
+            for leaf in ("libraries.wasm", "libraries.mjs", "contents.json", "reactor.json"):
+                require(new.getinfo("abi/full/" + leaf).file_size > 0, leaf)
+            require("abi/liblmx.so" not in expected, "Linux host ABI in WASI kit")
+        elif not sdk:
             suffix = ".exe" if target == "windows-x64" else ""
             require(root + "LMX-Tool/lmx" + suffix in expected, dest.name)
             require(root + "LMX-Tool/lmx.lmx" in expected, dest.name)
@@ -308,6 +315,12 @@ def main():
     inputs = acquire(target, request, work)
     if target in ("freedos-x86", "windows-nt4-x86"):
         legacy(inputs, work, target)
+        return outputs(inputs)
+    if target == "wasm-wasi-node":
+        src, = inputs
+        subprocess.run([sys.executable, "-B", "tools/platforms/source-kit.py",
+                        work / "full/core", "--full"], check=True)
+        package(target, src, None, work, Path("dist"))
         return outputs(inputs)
     compact, = [p for p in inputs if p.name.startswith("LMX-Compact-Terminal-")]
     for flavor in ("compact", "full"):

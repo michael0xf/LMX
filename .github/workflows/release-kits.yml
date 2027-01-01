@@ -19,7 +19,7 @@ jobs:
       - id: plan
         run: |
           set -euo pipefail
-          jq -e '.build|type=="array" and length>0 and all(.[];test("^(freedos-x86|windows-nt4-x86|linux-x86_64|linux-riscv64-musl|macos-(arm64|x86_64)|windows-x64|android-(arm64|x86_64))$"))' .github/kit-inputs.json
+          jq -e '.build|type=="array" and length>0 and all(.[];test("^(freedos-x86|windows-nt4-x86|linux-x86_64|linux-riscv64-musl|macos-(arm64|x86_64)|windows-x64|android-(arm64|x86_64)|wasm-wasi-node)$"))' .github/kit-inputs.json
           echo "platforms=$(jq -c '.build' .github/kit-inputs.json)" >> "$GITHUB_OUTPUT"
   bundle:
     needs: inputs
@@ -36,12 +36,21 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: matrix.platform == 'wasm-wasi-node'
+        with:
+          node-version: 24
+      - name: Install the WASI compiler
+        if: matrix.platform == 'wasm-wasi-node'
+        run: |
+          python3 -m pip install --target "$RUNNER_TEMP/compiler" --no-deps ziglang==0.17.1
+          echo "ZIG=$RUNNER_TEMP/compiler/ziglang/zig" >> "$GITHUB_ENV"
       - name: Select the native or cross toolchain
         if: runner.os == 'Linux'
         run: |
           set -euo pipefail
           case "$TARGET" in
-            freedos-x86|windows-nt4-x86) exit 0 ;;
+            freedos-x86|windows-nt4-x86|wasm-wasi-node) exit 0 ;;
             linux-x86_64) deps=musl-tools ;;
             windows-x64) deps=gcc-mingw-w64-x86-64-posix ;;
             linux-riscv64-musl) deps=qemu-user ;;
@@ -61,6 +70,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -B tools/platforms/release-kits.py "$TARGET"
+      - name: Verify the packaged WASI Tool outside the checkout
+        if: matrix.platform == 'wasm-wasi-node'
+        run: |
+          set -euo pipefail
+          found=(dist/LMX-Preview-*-wasm-wasi-node-full/*.zip)
+          test "${#found[@]}" -eq 1
+          unzip -q "${found[0]}" -d "$RUNNER_TEMP/unpacked"
+          cd "$RUNNER_TEMP/unpacked"
+          python3 -B "$GITHUB_WORKSPACE/tools/embedded/check_runtime.py" wasi "$PWD"
+          node "$GITHUB_WORKSPACE/tools/embedded/wasi/check.mjs" "$PWD/abi/full"
+          port="$GITHUB_WORKSPACE/dev/k3-work/astra-web/wasm"
+          node "$port/check-files.mjs" "$PWD"
+          node "$port/check-system.mjs" "$PWD"
+          node "$port/check.mjs" "$PWD"
+          python3 "$port/check-terminal.py" "$PWD"
+          node LMX-Tool/lmx.mjs --check
+          node LMX-Tool/rebuild.mjs
+          cmp rebuilt/lmx.wasm LMX-Tool/lmx.wasm
       - name: Install a compiler, rebuild Tool and run LMX from the unpacked Full kit
         if: runner.os == 'macOS' || matrix.platform == 'linux-x86_64'
         run: |

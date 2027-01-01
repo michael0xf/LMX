@@ -171,15 +171,13 @@
       "input": "03f5103cb70ac06b769c4286a0a72341dbfd13dd3a62df3c3f3aaac28ebc641b"
     },
     "wasm-wasi-node": {
-      "commit": "0b3c680be8b621a738247095855ff6a562f252e1",
-      "run": 53160057384,
-      "artifact": 18408899314,
-      "input": "50dddfcd8d7c300f4e125838264a87fb33654d409e657d32da85c98ea245d09b"
+      "commit": "a266d942882842fa47212657dd2a277fafdabf59",
+      "run": 53170794430,
+      "artifact": 18414836284,
+      "input": "729c486fd271f1fc73145d57861508b25f0077fce12444e49e7933ed20073438"
     }
   },
   "build": [
-    "windows-x64",
-    "macos-arm64",
-    "macos-x86_64"
+    "wasm-wasi-node"
   ]
 }

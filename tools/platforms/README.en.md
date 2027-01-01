@@ -29,6 +29,12 @@ For each row run `python3 -B tools/platforms/release-inputs.py NAME SHA... --wri
 
 Once published, update `.github/site-release.json` and wait for download verification. To generate the changes locally in a clean checkout run `python3 -B tools/platforms/update-downloads.py`. This verifies the public files and stages the registry, sizes, checksums and pages. Push the changes together and wait for Pages, catalogue signing and automatic retirement of superseded packages.
 
+For kernel and Tool changes alone, keep the verified C library builds pinned in `.github/library-inputs.json`. If the libraries change or their artifacts expire, run [Full library inventory](../../.github/workflows/full-inventory.yml) from `main`. Check for a `code-<platform>` artifact for each affected platform and update `run` and the full `commit` SHA in the corresponding `sources` group before `kit-inputs`.
+
+## Testing WASM with Node.js 24
+
+On changes to `src` or `seed/linux`, [Commander WASI](../../.github/workflows/commander-wasi.yml) builds the panels and translator and tests self-hosting, terminal, X11 and Tk. [Local builds](../../dev/k3-work/astra-web/wasm/README.md) use Zig 0.17.1. The dedicated `wasm-wasi-node` job in `kit-inputs` uses the wasm32 archives pinned in `.github/library-inputs.json`, builds Expat and links `libraries.wasm`. After extraction the job tests all three modules and rebuilds Tool from `core/src`.
+
 ## Package contents
 
 LMX is a persistent language. The kernel builds a minimal graph. The graphs of the installed modules and applications, including their inline `test` declarations, extend it at runtime. The interpreter and SLJIT can operate on user changes. Preserve saved graphs across restarts and upgrades. Signatures and archive checksums identify the original delivery.

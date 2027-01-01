@@ -98,7 +98,7 @@ def collect(stage, version, template, artifacts):
     if stage == "kit-inputs":
         doc["ports"] = {}
         doc["build"] = TARGETS + ["linux-x86_64", "linux-riscv64-musl", "android-arm64",
-                                  "android-x86_64", "freedos-x86", "windows-nt4-x86"]
+                                  "android-x86_64", "freedos-x86", "windows-nt4-x86", "wasm-wasi-node"]
     groups = [doc["packages"], doc.get("full", {})] if "packages" in doc else [doc]
     if stage == "android-publication":
         groups, doc = [], None

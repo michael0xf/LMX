@@ -1,0 +1,14 @@
+name: Stop Mac run 53098517390
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/stop-53098517390.yml']
+permissions:
+  actions: write
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/michael0xf/LMX/actions/runs/53098517390/cancel

@@ -6,7 +6,9 @@ import { isMainThread, parentPort, receiveMessageOnPort, workerData } from 'node
 import { screen } from './screen.mjs';
 import { System } from './wasi.mjs';
 
-const clean = text => text.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/gu, '?');
+import {checked, clean, regular, operation, edit} from './files.mjs';
+
+
 const local = name => fs.readFileSync(new URL(name, import.meta.url));
 const label = e => clean(e.name) + (e.isDirectory() ? '/' : e.isSymbolicLink() ? '@' : '');
 const byName = (a, b) => Number(b.isDirectory()) - Number(a.isDirectory()) || a.name.localeCompare(b.name);
@@ -19,20 +21,25 @@ export async function run(roots, receive, display, mode) {
     });
     const system = new System({args: ['/lmx'], files: {'/lmx.lmx': local('lmx.lmx')},
         out: (bytes, fd) => fs.writeSync(fd, bytes)});
-    let active, rows = 20, note = '', viewer, pending;
+    let active, rows = 20, note = '', viewer, pending, dialog;
     const panels = [];
 
-    function checked(page, file) {
-        // Keep navigation inside each starting directory. Do not follow links.
-        if (fs.realpathSync(file) !== file || path.relative(page.root, file).split(path.sep)[0] === '..')
-            throw Error('Outside the panel root or a symbolic link');
-        return file;
-    }
-    function regular(page, entry) {
-        if (!entry?.isFile()) throw Error('Select a regular file');
-        const file = checked(page, path.join(page.dir, entry.name));
-        if (!fs.lstatSync(file).isFile()) throw Error('Not a regular file');
-        return file;
+    const moduleURL = new URL('./abi/full/libraries.mjs', import.meta.url);
+    const libs = fs.existsSync(moduleURL) && await (await import(moduleURL)).openLibraries();
+    function info(page, entry) {
+        const lines = ['LMX Commander · wasm32-wasi · Node ' + process.versions.node];
+        if (libs) lines.push('SQLite ' + libs.sqliteVersion() + '   zlib ' + libs.zlibVersion(),
+            'WASM library functions: ' + libs.functions);
+        if (entry?.isFile()) {
+            const file = regular(page, entry);
+            const stat = fs.statSync(file);
+            lines.push('', label(entry), stat.size + ' bytes', 'Modified ' + stat.mtime.toISOString());
+            if (libs && stat.size <= 8 * 1024 * 1024) {
+                const bytes = fs.readFileSync(file);
+                lines.push('CRC32 ' + (libs.crc32(bytes) >>> 0).toString(16).padStart(8, '0').toUpperCase());
+            }
+        }
+        return {title: 'Information', top: 0, lines};
     }
     function preview(page, entry) {
         const file = regular(page, entry);
@@ -76,6 +83,20 @@ export async function run(roots, receive, display, mode) {
         if (output && command.x !== undefined) command = output.click(command, panels, rows, viewer);
         const {key, side = -1, index = -1, width, height} = command;
         if (height) rows = output ? output.resize(width, height) : Math.min(200, Math.max(1, height));
+        if (key === 'stop') return 18;
+        if (dialog) {
+            try {
+                delete dialog.error;
+                const done = dialog.handle(command);
+                if (!done) return 0;
+                dialog = null;
+                note = clean(done.message);
+                return done.refresh ? 12 : 0;
+            } catch (error) {
+                dialog.error = clean(error.message);
+                return 0;
+            }
+        }
         if (key === 18) return 18;
         if (pending) {
             if (key === 0) return 0;
@@ -101,6 +122,37 @@ export async function run(roots, receive, display, mode) {
             return 0;
         }
         if (key === 'esc') return 18;
+        const page = pages[active], entry = page.entries[panels[active].focus];
+        if (key === 'help') {
+            viewer = {title: 'LMX Commander', top: 0, lines: [
+                'Tab  Switch panel       Enter  Open       Backspace  Parent',
+                'F2  Root   F3  View   F4  Edit UTF-8    Shift+F4  New file',
+                'F5  Copy   F6  Move   Shift+F6  Rename   F7  New folder',
+                'F8  Delete a file or empty folder       F9  File info / CRC32',
+                'Shift+F9  SQL query in an in-memory SQLite database (Full)',
+                'R  Refresh     F10  Quit     Esc  Cancel / close',
+                'Editor: F2 or Ctrl+S saves. Esc cancels. Home / End move within a line.',
+                'Moves and copies never overwrite existing files.'
+            ]};
+            return 0;
+        }
+        if (key === 'sql') {
+            if (!libs) throw Error('SQL requires abi/full/libraries.wasm');
+            dialog = edit('SQLite · :memory:', '', query => {
+                const {columns, rows, truncated} = libs.sql(query);
+                const show = row => clean(row.map(value => value ?? 'NULL').join('  |  '));
+                viewer = {title: 'SQLite · ' + clean(query), top: 0, lines: [
+                    show(columns), ...rows.map(show), rows.length + (truncated ? '+ rows' : ' rows')
+                ]};
+                return '';
+            });
+            return 0;
+        }
+        if (key === 'info') { viewer = info(page, entry); return 0; }
+        if (['new', 'edit', 'move', 'rename', 'mkdir', 'remove'].includes(key)) {
+            dialog = operation(key, page, entry, pages[1 - active]);
+            return 0;
+        }
         system.view.setInt32(sidePtr, side, true);
         system.view.setInt32(indexPtr, index, true);
         return Number.isInteger(key) ? key : 0;
@@ -120,8 +172,9 @@ export async function run(roots, receive, display, mode) {
                 visible: entries.slice(top, top + rows * 2).map(label)};
         },
         end() {
-            const view = viewer && {title: viewer.title, top: viewer.top,
+            const view = dialog ? dialog.render(rows, output?.width || 80) : viewer && {title: viewer.title, top: viewer.top,
                 lines: viewer.lines.slice(viewer.top, viewer.top + rows)};
+            if (dialog?.error) view.status = dialog.error;
             const frame = {active, panels: [...panels], rows, view, note};
             display(output ? output.draw(frame) : frame);
         },

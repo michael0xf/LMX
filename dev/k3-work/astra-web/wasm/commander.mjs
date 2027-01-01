@@ -1,4 +1,4 @@
-import {keys} from './screen.mjs';
+import {input as keyEvent} from './screen.mjs';
 import {Worker} from 'node:worker_threads';
 import {createInterface, emitKeypressEvents} from 'node:readline';
 import {spawn} from 'node:child_process';
@@ -29,8 +29,7 @@ function terminal() {
     input.setRawMode(true);
     emitKeypressEvents(input);
     input.on('keypress', (_, key) => {
-        const code = key.ctrl && key.name === 'c' ? 18 : keys[key.name];
-        if (code !== undefined) send({key: code});
+        send(keyEvent(key.name, _, key.shift, key.ctrl));
     });
     input.resume();
     output.on('resize', resize);
@@ -56,14 +55,14 @@ function window() {
     child.on('error', error => { console.error(error.message); process.exitCode = 1; });
     child.on('close', code => {
         if (code !== 0) process.exitCode = 1;
-        send({key: 18});
+        send({key: 'stop'});
     });
     child.stdin.on('error', error => { if (error.code !== 'EPIPE') throw error; });
     createInterface({input: child.stdout}).on('line', line => {
         const event = JSON.parse(line);
         if (event.name === undefined) return send(event);
-        const key = keys[{prior: 'pageup', next: 'pagedown'}[event.name] || event.name];
-        if (key !== undefined) send({key});
+        const name = {prior: 'pageup', next: 'pagedown'}[event.name] || event.name;
+        send(keyEvent(name, event.text, event.shift, event.ctrl));
     });
     worker.on('message', frame => {
         if (child.stdin.writable) {
@@ -80,4 +79,4 @@ worker.once('exit', code => {
     close();
     if (code) process.exitCode = code;
 });
-for (const signal of ['SIGINT', 'SIGHUP', 'SIGTERM']) process.on(signal, () => send({key: 18}));
+for (const signal of ['SIGINT', 'SIGHUP', 'SIGTERM']) process.on(signal, () => send({key: 'stop'}));

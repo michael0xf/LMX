@@ -38,6 +38,11 @@ with tempfile.TemporaryDirectory() as root:
         expect("Привет, WASI!".encode())
         os.write(master, b"\x1b")
         expect(b"hello.txt")
+        os.write(master, b"\x1bOS")
+        expect(b"Edit hello.txt")
+        os.write(master, "qqё".encode() + b"\x1bOQ")
+        expect(b"Saved hello.txt")
+        assert (folder / "hello.txt").read_text(encoding="utf8") == "qqёПривет, WASI!"
         os.write(master, b"q")
         expect(b"\x1b[?1049l")
         assert p.wait(timeout=5) == 0

@@ -36,6 +36,19 @@ xdotool key Escape Tab
 wait_title "$tmp/right"
 xdotool key Return
 wait_title right.txt
+xdotool key Escape F4
+wait_title "Edit right.txt"
+xdotool key Home
+xdotool type --delay 80 "abc"
+xdotool key F2
+wait_title "$tmp/right"
+grep -Fx abcRight "$tmp/right/right.txt"
+xdotool key F7
+wait_title "New directory"
+xdotool type --delay 60 "testdir"
+xdotool key Return
+wait_title "$tmp/right"
+test -d "$tmp/right/testdir"
 xdotool key F10
 wait "$app"
 app=

@@ -1,7 +1,7 @@
 // Only a surface and event source. Node's packaged x11 client handles
 // connection, authentication and requests. All glyphs arrive as WASM pixels.
 import x11 from './host/x11/lib/index.js';
-import {keys} from './screen.mjs';
+import {input} from './screen.mjs';
 
 export async function open(send) {
     const display = await new Promise((resolve, reject) =>
@@ -17,15 +17,14 @@ export async function open(send) {
         ['WM_PROTOCOLS', 'WM_DELETE_WINDOW', '_NET_WM_NAME', 'UTF8_STRING'].map(atom));
     const mapping = new Map();
     for (const [name, {code}] of Object.entries(x11.keySyms)) {
-        const key = keys[name.slice(3).toLowerCase()];
-        if (key !== undefined) mapping.set(code, key);
+        mapping.set(code, name.slice(3).toLowerCase());
     }
     let codes = [];
     function keyboard() {
         X.GetKeyboardMapping(display.min_keycode, display.max_keycode - display.min_keycode + 1,
             (error, list) => {
                 if (error) throw error;
-                codes = list.map(row => mapping.get(row[0]));
+                codes = list;
             });
     }
     keyboard();
@@ -66,8 +65,22 @@ export async function open(send) {
             send({key: 0, width, height});
         }
         if (e.name === 'KeyPress') {
-            const key = codes[e.keycode - display.min_keycode];
-            if (key !== undefined) send({key});
+            const row = codes[e.keycode - display.min_keycode];
+            if (!row) return;
+            const state = e.buttons ?? e.state ?? 0;
+            const shift = Boolean(state & 1), group = ((state >> 13) & 3) * 2;
+            const symbol = row[group + Number(shift)] || row[group] || row[0];
+            const code = (symbol & 0xff000000) === 0x01000000 ? symbol & 0xffffff : symbol;
+            let text = (code >= 32 && code <= 126) || (code >= 160 && code <= 255) ||
+                (symbol >= 0x01000100 && code <= 0x10ffff) ? String.fromCodePoint(code) : '';
+            // The original X11 Cyrillic keysyms predate Unicode.
+            if (code >= 0x6c0 && code <= 0x6ff) {
+                text = 'юабцдефгхийклмнопярстужвьызшэщчъ'[code & 31];
+                if (code >= 0x6e0) text = text.toUpperCase();
+            }
+            if (code === 0x6a3 || code === 0x6b3) text = code === 0x6a3 ? 'ё' : 'Ё';
+            if (state & 2) text = text === text.toLowerCase() ? text.toUpperCase() : text.toLowerCase();
+            send(input(mapping.get(row[0]), text, shift, Boolean(state & 4)));
         }
         if (e.name === 'ButtonPress') {
             const {x, y, time, keycode} = e;
@@ -78,8 +91,8 @@ export async function open(send) {
             }
             if (keycode === 4 || keycode === 5) send({key: keycode === 4 ? 7 : 8, x, y});
         }
-        if (e.name === 'ClientMessage' && e.message_type === protocols && e.data[0] === wmClose) send({key: 18});
-        if (e.name === 'DestroyNotify') send({key: 18});
+        if (e.name === 'ClientMessage' && e.message_type === protocols && e.data[0] === wmClose) send({key: 'stop'});
+        if (e.name === 'DestroyNotify') send({key: 'stop'});
     });
     X.MapWindow(w);
     return {draw, start: () => send({key: 0, width, height}), close: () => X.terminate()};

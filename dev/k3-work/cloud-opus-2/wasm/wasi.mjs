@@ -1,6 +1,6 @@
 // The system under lmx.wasm: the calls of WASI preview 1 that the module imports, over files in memory. The page and the checks in Node use this one text.
 // A path is absolute, `/` is the one open folder (descriptor 3). What is not here answers ENOSYS when it is called, and does not stop the start.
-const OK = 0, BADF = 8, EXIST = 20, INVAL = 28, ISDIR = 31, NOENT = 44, NOSYS = 52, NOTDIR = 54;
+const NOTEMPTY = 55, BUSY = 10, FBIG = 22, OK = 0, BADF = 8, EXIST = 20, INVAL = 28, ISDIR = 31, NOENT = 44, NOSYS = 52, NOTDIR = 54;
 const text = new TextEncoder(), words = new TextDecoder();
 export class Exit { constructor(code) { this.code = code; } }
 
@@ -61,6 +61,19 @@ export class System {
     }
     get imports() {
         const s = this, held = f => s.open.get(f);
+        const parent = path => s.nodes.get(path.slice(0, path.lastIndexOf('/')) || '/');
+        const children = path => Array.from(s.nodes.keys()).filter(key => key.startsWith(path + '/'));
+        function position(op, f, parts, count, offset, got) {
+            const h = held(f);
+            if (!h?.node) return h ? 70 : BADF;
+            const n = Number(offset);
+            if (!Number.isSafeInteger(n) || n < 0) return INVAL;
+            const before = h.at, append = h.append;
+            h.at = n;
+            h.append = false;
+            try { return op(f, parts, count, got); }
+            finally { h.at = before; h.append = append; }
+        }
         const calls = {
             args_get: (at, bytes) => s.list(s.args, at, bytes),
             args_sizes_get: (count, bytes) => s.sizes(s.args, count, bytes),
@@ -68,7 +81,11 @@ export class System {
             environ_sizes_get: (count, bytes) => s.sizes(s.env, count, bytes),
             proc_exit: code => { throw new Exit(code); },
             sched_yield: () => OK,
-            random_get: (at, count) => { crypto.getRandomValues(s.bytes(at, count)); return OK; },
+            random_get: (at, count) => {
+                for (let i = 0; i < count; i += 65536)
+                    crypto.getRandomValues(s.bytes(at + i, Math.min(65536, count - i)));
+                return OK;
+            },
             clock_res_get: (id, at) => { s.view.setBigUint64(at, 1000000n, true); return OK; },
             clock_time_get: (id, precision, at) => {
                 s.view.setBigUint64(at, BigInt(Math.round((id === 0 ? Date.now() : performance.now()) * 1e6)), true);
@@ -104,7 +121,30 @@ export class System {
                 s.view.setBigUint64(at + 16, 0x1fffffffn, true);
                 return OK;
             },
-            fd_fdstat_set_flags: () => OK,
+            fd_fdstat_set_flags: (f, flags) => {
+                if (!held(f)) return BADF;
+                held(f).append = Boolean(flags & 1);
+                return OK;
+            },
+            fd_sync: f => held(f) ? OK : BADF,
+            fd_datasync: f => held(f) ? OK : BADF,
+            fd_tell: (f, to) => calls.fd_seek(f, 0n, 1, to),
+            fd_pread: (...args) => position(calls.fd_read, ...args),
+            fd_pwrite: (...args) => position(calls.fd_write, ...args),
+            fd_filestat_set_size: (f, size) => {
+                const node = held(f)?.node;
+                if (!node) return BADF;
+                if (node.folder) return ISDIR;
+                if (size > 0xffffffffn || size < 0n) return FBIG;
+                const n = Number(size);
+                if (n > node.bytes.length) {
+                    const buffer = new Uint8Array(n);
+                    buffer.set(node.bytes.subarray(0, node.size));
+                    node.bytes = buffer;
+                } else if (n > node.size) node.bytes.fill(0, node.size, n);
+                node.size = n;
+                return OK;
+            },
             fd_filestat_get: (f, at) => held(f) ? s.stat(held(f).node || {}, at) : BADF,
             fd_prestat_get: (f, at) => {
                 if (f !== 3) return BADF;
@@ -117,7 +157,7 @@ export class System {
                 const h = held(f);
                 if (!h || !h.node || h.node.folder) return h ? 70 : BADF;
                 const at = Number(by) + (whence === 0 ? 0 : whence === 1 ? h.at : h.node.size);
-                if (at < 0) return INVAL;
+                if (!Number.isSafeInteger(at) || at < 0 || whence > 2) return INVAL;
                 h.at = at;
                 s.view.setBigUint64(to, BigInt(at), true);
                 return OK;
@@ -138,7 +178,8 @@ export class System {
             },
             fd_write: (f, parts, count, got) => {
                 const h = held(f), v = s.view;
-                if (!h) return BADF;
+                if (!h || f === 0) return BADF;
+                if (h.node?.folder) return ISDIR;
                 let all = 0;
                 for (let i = 0; i < count; i++) {
                     const some = s.bytes(v.getUint32(parts + i * 8, true), v.getUint32(parts + i * 8 + 4, true));
@@ -146,11 +187,14 @@ export class System {
                     if (!h.node) { if (some.length) s.out(some.slice(), f); continue; }
                     const n = h.node;
                     if (h.append) h.at = n.size;
+                    if (h.at + some.length > 0xffffffff) return FBIG;
+                    if (!some.length) continue;
                     if (h.at + some.length > n.bytes.length) {
                         const more = new Uint8Array(Math.max(4096, 2 * n.bytes.length, h.at + some.length));
                         more.set(n.bytes.subarray(0, n.size));
                         n.bytes = more;
                     }
+                    if (h.at > n.size) n.bytes.fill(0, n.size, h.at);
                     n.bytes.set(some, h.at);
                     h.at += some.length;
                     n.size = Math.max(n.size, h.at);
@@ -211,16 +255,41 @@ export class System {
             path_create_directory: (base, at, count) => {
                 const path = s.path(base, at, count);
                 if (s.nodes.has(path)) return EXIST;
+                if (!parent(path)?.folder) return parent(path) ? NOTDIR : NOENT;
                 s.nodes.set(path, { folder: true });
                 return OK;
             },
-            path_unlink_file: (base, at, count) => s.nodes.delete(s.path(base, at, count)) ? OK : NOENT,
+            path_unlink_file: (base, at, count) => {
+                const path = s.path(base, at, count);
+                if (s.nodes.get(path)?.folder) return ISDIR;
+                return s.nodes.delete(path) ? OK : NOENT;
+            },
+            path_remove_directory: (base, at, count) => {
+                const path = s.path(base, at, count), node = s.nodes.get(path);
+                if (!node?.folder) return node ? NOTDIR : NOENT;
+                if (path === '/') return BUSY;
+                if (children(path).length) return NOTEMPTY;
+                s.nodes.delete(path);
+                return OK;
+            },
             path_rename: (base, at, count, other, to, long) => {
-                const from = s.path(base, at, count), node = s.nodes.get(from);
+                const from = s.path(base, at, count), dest = s.path(other, to, long);
+                const node = s.nodes.get(from), prior = s.nodes.get(dest);
                 if (!node) return NOENT;
-                if (node.folder) return NOSYS;
-                s.nodes.delete(from);
-                s.nodes.set(s.path(other, to, long), node);
+                if (from === dest) return OK;
+                if (from === '/' || dest === '/') return BUSY;
+                if (dest.startsWith(from + '/')) return INVAL;
+                if (!parent(dest)?.folder) return parent(dest) ? NOTDIR : NOENT;
+                if (prior?.folder && !node.folder) return ISDIR;
+                if (prior && !prior.folder && node.folder) return NOTDIR;
+                if (prior?.folder && children(dest).length) return NOTEMPTY;
+                for (const path of [from, ...(node.folder ? children(from) : [])]) {
+                    s.nodes.set(dest + path.slice(from.length), s.nodes.get(path));
+                    s.nodes.delete(path);
+                }
+                for (const h of s.open.values())
+                    if (h.path === from || h.path?.startsWith(from + '/'))
+                        h.path = dest + h.path.slice(from.length);
                 return OK;
             },
         };

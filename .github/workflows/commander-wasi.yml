@@ -5,16 +5,10 @@ on:
     branches: [main]
     paths:
       - "docs/com.mtk.map/lmx_commander/native/gui/motion.h"
-      - 'tools/embedded/preview-abi.sh'
-      - 'tools/platforms/attach-abi.sh'
-      - 'lmx-dev/libraries/api/**'
-      - 'lmx-dev/libraries/install/build.sh'
-      - 'lmx-dev/libraries/install/compact/**'
-      - 'html/c-api/lmx.h'
+      - "src/**"
       - ".github/workflows/commander-wasi.yml"
       - "dev/k3-work/astra-web/wasm/**"
       - "dev/k3-work/astra-web/x86/panels/**"
-      - "dev/k3-work/astra-web/x86/targets.lm2"
       - "dev/k3-work/cloud-opus-2/wasm/**"
       - "docs/com.mtk.map/lmx_commander/list.lm2"
       - "docs/com.mtk.map/lmx_commander/shell.lm2"
@@ -47,6 +41,7 @@ jobs:
           sparse-checkout: |
             LICENSE
             seed/linux
+            /src/
             docs/com.mtk.map/lmx_commander/native/gui/embed_font.sh
             docs/com.mtk.map/lmx_commander/native/gui/font.h
             docs/com.mtk.map/lmx_commander/native/gui/font_stb.c
@@ -54,20 +49,10 @@ jobs:
             docs/com.mtk.map/lmx_commander/native/gui/fallback_glyphs.h
             docs/com.mtk.map/lmx_commander/native/gui/GLYPHS-LICENSE.txt
             tools/embedded/check_runtime.py
-            tools/embedded/preview-abi.sh
-            tools/platforms/attach-abi.sh
-            tools/lmx_dev
-            html/c-api
-            lmx-dev/libraries/api
-            lmx-dev/libraries/install
-            lmx-dev/libraries/crypto
-            docs/com.mtk.map/http/network/kit
-            docs/com.mtk.map/lmx_commander/native/build_options.sh
-            third_party/sljit/LICENSE
-            third_party/lmx_c99_compact/vendor
+            third_party/lmx_c99_compact/vendor/stb/
+            third_party/lmx_c99_compact/vendor/utf8/
             dev/k3-work/astra-web/wasm
             dev/k3-work/astra-web/x86/panels
-            dev/k3-work/astra-web/x86/targets.lm2
             dev/k3-work/cloud-opus-2/wasm
             docs/com.mtk.map/lmx_commander/list.lm2
             docs/com.mtk.map/lmx_commander/shell.lm2
@@ -90,9 +75,17 @@ jobs:
           cp seed/linux/lmx.{c,build,lmx} "$tool/"
           gcc -O0 -w $(sed -n 's/^default\.switches=//p' "$tool/lmx.build") "$tool/lmx.c" -lm -latomic -o "$tool/lmx"
           sh "$PORT/build.sh" "$tool/lmx" "$DIST"
+      - name: Bootstrap the WASI translator twice and reproduce Commander from its sources
+        run: |
+          sh "$PORT/tool/build.sh" "$DIST"
+          app="$DIST/programs/panels"
+          node "$DIST/LMX-Tool/lmx.mjs" "$app/recipe.lm2" "$app" "$app/program.lm2" "$RUNNER_TEMP/panels-guest"
+          cmp "$RUNNER_TEMP/panels-guest/lmx.lmx" "$DIST/lmx.lmx"
       - name: Check WASI, a real pseudo-terminal, standalone X11 and optional Tk
         run: |
-          test -s "$DIST/abi/liblmx.so"
+          test -s "$DIST/LMX-Tool/lmx.wasm"
+          node "$PORT/check-system.mjs" "$DIST"
+          node "$PORT/check-files.mjs" "$DIST"
           node "$PORT/check.mjs" "$DIST"
           python3 "$PORT/check-terminal.py" "$DIST"
           PYTHON=/missing timeout 60 xvfb-run -a sh "$PORT/check-window.sh" "$DIST"
@@ -102,6 +95,5 @@ jobs:
         with:
           name: LMX-Commander-WASI-Node
           path: ${{ runner.temp }}/LMX-Commander-WASI
-          # The explicit binding manifest includes JVM and .NET .gitignore files.
           include-hidden-files: true
           if-no-files-found: error

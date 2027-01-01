@@ -130,7 +130,15 @@ def unpack(port, name, raw, dest, *, require_abi=False):
                         "licenses/DB-NOTICES.txt", "libasound.so.2", "alsa/alsa.conf")]
     with zipfile.ZipFile(dest) as z:
         check(z.testzip() is None and len(z.namelist()) == len(set(z.namelist())), dest)
-        if require_abi:
+        if require_abi and port == "wasm-wasi-node":
+            required.extend(["files.mjs", "window.py", "programs/panels/recipe.lm2",
+                             "programs/panels/program.lm2", "LMX-Tool/lmx.mjs", "LMX-Tool/lmx.lmx",
+                             "LMX-Tool/compile.mjs", "LMX-Tool/rebuild.mjs"])
+            for module in ("lmx.wasm", "LMX-Tool/lmx.wasm"):
+                with z.open(module) as f:
+                    check(f.read(8) == b"\0asm\x01\0\0\0", module)
+            check(not any(p.endswith((".so", ".exe", ".dll", ".dylib")) for p in z.namelist()), name)
+        elif require_abi:
             check_abi(z, port)
         for part in required + executables:
             check(z.getinfo(part).file_size, part)

@@ -4,7 +4,15 @@ const encode = new TextEncoder(), decode = new TextDecoder();
 const colors = ['\x1b[0;37;44m', '\x1b[0;30;47m', '\x1b[0;30;46m'];
 export const keys = {up: 1, down: 2, pageup: 3, pagedown: 4, home: 5, end: 6, tab: 9,
     return: 10, enter: 10, backspace: 11, r: 12, left: 13, right: 14, f2: 17,
+    f1: 'help', f4: 'edit', f6: 'move', f7: 'mkdir', f8: 'remove', f9: 'info', delete: 'delete',
     q: 18, f10: 18, escape: 'esc', f3: 19, f5: 20, y: 'yes'};
+
+export function input(name, text, shift, ctrl) {
+    const key = ctrl && name === 'c' ? 'stop' : ctrl && name === 's' ? 'save'
+        : shift && name === 'f9' ? 'sql' : shift && name === 'f4' ? 'new' : shift && name === 'f6' ? 'rename' : keys[name];
+    if (ctrl || !text || /[\x00-\x1F\x7F-\x9F]/u.test(text)) text = '';
+    return {key: key ?? 0, text};
+}
 
 export function screen(api, graphics) {
     const cw = api.cell_width(), ch = api.cell_height();
@@ -42,8 +50,8 @@ export function screen(api, graphics) {
         if (view) {
             cell(0, 0, 4, view.title, 2);
             for (let n = 0; n < rows; n++) cell(0, n + 1, 4, view.lines[n] || '', 0);
-            cell(0, rows + 1, 4, 'Line ' + (view.top + 1), 1);
-            cell(0, rows + 2, 4, 'Esc Close', 2);
+            cell(0, rows + 1, 4, view.status || 'Line ' + (view.top + 1), 1);
+            cell(0, rows + 2, 4, view.hint || 'Esc Close', 2);
         } else {
             for (const [side, p] of panels.entries()) {
                 cell(side * 2, 0, 2, ' ' + p.dir, active === side ? 2 : 1);
@@ -55,11 +63,11 @@ export function screen(api, graphics) {
             }
             cell(0, rows + 1, 4, note || panels.map(p =>
                 ' ' + (p.focus + 1) + '/' + p.count + ' ' + (p.visible[p.focus - p.top] || '')).join('    '), 1);
-            cell(0, rows + 2, 4, ' Tab Panel  Enter Open  F2 Root  F3 View  F5 Copy  R Refresh  Esc Quit', 2);
+            cell(0, rows + 2, 4, ' F1 Help F2 Root F3 View F4 Edit F5 Copy F6 Move F7 MkDir F8 Del F9 Info F10 Quit', 2);
         }
         if (!graphics) return {ansi: '\x1b[H' + ansi.map(line => line + '\x1b[0m\x1b[K').join('\r\n')};
         return {width: width * cw, height: height * ch, title: 'LMX Commander | ' + (view ? view.title : panels[active].dir),
             pixels: new Uint8Array(api.memory.buffer, address, width * cw * height * ch * 4).slice()};
     }
-    return {resize, draw, click};
+    return {resize, draw, click, get width() { return col * 4; }};
 }

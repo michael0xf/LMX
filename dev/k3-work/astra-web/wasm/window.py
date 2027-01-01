@@ -24,8 +24,8 @@ def main():
     canvas.bind("<Button-4>", lambda e: send(7, x=e.x, y=e.y))
     canvas.bind("<Button-5>", lambda e: send(8, x=e.x, y=e.y))
     canvas.bind("<MouseWheel>", lambda e: send(7 if e.delta > 0 else 8, x=e.x, y=e.y))
-    root.bind("<Key>", lambda e: send(0, name=e.keysym.lower()))
-    root.protocol("WM_DELETE_WINDOW", lambda: send(18))
+    root.bind("<Key>", lambda e: send(0, name=e.keysym.lower(), text=e.char, shift=bool(e.state & 1), ctrl=bool(e.state & 4)))
+    root.protocol("WM_DELETE_WINDOW", lambda: send('stop'))
     canvas.focus_set()
     frames = queue.Queue()
 

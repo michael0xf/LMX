@@ -2,7 +2,7 @@ name: Full library inventory
 on:
   push:
     branches: [main]
-    paths: ['tools/full/**', '.github/workflows/full-inventory.yml']
+    paths: ['tools/full/**', 'third_party/lmx_c99_compact/extensions/scientific_netcdf/**', '.github/workflows/full-inventory.yml']
   workflow_dispatch:
 
 permissions:

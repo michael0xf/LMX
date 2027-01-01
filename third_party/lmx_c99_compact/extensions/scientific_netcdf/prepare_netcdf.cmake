@@ -667,3 +667,12 @@ if(CMAKE_CROSSCOMPILING)
   string(REPLACE [=[PACKAGE_VERSION " of "__DATE__" "__TIME__" $"]=] "PACKAGE_VERSION" content "${content}")
   file(WRITE "${NETCDF_VIEW}/libdispatch/derror.c" "${content}")
 endif()
+
+# Bionic declares the variadic mremap in sys/mman.h. Preserve mmap and
+# mremap support and let the NDK supply the actual prototype.
+if(ANDROID)
+  set(_mmap "${NETCDF_VIEW}/libsrc/mmapio.c")
+  file(READ "${_mmap}" _text)
+  string(REPLACE "  extern void *mremap(void*,size_t,size_t,int);" "" _text "${_text}")
+  file(WRITE "${_mmap}" "${_text}")
+endif()

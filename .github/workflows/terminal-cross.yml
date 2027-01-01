@@ -6,7 +6,7 @@ on:
     paths:
       - 'tools/embedded/rv64/abi.sh'
       - 'tools/full/android.sh'
-      - 'third_party/lmx_c99_compact/extensions/scientific_netcdf/CMakeLists.txt'
+      - 'third_party/lmx_c99_compact/extensions/scientific_netcdf/**'
       - 'tools/platforms/attach-abi.sh'
       - 'lmx-dev/libraries/install/compact/**'
       - 'tools/embedded/*/terminal*'

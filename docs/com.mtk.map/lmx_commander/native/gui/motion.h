@@ -75,7 +75,7 @@ static void nc_caption_draw(const NcFrame *f) {
             if (x>=m.x && x+w<=right) nc_draw(x,m.y,w,first,(int)(s-first),fg);
             else if (x+w>m.x) {
                 /* Clip a partial glyph without touching the icon or size. */
-                unsigned *buf=SDL_calloc((size_t)w*ui.ch,sizeof *buf);
+                unsigned *buf=calloc((size_t)w*ui.ch,sizeof *buf);
                 if (buf) {
                     nc_font_draw(ui.font,first,(int)(s-first),buf,w,w,ui.ch,fg);
                     for (int r=0;r<ui.ch;r++) {
@@ -83,7 +83,7 @@ static void nc_caption_draw(const NcFrame *f) {
                         for (int j=SDL_max(x,m.x);j<SDL_min(x+w,right);j++)
                             if (buf[r*w+j-x]) row[j]=buf[r*w+j-x];
                     }
-                    SDL_free(buf);
+                    free(buf);
                 }
             }
             x+=w;

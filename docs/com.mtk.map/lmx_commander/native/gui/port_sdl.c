@@ -392,7 +392,9 @@ static int nc_preedit(int x,int y,int right) {
     return caret+ui.cw>right?right-ui.cw:caret;
 }
 static int nc_nav_extra(const NcFrame *f,int i) {
-    return i>=f->cols && f->cells[i-f->cols].role==NC_NAV_TOP ? ui.ch : 0;
+    if (i<f->cols) return 0;
+    int above=f->cells[i-f->cols].role;
+    return above==NC_NAV_TOP || above==NC_TRAIL_TOP ? ui.ch : 0;
 }
 static int nc_dialog_contains(const NcFrame *f,int col,int row) {
     const NcPaneRect *d=&f->dialog;
@@ -675,7 +677,7 @@ static void nc_paint_scene(const NcFrame *f) {
             continue;
         }
         {
-            int extra=nc_nav_field(p->role)?nc_nav_extra(f,i):0;
+            int extra=nc_nav_extra(f,i);
             int wide=!p->itemBox && p->appIcon && i%f->cols+1<f->cols && p[1].appIcon==p->appIcon?2*ui.cw:w;
             if (!nc_visible(x,y-extra,wide,ui.ch+extra)) {
                 if (wide>w) ++i;
@@ -683,9 +685,8 @@ static void nc_paint_scene(const NcFrame *f) {
             }
         }
         NcInk ink=nc_window_ink(f,i);
-        int extra=0;
+        int extra=nc_nav_extra(f,i);
         if (nc_nav_field(p->role)) {
-            extra=nc_nav_extra(f,i);
             ink.bg=f->light?0xf4fbff:NC_BLUE;
             if (!f->light) ink.fg=NC_WHITE;
             if (p->role==NC_NAV_MISS) ink.fg=f->light?0x8c131e:0xff5555;

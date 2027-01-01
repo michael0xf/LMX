@@ -47,8 +47,11 @@ viewer = viewer.replace(move, """                if: k = 2000
 window.write_text(code + viewer)
 paint = (gui / 'paint.lm2').read_text()
 # The NT toolbar uses the editor's own cell hit testing, not SDL buttons.
-button = next(line for line in paint.splitlines() if r'role :int NcChild.button\register' in line)
-(modules / 'paint.lm2').write_text(paint.replace(button, '                role :int 31'))
+button = r'                return: NcChild.button\paint(col row (edge - col) 34 caption)'
+if paint.count(button) != 1:
+    sys.exit('Unexpected NT Paint toolbar')
+(modules / 'paint.lm2').write_text(paint.replace(button, r'''                NcConsole.line\put(row col (edge - col) 31 caption)
+                return: 0'''))
 
 # Keep a single lmx.lmx, selecting the menu at runtime in the PE host.
 menus = (work / 'menus.lmx').read_bytes()

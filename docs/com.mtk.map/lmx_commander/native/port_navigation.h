@@ -11,6 +11,7 @@
 #define NC_NAV_MATCH 4
 #define NC_NAV_SELECTED 8
 #define NC_NAV_TOP 90
+#define NC_TRAIL_TOP 92
 #define NC_NAV_TAP 1540
 #define NC_NAV_TURN 9
 static inline int nc_nav_field(int role) {
@@ -130,6 +131,20 @@ static inline void nc_nav_lift(int x,int y,int w,int rows,int height,int active,
             NcCell *row=f->cells+y*f->cols+x;
             memcpy(row-rows*f->cols,row,(size_t)w*sizeof *row);
             nc_frame_line(y,x,w,40);
+#ifdef NC_GUI
+            /* Frame.prepare reserved the upper half before the title was
+               lifted. Extend the whole path, including its separators. */
+            if (rows==2 && y>rows) {
+                NcCell *title=row-rows*f->cols;
+                int left=0,right=w;
+                while (left<right && !title[left].trail) ++left;
+                while (right>left && !title[right-1].trail) --right;
+                if (right>left) {
+                    nc_frame_line(y-rows-1,x+left,right-left,NC_TRAIL_TOP);
+                    for (int i=left;i<right;i++) title[i-f->cols].trail=title[i].trail;
+                }
+            }
+#endif
         }
 #if defined(NC_GUI) || defined(NC_MIRROR)
         if (f->paneCount<2 && height>0 && height<=f->rows-y)

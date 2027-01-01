@@ -48,7 +48,7 @@ job ssh sh "$here/ssh_build.sh" "$vendor" "$dir/ssh" win "$lib/install/https"
 job libs sh "$lib/commander/build.sh" "$full/libs.sh" "$dir/libs"
 failed=0
 for j in "${jobs[@]}"; do wait "$j" || failed=1; done
-if [ "$failed" != 0 ]; then echo "See $dir/*.log" >&2; exit 1; fi
+if [ "$failed" != 0 ]; then tail -n 30 "$dir"/*.log >&2; exit 1; fi
 . "$full/compile.sh"
 bash "$full/link.sh" "$dir"
 for variant in console gdi; do

@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "docs/com.mtk.map/lmx_commander/native/gui/port_sdl.c"
       - "docs/com.mtk.map/lmx_commander/native/gui/motion.h"
       - 'tools/embedded/preview-abi.sh'
       - 'tools/platforms/attach-abi.sh'

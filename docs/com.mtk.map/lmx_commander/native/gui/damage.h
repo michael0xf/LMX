@@ -108,7 +108,7 @@ static void nc_damage_cell(const NcFrame *f,int i) {
     extra=nc_nav_extra(f,i);
     w=(p->width?p->width:1)*ui.cw;
     nc_damage_add((i%f->cols)*ui.cw,(i/f->cols)*ui.ch-extra,w,ui.ch+extra);
-    if (p->role==NC_NAV_TOP && i/f->cols+1<f->rows)
+    if ((p->role==NC_NAV_TOP || p->role==NC_TRAIL_TOP) && i/f->cols+1<f->rows)
         nc_damage_add((i%f->cols)*ui.cw,(i/f->cols)*ui.ch,w,ui.ch*2);
 }
 

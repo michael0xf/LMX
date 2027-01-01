@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "docs/com.mtk.map/lmx_commander/native/gui/port_sdl.c"
       - 'tools/embedded/rv64/abi.sh'
       - 'tools/platforms/attach-abi.sh'
       - 'lmx-dev/libraries/install/compact/**'

@@ -5,11 +5,7 @@
 #include "qoi.h"
 #include "miniaudio.h"
 
-#if LMX_EXPECT_NO_AUDIO
-#if !defined(MA_NO_DEVICE_IO) || !defined(MA_NO_RUNTIME_LINKING)
-#error "The miniaudio consumer must inherit the device-free configuration"
-#endif
-#elif defined(MA_NO_DEVICE_IO)
+#if defined(MA_NO_DEVICE_IO)
 #error "The normal audio profile must provide device I/O"
 #endif
 

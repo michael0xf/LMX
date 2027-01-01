@@ -29,6 +29,8 @@ def candidate(original, sums, build, output, target):
         stage(build, kit, target)
         with ZipFile(dest, 'x') as archive:
             for entry in base.infolist():
+                if entry.filename.startswith(prefix + 'abi/full/'):
+                    continue
                 archive.writestr(entry, base.read(entry), compresslevel=6)
             for path in sorted((kit / 'abi/full').rglob('*')):
                 if path.is_file():

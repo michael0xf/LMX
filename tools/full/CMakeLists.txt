@@ -3,9 +3,6 @@ project(FullInventory LANGUAGES C)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 # Composition is fixed. Environment defaults for standalone builds cannot
 # remove groups from Full. The target toolchain selects each platform adapter.
-set(LMX_HEADLESS OFF)
-set(LMX_NO_GRAPHICS OFF)
-set(LMX_NO_AUDIO OFF)
 set(OPENSSL_USE_STATIC_LIBS TRUE)
 if(CMAKE_SYSTEM_NAME MATCHES "^(Linux|Darwin)$" AND NOT CMAKE_CROSSCOMPILING)
     set(LMX_DB_OPENSSL ON)

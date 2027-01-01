@@ -93,7 +93,7 @@ awk -v site="$site_only" -v url="https://github.com/michael0xf/LMX/releases/down
     END {if(tool) printf "%s",row}' "$here/modules.v2.lmx" >>"$body"
 if [ "$site_only" = 0 ]; then
 cmake -S third_party/lmx_c99_compact/portable -B "$work/portable" \
-    -DLMX_ARCHIVES_ONLY=ON -DLMX_NO_GRAPHICS=OFF -DLMX_NO_AUDIO=OFF
+    -DLMX_ARCHIVES_ONLY=ON
 packs=$work/portable/packages
 mv "$packs/c99" "$out/"
 cp "$packs/sizes.tsv" "$out/"
@@ -222,7 +222,10 @@ for file do
     suffix=
     word "$base" || fail "Bad release filename: $base"
     [ ! -e "$out/apps/$base" ] || fail "Duplicate asset: $base"
-    cp "$file" "$out/apps/$base"
+    # The site signs its own hash-checked downloads in a private directory.
+    if [ "$site_only" != 1 ] || ! ln "$file" "$out/apps/$base" 2>/dev/null; then
+        cp "$file" "$out/apps/$base"
+    fi
     # Non-application variants are signed, intact downloads. Format 1
     # already supports a plain file as the entry of an LMX or C99 module.
     # Do not unpack an APK or mark a foreign SDK as a host application.

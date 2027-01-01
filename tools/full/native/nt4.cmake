@@ -32,3 +32,10 @@ file(READ "${_dyad}/dyad-win32-view.c" _source)
 string(REPLACE "#define _WIN32_WINNT 0x501" "" _source "${_source}")
 string(REPLACE "#include <ws2tcpip.h>" "#include <ws2tcpip.h>\n#include <wspiapi.h>" _source "${_source}")
 file(WRITE "${_dyad}/dyad-win32-view.c" "${_source}")
+
+# Preserve the i486 x87 backend. Force actual double stores on GCC, before
+# allowing H3's documented extended precision mode. No SSE required.
+target_compile_options(h3 PRIVATE -ffloat-store -fexcess-precision=standard)
+target_compile_definitions(h3 PRIVATE H3_SKIP_FLT_EVAL_METHOD_CHECK=1)
+# The pre-Vista WideCharToMultiByte API only accepts zero flags for UTF-8.
+target_compile_definitions(lmx_bundle_gb PRIVATE WC_ERR_INVALID_CHARS=0)

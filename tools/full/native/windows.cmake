@@ -1,4 +1,4 @@
-# MinGW diagnostic only. Keep all objects, including Win32 device backends.
+# Keep all objects in the MinGW image, including Win32 device backends.
 set(_win "${CMAKE_CURRENT_BINARY_DIR}/mingw")
 file(MAKE_DIRECTORY "${_win}")
 if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux")
@@ -125,6 +125,8 @@ if(FULL_HAVE_WINPTHREAD)
     target_link_libraries(event_pthreads PUBLIC event_core_static winpthread)
     target_link_libraries(lmx_c99_all INTERFACE lmx_klib_threads event_pthreads)
 endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/win-apr.cmake")
 
 if(LMX_PORT_NT4)
     include("${CMAKE_CURRENT_LIST_DIR}/nt4.cmake")

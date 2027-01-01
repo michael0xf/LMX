@@ -14,7 +14,7 @@ here=$PWD/docs/com.mtk.map/http/network/kit
 export TARGET triple LMX_KIT_TARGET="$TARGET" LMX_KIT_VERSION="$3"
 export LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=946684800
 export CC="$here/release-cc.sh" LMX_KIT_CC="$stage/cc"
-unset LMX_NO_AUDIO LMX_APP_DIR LMX_KIT_HOME LMX_CHECK_WINDOW
+unset LMX_APP_DIR LMX_KIT_HOME LMX_CHECK_WINDOW
 mkdir -p "$stage/client/objects"
 cat > "$LMX_KIT_CC" <<'CC'
 #!/bin/sh

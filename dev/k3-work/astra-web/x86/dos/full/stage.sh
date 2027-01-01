@@ -8,7 +8,7 @@ here=$root/docs/com.mtk.map/lmx_commander/native
 docs=$here/..
 mkdir -p "$1"
 dir=$(cd "$1" && pwd)
-export LMX_START=full NC_SDL=0 LMX_NO_AUDIO=0
+export LMX_START=full NC_SDL=0
 # Only run the platform-independent staging steps, stopping before HTTPS.
 awk '
     /^mkdir -p "\$dir\/src\/modules"/ {take=1}

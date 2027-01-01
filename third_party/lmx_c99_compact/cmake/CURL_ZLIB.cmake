@@ -27,9 +27,7 @@ endif()
 
 # Additional consumers share this exact zlib, including the in-tree libssh2.
 set_property(TARGET ZLIB::ZLIB PROPERTY INTERFACE_LINK_LIBRARIES zlibstatic)
-if(LMX_WITH_SYSTEMS AND LMX_CURL_WITH_LIBSSH2)
-  include("${_lmx_transport_root}/extensions/systems/cmake/LibSSH2.cmake")
-endif()
+include("${_lmx_transport_root}/extensions/systems/cmake/LibSSH2.cmake")
 
 function(_lmx_add_curl)
   # Scope generic upstream options locally so other libraries retain their own
@@ -60,15 +58,11 @@ function(_lmx_add_curl)
   set(CURL_USE_WOLFSSL OFF)
   set(CURL_USE_RUSTLS OFF)
   set(CURL_USE_LIBPSL OFF)
-  if(LMX_WITH_SYSTEMS AND LMX_CURL_WITH_LIBSSH2)
-    set(CURL_USE_LIBSSH2 ON)
-    set(LIBSSH2_USE_STATIC_LIBS ON)
-    set(LIBSSH2_INCLUDE_DIR "${_lmx_transport_root}/vendor/libssh2/include"
-        CACHE PATH "Bundled libssh2 headers" FORCE)
-    set(LIBSSH2_LIBRARY LMX::libssh2 CACHE STRING "Bundled libssh2 CMake target" FORCE)
-  else()
-    set(CURL_USE_LIBSSH2 OFF)
-  endif()
+  set(CURL_USE_LIBSSH2 ON)
+  set(LIBSSH2_USE_STATIC_LIBS ON)
+  set(LIBSSH2_INCLUDE_DIR "${_lmx_transport_root}/vendor/libssh2/include"
+      CACHE PATH "Bundled libssh2 headers" FORCE)
+  set(LIBSSH2_LIBRARY LMX::libssh2 CACHE STRING "Bundled libssh2 CMake target" FORCE)
   set(CURL_USE_LIBSSH OFF)
   set(CURL_USE_GSASL OFF)
   set(CURL_USE_GSSAPI OFF)

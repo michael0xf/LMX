@@ -34,14 +34,12 @@ SHA-256 изменяемого входа и создаёт исправленн
 
 ```sh
 cmake -S extensions/bundles_extra -B build-bundles \
-  -DCMAKE_BUILD_TYPE=MinSizeRel -DLMX_BUNDLES_EXTRA_BUILD_TESTS=ON \
-  -DLMX_BUNDLES_WITH_SOUND=OFF
+  -DCMAKE_BUILD_TYPE=MinSizeRel -DLMX_BUNDLES_EXTRA_BUILD_TESTS=ON
 cmake --build build-bundles --parallel 4
 ctest --test-dir build-bundles --output-on-failure
 ```
 
-Для звука передайте уже собранный SDL3 через `SDL3_DIR` и включите
-`LMX_BUNDLES_WITH_SOUND=ON`. При включении как поддиректории сначала подключите
+Для звука передайте уже собранный SDL3 через `SDL3_DIR`. При включении как поддиректории сначала подключите
 `extensions/platform_extra`: существующий `LMX::sdl3` будет использован
 автоматически. Второй SDL3 внутрь cute не вкладывается. Внешние OGG/STB Vorbis
 и SDL2 RWops расширения в данный профиль не включены.

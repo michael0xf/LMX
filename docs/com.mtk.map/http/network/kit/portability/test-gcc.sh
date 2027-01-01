@@ -10,7 +10,7 @@ trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 tool=$(realpath "$1")
 export HOSTCC=${HOSTCC:-gcc} LMX_VERSION=compiler-test
-unset LMX_DB_CC LMX_KIT_WINDOW RELEASE_TARGET LMX_NO_GRAPHICS SDL_RUNTIME
+unset LMX_DB_CC LMX_KIT_WINDOW RELEASE_TARGET SDL_RUNTIME
 require_release_gcc "$HOSTCC"
 # Reuse GCC as a fixture to simulate the compatibility macros of other frontends.
 printf '%s\n' '#!/bin/sh' 'exec gcc -D__TINYC__=927 "$@"' >"$work/frontend"

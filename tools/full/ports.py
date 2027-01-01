@@ -53,18 +53,23 @@ def collect():
     errors = {}
     unit = ''
     external = ''
-    for line in Path('build.log').read_text(errors='replace').splitlines():
+    lines = Path('build.log').read_text(errors='replace').splitlines()
+    for index, line in enumerate(lines):
         if line.startswith('FAILED:'):
             unit = re.sub(r'^FAILED: (?:\[code=\d+\] )?', '', line).split()[0]
-            if 'lmx_' in unit and '_build-prefix/' in unit:
+            if ('lmx_' in unit and '_build-prefix/' in unit) or unit.endswith('.a'):
                 external = unit
         if unit and re.search(r'error:|CMake Error|FAILED|Error [12]\b', line) and not line.startswith('FAILED:'):
+            if 'CMake Error' in line:
+                line = ' '.join(s.strip() for s in lines[index:index+3])
             errors[unit] = line.replace(str(root), '$BUILD')[:350]
             if external:
                 errors.setdefault(external, errors[unit])
                 external = ''
             unit = ''
-    missing = {}
+    missing = {Path(path).name: cause for path, cause in errors.items() if path.endswith('.a')}
+    if 'libapr-1.a' in missing:
+        missing.setdefault('libaprutil-1.a', 'APR dependency failed: ' + missing['libapr-1.a'])
     for line in Path('build.ninja').read_text().splitlines():
         if not line.startswith('build ') or '.a: ' not in line:
             continue

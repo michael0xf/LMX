@@ -41,6 +41,19 @@ ColumnCheck:
             p\top := 0
             p\focus := 1
             p\acrossIndex := -1
+            if: c.nc_app_graphics
+                # The physical width permits two columns, but two graphical
+                # cards require at least 25 cells per column including its gap.
+                NcConsole\Screen\widthMm := 360
+                p\w := 48
+                if: NcFileList.view\columns(p) != 1 || NcFileList.page\after(p 0) != 2
+                    return: 15
+                p\w := 49
+                if: NcFileList.view\columns(p) != 2 || NcFileList.page\after(p 0) != 4 || NcFileList.page\before(p 4) != 0
+                    return: 16
+                if: NcFileList.hit\index(p 24 3) != -1 || NcFileList.hit\index(p 25 2) != 2 || NcFileList.hit\index(p 25 3) != 2 || NcFileList.hit\index(p 25 4) != 3
+                    return: 17
+                return: 0
             if: NcFileList.page\after(p 0) != 9 || NcFileList.page\before(p 9) != 0
                 return: 7
             if: NcFileList.hit\index(p 39 3) != -1 || NcFileList.hit\index(p 80 4) != 7

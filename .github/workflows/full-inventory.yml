@@ -109,6 +109,8 @@ jobs:
           sparse-checkout: |
             tools/full
             third_party/lmx_c99_compact
+            seed/linux
+            docs/core_catalog/bindings
       - name: Install compiler for the selected ABI
         env:
           TARGET: ${{ matrix.target }}
@@ -128,7 +130,7 @@ jobs:
               echo "LMX_ANDROID_TLS_GENERATE=1" >> "$GITHUB_ENV"
               ;;
             linux-*)
-              deps="lld llvm"
+              deps="lld llvm qemu-user"
               python3 -m pip install --target "$RUNNER_TEMP/compiler" --no-deps ziglang==0.15.2
               echo "ZIG=$RUNNER_TEMP/compiler/ziglang/zig" >> "$GITHUB_ENV"
               ;;
@@ -139,6 +141,22 @@ jobs:
       - name: Verify the Windows DLL exports and link an import client
         if: matrix.target == 'windows-x64'
         run: python3 -B tools/full/native/mingw.py "$RUNNER_TEMP/cross"
+      - name: Compile an L2 client against the diagnostic library
+        if: matrix.target != 'windows-nt4-x86'
+        run: bash tools/full/adapters/cross.sh "${{ matrix.target }}" "$RUNNER_TEMP/cross"
+      - name: Run the five L2 methods in Android 14
+        if: matrix.target == 'android-x86_64'
+        run: |
+          cd "$RUNNER_TEMP/cross/l2"
+          bash "$GITHUB_WORKSPACE/tools/full/adapters/android.sh"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.target == 'windows-x64' && success()
+        with:
+          name: diagnostic-win-client
+          retention-days: 1
+          path: |
+            ${{ runner.temp }}/cross/l2/*
+            !${{ runner.temp }}/cross/l2/*.c
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -147,9 +165,27 @@ jobs:
             ${{ runner.temp }}/cross/*.log
             ${{ runner.temp }}/cross/pq/openssl/*-prefix/src/*-stamp/*.log
             ${{ runner.temp }}/cross/sodium/config.log
+            ${{ runner.temp }}/cross/android-apr/*-build/config.log
+            ${{ runner.temp }}/cross/adapters/coverage.json
+            ${{ runner.temp }}/cross/adapters/review.tsv
             ${{ runner.temp }}/cross/inventory.json
             ${{ runner.temp }}/cross/dll/*.json
             ${{ runner.temp }}/cross/dll/build.log
+
+  windows-client:
+    needs: ports
+    if: always() && needs.ports.result != 'skipped' && !cancelled()
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: diagnostic-win-client
+      - name: Execute the five L2 calls using the stripped DLL
+        shell: pwsh
+        run: |
+          .\lmx.exe
+          if ($LASTEXITCODE -ne 0) { throw "L2 test failed ($LASTEXITCODE)" }
 
   bare:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[bare]')

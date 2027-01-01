@@ -127,3 +127,7 @@ if(FULL_HAVE_WINPTHREAD)
     target_link_libraries(event_pthreads PUBLIC event_core_static winpthread)
     target_link_libraries(lmx_c99_all INTERFACE lmx_klib_threads event_pthreads)
 endif()
+
+if(LMX_PORT_NT4)
+    include("${CMAKE_CURRENT_LIST_DIR}/nt4.cmake")
+endif()

@@ -232,7 +232,7 @@ def run_client(args, samples, report):
     missing = sorted((SMOKE - samples.keys()) | set(report['smoke_missing_exports']))
     if missing:
         raise ValueError('Missing L2 test adapters or exports: ' + ', '.join(missing))
-    if report['format'] == 'PE':
+    if report['format'] == 'PE' and args.tool:
         raise ValueError('PE requires a native client runner with a matching import library')
     with tempfile.TemporaryDirectory() as temp:
         sample = args.sample or Path(temp)

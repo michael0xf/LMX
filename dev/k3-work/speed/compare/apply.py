@@ -63,7 +63,14 @@ edit("records.lm2", "        owner_above_to_ref:\n", """        owner_place_to_r
                 if: current = 0
                     return: owner
                 arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(current)
-                if: arena = 0 || arena\\graph_base = 0
+                if: arena = 0
+                    return: owner
+                if: offset = (cast: (size_t) -1)
+                    if: owner != arena\\root
+                        c.fprintf(c.stderr "root differs: %s: by the climb %p, the root %p\\n" label (cast: (@) owner) (cast: (@) arena\\root))
+                        c.abort()
+                    return: owner
+                if: arena\\graph_base = 0
                     return: owner
                 if: (cast: (uintptr_t) owner) != (cast: (uintptr_t) arena\\graph_base) + (cast: (uintptr_t) offset)
                     c.fprintf(c.stderr "place differs: %s: by the climb %p, by offset %zu from %p\\n" label (cast: (@) owner) offset (cast: (@) arena\\graph_base))
@@ -79,7 +86,16 @@ edit("walk.lm2", """                skip@ := level
                 climbed :size_t up
                 checked :int 0
                 offset_at :size_t 0U
-                if: up != 0U && Arena\\arena_address_position\\find(state\\arena (cast: (@byte) common) @offset_at) = 0
+                found :int 0
+                if: up != 0U
+                    if: Arena\\arena_address_position\\find(state\\arena (cast: (@byte) common) @offset_at) = 0
+                        found := 1
+                    else:
+                        # the climb to the ROOT: its record stands outside the graph's chunk; the code will take the root's own pointer
+                        if: common\\parent = 0
+                            offset_at := (cast: (size_t) -1)
+                            found := 1
+                if: found != 0
                     method_was :@KernelLmx state\\method
                     callee_was :@KernelLmx state\\callee
                     if: state\\method = 0

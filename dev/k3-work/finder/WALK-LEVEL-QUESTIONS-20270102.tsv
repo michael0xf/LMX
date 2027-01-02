@@ -1,0 +1,45 @@
+line	method_path	call	origin_or_method_set_before_in_same_method	set_line	text
+1423	immutable\Walk\state_name_to_int_lacks\method	state_formal_to_ref_lmx\declared	no		of_first :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state inner + at)
+5871	immutable\Walk\state_held_field_text_to_int\written	state_array_cell_to_int\kind	no		array_kind :int Walk\state_array_cell_to_int\kind(state met\cell)
+5937	immutable\Walk\state_holder_model_text_to_int_field\indexed	state_array_cell_to_int\kind	no		array_kind :int Walk\state_array_cell_to_int\kind(state met\cell)
+6085	immutable\Walk\state_default_to_ref\value	state_formal_to_ref_lmx\declared	no		listed :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state cell)
+6840	immutable\Walk\state_own_inputs_text_to_int\taken	state_formal_to_ref_lmx\declared	no		listed :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state input_cell)
+6883	immutable\Walk\state_array_inputs_text_to_int\copies	state_formal_to_ref_lmx\declared	no		listed :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state input_cell)
+9479	immutable\Walk\state_formal_to_ref_lmx\declared\else	state_array_cell_to_int\kind	no		if: into != 0 && Walk\arena_type_to_int\array(arena into) != 0 && Walk\arena_type_to_int\pointer(arena into) = 0 && Walk\state_array_cell_to_int\kind(
+9892	immutable\Walk\state_group_size_to_ref_lmx\shaped	state_formal_to_ref_lmx\declared	no		type := Walk\state_formal_to_ref_lmx\declared(state state\want_cell)
+14377	immutable\Walk\state_slot_indent_text_to_int\statement_once	state_model_to_ref_lmx\of_cell	no		if: Walk\state_model_to_ref_lmx\of_cell(state 0 slot) != 0
+14384	immutable\Walk\state_slot_indent_text_to_int\statement_once	state_array_empty_to_int\empty	no		if: Walk\state_array_empty_to_int\empty(state slot) != 0
+15556	immutable\Walk\state_slot_indent_text_to_int\declaration	state_model_to_ref_lmx\of_cell	no		local_model :@KernelLmx Walk\state_model_to_ref_lmx\of_cell(state 0 slot)
+16096	immutable\Walk\state_holder_text_to_int\own	state_array_empty_to_int\empty	no		if: again != 0U && (L1Text\ctype\of((cast: (@char) state\want_name\storage) length(state\want_name)) != 0 || (state\want_head = 0 && (Walk\state_array
+16096	immutable\Walk\state_holder_text_to_int\own	state_formal_to_ref_lmx\declared	no		if: again != 0U && (L1Text\ctype\of((cast: (@char) state\want_name\storage) length(state\want_name)) != 0 || (state\want_head = 0 && (Walk\state_array
+16104	immutable\Walk\state_holder_text_to_int\own	state_model_to_ref_lmx\of_cell	yes (state\origin)	16101	header_model := Walk\state_model_to_ref_lmx\of_cell(state 0 state\want_cell)
+16112	immutable\Walk\state_holder_text_to_int\own	state_array_empty_to_int\empty	yes (state\origin)	16106	if: state\want_head = 0 && Walk\state_array_empty_to_int\empty(state state\want_cell) != 0
+16121	immutable\Walk\state_holder_text_to_int\own	state_formal_to_ref_lmx\declared	yes (state\origin)	16106	array_of := Walk\state_formal_to_ref_lmx\declared(state state\want_cell)
+16423	immutable\Walk\state_holder_text_to_int\aliases	state_formal_to_ref_lmx\declared	no		array_of := Walk\state_formal_to_ref_lmx\declared(state state\want_cell)
+16434	immutable\Walk\state_holder_text_to_int\aliases\else	state_model_to_ref_lmx\of_cell	no		alias_model := Walk\state_model_to_ref_lmx\of_cell(state 0 state\want_cell)
+16642	immutable\Walk\state_signature_node_to_int\signature_kept	state_formal_to_ref_lmx\declared	no		input_type :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state state\want_cell)
+18230	immutable\Walk\state_slot_text_to_int_array\whole	state_array_cell_to_int\kind	no		if: held_at = 0 || Walk\state_array_cell_to_int\kind(state held_at) != 1
+18265	immutable\Walk\state_slot_text_to_int_array\measured	state_array_cell_to_int\kind	no		if: Walk\state_array_cell_to_int\kind(state at_field) != 2
+18533	immutable\Walk\state_field_kind_to_int\of	state_array_cell_to_int\kind	no		return: Walk\state_array_cell_to_int\kind(state held_at)
+18560	immutable\Walk\state_field_array_to_int\assigned	state_array_cell_to_int\kind	no		kind :int Walk\state_array_cell_to_int\kind(state slot)
+18696	immutable\Walk\state_owner_name_to_ref_ref_array\field	state_array_cell_to_int\kind	no		if: found = 0 || (Walk\state_slot_to_int_array\finished(state found) = 0 && Walk\state_slot_to_int_array\numbers(state found) = 0 && Walk\state_array_
+18713	immutable\Walk\state_owner_slot_pointer_index_name_text_to_int\written	state_array_cell_to_int\kind	no		through :int (cast: (int) (Walk\state_array_cell_to_int\kind(state slot) = 2))
+19975	immutable\Walk\state_entry_text_to_int\block	state_formal_to_ref_lmx\declared	no		array_formal := Walk\state_formal_to_ref_lmx\declared(state place_entry\cell)
+20058	immutable\Walk\state_entry_text_to_int\block	state_formal_to_ref_lmx\declared	no		lexical_array := Walk\state_formal_to_ref_lmx\declared(state state\want_cell)
+21673	immutable\Walk\state_slot_to_int_array\held	state_formal_to_ref_lmx\declared	no		type := Walk\state_formal_to_ref_lmx\declared(state slot)
+23122	immutable\Walk\state_signature_canonical_to_int\written\else	state_formal_to_ref_lmx\declared	no		input_type := Walk\state_formal_to_ref_lmx\declared(state state\want_cell)
+28491	immutable\Walk\state_name_to_int_pointed\place	state_array_cell_to_int\kind	no		answer := (cast: (int) (Walk\state_array_cell_to_int\kind(state met\cell) = 2))
+33099	immutable\Walk\state_step_out_to_int\advance	state_array_cell_to_int\kind	no		if: met\hits = 1 && met\cell != 0 && (to_numbers != 0 || Walk\state_slot_to_int_array\held(state met\cell) != 0 || Walk\state_array_cell_to_int\kind(s
+33379	immutable\Walk\state_step_out_to_int\advance	state_formal_to_ref_lmx\declared	no		formal_array := Walk\state_formal_to_ref_lmx\declared(state state\want_cell)
+34258	immutable\Walk\state_pointer_value_to_int\written	state_array_cell_to_int\kind	no		"if: outcome = 0 && field = Printer\field\frame && shown\path_cell != 0 && Printer\arena_name_word\equals(arena word ""\\"") != 0 && Walk\state_array_cel"
+34270	immutable\Walk\state_pointer_value_to_int\written	state_array_cell_to_int\kind	no		if: field_held != 0 && Walk\state_array_cell_to_int\kind(state field_held) = 2
+34284	immutable\Walk\state_array_empty_to_int\empty	state_array_cell_to_int\kind	no		if: Walk\state_array_cell_to_int\kind(state cell) != 2
+34324	immutable\Walk\state_array_name_to_int\declared	state_array_cell_to_int\kind	no		return: Walk\state_array_cell_to_int\kind(state cell)
+39723	immutable\Walk\state_slot_binding_text_to_int\bind_write	state_formal_to_ref_lmx\declared	no		wanted_array :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state formal_cell)
+39762	immutable\Walk\state_slot_binding_text_to_int\bind_write	state_model_to_ref_lmx\of_cell	yes (state\origin)	39761	formal_model :@KernelLmx Walk\state_model_to_ref_lmx\of_cell(state 0 formal_cell)
+39763	immutable\Walk\state_slot_binding_text_to_int\bind_write	state_formal_to_ref_lmx\declared	yes (state\origin)	39761	formal_into :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state formal_cell)
+39772	immutable\Walk\state_slot_binding_text_to_int\bind_write	state_array_cell_to_int\kind	yes (state\origin)	39764	if: Walk\state_array_cell_to_int\kind(state formal_cell) = 2
+39836	immutable\Walk\state_slot_binding_text_to_int\bind_write\else	state_formal_to_ref_lmx\declared	no		hidden_type :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state formal_cell)
+39841	immutable\Walk\state_slot_binding_text_to_int\bind_write\else	state_formal_to_ref_lmx\declared	no		handed_type :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state formal_cell)
+39922	immutable\Walk\state_slot_binding_text_to_int\bind_write\else	state_formal_to_ref_lmx\declared	no		formal_type :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state formal_cell)
+42334	immutable\Walk\state_node_serial_to_int_source\made	state_formal_to_ref_lmx\declared	no		type :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state cells + at)

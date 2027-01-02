@@ -1,0 +1,8 @@
+# v2_elem_list (mac-haiku, 2 January 2027): element addresses of a root Array in a list (LMX_semantics.en.md:2186: a pointer to an Array element stores the descriptor and an explicit index)
+xs :[2]int [3 4]
+Probe:
+    return: int
+    run:
+        t :[]@int [@xs[0] @xs[1]]
+        return: t[1]@
+end: Probe

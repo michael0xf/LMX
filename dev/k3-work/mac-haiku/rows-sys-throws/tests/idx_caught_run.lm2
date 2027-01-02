@@ -1,10 +1,19 @@
-# idx_caught (mac-haiku, 2 January 2027, examples' sample): index outside the Array, caught by catch: interpreter: (the shape of array_callee_refused.lm2)
+# idx_caught_run (mac-haiku, 2 January 2027, examples' correction): the array_callee_refused form on the translator road: target := source with lengths 2 and 3 inside inner\poke; the caller's catch: interpreter: returns 0
+include: "<stddef.h>"
+
 Probe:
+    import: @layout
+    inner:
+        return: int
+        poke:
+            target :[2]int [1 2]
+            source :[]int [7 8 9]
+            target := source
+            return: target[0]
     return: int
     run:
-        b :[2]int [1 2]
-        x :int b[2]
+        x :int inner\poke()
         catch:
             interpreter:
-                return: 7
-        return: x
+                return: 0
+        return: 1

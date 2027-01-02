@@ -1,0 +1,10 @@
+# v4_assign (mac-haiku, 2 January 2027): p := @A after p is declared (LMX_semantics.en.md:408: prefix @ takes the address of a variable's place)
+A :int 1
+B :int 2
+Probe:
+    return: int
+    run:
+        p :@int
+        p := @A
+        return: p@
+end: Probe

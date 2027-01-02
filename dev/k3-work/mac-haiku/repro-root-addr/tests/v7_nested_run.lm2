@@ -1,0 +1,17 @@
+# v7_nested (mac-haiku, 2 January 2027): @A taken two levels down, in Outer\Mid\Deep\poke (LMX_semantics.en.md:2188: a visible declaration in a more distant lexical ancestor)
+A :int 1
+B :int 2
+Probe:
+    Outer:
+        return: int
+        Mid:
+            return: int
+            Deep:
+                return: int
+                poke:
+                    p :@int @A
+                    return: p@
+    return: int
+    run:
+        return: Outer\Mid\Deep\poke()
+end: Probe

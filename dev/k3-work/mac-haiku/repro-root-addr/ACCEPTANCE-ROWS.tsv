@@ -1,0 +1,16 @@
+v1_list_root_run	v1_list_root_run.lm2	Probe\run	2	root variables in a list of pointers; LMX_semantics.en.md:2188; by hand from A = 1, B = 2, xs = [3 4]
+v1_list_root_letter	v1_list_root_letter.lm2	-	2	root variables in a list of pointers; LMX_semantics.en.md:2188; letter road, the new launch
+v2_elem_list_run	v2_elem_list_run.lm2	Probe\run	4	element of a root Array in a list; LMX_semantics.en.md:2186; by hand from A = 1, B = 2, xs = [3 4]
+v2_elem_list_letter	v2_elem_list_letter.lm2	-	4	element of a root Array in a list; LMX_semantics.en.md:2186; letter road, the new launch
+v3_elem_arg_run	v3_elem_arg_run.lm2	Probe\run	4	element of a root Array as an argument; LMX_semantics.en.md:2946; by hand from A = 1, B = 2, xs = [3 4]
+v3_elem_arg_letter	v3_elem_arg_letter.lm2	-	4	element of a root Array as an argument; LMX_semantics.en.md:2946; letter road, the new launch
+v4_assign_run	v4_assign_run.lm2	Probe\run	1	assignment of the address of a root variable; LMX_semantics.en.md:408; by hand from A = 1, B = 2, xs = [3 4]
+v4_assign_letter	v4_assign_letter.lm2	-	1	assignment of the address of a root variable; LMX_semantics.en.md:408; letter road, the new launch
+v5_decl_run	v5_decl_run.lm2	Probe\run	1	declaration with the address of a root variable; LMX_semantics.en.md:1012; by hand from A = 1, B = 2, xs = [3 4]
+v5_decl_letter	v5_decl_letter.lm2	-	1	declaration with the address of a root variable; LMX_semantics.en.md:1012; letter road, the new launch
+v6_arg_run	v6_arg_run.lm2	Probe\run	1	address of a root variable as an argument; LMX_semantics.en.md:2946; by hand from A = 1, B = 2, xs = [3 4]
+v6_arg_letter	v6_arg_letter.lm2	-	1	address of a root variable as an argument; LMX_semantics.en.md:2946; letter road, the new launch
+v7_nested_run	v7_nested_run.lm2	Probe\run	1	nested two levels; LMX_semantics.en.md:2188; by hand from A = 1, B = 2, xs = [3 4]
+v7_nested_letter	v7_nested_letter.lm2	-	1	nested two levels; LMX_semantics.en.md:2188; letter road, the new launch
+v8_group_field_run	v8_group_field_run.lm2	Probe\run	2	address of a field of a group; LMX_grammar.en.md:108; by hand from A = 1, B = 2, xs = [3 4]
+v8_group_field_letter	v8_group_field_letter.lm2	-	2	address of a field of a group; LMX_grammar.en.md:108; letter road, the new launch

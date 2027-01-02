@@ -1,0 +1,9 @@
+# v1_list_root (mac-haiku, 2 January 2027): addresses of root variables A and B in an Array of pointers in a method body (LMX_semantics.en.md:2188; :2946)
+A :int 1
+B :int 2
+Probe:
+    return: int
+    run:
+        t :[]@int [@A @B]
+        return: t[1]@
+end: Probe

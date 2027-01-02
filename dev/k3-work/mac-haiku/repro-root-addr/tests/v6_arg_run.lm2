@@ -1,0 +1,14 @@
+# v6_arg (mac-haiku, 2 January 2027): @A as the argument of a pointer formal (LMX_semantics.en.md:2946)
+A :int 1
+B :int 2
+Probe:
+    take:
+        q :@int
+        ---
+        return: int
+        call:
+            return: q@
+    return: int
+    run:
+        return: Probe\take\call(@A)
+end: Probe

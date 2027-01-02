@@ -1,13 +1,18 @@
-# idx_caught (mac-haiku, 2 January 2027, examples' sample): index outside the Array, caught by catch: interpreter: (the shape of array_callee_refused.lm2)
+# idx_caught_letter (mac-haiku, 2 January 2027, examples' correction): the written road with a dynamic index b[i], i = 2, inside inner\read; the caller's catch: interpreter: returns 0
 Probe:
+    inner:
+        return: int
+        read:
+            b :[2]int [1 2]
+            i :int 2
+            return: b[i]
     return: int
     run:
-        b :[2]int [1 2]
-        x :int b[2]
+        x :int inner\read()
         catch:
             interpreter:
-                return: 7
-        return: x
+                return: 0
+        return: 1
 
 AcceptanceDriver:
     maker :@ 0

@@ -1,7 +1,7 @@
-idx_caught_run	idx_caught_run.lm2	Probe\run	измерить на сегодняшнем ядре	index outside the Array; caught; translator road
-idx_caught_letter	idx_caught_letter.lm2	-	измерить на сегодняшнем ядре	index outside the Array; caught; letter road
-idx_uncaught_run	idx_uncaught_run.lm2	Probe\run	измерить на сегодняшнем ядре	index outside the Array; uncaught; translator road
-idx_uncaught_letter	idx_uncaught_letter.lm2	-	измерить на сегодняшнем ядре	index outside the Array; uncaught; letter road
+idx_caught_run	idx_caught_run.lm2	Probe\run	измерить на сегодняшнем ядре	caught by the caller; a length mismatch, target := source (3 into [2]int) inside inner\poke, not an index (array_callee_refused form, examples 79)
+idx_caught_letter	idx_caught_letter.lm2	-	измерить на сегодняшнем ядре	caught by the caller; index outside the Array: b[i] with i = 2 inside inner\read; written road only (examples 79)
+idx_uncaught_run	idx_uncaught_run.lm2	Probe\run	измерить на сегодняшнем ядре	uncaught; the same length mismatch inside inner\poke ends the program (examples 79)
+idx_uncaught_letter	idx_uncaught_letter.lm2	-	измерить на сегодняшнем ядре	uncaught; the same index failure inside inner\read ends the program (examples 79)
 cap_a_run	cap_a_run.lm2	Probe\run	по образцу индекса вне массива	capacity of a fixed Array through a pointer; caught by catch: interpreter: (returns 7); interpreter failure per LMX_semantics.en.md:2751; translator road
 cap_a_letter	cap_a_letter.lm2	-	по образцу индекса вне массива	capacity of a fixed Array through a pointer; caught by catch: interpreter: (returns 7); interpreter failure per LMX_semantics.en.md:2751; letter road
 cap_b_run	cap_b_run.lm2	Probe\run	по образцу индекса вне массива	capacity of a fixed Array through a pointer; uncaught: the program ends with the implicit failure (LMX_semantics.en.md:2751); translator road

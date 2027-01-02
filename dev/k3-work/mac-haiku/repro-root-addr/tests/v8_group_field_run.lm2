@@ -1,0 +1,8 @@
+# v8_group_field (mac-haiku, 2 January 2027): the addresses of the fields a and b of the group int of Probe in a list (LMX_grammar.en.md:108: paths S\int\a and S\int\b)
+Probe:
+    int: a := 1, b := 2
+    return: int
+    run:
+        t :[]@int [@Probe\int\a @Probe\int\b]
+        return: t[1]@
+end: Probe

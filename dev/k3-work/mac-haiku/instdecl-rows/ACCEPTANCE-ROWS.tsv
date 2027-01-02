@@ -1,22 +1,22 @@
-blk_if_run	blk_if_run.lm2	Probe\run	TBD	mac-haiku
-blk_if_letter	blk_if_letter.lm2	-	TBD	mac-haiku
-blk_while_run	blk_while_run.lm2	Probe\run	TBD	mac-haiku
-blk_while_letter	blk_while_letter.lm2	-	TBD	mac-haiku
-blk_for_run	blk_for_run.lm2	Probe\run	TBD	mac-haiku
-blk_for_letter	blk_for_letter.lm2	-	TBD	mac-haiku
-catch_body_run	catch_body_run.lm2	Probe\run	TBD	mac-haiku
-catch_body_letter	catch_body_letter.lm2	-	TBD	mac-haiku
-field_const_run	field_const_run.lm2	Probe\run	TBD	mac-haiku
-field_const_letter	field_const_letter.lm2	-	TBD	mac-haiku
-field_required_run	field_required_run.lm2	Probe\run	TBD	mac-haiku
-field_required_letter	field_required_letter.lm2	-	TBD	mac-haiku
-field_context_run	field_context_run.lm2	Probe\run	TBD	mac-haiku
-field_context_letter	field_context_letter.lm2	-	TBD	mac-haiku
-nested_struct_run	nested_struct_run.lm2	Probe\run	TBD	mac-haiku
-nested_struct_letter	nested_struct_letter.lm2	-	TBD	mac-haiku
-method_input_letter_run	method_input_letter_run.lm2	Probe\run	TBD	mac-haiku
-method_input_letter_letter	method_input_letter_letter.lm2	-	TBD	mac-haiku
-never_run_run	never_run_run.lm2	Probe\run	TBD	mac-haiku
-never_run_letter	never_run_letter.lm2	-	TBD	mac-haiku
-root_decl_run	root_decl_run.lm2	Probe\run	TBD	mac-haiku
-root_decl_letter	root_decl_letter.lm2	-	TBD	mac-haiku
+blk_if_run	blk_if_run.lm2	Probe\run	11	refused by a rule: an ordinary user Structure declares no variable of its own type (LMX_semantics.en.md:800, :1557; LMX_grammar.en.md:110); the if body is part of run (:2745, :423)
+blk_if_letter	blk_if_letter.lm2	-	11	refused by a rule: an ordinary user Structure declares no variable of its own type (LMX_semantics.en.md:800, :1557; LMX_grammar.en.md:110); the if body is part of run (:2745, :423); letter road open: 11 if the whole program is translated before posting (LMX_semantics.en.md:2568, :3448); 126 if the refusal comes back through undelivered (:3498)
+blk_while_run	blk_while_run.lm2	Probe\run	11	as blk_if; the while body is part of run (LMX_semantics.en.md:2745)
+blk_while_letter	blk_while_letter.lm2	-	11	as blk_if; the while body is part of run (LMX_semantics.en.md:2745); letter road open: 11 if the whole program is translated before posting (LMX_semantics.en.md:2568, :3448); 126 if the refusal comes back through undelivered (:3498)
+blk_for_run	blk_for_run.lm2	Probe\run	11	as blk_if; the for body is part of run (LMX_semantics.en.md:2745; LMX_grammar.en.md:453)
+blk_for_letter	blk_for_letter.lm2	-	11	as blk_if; the for body is part of run (LMX_semantics.en.md:2745; LMX_grammar.en.md:453); letter road open: 11 if the whole program is translated before posting (LMX_semantics.en.md:2568, :3448); 126 if the refusal comes back through undelivered (:3498)
+catch_body_run	catch_body_run.lm2	Probe\run	11	as blk_if; the handler body is part of run block code (LMX_semantics.en.md:2743, :2760); open: a handler no call can deliver (LMX_grammar.en.md:217)
+catch_body_letter	catch_body_letter.lm2	-	11	as blk_if; the handler body is part of run block code (LMX_semantics.en.md:2743, :2760); open: a handler no call can deliver (LMX_grammar.en.md:217); letter road open: 11 if the whole program is translated before posting (LMX_semantics.en.md:2568, :3448); 126 if the refusal comes back through undelivered (:3498)
+field_const_run	field_const_run.lm2	Probe\run	11	a modifier keeps the root declaration meaning (html/LMX_semantics.en.md:989); refused as blk_if (DECISIONS.md:899)
+field_const_letter	field_const_letter.lm2	-	11	a modifier keeps the root declaration meaning (html/LMX_semantics.en.md:989); refused as blk_if (DECISIONS.md:899); letter road open: 11 if the whole program is translated before posting (LMX_semantics.en.md:2568, :3448); 126 if the refusal comes back through undelivered (:3498)
+field_required_run	field_required_run.lm2	Probe\run	11	a modifier keeps the root declaration meaning (html/LMX_semantics.en.md:989); refused as blk_if (DECISIONS.md:899)
+field_required_letter	field_required_letter.lm2	-	11	a modifier keeps the root declaration meaning (html/LMX_semantics.en.md:989); refused as blk_if (DECISIONS.md:899); letter road open: 11 if the whole program is translated before posting (LMX_semantics.en.md:2568, :3448); 126 if the refusal comes back through undelivered (:3498)
+field_context_run	field_context_run.lm2	Probe\run	11	context: applies only to a typed declaration (LMX_semantics.en.md:2179; TYPE_DECLARATION_FORMS.md:47); refused as blk_if
+field_context_letter	field_context_letter.lm2	-	11	context: applies only to a typed declaration (LMX_semantics.en.md:2179; TYPE_DECLARATION_FORMS.md:47); refused as blk_if; letter road open: 11 if the whole program is translated before posting (LMX_semantics.en.md:2568, :3448); 126 if the refusal comes back through undelivered (:3498)
+nested_struct_run	nested_struct_run.lm2	Probe\run	11	a nested Model: declares no variable of its type (html/LMX_semantics.en.md:487); refused as blk_if
+nested_struct_letter	nested_struct_letter.lm2	-	11	a nested Model: declares no variable of its type (html/LMX_semantics.en.md:487); refused as blk_if; letter road open: 11 if the whole program is translated before posting (LMX_semantics.en.md:2568, :3448); 126 if the refusal comes back through undelivered (:3498)
+method_input_letter_run	method_input_letter_run.lm2	Probe\run	11	a by-value Structure formal is a requirement, not a declaration (LMX_semantics.en.md:874, :546); refused as blk_if; open: the pointer formal h :@Model would be a value (:1137)
+method_input_letter_letter	method_input_letter_letter.lm2	-	11	a by-value Structure formal is a requirement, not a declaration (LMX_semantics.en.md:874, :546); refused as blk_if; open: the pointer formal h :@Model would be a value (:1137); letter road open: 11 if the whole program is translated before posting (LMX_semantics.en.md:2568, :3448); 126 if the refusal comes back through undelivered (:3498)
+never_run_run	never_run_run.lm2	Probe\run	0	Never is not called, so it is not translated: translation follows calls (LMX_grammar.en.md:217); open: the general sentence at LMX_semantics.en.md:2933 read as reaching uncalled code would give 11
+never_run_letter	never_run_letter.lm2	-	0	Never is not called, so it is not translated: translation follows calls (LMX_grammar.en.md:217); open: the general sentence at LMX_semantics.en.md:2933 read as reaching uncalled code would give 11; letter road open: 11 if the whole program is translated before posting (LMX_semantics.en.md:2568, :3448); 126 if the refusal comes back through undelivered (:3498)
+root_decl_run	root_decl_run.lm2	Probe\run	11	a root declaration of a user Structure type is refused (LMX_semantics.en.md:767, :1557, :2044; DECISIONS.md:899); open: a silent no-op reading gives 0 (LMX_semantics.en.md:1557, :149)
+root_decl_letter	root_decl_letter.lm2	-	11	a root declaration of a user Structure type is refused (LMX_semantics.en.md:767, :1557, :2044; DECISIONS.md:899); open: a silent no-op reading gives 0 (LMX_semantics.en.md:1557, :149); letter road open: 11 if the whole program is translated before posting (LMX_semantics.en.md:2568, :3448); 126 if the refusal comes back through undelivered (:3498)

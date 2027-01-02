@@ -1,0 +1,9 @@
+# v5_decl (mac-haiku, 2 January 2027): p :@int @A declared with its address in a method body (LMX_semantics.en.md:1012: name :R value; :408)
+A :int 1
+B :int 2
+Probe:
+    return: int
+    run:
+        p :@int @A
+        return: p@
+end: Probe

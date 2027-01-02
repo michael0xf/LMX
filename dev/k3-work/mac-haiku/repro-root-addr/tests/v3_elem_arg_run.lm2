@@ -1,0 +1,13 @@
+# v3_elem_arg (mac-haiku, 2 January 2027): the element address @xs[1] of a root Array as a call argument (LMX_semantics.en.md:2946: a pointer formal accepts @b)
+xs :[2]int [3 4]
+Probe:
+    take:
+        q :@int
+        ---
+        return: int
+        call:
+            return: q@
+    return: int
+    run:
+        return: Probe\take\call(@xs[1])
+end: Probe

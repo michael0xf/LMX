@@ -1,10 +1,15 @@
-# idx_uncaught (mac-haiku, 2 January 2027, examples' sample): index outside the Array, no catch: the implicit failure ends the program
+# idx_uncaught_letter (mac-haiku, 2 January 2027, examples' correction): the same without catch; the implicit failure ends the program
 Probe:
+    inner:
+        return: int
+        read:
+            b :[2]int [1 2]
+            i :int 2
+            return: b[i]
     return: int
     run:
-        b :[2]int [1 2]
-        x :int b[2]
-        return: x
+        x :int inner\read()
+        return: 1
 
 AcceptanceDriver:
     maker :@ 0

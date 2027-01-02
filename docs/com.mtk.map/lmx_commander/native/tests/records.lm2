@@ -7,34 +7,33 @@ RecordsCheck:
         run:
             if: Panels.test\prepare() = 0 || Panels.file\put("Left/one's file.txt" "plain") = 0 || Panels.test\open() = 0
                 return: 1
-            width :int (cast: (int) c.strlen(c.getenv("CHECK_WORK")))
-            # The operation log now occupies one panel and has two columns.
-            width := (width + 30) * 4
-            if: width < 96
-                width := 96
-            check.window\resize(width 20)
+            # Two columns on the left. The confirmation below shows the full path.
+            check.window\resize(160 20)
             check.screen\step("" "one's file.txt")
             check.screen\step("\033[B\033[15~" "Y Confirm")
             check.screen\step("\033" "Cancelled")
             check.screen\step("\033[15~" "Y Confirm")
             check.screen\step("y" "Done")
-            check.screen\step("\033[20~\033[B\033[B\r\033[B\033[B\033[B\033[B\033[B\r" "Подтверждённые планы")
+            check.screen\step("\033[20~\033[B\033[B\r\033[B\033[B\033[B\033[B\033[B\r" "Left > Команды > Планы")
             if: check.occurrences\count(0 "COPY") != 1
                 PseudoTerminal.failure\report("Expected exactly one accepted plan" "COPY")
-            check.line\has(0 "/demo/Left/")
+            check.line\has(5 "COPY  /demo/Left/")
             check.screen\step("\033[19~" "Return to the directory")
             check.screen\step("\033" "one's file.txt")
             check.screen\step("printf '> foo\\n'\r" "[exit 0]")
             check.screen\step("\017" "one's file.txt")
-            check.screen\step("\033[20~\033[B\033[B\r\033[B\r" "История команд")
+            check.screen\step("\033[20~\033[B\033[B\r\033[H\033[B\r" "Left > Команды > История команд")
             check.line\has(0 "printf")
             if: check.occurrences\count(0 "foo") != 1
                 PseudoTerminal.failure\report("Expected a single occurrence in history" "foo")
             check.screen\step("\033" "one's file.txt")
-            check.screen\step("\033[2~\033[20~\033[B\r\033[F\033[A\033[A\033[A\033[A\033[A\r\033[B\r" "+/demo/Left/one's file.txt")
-            check.screen\step("\033[B\r" "0 selected")
+            check.screen\step("\033[2~\033[20~\033[B\r\007Выделения\r\r" "1 selected")
+            check.line\has(3 "Left > Файлы > Выделения")
+            check.screen\step("\033[15~" "+/demo/Left/one's file.txt")
+            check.screen\step("\033" "Cancelled")
+            check.screen\step("\033m\033[H\033[B\r" "0 selected")
             check.screen\step("\033" "one's file.txt")
-            check.screen\step("\033[20~\033[B\r\033[F\033[A\033[A\033[A\033[A\033[A\r\r" "'/demo/Left/one'\\''s file.txt'")
+            check.screen\step("\033[20~\033[B\r\007Скопировать путь\r\r" "'/demo/Left/one'\\''s file.txt'")
             if: check.terminal\failed() = 0 && Panels.file\same("Right/one's file.txt" "plain") = 0
                 PseudoTerminal.failure\report("Copied file differs" "one's file.txt")
             return: check.terminal\close()

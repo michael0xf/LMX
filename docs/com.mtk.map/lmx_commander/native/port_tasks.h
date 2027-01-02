@@ -227,7 +227,7 @@ static int nc_task_raise(const NcTaskInfo *task) {
     return -1;
 #endif
 }
-#elif defined(__linux__)
+#elif defined(__linux__) || defined(__wasi__)
 #include <dirent.h>
 #include <unistd.h>
 /* /proc/pid/stat has a parenthesized comm (possibly containing spaces,
@@ -285,7 +285,7 @@ static int nc_task_same(const NcTaskInfo *task) {
     if (ok!=1) return ok;
     return start==task->start ? 1 : -2;
 }
-#if !defined(NC_SDL_TEST)
+#if !defined(NC_SDL_TEST) && !defined(__wasi__)
 #include <dlfcn.h>
 /* XCB is optional. A private connection keeps stale-window errors out of
  * SDL's event loop. Types below are the XCB wire replies, not Xlib longs. */
@@ -379,7 +379,9 @@ done:
 static int nc_task_raise(const NcTaskInfo *task) {
     int result=nc_task_same(task);
     if (result!=1) return result;
-#if !defined(NC_SDL_TEST)
+#if defined(__wasi__) && !defined(NC_SDL_TEST)
+    return nc_sys(38,task->pid,(int)task->start,(int)(task->start>>32),0);
+#elif !defined(NC_SDL_TEST)
     const char *display=getenv("DISPLAY");
     if (!display || !*display) return -1;
     void *lib=dlopen("libxcb.so.1",RTLD_NOW|RTLD_LOCAL);

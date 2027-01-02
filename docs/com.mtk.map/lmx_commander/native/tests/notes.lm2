@@ -25,7 +25,7 @@ NotesCheck:
             if: Panels.file\put("Right/other" "opposite file") = 0 || Panels.test\open() = 0
                 return: 1
             notes :@char "application: \"NOTES\"\r"
-            check.window\resize(208 24)
+            check.window\resize(160 24)
             check.screen\step("" "single")
             check.screen\step("\t\033[F\033[2~\t" "*other")
             check.screen\step("\033[F\033[2~\033[H\033[B\r" "Left > dest")
@@ -41,10 +41,10 @@ NotesCheck:
                 return: 1
             check.screen\step(notes "Продолжить  NOTES")
             check.line\has(0 "+/demo/Left/single")
-            check.screen\step("\033[B\r" "0 selected")
+            check.screen\step("\033[H\033[B\r" "0 selected")
             check.line\has(0 "Продолжить  NOTES")
             check.line\has(0 "*other")
-            check.screen\step("\r" "+ Новая строка")
+            check.screen\step("\033[H\r" "+ Новая строка")
             check.screen\step("окно\r" "1  окно")
             check.screen\step("\033[2~" "Enter Save")
             check.screen\step("touch ran\r" "2  touch ran")
@@ -60,7 +60,7 @@ NotesCheck:
             check.screen\step(notes "1  Левое окно")
             check.screen\step("\t\033m" "+/demo/Right/other")
             check.line\has(0 "1  Левое окно")
-            check.screen\step("\033[B\r" "0 selected")
+            check.screen\step("\033[H\033[B\r" "0 selected")
             check.screen\step("\033" "other")
             check.screen\step("\033[H\033[B\r" "opposite file")
             if: preview\left() = 0
@@ -82,7 +82,7 @@ NotesCheck:
                 PseudoTerminal.failure\report("A note was executed as a command" "touch ran")
             if: check.terminal\close() != 0 || Panels.test\open() = 0
                 return: 1
-            check.window\resize(208 24)
+            check.window\resize(160 24)
             check.screen\step("" "single")
             check.screen\step(notes "+ Новая строка")
             check.line\lacks(0 "Левое окно")

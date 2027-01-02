@@ -2,11 +2,14 @@
 from copy import copy
 from hashlib import sha256
 from io import BytesIO
+import argparse
 import json
 import os
 from pathlib import Path
 import re
 import runpy
+import shlex
+import stat
 import shutil
 import subprocess
 import sys
@@ -17,7 +20,7 @@ from kit_launcher import launcher
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/embedded"))
 import publish as previews
-from check_runtime import check_portable_file
+from check_runtime import check_portable_file, check_wasi
 
 
 def require(ok, label):
@@ -228,6 +231,85 @@ def package(target, src, compact, work, out):
     (folder / "SHA256SUMS").write_text(line, encoding="ascii")
     print(line, end="", flush=True)
 
+    return dest
+
+
+def commander_host(work):
+    """Use a supplied native Tool, or build the same Linux seed as the WASI job."""
+    if os.environ.get("HOST_TOOL"):
+        tool = Path(os.environ["HOST_TOOL"]).resolve(strict=True)
+        require(tool.is_file() and os.access(tool, os.X_OK), tool)
+        return tool
+    host = work / "host-tool"
+    host.mkdir()
+    for leaf in ("lmx.c", "lmx.build", "lmx.lmx"):
+        shutil.copyfile(ROOT / "seed/linux" / leaf, host / leaf)
+    rows = dict(line.split("=", 1) for line in (host / "lmx.build").read_text().splitlines() if "=" in line)
+    switches = shlex.split(rows["default.switches"])
+    libraries = ["-l" + lib for lib in rows["default.libraries"].split()]
+    subprocess.run(["gcc", "-O0", "-w", *switches, "lmx.c", *libraries, "-o", "lmx"], cwd=host, check=True)
+    return host / "lmx"
+
+
+def write_commander_kit(root, original, dest):
+    """Check the actual two programs and preserve the validated sources and ABI."""
+    from verify_full import verify
+
+    check_wasi(root.resolve())
+    require((root / "terminal/lmx.wasm").is_file() and (root / "window/lmx.wasm").is_file(),
+            "Expected both Full Commander programs")
+    expected = {}
+    with ZipFile(original) as base, ZipFile(dest, "x") as archive:
+        retained = {name for name in base.namelist()
+                    if name.startswith(("core/", "abi/full/")) and not name.endswith("/")}
+        for path in sorted(root.rglob("*")):
+            require(not path.is_symlink(), path)
+            if path.is_dir():
+                continue
+            require(path.is_file(), path)
+            name = path.relative_to(root).as_posix()
+            data = path.read_bytes()
+            if name.startswith(("core/", "abi/full/")):
+                require(name in retained and data == base.read(name), f"Changed Full file: {name}")
+                retained.remove(name)
+            write_file(archive, name, data, bool(path.stat().st_mode & 0o111))
+            expected[name] = sha256(data).digest()
+        require(not retained, f"Missing Full files: {sorted(retained)}")
+    with ZipFile(dest) as archive:
+        previews.check_abi(archive, "wasm-wasi-node")
+        for item in archive.infolist():
+            require(sha256(archive.read(item)).digest() == expected.pop(item.filename), item.filename)
+        require(not expected, expected.keys())
+    print(dest.name, verify(dest))
+    line = f"{sha256(dest.read_bytes()).hexdigest()}  {dest.name}\n"
+    (dest.parent / "SHA256SUMS").write_text(line, encoding="ascii")
+    print(line, end="", flush=True)
+
+
+def full_commander(base_zip, work, out):
+    # The old panels are an intermediate build input only. Stage the new ZIP
+    # outside dist until its imports, payload and library inventory all pass.
+    base = work / "commander-base"
+    base.mkdir()
+    with ZipFile(base_zip) as archive:
+        for item in archive.infolist():
+            name = item.filename
+            require(not name.startswith("/") and "\\" not in name and ".." not in name.split("/")
+                    and not stat.S_ISLNK(item.external_attr >> 16), name)
+            path = Path(archive.extract(item, base))
+            if not item.is_dir() and (item.external_attr >> 16) & 0o111:
+                path.chmod(0o755)
+    root = work / "commander-output"
+    script = ROOT / "dev/k3-work/astra-web/wasm/build.sh"
+    subprocess.run(["sh", script, "--full", commander_host(work), base, root], check=True)
+    stage = work / "commander-zip"
+    stage.mkdir()
+    write_commander_kit(root, base_zip, stage / base_zip.name)
+    out.mkdir(parents=True, exist_ok=True)
+    destination = out / base_zip.stem
+    require(not destination.exists(), destination)
+    shutil.move(stage, destination)
+
 
 def legacy(inputs, work, target):
     from lmx_sources import developer_sources
@@ -337,7 +419,15 @@ def outputs(inputs):
 
 
 def main():
-    target = sys.argv[1]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("target")
+    parser.add_argument("--full-commander", action="store_true",
+                        help="Build both shared Commander programs for wasm-wasi-node. "
+                             "Set HOST_TOOL to reuse a Linux Tool, or build it from seed/linux.")
+    args = parser.parse_args()
+    target = args.target
+    if args.full_commander and target != "wasm-wasi-node":
+        parser.error("--full-commander requires wasm-wasi-node")
     request = json.loads(Path(".github/kit-inputs.json").read_text())
     work = Path(os.environ["RUNNER_TEMP"]) / "kits"
     work.mkdir()
@@ -351,7 +441,11 @@ def main():
         src, = inputs
         subprocess.run([sys.executable, "-B", "tools/platforms/source-kit.py",
                         work / "full/core", "--full"], check=True)
-        package(target, src, None, work, Path("dist"))
+        if args.full_commander:
+            base = package(target, src, None, work, work / "base-kit")
+            full_commander(base, work, Path("dist"))
+        else:
+            package(target, src, None, work, Path("dist"))
         return outputs(inputs)
     compact, = [p for p in inputs if p.name.startswith("LMX-Compact-Terminal-")]
     for flavor in ("compact", "full"):

@@ -16,6 +16,10 @@ out=$dir
 name=commander.wasm
 libs=
 . "$here/image_sources.sh"
+# libtiff in the WASI SDK uses a 64-bit tmsize_t, including its callback ABI.
+sed 's/^#define TIFF_SSIZE_T ptrdiff_t$/#define TIFF_SSIZE_T int64_t/' "$dir/tiff/tiffconf.h" > "$dir/tiff/wasi.h"
+mv "$dir/tiff/wasi.h" "$dir/tiff/tiffconf.h"
+grep -qx "#define TIFF_SSIZE_T int64_t" "$dir/tiff/tiffconf.h"
 
 compile() {
     "${ZIG:-zig}" cc -target wasm32-wasi -std=gnu99 "${OPT:--O0}" -g0 -fno-lto \
@@ -28,6 +32,21 @@ compile() {
         -I"$vendor/stb" -I"$vendor/qoi" -I"$vendor/miniz" -I"$vendor/dr_libs" \
         -I"$vendor/miniaudio" -I"$webp" -c "$@"
 }
+
+# The general PDFio archive opens a pathname. Commander supplies document
+# bytes and owns the cursor and allocation budget in its private reader.
+python3 - "$dir/pdfio/pdfio-crypto.c" <<'PYCODE'
+from pathlib import Path
+import sys
+src = Path(sys.argv[1])
+text = src.read_text()
+start = text.index("#ifdef __APPLE__", text.index("void\n_pdfioCryptoMakeRandom"))
+end = text.index("#endif // __APPLE__", start) + len("#endif // __APPLE__")
+src.write_text(text[:start] + "  arc4random_buf(buffer, bytes);" + text[end:])
+PYCODE
+for unit in "$dir/pdfio/"*.c; do
+    compile -DHAVE_TIMEGM=1 "$unit" -o "${unit%.c}.o"
+done
 
 for view in terminal window; do
     dest=$stage/$view/media

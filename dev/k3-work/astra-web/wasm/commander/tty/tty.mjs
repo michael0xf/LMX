@@ -94,6 +94,7 @@ export function openTerminal() {
         input.off('readable', pump);
         input.off('end', stop);
         input.off('error', stop);
+        clearInterval(measure);
         output.off('resize', resize);
         for (const sig of signals) process.off(sig, stop);
         process.off('exit', close);
@@ -106,6 +107,11 @@ export function openTerminal() {
     }
     resize();
     output.on('resize', resize);
+    // A slave PTY inherited after setsid need not be a controlling terminal.
+    // No SIGWINCH is delivered in that case. Node 24 caches rows and columns
+    // until its TTY handle is asked to measure the screen again.
+    const measure = setInterval(() => output._refreshSize?.(), 80);
+    measure.unref();
     input.on('end', stop);
     input.on('error', stop);
     for (const sig of signals) process.on(sig, stop);
@@ -123,6 +129,18 @@ export function terminalImports(state, memory, wasi) {
     const load = field => Atomics.load(words, field);
     const available = () => (load(WRITE) - load(READ)) >>> 0;
     let geometry = load(SIZE);
+    // Do not consume the key. The normal Commander input loop will
+    // distinguish Esc from an escape sequence and dispose of the page.
+    let escapeAt = null;
+    function pendingEscape() {
+        if (available() !== 1 || bytes[load(READ) & (CAPACITY - 1)] !== 27) {
+            escapeAt = null;
+            return false;
+        }
+        const now = performance.now();
+        escapeAt ??= now;
+        return now - escapeAt >= 20;
+    }
 
     function poll(timeout) {
         const end = timeout < 0 ? Infinity : performance.now() + timeout;
@@ -164,6 +182,7 @@ export function terminalImports(state, memory, wasi) {
             const size = Math.min(length, available(), CAPACITY - at);
             if (!size) break;
             new Uint8Array(view.buffer, p, size).set(bytes.subarray(at, at + size));
+            escapeAt = null;
             Atomics.store(words, READ, read + size);
             Atomics.notify(words, READ);
             n += size;
@@ -173,7 +192,7 @@ export function terminalImports(state, memory, wasi) {
         return 0;
     }
     return {
-        lmx_tty: {raw, poll, size: () => (geometry = load(SIZE))},
+        lmx_tty: {raw, poll, pendingEscape, size: () => (geometry = load(SIZE))},
         wasi_snapshot_preview1: {...wasi, fd_read}
     };
 }

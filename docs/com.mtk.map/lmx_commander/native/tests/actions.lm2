@@ -41,7 +41,7 @@ ActionsCheck:
             check.screen\step("\033[17~" "Y Confirm")
             check.screen\step("Y" "Done")
             Panels.expect\that((c.access(src c.F_OK) != 0 && c.access(dst c.F_OK) = 0) "Move did not leave only the destination" dst)
-            check.screen\step("\033[18~" "Destination")
+            check.screen\step("\033[18~" "Folder name")
             check.screen\step("Новая\r" "Y Confirm")
             Panels.expect\that((c.access(dir c.F_OK) != 0) "Created before confirmation" dir)
             check.screen\step("y" "Done")

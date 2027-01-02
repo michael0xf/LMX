@@ -494,6 +494,21 @@ static int unchanged(LmxPlan *p, char *error, int capacity)
            refuse(&b, "Database changed. Refresh and confirm again.");
 }
 
+#if defined(__wasi__)
+/* The WASI unix-dotfile VFS takes an exclusive lock even for reads.
+ * data_version is connection-local. Check it on the original connection
+ * before BEGIN, then verify the same rollback-journal file header under
+ * the transaction's lock. This also catches a commit between the checks.
+ * WAL files require a separate lock protocol and must not use this path. */
+static int file_header(sqlite3 *db, const char *catalog, unsigned char header[100])
+{
+    sqlite3_file *f = NULL;
+    return sqlite3_file_control(db, catalog, SQLITE_FCNTL_FILE_POINTER, &f) == SQLITE_OK &&
+           f && f->pMethods && f->pMethods->xRead(f, header, 100, 0) == SQLITE_OK &&
+           header[18] == 1 && header[19] == 1;
+}
+#endif
+
 static int execute(LmxPlan *p, int apply, LmxPlan *source, const char *catalog,
                    char *error, int capacity)
 {
@@ -507,6 +522,15 @@ static int execute(LmxPlan *p, int apply, LmxPlan *source, const char *catalog,
     if (sqlite3_db_readonly(db, "main") != 0) return refuse(&b, "Read-only database.");
     if (sqlite3_db_config(db, SQLITE_DBCONFIG_ENABLE_FKEY, -1, &fk) != SQLITE_OK || !fk)
         return refuse(&b, "Foreign key checks are disabled.");
+#if defined(__wasi__)
+    unsigned char before[100], locked[100];
+    int separate = source && source->db != db;
+    if (separate) {
+        if (!file_header(source->db, "main", before))
+            return refuse(&b, "Cannot verify the source database before moving rows.");
+        if (!unchanged(source, error, capacity)) return 0;
+    }
+#endif
     if (sqlite3_exec(db, "BEGIN IMMEDIATE", NULL, NULL, NULL) != SQLITE_OK)
         return driver_error(&b);
     if (!version(&b, "PRAGMA main.data_version", &data) ||
@@ -516,6 +540,14 @@ static int execute(LmxPlan *p, int apply, LmxPlan *source, const char *catalog,
         refuse(&b, "Database changed. Refresh and confirm again.");
         goto done;
     }
+#if defined(__wasi__)
+    if (separate) {
+        if (!file_header(db, catalog, locked) || memcmp(before, locked, sizeof before)) {
+            refuse(&b, "Database changed. Refresh and confirm again.");
+            goto done;
+        }
+    } else
+#endif
     if (source && !unchanged(source, error, capacity)) goto done;
     b.kind = calloc((size_t)p->rows->cols, 1);
     if (!b.kind) { refuse(&b, "Out of memory."); goto done; }

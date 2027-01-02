@@ -14,9 +14,10 @@ NamesCheck:
                 return: 1
             if: Panels.file\put("Right/Лес-03.txt" "opposite") = 0 || Panels.file\put("Right/Прочее" "") = 0 || Panels.test\open() = 0
                 return: 1
+            # Click the command line first so that Left moves its caret.
             # Preserve the unfinished command and cursor after cancelling Find.
             check.screen\step("" "Лес-01")
-            check.screen\step("ABC\033[D\007" "Find rows")
+            check.screen\step("\033[<0;4;2MABC\033[D\007" "Find rows")
             check.screen\step("лес\033" "> ABC")
             check.screen\step("!" "> AB!C")
             check.screen\step("\033" "Лес-01")
@@ -43,7 +44,8 @@ NamesCheck:
             check.line\has(0 "2.2  Лес-03.txt")
             check.screen\step("\r" "2 / 3")
             check.line\lacks(0 "opposite")
-            check.line\has(0 "/demo/Right")
+            check.line\has(3 "Right > Панель")
+            check.line\has((PseudoTerminal\Device\rows - 2) "Лес-03.txt")
             # The same menu follows focus back to the left panel.
             check.screen\step("\t\033[20~\r\007поиск\r\r" "Find names")
             check.screen\step("ЛеС\r" "Matches 3")
@@ -69,8 +71,8 @@ NamesCheck:
             check.screen\step("" "Panel")
             check.screen\step("\033[20~\007right\r" "No matching row")
             Panels.frame\step("\007panel\r" "1  Panel")
-            check.line\has(15 "1  Panel")
+            check.line\has((PseudoTerminal\Device\rows - 1) "1  Panel")
             Panels.frame\step("\007cmd\r" "3  Cmd")
-            check.line\has(15 "3  Cmd")
+            check.line\has((PseudoTerminal\Device\rows - 1) "3  Cmd")
             check.screen\step("\033" "Лес-03")
             return: check.terminal\close()

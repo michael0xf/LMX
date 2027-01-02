@@ -96,7 +96,12 @@ static void photo_run(NcPhotoJob *job) {
         photo_discard(job);
 }
 
-#ifdef _WIN32
+#if defined(__wasi__)
+static int photo_launch(NcPhotoJob *job) {
+    photo_run(job);
+    return 1;
+}
+#elif defined(_WIN32)
 static DWORD WINAPI photo_worker(void *message) {
     photo_run((NcPhotoJob *)message);
     return 0;

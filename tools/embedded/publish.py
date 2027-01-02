@@ -60,7 +60,76 @@ def mir_zip(data, dest):
             out.writestr(z, body, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
 
 
+def check_wasi_zip(z, require_abi):
+    # Promotion runs from a sparse checkout. Validate the artifact without
+    # executing its JS or WebAssembly. The build checks exact WASM imports.
+    files = set(z.namelist())
+    check(len(files) == len(z.infolist()), "Duplicate WASI ZIP members")
+    shared = ["wasi.mjs", "commander.mjs", "host/x11/lib/xcore.js", "host/x11/LICENSE",
+              "host/x11/node_modules/os-homedir/index.js", "licenses/DejaVu.txt"]
+    tool = ["LMX-Tool/lmx.mjs", "LMX-Tool/lmx.lmx", "LMX-Tool/compile.mjs",
+            "LMX-Tool/rebuild.mjs", "LMX-Tool/lmx.wasm"]
+    panels = ["lmx.lmx", "lmx.wasm", "device.mjs", "x11.mjs", "screen.mjs"]
+    extra = ["files.mjs", "window.py", "programs/panels/recipe.lm2", "programs/panels/program.lm2"]
+    commander = any(p.startswith(("commander/", "programs/commander/", "terminal/", "window/"))
+                    for p in files)
+    if commander:
+        check(not (set(panels + extra) & files) and not any(p.startswith("programs/panels/") for p in files),
+              "Legacy panels mixed with Commander")
+        required = shared + tool + """
+            commander/launch.mjs commander/tty/tty.mjs
+            commander/gui/index.mjs commander/gui/display.mjs commander/gui/x11.mjs commander/gui/audio.mjs
+            commander/gui/tk.mjs commander/gui/window.py commander/network/network.mjs
+            commander/network/tcp.mjs commander/db/index.mjs commander/db/worker.mjs
+            commander/posix/index.mjs commander/posix/focus.mjs commander/posix/portable.mjs commander/posix/portable-worker.mjs
+        """.split()
+        for view in ("terminal", "window"):
+            root = "programs/commander/" + view + "/"
+            required += [view + "/lmx.wasm", view + "/lmx.lmx", view + "/lmx.sqlite", root + "recipe.lm2",
+                         root + "program.lm2", root + "modules/db_command.lm2"]
+            with z.open(view + "/lmx.sqlite") as database:
+                check(database.read(16) == b"SQLite format 3\0", f"Wrong {view} database")
+            entry = rb"NcDbCommand.app\run()"
+            check(z.read(root + "program.lm2").strip() == entry, f"Wrong {view} entry")
+            check(z.read(view + "/lmx.lmx").rstrip().rsplit(b"\n", 1)[-1] == entry, f"Wrong {view} graph")
+        if require_abi:
+            required += ["core/FILES.TSV", "core/src/tool/tool-program.lm2", "core/lmx-dev/libraries/api/table.lm2",
+                         "abi/full/contents.json", "abi/full/full.mjs",
+                         "abi/full/link.json", "abi/full/providers.json"]
+            catalog = json.loads(z.read("abi/full/contents.json"))
+            present = set(catalog["present"])
+            archives = {p.removeprefix("abi/full/") for p in files
+                        if p.startswith("abi/full/") and p.endswith(".a")}
+            check(catalog["target"] == "wasm-wasi-node" and not catalog["missing"] and
+                  len(present) == 198 and present == archives, "Check WASI Full archives")
+    else:
+        required = shared + panels + (extra + tool if require_abi else [])
+    for part in required:
+        info = z.getinfo(part)
+        check(info.file_size and not stat.S_ISLNK(info.external_attr >> 16), part)
+        if part.endswith(".wasm") and (commander or require_abi):
+            with z.open(info) as stream:
+                check(stream.read(8) == b"\0asm\x01\0\0\0", part)
+            if commander:
+                # Compile without instantiating the program or running its start function.
+                script = """const m = new WebAssembly.Module(require('node:fs').readFileSync(0));
+                    const exp = Object.fromEntries(WebAssembly.Module.exports(m).map(e => [e.name, e.kind]));
+                    if (exp.memory !== 'memory' || exp._start !== 'function') process.exit(1);"""
+                subprocess.run(["node", "-e", script], input=z.read(info), check=True)
+    if commander or require_abi:
+        for info in z.infolist():
+            if info.is_dir():
+                continue
+            path = info.filename.lower().replace("\\", "/")
+            check(not re.search(r"\.(?:so(?:\.[^/]*)?|exe|dll|dylib|node)$", path)
+                  and not re.search(r"(?:^|/)(?:koffi|mpirun|libmpi)(?:[./_-]|$)", path), info.filename)
+            with z.open(info) as stream:
+                check(stream.read(4) != b"\x7fELF", info.filename)
+
+
 def check_abi(z, port):
+    if port == "wasm-wasi-node":
+        return check_wasi_zip(z, require_abi=True)
     rv = port == "linux-riscv64-musl-graphics"
     base = "LMX/" if rv else ("LMX-MIR/" if port.startswith("mir-") else "")
     root = base + "abi/"
@@ -123,9 +192,7 @@ def unpack(port, name, raw, dest, *, require_abi=False):
         elif port == "wasm-wasi-node":
             dest.write_bytes(raw)
             executables = []
-            required = ["lmx.lmx", "lmx.wasm", "wasi.mjs", "commander.mjs", "device.mjs",
-                        "x11.mjs", "screen.mjs", "host/x11/lib/xcore.js", "host/x11/LICENSE",
-                        "host/x11/node_modules/os-homedir/index.js", "licenses/DejaVu.txt"]
+            required = []
         else:
             dest.write_bytes(z.read(name + ".zip"))
             executables = ["LMX/lmx", "LMX/lmx-gui", "LMX/ld-musl-riscv64.so.1"]
@@ -134,14 +201,8 @@ def unpack(port, name, raw, dest, *, require_abi=False):
                         "licenses/DB-NOTICES.txt", "libasound.so.2", "alsa/alsa.conf")]
     with zipfile.ZipFile(dest) as z:
         check(z.testzip() is None and len(z.namelist()) == len(set(z.namelist())), dest)
-        if require_abi and port == "wasm-wasi-node":
-            required.extend(["files.mjs", "window.py", "programs/panels/recipe.lm2",
-                             "programs/panels/program.lm2", "LMX-Tool/lmx.mjs", "LMX-Tool/lmx.lmx",
-                             "LMX-Tool/compile.mjs", "LMX-Tool/rebuild.mjs"])
-            for module in ("lmx.wasm", "LMX-Tool/lmx.wasm"):
-                with z.open(module) as f:
-                    check(f.read(8) == b"\0asm\x01\0\0\0", module)
-            check(not any(p.endswith((".so", ".exe", ".dll", ".dylib")) for p in z.namelist()), name)
+        if port == "wasm-wasi-node":
+            check_wasi_zip(z, require_abi)
         elif require_abi:
             check_abi(z, port)
         for part in required + executables:
@@ -206,7 +267,9 @@ def checked_kit(version, port, pin, dest):
         for row in rows[1:]:
             expected, file = row.split("\t")
             check(digest(after.read(prefix + "core/" + file)) == expected, file)
-        for item in ("LMX-Tool/lmx", "core/lmx-dev/libraries/api/table.lm2", "core/tools/build_from_seed.sh"):
+        required = (("LMX-Tool/lmx.wasm", "core/src/tool/tool-program.lm2") if port == "wasm-wasi-node"
+                    else ("LMX-Tool/lmx", "core/tools/build_from_seed.sh"))
+        for item in (*required, "core/lmx-dev/libraries/api/table.lm2"):
             check(after.getinfo(prefix + item).file_size > 0, item)
     dest.write_bytes(data)
     return result

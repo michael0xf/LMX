@@ -17,6 +17,12 @@ for view in terminal window; do
     grep -Fqx 'NcDbCommand.app\run()' "$dir/src/program.lm2"
     test -s "$dir/product/lmx.lmx"
     test -s "$dir/product/lmx.rows"
+    # The bundled compact Tool can reproduce the full graph but omits
+    # native thunks. Compile the host Tool's C for wasm32, never the empty
+    # dispatch table (which breaks c.puts and other interpreted calls).
+    source=$stage/../native/$view/product
+    cmp "$source/lmx.lmx" "$dir/product/lmx.lmx"
+    grep -Eq 'lm_program_c_rows\[[1-9][0-9]+\]' "$source/lmx.c"
     sh "$lib/install/https/ca.sh" "$dir"
     set -- -I"$here/include" -I"$here/tty" -I"$dir" -I"$native" -I"$native/tables" \
         -I"$native/panels" -I"$native/audio" -I"$native/gui" -I"$lib/crypto/include" \
@@ -29,7 +35,8 @@ for view in terminal window; do
         set -- "$@" "-I$vendor/$name"
     done
     if [ "$view" = window ]; then
-        set -- "$@" -DNC_GUI -DNC_AUDIO -DNC_PHOTO_WEBP
+        set -- -I"$here/gui" "$@" -DNC_GUI -DNC_AUDIO -DNC_PHOTO_WEBP
+        if [ "${NC_SDL_CHECK:-0}" = 1 ]; then set -- "$@" -DNC_SDL_TEST; fi
     else
         set -- "$@" -DNC_TERM_KEYBOARD
     fi
@@ -42,11 +49,11 @@ for view in terminal window; do
     done
     echo "Compiling $view Commander for wasm32-wasi"
     "${ZIG:-zig}" cc -target wasm32-wasi -mexception-handling -mllvm -wasm-enable-sjlj \
-        -mllvm -wasm-use-legacy-eh=true -std=gnu99 "${OPT:--O0}" -g0 -fno-lto -fno-sanitize=undefined \
-        -include "$here/include/host.h" "$@" -Wno-everything -Werror=implicit-function-declaration \
+        -mllvm -wasm-use-legacy-eh=true -std=gnu99 "${OPT:--O1}" -g0 -fno-lto -fno-sanitize=undefined \
+        -include "$here/include/host.h" -include "$here/posix/port.h" -include "$here/network/redirect.h" "$@" -Wno-everything -Werror=implicit-function-declaration \
         -D_WASI_EMULATED_MMAN -D_WASI_EMULATED_SIGNAL -D_WASI_EMULATED_GETPID \
         -D_WASI_EMULATED_PROCESS_CLOCKS -DLMX_NAV_SERVERS -DDECNUMDIGITS=34 \
         -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES -Dkiss_fft_scalar=double \
         -DBUILD_XLSXIO_STATIC -DXML_STATIC -DLIBSSH2_STATIC \
-        -c "$dir/product/lmx.c" -o "$dir/product/commander.o"
+        -c "$source/lmx.c" -o "$dir/product/commander.o"
 done

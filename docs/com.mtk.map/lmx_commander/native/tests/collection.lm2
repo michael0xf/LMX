@@ -19,7 +19,7 @@ CollectionCheck:
                 return: 1
             if: Panels.file\put("Left/single" "alone") = 0 || Panels.file\put("Right/other" "other") = 0 || Panels.test\open() = 0
                 return: 1
-            check.window\resize(208 24)
+            check.window\resize(160 24)
             check.screen\step("" "single")
             check.screen\step("\033[B\033[2~" "*tree")
             check.screen\step("\r" "*keep")
@@ -46,17 +46,21 @@ CollectionCheck:
             check.screen\step("\025\t" "3 selected")
             check.screen\step("application: \"CALC\"\r" "Продолжить  CALC")
             PseudoTerminal.picture\save("collection.txt")
-            check.line\has(0 "+/demo/Left/tree/a/again")
+            # The card abbreviates this path. Inspect the complete item in the copy dialog.
+            check.line\has(6 "+/demo/Left/tree/a/")
             check.line\has(0 "-/demo/Left/tree/a")
             check.screen\step("\033[B\033[B\033[2~" "2 selected")
             check.line\lacks(0 "+/demo/Left/single")
             check.screen\step("\033[F\033[A\r" "Calculator.lmx")
-            check.screen\step("0.1 + 0.2\r" "0.1 + 0.2 # → 0.30")
+            # Enter inserts a newline in the IDE. Open its calculator keyboard and click Eval.
+            check.screen\step("0.1 + 0.2\033[<0;76;3M" "Eval")
+            check.screen\step("\033[<0;75;21M" "0.1 + 0.2 # → 0.30")
             check.screen\step("\033" "2 selected")
             check.screen\step("\033m" "Выделения")
             check.screen\step("\033[15~" "Group  COPY")
             PseudoTerminal.picture\save("group.txt")
-            check.screen\step("\033[B\033[B" "-/demo/Left/tree/a")
+            check.screen\step("\033[B" "+/demo/Left/tree/a/again")
+            check.screen\step("\033[B" "-/demo/Left/tree/a")
             check.screen\step("\033" "Cancelled")
             if: c.access("Right/tree" c.F_OK) = 0
                 PseudoTerminal.failure\report("Cancelled copy created a directory" "Right/tree")
@@ -82,7 +86,7 @@ CollectionCheck:
             while: attempt < 2 && check.terminal\failed() = 0
                 check.screen\step("\033[F\033[2~\033[H\033[B\r" "keep")
                 check.screen\step("\033m" "F5  Копировать в другую панель")
-                check.screen\step("\033[B\033[B\r" "Group  COPY")
+                check.screen\step("\033[H\033[B\033[B\r" "Group  COPY")
                 if: attempt
                     check.screen\step("y" "R Retry")
                     check.line\lacks(0 "S Skip")

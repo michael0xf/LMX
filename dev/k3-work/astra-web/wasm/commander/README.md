@@ -1,28 +1,52 @@
 # Full Commander for WASI
 
-Run on Linux with the native Tool, the matching `LMX-Tool` directory from the
-WASI build, Node.js 24 and Zig 0.17.1. The output directory must be new.
+Build on Linux from a native Tool and the unpacked WASI Full kit for the
+same source revision. The kit provides the WASI Tool, the 198-library SDK,
+the X11 client, licenses and the source tree. Use GCC, Node.js 24, Python 3,
+Zig 0.17.1 and DejaVu Sans Mono. The output directory must be new.
 
 ```sh
 p=dev/k3-work/astra-web/wasm
 export ZIG=zig
-sh "$p/build.sh" --full-objects "$HOST_TOOL" "$WASI_TOOL_DIR" "$OUT"
-python3 -B "$p/commander/parity/test_check.py"
-python3 -B "$p/commander/tty/check.py"
-sh "$p/commander/fs/check.sh"
+sh "$p/build.sh" --full "$HOST_TOOL" "$BASE_KIT" "$NEW_OUTPUT"
+node --no-addons "$NEW_OUTPUT/commander.mjs" --terminal
+node --no-addons "$NEW_OUTPUT/commander.mjs" --gui
 ```
 
-Both Tools translate the native Full recipe with `NcDbCommand.app\run()`.
-The build compares the terminal and window graphs separately. It writes
-`graphs.json`, both `wasi/{terminal,window}/product/commander.o` files,
-the shared database and spreadsheet objects under `wasi/services/`, and
-the media objects under each variant's `media/`. To recompile after changing a
-host header, run `sh "$p/commander/objects.sh" "$OUT/wasi"`.
+Both Tools translate the shared `NcDbCommand.app\run()` entry point for
+terminal and window. The build compares their graphs, inputs, embedded
+documents, commands and shortcuts. The Linux Tool emits the C dispatch
+table needed by interpreted programs and the rows used for each local
+database catalogue. Zig cross-compiles that C for wasm32-wasi. The compact
+WASI translator alone would leave the dispatch table empty.
 
-The terminal test drives the shared console port through a real pseudo-terminal.
-The filesystem tests use WASI preopens. Exclusive moves currently require a
-regular file and control of the source directory during the move.
+The two variants share the Node host in `commander/`. The application has
+the same filesystem, process and network access as its user. The host
+interfaces are for trusted Commander code only. See [runtime requirements](kit.md).
 
-The objects still need platform services and the library link. Release requires
-the [shared application tests](parity/README.md) and both launch modes from
-the downloaded ZIP. Keep this output separate from the panel distribution.
+For an incremental build, keep the comparison directory and recompile
+the ports affected by a change. Build and test profiles need separate
+directories. Set `NC_SDL_CHECK=1` for both objects.sh and gui/build.sh when
+running the [shared scenarios](parity/README.md).
+
+```sh
+sh "$p/build.sh" --full-objects "$HOST_TOOL" "$BASE_KIT/LMX-Tool" "$BUILD"
+for port in posix network db gui; do
+    sh "$p/commander/$port/build.sh" "$BUILD/wasi"
+done
+for view in terminal window; do
+    sh "$p/commander/link.sh" "$BUILD/wasi" "$BASE_KIT/abi/full" "$view"
+done
+sh "$p/commander/assemble.sh" "$HOST_TOOL" "$BASE_KIT" "$BUILD" "$NEW_OUTPUT"
+```
+
+Run `python3 -B tools/platforms/release-kits.py wasm-wasi-node --full-commander`
+in the packaging job. Set `LMX_CHECK_COMMANDER=1` for the host and guest
+integration checks. The release build excludes test-only SDL hooks.
+After extracting the ZIP outside the checkout, run the terminal and window
+checks with Xvfb, xauth, xdotool and Python 3 with Tk installed.
+
+```sh
+python3 -B "$p/commander/parity/test_runtime.py" --kit "$NEW_OUTPUT" "$ZIP"
+python3 -B "$p/commander/parity/live.py" "$NEW_OUTPUT"
+```

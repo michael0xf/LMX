@@ -83,7 +83,12 @@ static void nr_scan(void) {
     nr_job.result=list;
 }
 
-#ifdef _WIN32
+#if defined(__wasi__)
+/* Preview 1 runs the dispatcher in one Node worker. Keep the same
+ * ownership and merge points, completing the scan in this turn. */
+static int nr_launch(void) { nr_scan(); return 1; }
+static int nr_done(void) { return nr_job.running; }
+#elif defined(_WIN32)
 static DWORD WINAPI nr_worker(void *arg) {
     (void)arg;
     nr_scan();

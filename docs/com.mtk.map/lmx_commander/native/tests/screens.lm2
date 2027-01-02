@@ -4,19 +4,24 @@ ScreensCheck:
         height :int
         commander:
             check.window\resize(width height)
-            Panels.frame\step("" "Right.txt")
+            check.screen\step("" "Right.txt")
             if: width < 70
                 ScreenRows.line\words(1 "Panel Files Cmd Apps Proc Opts")
             else:
                 ScreenRows.line\words(1 "Panel Files Commands Applications Processes Options")
-            if: 2 * height > width
-                ScreenRows.line\starts(height - 1 " ")
-                ScreenRows.content\both(height - 1 "1 Help" "5 Copy")
-                ScreenRows.line\starts(height "6 Ren")
-                check.line\has(height "α Quit")
+            # Both panes stay side by side, even on a tall terminal. Their
+            # status lines share the row above the single ten-button bar.
+            ScreenRows.content\both(3 "Left" "Right")
+            if: check.occurrences\count(height - 1 "1 / 2") != 2
+                PseudoTerminal.failure\report("Expected both panel counters above the shortcuts" "1 / 2")
+            if: width = 50
+                ScreenRows.line\same(height "1 Hel2 Men3 Vie4 Edi5 Cop6 Ren7 MkD8 Del9 Pulα Qui")
+            if: width = 56
+                ScreenRows.line\same(height "1 Hel2 Menu3 Vie4 Edit5 Copy6 Ren7 MkDi8 Del9 Pullα Quit")
+            if: width < 64
                 check.line\lacks(3 "/demo/Right")
             else:
-                ScreenRows.content\both(height "1 Help" "α Qui")
+                ScreenRows.content\both(height "1 Help" "α Quit")
                 check.line\has(3 "/demo/Right")
     side:
         name :@char
@@ -55,9 +60,8 @@ ScreensCheck:
             ScreenRows.content\only(0 "Left.txt" "Right.txt")
             check.screen\step("\033" "Right.txt")
             check.screen\step("\033[<0;60;1M" "О программе / About")
-            check.line\has(0 "Left.txt")
-            check.line\lacks(0 "Right.txt")
-            check.screen\step("\033" "Right.txt")
+            ScreenRows.content\only(0 "Left.txt" "Right.txt")
+            check.screen\step("\033" "Left.txt")
             check.screen\step("\t\033[<0;1;1M" "По расширению")
             ScreenRows.content\only(0 "Right.txt" "Left.txt")
             check.screen\step("\033" "Left.txt")

@@ -127,6 +127,57 @@ def checked(command, **kwargs):
     subprocess.run(command, cwd=ROOT, check=True, stdout=sys.stderr, **kwargs)
 
 
+def session_frame(data):
+    """Validate the two live process columns in the 96 x 20 actions fixture."""
+    lines = data.decode('utf-8').splitlines(keepends=True)
+    require(len(lines) == 20 and lines[2].startswith('Left > Processes F5 Refresh'),
+            'sessions.txt: expected the active Processes panel')
+    status = re.fullmatch(r' 1 / ([1-9][0-9]*)  LMX Commander +', lines[18][:47])
+    require(status and lines[18][47:48] == '│', 'sessions.txt: invalid process count or selection')
+    count = int(status[1])
+    require(count > 3, 'sessions.txt: no live processes listed')
+    # NcColumns.layout.rows fills columns downwards and balances short lists.
+    # Three sessions precede the live processes. A full page has 2 x 14 slots.
+    height = min(14, (count + 1) // 2)
+    cells = lines[4:18]
+    fixed = ('  1  Left', '  2  Right', '  3  PTY #1 cat -n')
+    previous = 0
+    for column in range(2):
+        for row, line in enumerate(cells):
+            require(line[23:24] == '│' and line[47:48] in ('│', '↔'),
+                    f'sessions.txt: wrong divider at row {row + 5}')
+            i = column * height + row
+            cell = line[24 * column:24 * column + 23]
+            if row >= height or i >= count:
+                require(cell == ' ' * 23, f'sessions.txt: unexpected entry at {column},{row}')
+            elif i < len(fixed):
+                require(cell == fixed[i].ljust(21) + '… ', f'sessions.txt: changed session {i + 1}')
+            else:
+                pid = re.fullmatch(r'PID ([1-9][0-9]*)  (.+)… ', cell)
+                require(pid and pid[2].strip() and pid[2].isprintable() and int(pid[1]) > previous,
+                        f'sessions.txt: invalid or unordered process at {column},{row}: {cell!r}')
+                previous = int(pid[1])
+    # Only after the full layout and ordering checks remove volatile process
+    # names, numbers and count. Preserve the other panel and all dividers.
+    for row, line in enumerate(cells):
+        left = fixed[row].ljust(21) + '… ' if row < len(fixed) else ' ' * 23
+        lines[4 + row] = left + line[23] + ' ' * 23 + line[47:]
+    lines[18] = ' 1 / <count>  LMX Commander'.ljust(47) + lines[18][47:]
+    return ''.join(lines).encode('utf-8')
+
+
+def frames(path):
+    result = {}
+    for file in sorted(path.rglob('*.txt')):
+        require(file.name != 'failure.txt', f'{file}: failed PTY scenario')
+        data = file.read_bytes()
+        if file.name == 'sessions.txt':
+            data = session_frame(data)
+        result[file.relative_to(path).as_posix()] = FRAME_DATE.sub(b'<mtime>', data)
+    require(result, f'{path}: no PTY frames')
+    return result
+
+
 def terminal(tool, executable, path, cases):
     path.mkdir()
     env = os.environ.copy()
@@ -135,8 +186,7 @@ def terminal(tool, executable, path, cases):
     env.setdefault('CC', 'gcc')
     env['CHECK_FRAMES'] = str(path)
     checked(['sh', TESTS/'pty.sh', tool, executable, *cases], env=env)
-    # Only the modification time of freshly created file fixtures varies.
-    return {f.name: FRAME_DATE.sub(b'<mtime>', f.read_bytes()) for f in sorted(path.glob('*.txt'))}
+    return frames(path)
 
 
 def window(executable, path):
@@ -180,7 +230,7 @@ def main():
     inv = sub.add_parser('inventory')
     inv.add_argument('stage', type=Path)
     inv.add_argument('window', nargs='?', type=Path, help='if supplied, stage is the terminal directory')
-    for action in ('compare', 'run'):
+    for action in ('compare', 'run', 'frames'):
         cmd = sub.add_parser(action)
         for name in ('native', 'wasm'):
             cmd.add_argument(name, type=Path)
@@ -190,6 +240,11 @@ def main():
     args = parser.parse_args()
     if args.action == 'inventory':
         report = dict(stage=inventory_pair(args.stage, args.window))
+    elif args.action == 'frames':
+        require(not args.native.samefile(args.wasm), 'supply two independent capture directories')
+        native = frames(args.native)
+        compare(native, frames(args.wasm), 'terminal')
+        report = dict(frames=sorted(native))
     else:
         native = inventory_pair(args.native)
         wasm = inventory_pair(args.wasm)

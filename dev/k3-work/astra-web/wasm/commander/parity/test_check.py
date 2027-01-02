@@ -6,6 +6,24 @@ import unittest
 import check
 
 
+def sessions(processes):
+    items = ['  1  Left', '  2  Right', '  3  PTY #1 cat -n', *processes]
+    count = len(items)
+    height = min(14, (count + 1) // 2)
+
+    def cell(column, row):
+        index = column * height + row
+        if row >= height or index >= count:
+            return ' ' * 23
+        return items[index][:21].ljust(21) + '… '
+
+    lines = ['Panel', '>', 'Left > Processes F5 Refresh', 'toolbar']
+    for row in range(14):
+        lines.append(cell(0, row) + '│' + cell(1, row) + ('↔' if row == 6 else '│') + ' right')
+    lines.extend([f' 1 / {count}  LMX Commander'.ljust(47) + '│ right status', 'α Quit'])
+    return ('\n'.join(lines) + '\n').encode('utf-8')
+
+
 class ParityTest(unittest.TestCase):
     def test_shared_menu(self):
         source = (check.TESTS.parents[1]/'menus.lmx').read_text(encoding='utf8')
@@ -46,6 +64,36 @@ class ParityTest(unittest.TestCase):
         self.assertEqual(check.FRAME_DATE.sub(b'', old), check.FRAME_DATE.sub(b'', new))
         with self.assertRaisesRegex(ValueError, r'view.txt\[1\]'):
             check.compare(b'edit\nunchanged\n', b'edit\nmodified\n', 'view.txt')
+
+    def test_process_list_reflows_only_live_rows(self):
+        small = sessions(['PID 2  sh'])
+        large = sessions([f'PID {n}  process' for n in range(1, 35)])
+        reference = check.session_frame(small)
+        self.assertEqual(reference, check.session_frame(large))
+        for old, new in ((b' right', b' wrong'), (b'Panel', b'Changed'), (b'Quit', b'Exit')):
+            self.assertNotEqual(reference, check.session_frame(large.replace(old, new)))
+
+    def test_missing_or_malformed_process_list(self):
+        frame = sessions(['PID 10  sh', 'PID 22  cat', 'PID 23  node'])
+        for broken in (sessions([]), frame.replace(b'PID 22', b'PID 10'),
+                       frame.replace(b'PID 23', b'PID 21'), frame.replace(b'PID 22', b'PID 00'),
+                       frame.replace(b'node', b'    '), frame.replace(b'1 / 6 ', b'1 / 7 '),
+                       frame.replace(b'1 / 6 ', b'2 / 6 '), frame.replace(b'PTY #1', b'PTY #2'),
+                       frame.replace('│'.encode(), b'|'), frame.replace(b'F5 Refresh', b'F6 Refresh')):
+            with self.assertRaisesRegex(ValueError, 'sessions.txt'):
+                check.session_frame(broken)
+
+    def test_pid_text_elsewhere_is_not_ignored(self):
+        with TemporaryDirectory() as path:
+            root = Path(path)
+            frame = root / 'console.txt'
+            frame.write_bytes(b'PID 123  sh\n')
+            first = check.frames(root)
+            frame.write_bytes(b'PID 456  sh\n')
+            self.assertNotEqual(first, check.frames(root))
+            (root / 'failure.txt').touch()
+            with self.assertRaisesRegex(ValueError, 'failed PTY'):
+                check.frames(root)
 
     def test_missing_commands_and_state(self):
         with self.assertRaisesRegex(ValueError, 'commands: 2 native entries, 1 WASI'):

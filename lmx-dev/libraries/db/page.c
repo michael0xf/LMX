@@ -305,7 +305,19 @@ static int exchange(LmxPage *p, int next)
 #endif
 }
 
+#if defined(__wasi__)
+/* A read runs on the caller's WASI thread. The input worker can still
+ * signal Esc. Leave the key queued for the normal panel cancellation. */
+__attribute__((import_module("lmx_db"), import_name("interrupted")))
+extern int lmdb_interrupted(void);
+static int cancelled(void *request)
+{
+    LmxPage *p = request;
+    return (!p->command || p->readonly) && lmdb_interrupted();
+}
+#else
 static int cancelled(void *request) { return exchange(request, 0) < 0; }
+#endif
 
 /* Prepare exactly one editor statement. Deny transaction/session controls
  * even at prepare time; they belong to the connection, not the draft. */
@@ -514,6 +526,10 @@ int lmdb_submit(LmxPage *p)
     HANDLE worker = (HANDLE)_beginthreadex(NULL, 0, read_page, p, 0, NULL);
     if (!worker) return 0;
     CloseHandle(worker);
+#elif defined(__wasi__)
+    /* Let the panel paint its busy state before starting the synchronous
+     * request. No detached producer owns this slot in preview 1. */
+    p->mail = 2;
 #else
     pthread_t worker;
     if (pthread_create(&worker, NULL, read_page, p)) return 0;
@@ -522,9 +538,24 @@ int lmdb_submit(LmxPage *p)
     return 1;
 }
 
-int lmdb_received(LmxPage *p) { return exchange(p, 0) > 0; }
+int lmdb_received(LmxPage *p)
+{
+#if defined(__wasi__)
+    if (p->mail == 2) { p->mail = 3; return 0; }
+    if (p->mail == 3) {
+        p->mail = 0;
+        read_page(p);
+    }
+    if (!p->work && (!p->command || p->readonly) && lmdb_interrupted()) return 0;
+#endif
+    return exchange(p, 0) > 0;
+}
 
 void lmdb_cancel(LmxPage *p)
 {
+#if defined(__wasi__)
+    lmdb_destroy(p);
+#else
     if (p && exchange(p, -1) > 0) lmdb_destroy(p);
+#endif
 }

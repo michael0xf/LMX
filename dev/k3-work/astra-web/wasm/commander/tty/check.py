@@ -45,7 +45,6 @@ def run(guest, case):
                      "Привет".encode() + b"\x1b[201~")
             expect(b"BYTES")
             resize(39, 127)
-            process.send_signal(signal.SIGWINCH)
             expect(b"RESIZED")
             remaining = memoryview(bytes(range(256)) * 512)
             os.set_blocking(master, False)

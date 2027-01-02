@@ -46,3 +46,5 @@ The docs check in LM3 built a method's list of outer names anew at almost every 
 the lists were dropped. With `aged` in their place (`speed/aged/apply.py`): lists built 170 631 -> 37. A clock on this
 machine is no judge (one kernel gave 312 to 470 s in one hour): count, or take instructions.
 A runner of `tools/lm3` takes its kernel from the TOOL, not from `LM3_SOURCES`.
+
+**2 January 2027, for the circle after the base (fable_pc, measured by helper).** The head of a name sought through the levels, `state_name_to_ref_lmx\modeled`: 5.1 % of the interpreter's own work in `label_loops_interpreted` (TinyCC, callgrind, inclusive). If it is built: what is found is kept by the interpreter, by the step and the place of the method, not in the graph, and with a check for a text written on. [Page](../fifth/static/PAGE-72-3-E.md)

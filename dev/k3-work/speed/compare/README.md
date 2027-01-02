@@ -4,3 +4,5 @@
 First comparison: generations 2 = 3; data_rows and callback pass; **143 comparisons written** in the kernel's C; translating the kernel the tool **made 407 629 comparisons, none differed** (`count.sh`).
 Found on the way: `Walk node_kernel of_the_kernel` answers no for these nodes, so the condition is the chunk alone.
 Not yet: the acceptance table; the climbs written by `state_owner_text_size_to_int based` from `lm0_graph` on their own (only where graph_owner passes through it); the run of a program built over the kernel beyond data_rows.
+
+Control (`control.sh`, every offset +8): generation 3 STOPS, exit 134, «place differs: … by offset 13479192»: the comparison catches a shifted offset. Listing of all climbs and ~60 instance rows: dev/k3-work/finder/COMPARE-72C-20270102.md (58 lines with a comparison, 105 without, approximate).

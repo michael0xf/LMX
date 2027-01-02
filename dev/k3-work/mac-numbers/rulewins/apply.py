@@ -61,3 +61,19 @@ text, removed = forgot.subn(lambda m: m.group(1) + "state\\wanted := " + m.group
 assert removed == 3, removed
 walk.write_text(text)
 print("a refusal by a rule replaces a kept note of a form not written")
+
+# the rows that asked 15 and answer 11 with the rule now, each judged by the book: docs/spec/ARRAY_STORAGE.en.md «Where the table has no row
+# for the two element TYPES, the assignment is refused at translation»
+table = pathlib.Path(sys.argv[1]) / "tools" / "lmx_dev" / "acceptance_cases.tsv"
+if table.exists():
+    rows = table.read_text().split("\n")
+    judged = {"admit_c4_bad_flat": ("refused:15", "refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place")}
+    renewed = 0
+    for i, row in enumerate(rows):
+        cells = row.split("\t")
+        if len(cells) >= 4 and cells[0] in judged and cells[3] == judged[cells[0]][0]:
+            cells[3] = judged[cells[0]][1]
+            rows[i] = "\t".join(cells)
+            renewed += 1
+    table.write_text("\n".join(rows))
+    print("rows renewed", renewed)

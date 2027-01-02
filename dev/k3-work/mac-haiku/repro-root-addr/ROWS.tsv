@@ -1,0 +1,2 @@
+rep_root_addr	rep_root_addr.lm2	Probe\run	1	mac-haiku reproducer: address of a root variable in a method body, expects 1
+rep_root_addr_arr	rep_root_addr_arr.lm2	Probe\run	2	mac-haiku reproducer: addresses of root variables in an Array of pointers, expects 2

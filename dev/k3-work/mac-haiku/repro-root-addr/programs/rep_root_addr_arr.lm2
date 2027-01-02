@@ -1,0 +1,9 @@
+# rep_root_addr_arr.lm2 (mac-haiku, 2 January 2027): reproducer. Root variables A and B, their addresses in an Array of pointers in a method body.
+A :int 1
+B :int 2
+Probe:
+    return: int
+    run:
+        t :[]@int [@A @B]
+        return: t[1]@
+end: Probe

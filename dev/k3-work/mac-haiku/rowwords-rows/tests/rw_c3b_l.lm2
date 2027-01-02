@@ -1,4 +1,5 @@
 # rw_c3b_l.lm2 (mac-haiku, 2 January 2027; case 3b: the open axis v[0][1]\n of [][]@ on the letter road, AcceptanceDriver form with BrProbe). Expected 126, words "a call of a post was not made: An index of this Array needs an extent" (predicted).
+BrModel:
     n :int 0
     inner:
         n :int 0

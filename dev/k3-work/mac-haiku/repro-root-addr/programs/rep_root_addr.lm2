@@ -1,0 +1,9 @@
+# rep_root_addr.lm2 (mac-haiku, 2 January 2027): reproducer. A root variable A, its address taken in the body of a method.
+A :int 1
+Probe:
+    return: int
+    run:
+        p :@int
+        p := @A
+        return: p@
+end: Probe

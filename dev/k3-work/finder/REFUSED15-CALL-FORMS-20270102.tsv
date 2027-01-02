@@ -1,0 +1,139 @@
+name	program	expected	note	form_line	form_text
+test_expression	test_expression.lm2	refused:15 test in CheckExpression\run	a test: with an expression beside its reference is still refused	16	return: counted\take()
+test_unreadable	test_unreadable.lm2	refused:15 test in CheckUnreadable\run	a test Frame that cannot be told from a check is said aloud	16	return: counted\take()
+registry_mixed	registry_mixed.lm2	refused:15 a registry that holds a metho	a registry name with a method beside a declaration line is refused		
+array_literal_call_and	array_literal_call_and.lm2	refused:15 an Array actual that is no na	a call among the elements of a written list given to an Array input: computed where the call stands, not written yet	20	if: 0 != 0 && Sums\total([Made\g() 2]) != 0
+array_literal_call_loop	array_literal_call_loop.lm2	refused:15 an Array actual that is no na	a call among the elements of a written list given to an Array input: computed where the call stands, not written yet	20	while: Sums\total([Made\g() 2]) != 7
+root_call_write	root_call_write.lm2	refused:15 the field is a declaration th	a write to a pointer of the root is not written yet	16	sumPtr :@SumSignature @(SumContext\sum)
+group_return_not_written	group_return_not_written.lm2	refused:15 a call that can fail inside a	a group return assigned to a group of locals, from e099: the group is taken since 198, the call that throws before it is not written yet	27	(a b c) := ArrayCopyProbe\run()
+power_exponent_refused	power_exponent_refused.lm2	refused:15 a power with an exponent that	packages: number; ** with a decimal exponent is not written yet		
+root_block_length	root_block_length.lm2	refused:15 a block of a TYPE as a value 	length of a declaring block is not written yet		
+each_by_value	each_by_value.lm2	refused:15 `each` over an Array of Struc	`each:` over an Array of Structures held by value is not written yet		
+root_e099	root_e099.lm2	refused:15 throws expression (a call tha	a returned group behind a call that throws, not written yet	23	(a b c) := ArrayCopyProbe\run()
+refused_path_address_record	refused_path_address_record.lm2	refused:15 A path that starts at the add	@p\field is (@p)\field, and p is a pointer: refused by name, never the address of the field	9	p :@WalkState (cast: (@WalkState) Memory\count_size\allocate(1U sizeof(WalkState)))
+refused_path_address_structure	refused_path_address_structure.lm2	refused:15 A path that starts at the add	@p\field is (@p)\field, and p is a pointer: refused by name, never the address of the field		
+pointer_path_other_refused	pointer_path_other_refused.lm2	refused:15 a pointer place takes a targe	another Model deep inside	16	Links\Seen\p := @(Links\Other)
+refused_computed_after_call	refused_computed_after_call.lm2	refused:15 a computed step after a step 	a step that runs before the computed one	14	return: RefusedComputedAfterCall\took\one()\(@f)
+context_by_address	context_by_address.lm2	refused:15 The address of a place of the	a method with a context input is not reached by its address: told, not a wrong value		
+refused_context_generic	refused_context_generic.lm2	refused:15 a context place of a generic 	a context place of a generic TYPE through a method that does not see it is refused by words	14	return: Held\fromCaller()
+refused_named_block_several	refused_named_block_several.lm2	refused:15 a named block of several expr	several expressions in a block, in an operation		
+refused_named_block_place	refused_named_block_place.lm2	refused:15 a named block with a name tha	a block that names a variable of the root: not written yet (this row stands INSTEAD of the one of named-blocks)		
+stale_computed	stale_computed.lm2	refused:15 a declared value that names a	owed: a declared value computed from a place that a store changes; when it is written the answer is 11	17	return: Shared\use\one()
+refused_block_path	refused_block_path.lm2	refused:15 a named block with a name tha	a path to a block that reads a place: not written yet in the translator		
+refused_callback_hidden	refused_callback_hidden.lm2	refused:15 the address of a method that 	the same refusal, its words name the reason now	23	c.qsort(@x[0] 4U sizeof(int) (cast: (@) @(pair\order)))
+nil_explicit	nil_explicit.lm2	refused:15 A name that is not declared h	OPEN: an explicit nil as an actual is not written; 0 when it is	21	if: pick\of(nil, 3) != 1
+refused_address_kept	refused_address_kept.lm2	refused:15 the address of a method that 	kept in a place, called while the owner is active	17	entry :@Calls\Host @(lexical\bump)
+refused_address_to_c	refused_address_to_c.lm2	refused:15 the address of a method that 	given to a function of C	18	thread :c.pthread_t sys.c\zero(c.pthread_t)
+package_file_bare	package_file_bare.lm2	refused:15 A name that is not declared h	packages: parts; the bare name of a package field		
+import_at_below	import_at_below.lm2	refused:15 the source of this import is 	an import written below has not acted: its names do not supply a source above it	17	return: user\run()
+import_at_beside	import_at_beside.lm2	refused:15 the source of this import is 	the two sources of one line are read before the import acts	16	return: user\run()
+book_length_bare	book_length_bare.lm2	refused:15 a bare Structure name as the 	LMX_semantics 11.1: a bare Structure name denotes its group; the length of the group is not written yet		
+ac_stale_block	ac13_stale_note.lm2	refused:15 a block of a TYPE as a value 	the stale-note probe: a correct flat6 above an unwritten form (code 15): its words must stay		
+ac_stale_block_control	ac13c_control.lm2	refused:15 a block of a TYPE as a value 	the control of ac_stale_block: root_block_length alone		
+ac_first_note_first	ac08b_first_note_first.lm2	refused:15 a block of a TYPE as a value 	an unwritten form (code 15) above a bad array: the note stays first		
+include_bare	include_bare.lm2	refused:15 A name that is not declared h	without the dot an included file is not found	6	return: parts\Parser\read() - 3
+include_unseen	include_unseen.lm2	refused:15 A name that is not declared h	what a file includes is not seen by its includer		
+include_package_unseen	include_package_unseen.lm2	refused:15 A name that is not declared h	packages: ringpack; a file of a package is not reached by the dot from outside	5	return: right.Right\get() - 20
+index_of_a_call	index_of_a_call.lm2	refused:15 An index of what a call gives	mac: an index of what a call gives is refused by words	9	return: (IndexOfACall\make())[1]
+field_signed_omitted	field_signed_omitted.lm2	refused:15 an input left out of a call t	as through a variable of the signature	24	handler :@S @(addition\add)
+field_signed_other	field_signed_other.lm2	refused:15 a field of a signature that h	the signature and the method differ	25	handler :@S @(taking\take)
+l2_block_l1_refused	l2_block_l1_refused.lm2	refused:15 The program has no method of 	a block L1 in the code of a method	11	return: L2BlockBox\get(21)
+view_other_method	view_other_method.lm2	refused:15 a pointer place takes a targe	a method of another body is another layout	31	return: asked\of(@Other)
+view_group_place	view_group_place.lm2	refused:15 a place of a group of methods	an input of a group behind the pointer is no place to read	36	return: addition\add(a 1)
+view_method_named	view_method_named.lm2	refused:15 a method behind a pointer to 	the address of a method behind the pointer	36	return: addition\add(a 1)
+admit_other_order	admit_other_order.lm2	refused:15 a pointer place takes a targe	another order is refused	19	n :int set\go(@Swapped)
+admit_other_type	admit_other_type.lm2	refused:15 a pointer place takes a targe	another TYPE is refused	19	n :int set\go(@Typed)
+admit_nested_order	admit_nested_order.lm2	refused:15 a pointer place takes a targe	another order is refused where the Model is nested	19	n :int set\go(@Swapped)
+admit_nested_type	admit_nested_type.lm2	refused:15 a pointer place takes a targe	another TYPE is refused where the Model is nested	19	n :int set\go(@Typed)
+admit_package_order	admit_package_order.lm2	refused:15 a pointer place takes a targe	packages: process;	15	rc :int process.command\run(args := @Args environment := @Empty unset := @Empty folder := @Empty input := @Empty has_inp
+admit_package_type	admit_package_type.lm2	refused:15 a pointer place takes a targe	packages: process;	15	rc :int process.command\run(args := @Args environment := @Empty unset := @Empty folder := @Empty input := @Empty has_inp
+array_length_number	array_length_number.lm2	refused:15 a length of what is no Array 	the length of a field that is a number: refused by words		
+lit_address_model	lit_address_model.lm2	refused:15 a pointer place takes a targe	a number is no Structure of the Model		
+label_fields_refused	../programs/label_fields_refused.lm2	refused:15 A call of a method reached th	a head that names nothing with two fields is no label: the call of a name that nothing declares, refused as before		
+array_group_scalar	../programs/array_group_scalar.lm2	refused:15 An operator applied to a whol	`c :[]int (a + 1)`: the same		
+block_computed_call	../programs/block_computed_call.lm2	refused:15 the field is a declaration th	`S\int\x` of `int: x := F\g(), y := 20`: refused as `x :int F\g()` is; it gave the address as a number	7	int: x := F\g(), y := 20
+block_computed_sum	../programs/block_computed_sum.lm2	refused:15 the field is a declaration th	the same of an operation over a place		
+sys_name_byte	../programs/sys_name_byte.lm2	refused:15 A call of a method reached th	translator refuses this form by its words; the interpreter gives 99 (an interpreter-road row)	9	return: First\byte(sys.name(cat))
+assign_guarded	../programs/assign_guarded.lm2	refused:15 a named input assigned where 	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)	15	return: F\sum(c && (v := 2))
+undeclared_head_refused	../programs/undeclared_head_refused.lm2	refused:15 The program has no method of 	a head that nothing declares, with a block of two fields: the call of a name that the program does not declare, told as that		
+yield_catch_refused	../programs/yield_catch_refused.lm2	refused:15 that holds a `catch:` is not 	the first slice: a yield in a method that holds a catch: is refused by its words	10	YieldSend\run()
+yield_address_refused	../programs/yield_address_refused.lm2	refused:15 that takes the address of one	a method with a yield that takes the address of one of its places is refused by its words, also where the address is taken after the yield	11	return: YieldAddressRefused\next()
+yield_owner_refused	../programs/yield_owner_refused.lm2	refused:15 that names a place of an owne	a producer that names a place of an owner above its group is refused by its words	14	return: inner\next() + inner\next()
+yield_context_refused	../programs/yield_context_refused.lm2	refused:15 that has to do with a `contex	a producer with a context: place is refused by its words	9	return: YieldContextRefused\next()
+model_result_null	../programs/model_result_null.lm2	refused:15 a pointer to a Structure that	`:@Calc 0` refused by words		
+model_result_init	../programs/model_result_init.lm2	refused:15 a local that points to a Stru	`:@Calc @Calc` refused by words		
+model_result_input	../programs/model_result_input.lm2	refused:15 an input of the group has no 	an input `:@Calc` refused by words	15	return: Take\seen(@Calc) - 3
+pointer_untold_field	pointer_untold_field.lm2	refused:15 a pointer place takes a targe	an address that tells no Model, stored into a field of the graph through a path: the field keeps no layout (item 29a)		
+pointer_untold_element	pointer_untold_element.lm2	refused:15 a pointer place takes a targe	the same into an element of an Array of pointers to the Model		
+start_compact_asks	../programs/start_asking.lm2	refused:15 the recipe says start: compac	start: compact; refused by words	18	me :@ Thread.ref_lmx\current()
+group_numeric_refused	group_numeric_refused.lm2	refused:15 A group of several parts used	a numeric consumer refuses a group		
+cast_named_sum	../programs/cast_named_sum.lm2	refused:15 nothing states the TYPE	what stands under a cast as an operation is named by nothing: refused by words		
+found_unstated	../programs/found_unstated.lm2	refused:15 nothing states the TYPE	nothing states a TYPE: refused at translation		
+independent_bare_call	../programs/independent_bare_call.lm2	refused:15 the name stands outside of an	a bare call of an outer name	14	return: IndBarePart\read()
+independent_import_outer	../programs/independent_import_outer.lm2	refused:15 the name stands outside of an	an import of an outer Structure inside the block	12	return: IndOuterPart\read()
+import_nowhere	../programs/import_nowhere.lm2	refused:15 the source of this import is 	an import of a name that is nowhere	10	return: ImportNowherePart\read()
+import_bare_word	../programs/import_bare_word.lm2	refused:15 an import takes an address	a word without @ after import: the two writings are named	12	return: ImportBarePart\read()
+decimal_double_power	decimal_double_power.lm2	refused:15 a power of a decimal with a f	packages: number; a double exponent on a decimal is refused		
+length_cell	length_cell.lm2	refused:15 a length of what is no Array 	a number has no length; the translator wrote C that did not compile		
+length_row	length_row.lm2	refused:15 a length of what is no Array 	the same for the lone index of an Array of two axes		
+cast_bigint_int	cast_bigint_int.lm2	refused:15 cast: does not convert a bigi	packages: number; a bigint under cast		
+cast_bigint_double	cast_bigint_double.lm2	refused:15 cast: does not convert a bigi	packages: number; a bigint under cast		
+cast_decimal_int	cast_decimal_int.lm2	refused:15 cast: does not convert a bigi	packages: number; a decimal under cast		
+cast_decimal_double	cast_decimal_double.lm2	refused:15 cast: does not convert a bigi	packages: number; a decimal under cast		
+cast_decimal_pointer	cast_decimal_pointer.lm2	refused:15 cast: does not convert a bigi	packages: number; a decimal under cast		
+cast_real_int	cast_real_int.lm2	refused:15 cast: does not convert a bigi	packages: number; a real under cast		
+cast_real_double	cast_real_double.lm2	refused:15 cast: does not convert a bigi	packages: number; a real under cast		
+cast_real_pointer	cast_real_pointer.lm2	refused:15 cast: does not convert a bigi	packages: number; a real under cast		
+cast_bigint_field	cast_bigint_field.lm2	refused:15 cast: does not convert a bigi	packages: number; a bigint under cast		
+cast_bigint_copy	cast_bigint_copy.lm2	refused:15 cast: does not convert a bigi	packages: number; a bigint under cast		
+model_candidate_handed	model_candidate_handed.lm2	refused:15 a pointer place takes a targe	a view of another layout handed to an input of the Model is refused	17	return: asked\get(p)
+import_named_method	../programs/import_named_method.lm2	refused:15 A call of a callable reached 	a method called import, defined and called by its path, is no directive (compiled: this call is not written on 226 either)	12	m :int ImportNamedSnap\import(4)
+group_computed_worded	../programs/group_computed_worded.lm2	refused:15	a computed member behind a pointer, by the word	7	int: x := FW\g(), y := 20
+array_strides_formal	array_strides_formal.lm2	refused:15 An index of this Array needs 	an Array input keeps its own TYPE: [][] has no strides	14	return: Take\take(a)
+thrown_variable	thrown_variable.lm2	refused:15 throws payload (a value of an	an Array named at the throw, as at a call	13	x := ThrownVariable\Calls\fail()
+array_formal_open_index	array_formal_open_index.lm2	refused:15 An index of this Array needs 	m[1][2] of an [][] input is the diagnostic	13	return: Open\take(a)
+canonical_no_such_sign	../programs/canonical_no_such_sign.lm2	refused:15 The program has no method of 	`` `.+` `` is no row of the signs		
+library_path_nobody	../programs/library_path_nobody.lm2	refused:15 The program has no method of 	a first name of a path that nobody has	5	throws: copy(@(nobody\throws))
+bare_record_computed	../programs/bare_record_computed.lm2	refused:15 the address of a method whose	a computed input of the target: refused at translation	16	p :@ @(Step\join)
+lmx_operand_unproven	../programs/lmx_operand_unproven.lm2	refused:15 The TYPE `lmx` (a link) in th	the target is not proven: the translator refuses, naming the step		
+group_index_past_end	../programs/group_index_past_end.lm2	refused:15 This kind of path step is not	an element the group does not declare		
+stale_indent_refused	stale_indent_refused.lm2	refused:15 A call whose group of argumen	(1) compiled road: the text of g0596/01a as it stands (four spaces after the blank line): refused with the first words; refused on both roads (the letter road: 		
+import_outside	import_outside.lm2	refused:15 A name that is not declared h	a name imported inside a nested block is not visible after the block		
+actual_assign_guarded	../programs/actual_assign_guarded.lm2	refused:15 a named input assigned where 	an assignment C may skip gives no input	11	return: F\value(a && (v := 2))
+array_depth_assign_cells_whole	../programs/array_depth_assign_cells_whole.lm2	refused:15 A depth that leaves cells of 	`p := a .(1)* b` leaves cells whole		
+array_depth_assign_grouped	../programs/array_depth_assign_grouped.lm2	refused:15 An operator applied to a whol	`p := (a * b)`		
+array_depth_assign_slice	../programs/array_depth_assign_slice.lm2	refused:15 A name that is not declared h	`p := a[0:2]`		
+array_depth_assign_deref	../programs/array_depth_assign_deref.lm2	refused:15 A suffix operator (the derefe	`p := u@` of a pointer to an Array		
+array_depth_assign_field_depth	../programs/array_depth_assign_field_depth.lm2	refused:15 An operation over Arrays assi	into a field		
+array_depth_assign_field_plus	../programs/array_depth_assign_field_plus.lm2	refused:15 An operation over Arrays assi	`+` into a field		
+array_depth_assign_add_whole	../programs/array_depth_assign_add_whole.lm2	refused:15 A depth that leaves cells of 	`p := a .(1)+ b` leaves cells whole		
+array_deref_operand_open	../programs/array_deref_operand_open.lm2	refused:15 An operation over an Array of	a pointer `@[]int` writes no extent: the translator takes written shapes alone		
+fxk_not_imported	../programs/fxk_not_imported.lm2	refused:15 A name that is not declared h	packages: fx; a program without the import does not see the bridge (compiled road; the interpreter still does, to be mended)	6	p :@ FxKernel\signature(subject := 0)
+fx_library_names	../programs/fx_library_names.lm2	refused:15 a step after a call through a	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; `graph.names(@Digits)[0]` into a declared []char: the element of a bare `@` has no TYPE: refused		
+group_inner_computed	../programs/group_inner_computed.lm2	refused:15 a computed field of a group i	own: refused by words, on both roads		
+group_in_branch	../programs/group_in_branch.lm2	refused:15 a written group as a source w	own: a branch not taken	20	r :int (n > 7 ? Taken\of(merge(@Leaf, (value :int Step\next()))) : 2)
+group_in_cycle	../programs/group_in_cycle.lm2	refused:15 a written group as a source w	own: the condition of a cycle	13	while: Taken\of(merge(@Leaf, (value :int n + 1))) < 4
+merge_outer_levels	../programs/merge_outer_levels.lm2	refused:15 A call of a method reached th	own: an outer name two levels above the Model, and one beside it; the interpreter gives 41	18	r :int m\sum\run()
+merge_outer_array	../programs/merge_outer_array.lm2	refused:15 a method behind a pointer tha	own: an outer Array that a method of the copy writes; the interpreter gives 92	14	r :int m\put\run()
+instance_inner_pointer	../programs/instance_inner_pointer.lm2	refused:15 a form that is not written, a	own: until 233 the translator refuses the step by words; the interpreter gives 108, the answer of the row in 233. a pointer into the Model leads into the instan		
+swap_arrays_words	../programs/swap_arrays_words.lm2	refused:15 A group assignment whose plac	own: two Arrays of Structures in one group assignment: refused by the translator, the held copy would hold the same Structures		
+admit_c2_bad_flat	../programs/admit_c2_bad_flat.lm2	refused:15	admit: array of pointers from a list with @Other (flat)		
+admit_c4_bad_flat	../programs/admit_c4_bad_flat.lm2	refused:15	admit: element of an array of pointers assigned @Other (flat)		
+admit_c5_flat	../programs/admit_c5_flat.lm2	refused:15	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (flat)		
+admit_c5_bad_flat	../programs/admit_c5_bad_flat.lm2	refused:15	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (flat)		
+admit_c1_bad_nested	../programs/admit_c1_bad_nested.lm2	refused:15	admit: p pointer, p := @Other (a pointer to a compatible group) (nested)		
+admit_c2_bad_nested	../programs/admit_c2_bad_nested.lm2	refused:15	admit: array of pointers from a list with @Other (nested)		
+admit_c3_bad_nested	../programs/admit_c3_bad_nested.lm2	refused:15	admit: pointer declared with the initial value @Other (nested)		
+admit_c4_bad_nested	../programs/admit_c4_bad_nested.lm2	refused:15	admit: element of an array of pointers assigned @Other (nested)		
+admit_c5_nested	../programs/admit_c5_nested.lm2	refused:15	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (nested)		
+admit_c5_bad_nested	../programs/admit_c5_bad_nested.lm2	refused:15	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (nested)		
+merge_used_reference	../programs/merge_used_reference.lm2	refused:15 a pointer place takes a targe	own: a reference of the Model to its own ancestor brings that ancestor into the copy, whole, and the copy stands in it; the interpreter gives 94		
+root_array_literal_call_and	root_array_literal_call_and.lm2	refused:15	stays: where C decides	20	if: 0 != 0 && Sums\total([Made\g() 2]) != 0
+root_array_literal_call_loop	root_array_literal_call_loop.lm2	refused:15	stays: where C decides	20	while: Sums\total([Made\g() 2]) != 7
+aimed_computed_address_run	aimed_computed_address_run.lm2	refused:15 the address of a method whose	aimed table: run	17	p :@ @(Step\join)
+book_119_run	book_119_run.lm2	refused:15 A step names no Structure	не написано: по книге 135 и 106; имя из нового родителя после changeParent на скомпилированной дороге	23	return: Leaf\peek() + Leaf\count
+book_121_run	book_121_run.lm2	refused:15 A step names no Structure	не написано: по книге 135 и 106; имя из нового родителя после changeParent на скомпилированной дороге	25	return: Leaf\peek() + Leaf\count
+field_path_address	../programs/field_path_address.lm2	refused:15 the address of the record of 	`@(path)` of a computed declaration addresses its record: not written yet (LMX_semantics, an explicit path)		
+group_input_name	../programs/group_input_name.lm2	refused:15 a place of a group of methods	an input of a group behind a pointer is no place to read		
+group_input_element	../programs/group_input_element.lm2	refused:15 a place of a group of methods	the same through an element of an Array		
+group_input_address	../programs/group_input_address.lm2	refused:15 a place of a group of methods	the same through the address of an element		

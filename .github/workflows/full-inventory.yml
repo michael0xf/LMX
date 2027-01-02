@@ -109,19 +109,20 @@ jobs:
           path: ${{ runner.temp }}/full/native/package
           if-no-files-found: error
   ports:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[cross]') || contains(github.event.head_commit.message, '[clients]') || contains(github.event.head_commit.message, '[win-libs]') || contains(github.event.head_commit.message, '[win64]') || contains(github.event.head_commit.message, '[android-nt]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[rv-libs]') || contains(github.event.head_commit.message, '[cross]') || contains(github.event.head_commit.message, '[clients]') || contains(github.event.head_commit.message, '[win-libs]') || contains(github.event.head_commit.message, '[win64]') || contains(github.event.head_commit.message, '[android-nt]')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(contains(github.event.head_commit.message, '[android-nt]') && '["android-arm64","android-x86_64","windows-nt4-x86"]' || contains(github.event.head_commit.message, '[win64]') && '["windows-x64"]' || contains(github.event.head_commit.message, '[win-libs]') && '["windows-x64","windows-nt4-x86"]' || contains(github.event.head_commit.message, '[clients]') && '["android-arm64","android-x86_64","windows-x64","linux-riscv64-musl"]' || '["android-arm64","android-x86_64","windows-x64","windows-nt4-x86","linux-riscv64-musl"]') }}
+        target: ${{ fromJSON(contains(github.event.head_commit.message, '[rv-libs]') && '["linux-riscv64-musl"]' || contains(github.event.head_commit.message, '[android-nt]') && '["android-arm64","android-x86_64","windows-nt4-x86"]' || contains(github.event.head_commit.message, '[win64]') && '["windows-x64"]' || contains(github.event.head_commit.message, '[win-libs]') && '["windows-x64","windows-nt4-x86"]' || contains(github.event.head_commit.message, '[clients]') && '["android-arm64","android-x86_64","windows-x64","linux-riscv64-musl"]' || '["android-arm64","android-x86_64","windows-x64","windows-nt4-x86","linux-riscv64-musl"]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           sparse-checkout: |
             tools/full
+            tools/embedded/wasi
             tools/platforms
             third_party/lmx_c99_compact
             seed/linux
@@ -175,6 +176,13 @@ jobs:
       - name: Collect available code for every Full distribution
         if: always()
         run: python3 -B tools/platforms/collect-libraries.py "${{ matrix.target }}" "$RUNNER_TEMP/cross" "$RUNNER_TEMP/code"
+      - name: Run all 198 calls against the stripped RISC-V library
+        if: success() && matrix.target == 'linux-riscv64-musl'
+        run: |
+          build="$RUNNER_TEMP/cross"
+          python3 -Bu tools/full/calls/check.py "$RUNNER_TEMP/code" "$build/calls" \
+            --target linux-riscv64-musl --cc "$build/rv-cc" \
+            --runner "qemu-riscv64 -s 67108864 -L $build/rv-root -E LD_LIBRARY_PATH=.:$build/vulkan/usr/lib"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -195,6 +203,8 @@ jobs:
           name: port-${{ matrix.target }}
           path: |
             ${{ runner.temp }}/cross/*.log
+            ${{ runner.temp }}/cross/calls/results.json
+            ${{ runner.temp }}/cross/calls/*.log
             ${{ runner.temp }}/cross/pq/openssl/*-prefix/src/*-stamp/*.log
             ${{ runner.temp }}/cross/sodium/config.log
             ${{ runner.temp }}/cross/android-apr/*-build/config.log
@@ -206,7 +216,7 @@ jobs:
 
   windows-client:
     needs: ports
-    if: always() && needs.ports.result != 'skipped' && !cancelled() && !contains(github.event.head_commit.message, '[android-nt]')
+    if: always() && needs.ports.result != 'skipped' && !cancelled() && !contains(github.event.head_commit.message, '[android-nt]') && !contains(github.event.head_commit.message, '[rv-libs]')
     runs-on: windows-2022
     timeout-minutes: 8
     steps:

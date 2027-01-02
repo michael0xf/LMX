@@ -24,6 +24,11 @@ endfunction()
 set(LMX_PLATFORM_APR_SKIPLIST ON)
 add_subdirectory("../../third_party/lmx_c99_compact" collection)
 include(native/mbed.cmake)
+if(CMAKE_SYSTEM_PROCESSOR STREQUAL "riscv64" AND TARGET lmx_klib_posix)
+    # khmm.h allocates rows through char ** and reads them as double **.
+    # Zig Clang optimizes away the outer loop bound in hmm_forward at -Os.
+    target_compile_options(lmx_klib_posix PRIVATE -fno-strict-aliasing)
+endif()
 if(CMAKE_CROSSCOMPILING)
     include(native/cross-apr.cmake)
 endif()

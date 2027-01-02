@@ -3,9 +3,20 @@
 #include <stdio.h>
 #include <string.h>
 #include <io.h>
-#ifdef TEST_DLL
 #include <windows.h>
-#endif
+
+static LONG WINAPI failure(EXCEPTION_POINTERS *error) {
+    char file[MAX_PATH] = {0};
+    MEMORY_BASIC_INFORMATION region;
+    void *pc=error->ExceptionRecord->ExceptionAddress;
+    if (VirtualQuery(pc,&region,sizeof region)) {
+        GetModuleFileNameA((HMODULE)region.AllocationBase,file,sizeof file);
+        fprintf(stderr,"Exception %08lx in %s at RVA 0x%lx\n",
+           error->ExceptionRecord->ExceptionCode,file,(DWORD)pc-(DWORD)region.AllocationBase);
+        fflush(stderr);
+    }
+    return EXCEPTION_EXECUTE_HANDLER;
+}
 typedef struct sqlite3 sqlite3;
 extern int sqlite3_open(const char *, sqlite3 **);
 extern int sqlite3_exec(sqlite3 *, const char *, int (*)(void *,int,char **,char **),void *,char **);
@@ -37,6 +48,9 @@ static int collect(void *result,int columns,char **values,char **names) {
 }
 #define CHECK(expr) do { if (!(expr)) { fprintf(stderr, "Failed: %s\n", #expr); return 1; } } while(0)
 int main(void) {
+    SetUnhandledExceptionFilter(failure);
+    setvbuf(stdout,NULL,_IONBF,0);
+    puts("Checking bindings");
 #ifdef TEST_DLL
     HMODULE module=LoadLibraryA("lmx_full.dll");
     CHECK(module);
@@ -63,22 +77,33 @@ int main(void) {
     sqlite3 *db = NULL;
     int result=0, fd=-1, err=0;
     char signature[2];
+    puts("Checking SQLite");
     CHECK(sqlite3_libversion_number() > 0);
     CHECK(sqlite3_open(":memory:", &db)==0);
     CHECK(sqlite3_exec(db,"select 6*7",collect,&result,NULL)==0 && result);
     CHECK(sqlite3_close(db)==0);
+    puts("Checking LZ4 and Zstd");
     CHECK(LZ4_versionNumber()>0 && ZSTD_versionNumber()>0);
+    puts("Checking miniz");
     CHECK(mz_zip_validate_file_archive("check/probe.zip",0,&err));
+    puts("Checking Klib");
     void *file=kopen("check/probe.zip",&fd);
     CHECK(file && fd>=0 && _read(fd,signature,2)==2 && !memcmp(signature,"PK",2));
     CHECK(_close(fd)==0 && kclose(file)==0);
+    puts("Checking OpenSSL");
     CHECK(OpenSSL_version_num()>0);
+    puts("Checking TLS context");
     SSL_CTX *ssl=SSL_CTX_new(TLS_client_method());
     CHECK(ssl);
+    puts("Checking TLS cleanup");
     SSL_CTX_free(ssl);
+    puts("Checking curl");
     CHECK(strstr(curl_version(),"libcurl/")!=NULL);
+    puts("Checking PostgreSQL and Trilogy");
     CHECK(PQlibVersion()>0 && !strcmp(trilogy_error(0),"TRILOGY_OK"));
+    puts("Checking database clients");
     CHECK(*lmx_postgresql_version() && *lmx_mongodb_version() && *lmx_mysql_version());
+    puts("Checking PnetCDF");
     CHECK(*ncmpi_inq_libvers());
     printf("Full PE32 OK: %s, %s, %s, %s, %s\n",lmx_postgresql_version(),
            lmx_mongodb_version(),lmx_mysql_version(),ncmpi_inq_libvers(),curl_version());

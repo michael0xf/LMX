@@ -79,6 +79,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -B tools/platforms/release-kits.py "$TARGET"
+      - name: Check all PE imports in the final NT ZIPs
+        if: matrix.platform == 'windows-nt4-x86'
+        run: python3 -B tools/platforms/check-desktop.py dist/LMX-*-windows-nt4-x86-full198/*.zip
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.platform == 'windows-nt4-x86'
+        with:
+          name: nt-link-maps
+          path: ${{ runner.temp }}/nt-maps/
+          retention-days: 1
+          if-no-files-found: error
       - name: Verify the packaged WASI Tool outside the checkout
         if: matrix.platform == 'wasm-wasi-node'
         run: |
@@ -271,6 +281,7 @@ jobs:
           import json, os, subprocess
           packages=sorted(Path("input").rglob("LMX-*-windows-nt4-x86-full198.zip"))
           assert len(packages)==2 and sum("Terminal" in p.name for p in packages)==1
+          failures=[]
           same=None
           for i,package in enumerate(packages):
               digest=sha256(package.read_bytes()).hexdigest()
@@ -289,5 +300,11 @@ jobs:
               for test in ["nt-static","nt-dynamic","test-pair","nt-pair-dll","l2/nt-l2-static","l2/nt-l2"]:
                   exe=root/"check"/(test+".exe")
                   print("Running",exe.name,flush=True)
-                  subprocess.run([exe],cwd=exe.parent if "l2/" in test else root,env=env,check=True,timeout=75)
+                  try:
+                      subprocess.run([exe],cwd=exe.parent if "l2/" in test else root,env=env,check=True,timeout=75)
+                  except (subprocess.CalledProcessError,subprocess.TimeoutExpired) as error:
+                      print(error,flush=True)
+                      failures.append((package.name,test))
+          if failures:
+              raise SystemExit(f"Failed Full clients: {failures}")
           PY

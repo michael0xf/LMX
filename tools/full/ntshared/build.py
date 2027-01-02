@@ -46,6 +46,14 @@ LATE = {name for functions in APIS.values() for name in functions} | set(
 
 
 def run(*args):
+    # Store cross-link maps only in the CI work directory for diagnosing
+    # PE offsets reported by the Windows runner. They never enter the ZIP.
+    if os.environ.get('RUNNER_TEMP') and args[0] == CC and '-o' in args:
+        image = Path(args[args.index('-o') + 1])
+        if image.suffix in ('.dll','.exe'):
+            folder = Path(os.environ['RUNNER_TEMP'])/'nt-maps'
+            folder.mkdir(exist_ok=True)
+            args = (*args, '-Wl,-Map,'+str(folder/(image.name+'.map')))
     subprocess.run(args, check=True)
 
 
@@ -175,6 +183,9 @@ def main():
     parser.add_argument('--work',required=True,type=Path)
     parser.add_argument('--require-l2',action='store_true')
     args = parser.parse_args()
+    guest = os.environ.get('NT4_DLLS')
+    if guest:
+        guest = Path(guest).resolve(strict=True)
     stage = args.work.resolve()
     tmp = stage/'shared'
     tmp.mkdir(parents=True,exist_ok=True)
@@ -186,6 +197,8 @@ def main():
         '-Wl,--no-whole-archive,--export-all-symbols,--add-stdcall-alias,--no-gc-sections,--out-implib,'+IMPLIB,
         '-o',DLL,*LIBS)
     audit(build_tests(stage,tmp,args.require_l2))
+    if guest:
+        run(sys.executable, NT/'check-exports.py', guest, DLL, *sorted(Path('check').rglob('*.exe')))
 
 
 if __name__=='__main__':

@@ -351,6 +351,67 @@ static FARPROC system_entry(const char *dll, const char *name) {
     if(!mod)mod=LoadLibraryA(path);
     return mod?GetProcAddress(mod,name):NULL;
 }
+/* Old CRT exports vary between NT installations. Select the native routine
+ * when available. MinGW may also bind C99 atoll directly to _atoi64. */
+static char *nt_digits64(U64 n,char *dst,unsigned base,int negative) {
+    if (!dst || base<2 || base>36) {errno=EINVAL;return NULL;}
+    static const char digits[]="0123456789abcdefghijklmnopqrstuvwxyz";
+    char reversed[64], *out=dst;
+    unsigned used=0;
+    if(negative)*out++='-';
+    do {
+        reversed[used++]=digits[n%base];
+        n/=base;
+    } while(n);
+    while(used)*out++=reversed[--used];
+    *out=0;
+    return dst;
+}
+char *__cdecl nt__i64toa(long long,char *,int) __asm__("__i64toa");
+char *__cdecl nt__i64toa(long long n,char *dst,int base) {
+    typedef char *(__cdecl *func)(long long,char *,int);
+    func f=(func)system_entry("msvcrt.dll","_i64toa");
+    if(f)return f(n,dst,base);
+    /* Signed decimal alone uses a sign. Negate after converting to unsigned
+     * so that the smallest representable signed input works too. */
+    int negative=base==10 && n<0;
+    return nt_digits64(negative ? 0ULL-(U64)n : (U64)n,dst,base,negative);
+}
+char *__cdecl nt__ui64toa(U64,char *,int) __asm__("__ui64toa");
+char *__cdecl nt__ui64toa(U64 n,char *dst,int base) {
+    typedef char *(__cdecl *func)(U64,char *,int);
+    func f=(func)system_entry("msvcrt.dll","_ui64toa");
+    if(f)return f(n,dst,base);
+    return nt_digits64(n,dst,base,0);
+}
+long long __cdecl nt__atoi64(const char *) __asm__("__atoi64");
+long long __cdecl nt__atoi64(const char *p) {
+    typedef long long (__cdecl *func)(const char *);
+    func f=(func)system_entry("msvcrt.dll","_atoi64");
+    if(f)return f(p);
+    if(!p){errno=EINVAL;return 0;}
+    while(*p==' ' || (*p>='\t' && *p<='\r'))++p;
+    int negative=*p=='-';
+    if(negative || *p=='+')++p;
+    U64 n=0, limit=(U64)LLONG_MAX+negative;
+    while(*p>='0' && *p<='9') {
+        unsigned digit=*p++-'0';
+        if(n>(limit-digit)/10) {
+            errno=ERANGE;
+            return negative ? LLONG_MIN : LLONG_MAX;
+        }
+        n=n*10+digit;
+    }
+    if(!negative)return (long long)n;
+    return n==limit ? LLONG_MIN : -(long long)n;
+}
+long long __cdecl nt_atoll(const char *) __asm__("_atoll");
+long long __cdecl nt_atoll(const char *p) {return nt__atoi64(p);}
+CRT(_i64toa);
+CRT(_ui64toa);
+CRT(_atoi64);
+IAT(atoll,"",nt_atoll);
+
 static int WINAPI locale_ex(LPCWSTR name,LCTYPE format,LPWSTR buf,int size) {
     typedef int (WINAPI *func)(LPCWSTR,LCTYPE,LPWSTR,int);
     func f=(func)system_entry("kernel32.dll","GetLocaleInfoEx");

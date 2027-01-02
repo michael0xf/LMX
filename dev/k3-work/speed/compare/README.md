@@ -1,0 +1,6 @@
+# Plan 72, step c: the comparing build (2 January; over /tmp/k3-tree-opus-hn234)
+
+`apply.py` (not for release): every address the translator writes by the path from the root (`graph_owner`, every level) is wrapped in `Records owner_place_to_ref same`, which compares it with `arena\graph_base + offset`, the offset taken at the compilation (`Arena position`, now only INSIDE the graph's chunk); a difference names the place and stops.
+First comparison: generations 2 = 3; data_rows and callback pass; **143 comparisons written** in the kernel's C; translating the kernel the tool **made 407 629 comparisons, none differed** (`count.sh`).
+Found on the way: `Walk node_kernel of_the_kernel` answers no for these nodes, so the condition is the chunk alone.
+Not yet: the acceptance table; the climbs written by `state_owner_text_size_to_int based` from `lm0_graph` on their own (only where graph_owner passes through it); the run of a program built over the kernel beyond data_rows.

@@ -96,6 +96,35 @@ def inventory_pair(root, window=None):
             (root, window) if window else (root/'terminal', root/'window'))}
 
 
+def kit_mode(native, kit, mode):
+    """Compare release files with the actual Linux translation and embedded documents."""
+    reference = native / mode
+    sources = reference / 'src'
+    packed = kit / 'programs/commander' / mode
+
+    def paths(root):
+        return sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file())
+
+    def identical(a, b):
+        require(b.is_file() and not b.is_symlink() and not a.samefile(b),
+                f'{b}: expected an independent file from the ZIP')
+        require(a.read_bytes() == b.read_bytes(), f'{b}: differs from {a}')
+
+    names = paths(sources)
+    compare(names, paths(packed), f'{mode}/sources')
+    for name in names:
+        identical(sources / name, packed / name)
+    identical(reference / 'product/lmx.lmx', kit / mode / 'lmx.lmx')
+    # The ZIP embeds the documents in the module, not in a separate assets.h.
+    module = (kit / mode / 'lmx.wasm').read_bytes()
+    require(module.startswith(b'\0asm\x01\0\0\0'), f'{mode}: expected a WASM module')
+    header = (reference / 'assets.h').read_text(encoding='ascii')
+    for name in ('menus', 'layout'):
+        document = asset(header, name).encode('utf8') + b'\0'
+        require(document in module, f'{mode}/lmx.wasm: missing or changed {name} document')
+    return dict(sources=len(names), moduleSha256=sha256(module).hexdigest())
+
+
 def compare(left, right, label):
     if left == right:
         return
@@ -254,7 +283,7 @@ def main():
     inv = sub.add_parser('inventory')
     inv.add_argument('stage', type=Path)
     inv.add_argument('window', nargs='?', type=Path, help='if supplied, stage is the terminal directory')
-    for action in ('compare', 'run', 'state', 'frames'):
+    for action in ('compare', 'run', 'state', 'frames', 'kit'):
         cmd = sub.add_parser(action)
         for name in ('native', 'wasm'):
             cmd.add_argument(name, type=Path)
@@ -267,6 +296,11 @@ def main():
     args = parser.parse_args()
     if args.action == 'inventory':
         report = dict(stage=inventory_pair(args.stage, args.window))
+    elif args.action == 'kit':
+        require(not (args.wasm/'programs/panels').exists() and not (args.wasm/'lmx.wasm').exists(),
+                'unexpected legacy WASI panels')
+        report = dict(stage=inventory_pair(args.native),
+                      kit={mode: kit_mode(args.native, args.wasm, mode) for mode in MODES})
     elif args.action == 'frames':
         require(not args.native.samefile(args.wasm), 'supply two independent capture directories')
         native = frames(args.native)

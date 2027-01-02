@@ -5,6 +5,7 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import fs, {constants as F} from 'node:fs';
 import {getSystemErrorName} from 'node:util';
+import os from 'node:os';
 import {portable} from './portable.mjs';
 
 
@@ -18,6 +19,53 @@ const empty=Buffer.alloc(0), nul=Buffer.from([0]), slash=Buffer.from('/');
 const z = b => Buffer.concat([Buffer.from(b),nul]);
 const kind=s=>s.isDirectory()?3:s.isFile()?4:s.isSymbolicLink()?7:s.isSocket()?6:
     s.isCharacterDevice()?2:s.isBlockDevice()?1:0;
+
+// Do not enumerate network shares, enter automounts or expose mount options.
+// Report the same local volumes as the Linux backend, once per device.
+function systemSnapshot() {
+    const read=path=>{try{return fs.readFileSync(path,'utf8').trim();}catch{return '';}};
+    const fields=path=>new Map(read(path).split('\n').map(line=>line.split(/:\s+/,2)));
+    const volumes=[],devices=new Set();
+    function add(path,type,readonly) {
+        try {
+            const stat=fs.statSync(path);
+            if(!stat.isDirectory() || devices.has(stat.dev))return;
+            const {bsize,blocks,bfree,bavail}=fs.statfsSync(path);
+            if(!blocks)return;
+            devices.add(stat.dev);
+            volumes.push({path,type,readonly,bsize,blocks,bfree,bavail});
+        }catch{ /* Volume disappeared or is inaccessible to this process. */ }
+    }
+    if(process.platform==='linux') {
+        for(const line of read('/proc/self/mounts').split('\n')) {
+            const [source,mount,type,options]=line.split(' ');
+            if(!mount || !type || !options || !mount.startsWith('/'))continue;
+            const path=mount.replace(/\\([0-7]{3})/g,(_,v)=>String.fromCharCode(parseInt(v,8)));
+            if(/^\/(proc|sys|snap|var\/lib\/docker)\//.test(path) || /^(nfs|autofs|cifs)/.test(type))continue;
+            if(path!=='/' && !source.startsWith('/dev/') && !['tmpfs','overlay','zfs'].includes(type))continue;
+            add(path,type,options.split(',').includes('ro'));
+        }
+    }
+    if(!volumes.length)add(process.platform==='win32'?process.cwd().slice(0,3):'/');
+    const cpus=os.cpus(), total=os.totalmem(), free=os.freemem(), cpu=process.cpuUsage();
+    const mem=fields('/proc/meminfo'), status=fields('/proc/self/status');
+    const snapshot={volumes,total,free,arch:os.machine(),cpus:cpus.length||os.availableParallelism(),
+        model:cpus[0]?.model, load:os.loadavg().map(n=>n.toFixed(2)).join(' / '),
+        os:read('/etc/os-release').match(/^PRETTY_NAME="?([^"\n]+)/m)?.[1]||os.version(),
+        kernel:os.type()+' '+os.release(),uptime:os.uptime(),pid:process.pid,
+        rss:process.memoryUsage.rss(),peak:process.resourceUsage().maxRSS*1024,
+        cpu:(cpu.user+cpu.system)/1e6,threads:status.get('Threads'),
+        vendor:read('/sys/class/dmi/id/sys_vendor'),product:read('/sys/class/dmi/id/product_name'),
+        runtime:'Node.js '+process.versions.node+' · WASI'};
+    for(const key of ['Buffers','Cached','Shmem','SwapTotal','SwapFree','MemAvailable','VmSize','VmSwap']) {
+        const field=(key.startsWith('Vm')?status:mem).get(key);
+        if(field && /^\d+ kB$/.test(field))snapshot[key]=Number.parseInt(field,10)*1024;
+    }
+    snapshot.available=snapshot.MemAvailable??free;
+    if(snapshot.available<=total)snapshot.used=total-snapshot.available;
+    if(snapshot.SwapFree<=snapshot.SwapTotal)snapshot.swapUsed=snapshot.SwapTotal-snapshot.SwapFree;
+    return z(JSON.stringify(snapshot));
+}
 
 export function posix(memory,wasi,addon,launcher,program) {
     const native=portable();
@@ -161,7 +209,18 @@ export function posix(memory,wasi,addon,launcher,program) {
         default:fail('ENOSYS');
         }
     }
+    let snapshot;
     const lmx_posix={
+        snapshot:guard((address,capacity)=>{
+            if(!address && !capacity) {
+                snapshot=systemSnapshot();
+                return snapshot.length;
+            }
+            if(!snapshot || capacity!==snapshot.length)fail('EINVAL');
+            const n=snapshot.copy(bytes(address,capacity));
+            snapshot=null;
+            return n;
+        }),
         sys:guard(sys),
         utc_offset(seconds) {
             const minutes=new Date(Number(seconds)*1000).getTimezoneOffset();

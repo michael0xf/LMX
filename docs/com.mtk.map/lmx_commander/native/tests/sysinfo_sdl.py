@@ -46,7 +46,13 @@ def check(exe):
             ui.wait('selected.txt', 4)
             ui.event('resize 1152 720')
             tap(ui, 'Applications')
-            choose(ui, 'Информация по системе')
+            # The tap is acknowledged before the first visit has finished
+            # creating the shortcuts. Wait for the listing before counting them.
+            ui.wait('Приложения', 5)
+            name = 'Информация по системе'
+            shortcut = root / 'data/app' / (name + '.link')
+            assert shortcut.read_text(encoding='utf-8') == 'application: "SYSINFO"\n'
+            choose(ui, name)
             ui.wait('[-] Диски', 4)
             tap(ui, 'Esc Назад')
             ui.wait('selected.txt', 4)

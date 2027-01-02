@@ -58,6 +58,41 @@ class ParityTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'invalid nc_layout_doc'):
             check.asset(header.replace('\n0};', '\n1};'), 'layout')
 
+    def test_unpacked_kit(self):
+        with TemporaryDirectory() as temp:
+            native, kit = Path(temp)/'native', Path(temp)/'kit'
+            source = native/'terminal/src'
+            packed = kit/'programs/commander/terminal'
+            for folder in (source, packed, native/'terminal/product', kit/'terminal'):
+                folder.mkdir(parents=True)
+            for folder in (source, packed):
+                (folder/'program.lm2').write_bytes(check.ENTRY.encode())
+            graph, module = kit/'terminal/lmx.lmx', kit/'terminal/lmx.wasm'
+            (native/'terminal/product/lmx.lmx').write_bytes(b'command\n')
+            graph.write_bytes(b'command\n')
+            (native/'terminal/assets.h').write_text(
+                'nc_menus_doc[] = {65,0};\nnc_layout_doc[] = {66,0};\n', encoding='ascii')
+            magic = b'\0asm\x01\0\0\0'
+            module.write_bytes(magic + b'A\0B\0')
+            self.assertEqual(check.kit_mode(native, kit, 'terminal')['sources'], 1)
+            for path, content, reason in ((graph, b'command\r\n', 'differs'),
+                                          (packed/'program.lm2', b'wrong', 'differs'),
+                                          (module, magic + b'X\0B\0', 'menus'),
+                                          (module, magic + b'A\0Y\0', 'layout'),
+                                          (module, b'A\0B\0', 'WASM')):
+                original = path.read_bytes()
+                path.write_bytes(content)
+                with self.assertRaisesRegex(ValueError, reason):
+                    check.kit_mode(native, kit, 'terminal')
+                path.write_bytes(original)
+            (packed/'extra.lm2').touch()
+            with self.assertRaisesRegex(ValueError, 'sources'):
+                check.kit_mode(native, kit, 'terminal')
+            (packed/'extra.lm2').unlink()
+            (packed/'program.lm2').unlink()
+            with self.assertRaisesRegex(ValueError, 'sources'):
+                check.kit_mode(native, kit, 'terminal')
+
     def test_frame_differences(self):
         old = b'source  30-12-26 01:12\n'
         new = b'source  01-01-27 16:33\n'

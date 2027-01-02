@@ -19,6 +19,17 @@ function vector(data) {
 }
 
 try {
+  const query=host.lmx_posix.snapshot;
+  const snapshotSize=query(0,0);
+  assert(snapshotSize>0 && snapshotSize+32<=buf.length);
+  assert.equal(query(32,snapshotSize),snapshotSize);
+  assert.equal(buf[31+snapshotSize],0);
+  const status=JSON.parse(buf.toString('utf8',32,31+snapshotSize));
+  assert.equal(status.pid,process.pid);
+  assert(status.total>0 && status.free>=0 && status.cpus>0 && status.rss>0);
+  assert(status.volumes.length && status.volumes.some(v=>v.bsize>0 && v.blocks>0 && v.bfree>=v.bavail));
+  assert(status.kernel && status.arch && status.model);
+  assert(query(32,snapshotSize)<0); // The snapshot was consumed.
   const original=sys(35,0o027);
   assert.equal(sys(37,0o777),0);
   assert.equal(api.path_create_directory(...path(join(root,'dir'))),0);

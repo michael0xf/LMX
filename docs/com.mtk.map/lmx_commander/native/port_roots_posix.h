@@ -9,7 +9,7 @@
 #include <sys/stat.h>
 #if defined(__APPLE__)
 #include <sys/mount.h>
-#elif defined(__linux__)
+#elif defined(__linux__) || defined(__wasi__)
 #include <fcntl.h>
 #include <unistd.h>
 #endif
@@ -47,7 +47,7 @@ static int nr_shortcut(cJSON *list, const char *base, const char *name) {
     return ok;
 }
 
-#if defined(__linux__)
+#if defined(__linux__) || defined(__wasi__)
 /* Read the quoted paths written by xdg-user-dirs-update. Never source the
    file or expand anything except a leading $HOME. */
 static int nr_xdg_line(cJSON *list, const char *home, char *line) {
@@ -189,7 +189,7 @@ static int nr_discover(cJSON *list) {
     if (home && *home == '/') {
         size_t i;
         if (!nr_shortcut(list, home, NULL)) return 0;
-#if defined(__linux__)
+#if defined(__linux__) || defined(__wasi__)
         if (!nr_xdg(list, home)) return 0;
 #endif
         for (i = 0; nr_folders[i].name; ++i)
@@ -209,7 +209,7 @@ static int nr_discover(cJSON *list) {
     }
     free(mounts);
     return ok;
-#elif defined(__linux__)
+#elif defined(__linux__) || defined(__wasi__)
     const char *path = "/proc/self/mountinfo";
 #ifdef NC_SDL_TEST
     /* Use the test desktop's removable volumes instead of publishing

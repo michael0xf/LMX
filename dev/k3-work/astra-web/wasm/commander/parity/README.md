@@ -13,6 +13,16 @@ python3 -B "$p/check.py" compare "$NATIVE_STAGE" "$WASI_STAGE" > "$REPORT/graphs
 
 `compare` checks both inventories, translated graphs, source files and embedded documents. Keyboard hints identify what the interface offers. Both commands leave execution untested.
 
+## Checking a downloaded ZIP
+
+Extract the ZIP into an empty directory. Use the Linux reference build for the same revision.
+
+```sh
+python3 -B "$p/check.py" kit "$NATIVE_STAGE" "$UNPACKED" > "$REPORT/kit.json"
+```
+
+`kit` compares the entire source tree for each mode and each `lmx.lmx` graph byte for byte. It also looks for the Linux menu and layout documents in the corresponding `lmx.wasm` and reports each module's SHA-256. Run `test_runtime.py --kit "$UNPACKED" "$ZIP"` and `live.py "$UNPACKED"` separately to check the packaging and launch both modes.
+
 ## Running the shared scenarios
 
 Use an executable launcher for each build. The test driver starts each launcher in a private directory with a short PATH. A WASI launcher should use absolute paths to Node.js and the entry point, keep the working directory and forward all arguments. Window test builds must provide the event and capture interface used by [the shared GUI driver](../../../../../../docs/com.mtk.map/lmx_commander/native/gui/check_live.py). Use the same test profile for both platforms.

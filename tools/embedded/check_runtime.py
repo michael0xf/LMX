@@ -96,7 +96,7 @@ COMMANDER_IMPORTS = {
     'lmx_db': 'request receive interrupted',
     'lmx_net': 'socket address listen name accept close error peercred send recv lookup wait',
     'lmx_transfer': 'io',
-    'lmx_posix': 'workdir sys start metadata account utc_offset',
+    'lmx_posix': 'workdir sys start metadata account utc_offset snapshot',
 }
 COMMANDER_VIEWS = ('terminal', 'window')
 

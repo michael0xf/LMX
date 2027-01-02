@@ -178,7 +178,7 @@
     }
   },
   "wasmProfile": "node-full",
-  "wasmRevision": 11,
+  "wasmRevision": 12,
   "ntFullOnly": true,
   "ntRevision": 2,
   "build": [

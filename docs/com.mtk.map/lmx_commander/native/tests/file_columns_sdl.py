@@ -314,7 +314,19 @@ def exercise(exe, density):
             assert ui.frame().count('Name') == 4
             opposite(ui, 'R')
             ui.event('portrait')
-            assert ui.wait('Panel', 5).count('Name') == 4
+            # The fixed 540-point portrait window can reach the 1.9× canvas
+            # limit before 102 columns (e.g. 93 with 22-pixel HiDPI cells).
+            view = viewport(ui)
+            cols = min(102, view.width * 19 // (10 * view.cw))
+            assert view.height > view.width and view.canvas_width == cols * view.cw, view
+            if cols < 102:
+                narrow = ui.wait('bytes in 80 files', 5, occurrences=2)
+                y, first = buttons(ui, 0)
+                y2, second = buttons(ui, 1)
+                assert y == y2 and second[0] - first[0] == cols // 2, narrow
+                # 54 visible cells admit all 102 columns at either density.
+                resize(54, 43)
+            assert ui.wait('Panel', 5).count('Name') == 4, ui.frame()
             y, first = buttons(ui, 0)
             y2, second = buttons(ui, 1)
             assert y == y2 and second[0] - first[0] == 51, ui.frame()
@@ -322,7 +334,7 @@ def exercise(exe, density):
             # Horizontal scrolling must preserve both directory listings.
             before = ui.frame()
             view = viewport(ui)
-            assert view.bar > 0 and view.canvas_width == 102 * view.cw, view
+            assert view.height > view.width and view.bar > 0 and view.canvas_width == 102 * view.cw, view
             touch(ui, view.width - 2, view.height - view.bar // 2)
             view = viewport(ui)
             assert view.offset == view.canvas_width - view.width > 0, view

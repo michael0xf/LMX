@@ -66,7 +66,7 @@ static void nc_sys_add(int section,const char *format,...) {
     s->lines[s->count++]=line;
 }
 
-#if defined(__linux__) || defined(__ANDROID__) || defined(__APPLE__) || defined(_WIN32)
+#if defined(__linux__) || defined(__ANDROID__) || defined(__APPLE__) || defined(_WIN32) || defined(__wasi__)
 static void nc_sys_uptime(long t) {
     if (t>=0) nc_sys_add(NC_SYS_OS,"Без перезагрузки %ld д %02ld:%02ld:%02ld",t/86400,t/3600%24,t/60%60,t%60);
 }
@@ -93,7 +93,9 @@ static void nc_sys_volume(double unit,double blocks,double free_blocks,double av
 }
 
 #endif
-#if defined(__linux__) || defined(__ANDROID__)
+#if defined(__wasi__)
+#include <sysinfo_wasi.h>
+#elif defined(__linux__) || defined(__ANDROID__)
 #include <dirent.h>
 #include <sys/stat.h>
 #include <sys/statvfs.h>
@@ -499,7 +501,9 @@ static void nc_sys_display(void) {
 
 static inline int nc_sys_refresh(void) {
     nc_sys_close();
-#if defined(__linux__) || defined(__ANDROID__)
+#if defined(__wasi__)
+    nc_sys_wasi();
+#elif defined(__linux__) || defined(__ANDROID__)
     nc_sys_linux();
     nc_sys_posix();
 #elif defined(__APPLE__)

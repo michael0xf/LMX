@@ -17,7 +17,9 @@ ENTRY = r'NcDbCommand.app\run()'
 # Use the native suite's actual input, events and assertions. These scripts take
 # the path to an executable implementing the NC_SDL_CHECK event interface.
 GUI = ('apps', 'menu_items', 'navigation', 'workspace', 'keyboard',
-       'calculator', 'connections', 'state')
+       'calculator', 'connections', 'state', 'zip_folder', 'input',
+       'dialogs', 'processes', 'file_wrap', 'file_columns', 'studio',
+       'system_db', 'picture_preview', 'sysinfo', 'rights')
 SHORTCUT = re.compile(r'(?<![\w+])(?:(?:Ctrl|Alt|Shift)\+)+(?:F[0-9αβγ]+|\w+|[+\-*/])'
                       r'|(?<![\w+])F(?:[1-9]|1[0-2]|[αβγ])(?!\w)')
 FRAME_DATE = re.compile(rb'(?<=  )\d\d-\d\d-\d\d \d\d:\d\d(?= |\n|$)')
@@ -247,33 +249,45 @@ def window(executable, path, cases, applications):
     return workspace(path, applications)
 
 
-def run(args, applications):
+def summary(files):
+    return dict(files=len(files), links=sum(p.endswith('.link') for p in files),
+                bytes=len(files['lastState.lmx']), sha256=sha256(files['lastState.lmx']).hexdigest())
+
+
+def run(args, inventory):
     require(__debug__ and not os.environ.get('PYTHONOPTIMIZE'), 'test assertions must be enabled')
     cases = terminal_cases() if args.action == 'run' else []
-    gui = GUI if cases else ('state',)
+    modes = MODES if cases else (('window',) if args.action == 'state' else ('terminal',))
+    gui = GUI if cases else ('state',) if 'window' in modes else ()
     report = dict(pty=cases, window=gui)
     with TemporaryDirectory(prefix='lmx-parity-') as work:
         results = {}
-        for mode in MODES if cases else ('window',):
+        for mode in modes:
+            applications = inventory[mode]['applications']
             native = getattr(args, 'native_' + mode).resolve(strict=True)
             wasm = getattr(args, 'wasm_' + mode).resolve(strict=True)
             require(not native.samefile(wasm), f'{mode}: supply two independent executables')
-            for host, exe in [('native', native), ('wasm', wasm)]:
-                folder = Path(work) / (host + '-' + mode)
-                results[host] = (terminal(args.tool.resolve(strict=True), exe, folder, cases)
-                                 if mode == 'terminal' else window(exe, folder, gui, applications))
+            hosts = [('native', native), ('wasm', wasm)]
             if mode == 'terminal':
+                from state_pty import check_terminal
+                for host, exe in hosts:
+                    results[host] = check_terminal(exe, Path(work)/(host + '-restart'), applications)
+                compare(results['native'], results['wasm'], 'terminal workspace')
+                report['terminal_workspace'] = summary(results['native'])
+                if not cases:
+                    continue
+                for host, exe in hosts:
+                    results[host] = terminal(args.tool.resolve(strict=True), exe, Path(work)/host, cases)
                 # AppsCheck saves player.txt only in the special CHECK_SILENT build.
                 expected = {f.name for f in (TESTS/'frames').glob('*.txt')} - {'player.txt'}
                 require(expected and expected <= results['native'].keys(), 'missing native PTY frames')
-            compare(results['native'], results['wasm'], mode)
-            if mode == 'terminal':
+                compare(results['native'], results['wasm'], mode)
                 report['frames'] = sorted(results['native'])
             else:
-                files = results['native']
-                report['workspace'] = dict(files=len(files), links=sum(p.endswith('.link') for p in files),
-                                           bytes=len(files['lastState.lmx']),
-                                           sha256=sha256(files['lastState.lmx']).hexdigest())
+                for host, exe in hosts:
+                    results[host] = window(exe, Path(work)/(host + '-window'), gui, applications)
+                compare(results['native'], results['wasm'], mode)
+                report['workspace'] = summary(results['native'])
     return report
 
 
@@ -283,14 +297,16 @@ def main():
     inv = sub.add_parser('inventory')
     inv.add_argument('stage', type=Path)
     inv.add_argument('window', nargs='?', type=Path, help='if supplied, stage is the terminal directory')
-    for action in ('compare', 'run', 'state', 'frames', 'kit'):
+    for action in ('compare', 'run', 'state', 'terminal-state', 'frames', 'kit'):
         cmd = sub.add_parser(action)
         for name in ('native', 'wasm'):
             cmd.add_argument(name, type=Path)
-        if action in ('run', 'state'):
-            names = ['native-window', 'wasm-window']
-            if action == 'run':
-                names.extend(('tool', 'native-terminal', 'wasm-terminal'))
+        if action in ('run', 'state', 'terminal-state'):
+            names = ['tool'] if action == 'run' else []
+            if action != 'terminal-state':
+                names.extend(('native-window', 'wasm-window'))
+            if action != 'state':
+                names.extend(('native-terminal', 'wasm-terminal'))
             for name in names:
                 cmd.add_argument('--' + name, required=True, type=Path)
     args = parser.parse_args()
@@ -314,8 +330,8 @@ def main():
                     f'{mode}: supply two independent builds')
         compare(native, wasm, 'Commander')
         report = dict(stage=native)
-        if args.action in ('run', 'state'):
-            report['scenarios'] = run(args, native['window']['applications'])
+        if args.action in ('run', 'state', 'terminal-state'):
+            report['scenarios'] = run(args, native)
     report['check'] = args.action
     json.dump(report, sys.stdout, ensure_ascii=False, indent=2)
     print()

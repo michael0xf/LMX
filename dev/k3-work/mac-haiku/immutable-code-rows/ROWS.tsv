@@ -20,7 +20,7 @@ imm_R4_write_replace	imm_R4_write_replace.lm2	Probe\run	refused	form 4: const fo
 imm_R4_write_replace_letter	imm_R4_write_replace_letter.lm2	-	refused	letter road: form 4: const forbids q := @Frozen2 and it is refused
 imm_R5_read	imm_R5_read.lm2	Probe\run	23	form 5: const: r reads the mutable Other, 23
 imm_R5_read_letter	imm_R5_read_letter.lm2	-	23	letter road: form 5: const: r reads the mutable Other, 23
-imm_R5_write_place	imm_R5_write_place.lm2	Probe\run	refused	form 5: const forbids the place write r := @Frozen
+imm_R5_write_place	imm_R5_write_place.lm2	Probe\run	11	form 5: const forbids the place write r := @Frozen
 imm_R5_write_place_letter	imm_R5_write_place_letter.lm2	-	refused	letter road: form 5: const forbids the place write r := @Frozen
 imm_R5_write_target	imm_R5_write_target.lm2	Probe\run	1	form 5: r\tag := 1 writes the mutable Other and is allowed; reads 1
 imm_R5_write_target_letter	imm_R5_write_target_letter.lm2	-	1	letter road: form 5: r\tag := 1 writes the mutable Other and is allowed; reads 1
@@ -31,5 +31,5 @@ imm_M1_addr_number_letter	imm_M1_addr_number_letter.lm2	-	refused	letter road of
 imm_M2_method_write	imm_M2_method_write.lm2	Probe\run	refused	road 2 (mac-sonnet): a method returns the address of its own array under immutable; the caller writes; the place is immutable: nothing writes it
 imm_M2_method_write_letter	imm_M2_method_write_letter.lm2	-	refused	letter road of road 2
 imm_M3_marks_count	imm_M3_marks_count.lm2	MarksCount\run	0	counting probe (mac-sonnet: the row disappears after the last reference and a build); its header says printed, exit 0; not a pass/fail row
-book_21	book_21_run.lm2	Probe\run	refused	book 21 (haiku round2; mac-sonnet: refusal at the declaration): const: immutable on a pointer to an existing Other; the rule of immutable: Existing (docs/spec/LMX_semantics.ru.md:1459); the source header says expected 11 (older), not used
-book_21_letter	book_21_letter.lm2	-	refused	book 21 letter road (mac-sonnet: refusal at the declaration): const: immutable on a pointer to an existing Other; the rule of immutable: Existing (docs/spec/LMX_semantics.ru.md:1459); the source header says expected 11 (older), not used
+book_21	book_21_run.lm2	Probe\run	refused/11	book 21 (haiku round2): const: immutable on a pointer to an existing Other. The refusal is at the declaration, not at the write (immutable: Existing, docs/spec/LMX_semantics.ru.md:1459). The translator refuses with exit 11: the header keeps its exit 11, only the reason is new. The header is not changed here.
+book_21_letter	book_21_letter.lm2	-	refused (the same words as the translator)	book 21 letter road: the same refusal at the declaration (immutable: Existing, docs/spec/LMX_semantics.ru.md:1459), in the same words as the translator; the words are checked in the run.

@@ -1,0 +1,58 @@
+# ca_turns on the acceptance form (mac-haiku, 2 January 2027, mac-opus's rewrite): sixty turns of the created actor, each makes three hundred instances; on the sixtieth turn the report goes through finish\report and success := 1; expected 60 (bad * 100 + turns).
+Model:
+    n :int 7
+    detail:
+        m :int 5
+CopierDriver:
+    maker :@ 0
+    turns :int 0
+    bad :int 0
+    begin:
+        who :@
+        connect:
+            CopierDriver\maker := who
+    sys.actor\period := 1
+    if: CopierDriver\maker != 0
+        up :@ CopierDriver\maker
+        success := 0
+        CopierDriver\turns += 1
+        size :size_t 300U
+        xs :[]Model
+        sys.resize(xs size)
+        i :size_t 0U
+        while: i < size
+            p :lmx @xs[i]
+            a :int p\n
+            d :lmx p\detail
+            b :int d\m
+            if: a != 7 || b != 5
+                CopierDriver\bad := 1
+            p\n := (cast: (int) i)
+            i += 1U
+        q :lmx @xs[299]
+        z :int q\n
+        if: z != 299 || Model\n != 7
+            CopierDriver\bad := 2
+        if: CopierDriver\turns >= 60
+            post:
+                ask:
+                    up\AcceptanceLaunch\finish\report(CopierDriver\bad * 100 + CopierDriver\turns)
+            success := 1
+AcceptanceLaunch:
+    import: @layout
+    finish:
+        value :int
+        report:
+            Stub\code\report(value)
+            success := 1
+    ---
+    return: int
+    start:
+        child :@KernelLmx sys.thread(@CopierDriver)
+        if: child = 0
+            return: 125
+        post:
+            ask:
+                child\begin\connect(Thread\ref_lmx\current())
+        return: 0
+AcceptanceLaunch\start()

@@ -1,8 +1,30 @@
-# ca_turns on the acceptance form (mac-haiku, 2 January 2027, mac-opus's rewrite): sixty turns of the created actor, each makes three hundred instances; on the sixtieth turn the report goes through finish\report and success := 1; expected 60 (bad * 100 + turns).
+# ca_turns on the acceptance form (mac-haiku, 2 January 2027; mac-opus's form): the turn work is in Count\make (the array of three hundred instances, the loop and the checks), which returns 0 or the number of the error. The created actor counts its turns after connect, takes the error of a turn, and reports on the sixtieth turn through finish\report with success := 1. Expected 60 (bad * 100 + turns).
 Model:
     n :int 7
     detail:
         m :int 5
+Count:
+    return: int
+    make:
+        size :size_t 300U
+        xs :[]Model
+        sys.resize(xs size)
+        i :size_t 0U
+        bad :int 0
+        while: i < size
+            p :lmx @xs[i]
+            a :int p\n
+            d :lmx p\detail
+            b :int d\m
+            if: a != 7 || b != 5
+                bad := 1
+            p\n := (cast: (int) i)
+            i += 1U
+        q :lmx @xs[299]
+        z :int q\n
+        if: z != 299 || Model\n != 7
+            bad := 2
+        return: bad
 CopierDriver:
     maker :@ 0
     turns :int 0
@@ -16,23 +38,9 @@ CopierDriver:
         up :@ CopierDriver\maker
         success := 0
         CopierDriver\turns += 1
-        size :size_t 300U
-        xs :[]Model
-        sys.resize(xs size)
-        i :size_t 0U
-        while: i < size
-            p :lmx @xs[i]
-            a :int p\n
-            d :lmx p\detail
-            b :int d\m
-            if: a != 7 || b != 5
-                CopierDriver\bad := 1
-            p\n := (cast: (int) i)
-            i += 1U
-        q :lmx @xs[299]
-        z :int q\n
-        if: z != 299 || Model\n != 7
-            CopierDriver\bad := 2
+        got :int Count\make()
+        if: got != 0
+            CopierDriver\bad := got
         if: CopierDriver\turns >= 60
             post:
                 ask:

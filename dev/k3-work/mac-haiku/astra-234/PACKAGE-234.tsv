@@ -1,0 +1,26 @@
+name	expected	status_on_final_234	words	note
+array_in_branch	refused:15 an Array actual that is no named Array	PASS		
+array_in_branch_letter	23	PASS		
+ca_broken_branch	refused:11 a branch under `immutable:` refers to what is not immutable	PASS		
+ca_grown_changed	76	PASS		
+ca_instance_replaced	refused:15 a copy into an element of an Array of Structures held by value	PASS		
+ca_many	67	PASS		
+ca_open_array	62	PASS		
+ca_outer_later	41	PASS		
+ca_reference_shared	94	PASS		
+ca_turns	60	FAIL exit 0, expected 60	a Thread stops: its main algorithm did not come to its end: a call of what is not one method of the program is not interpreted yet	two versions on the final 234 tree: (1) the old body with sys.resize in CopierDriver (package run, 15:27); (2) Count make form (ca-run, 15:40): the same words in both
+ca_two_sources	43	PASS		
+group_in_branch_letter	23	PASS		
+group_in_cycle_letter	43	PASS		
+instance_assign	108	PASS		
+instance_flat_methods	118	PASS		
+instance_given	133	PASS		
+instance_grown_nested	3	PASS		
+instance_method_between	196	PASS		
+instance_nested	3	PASS		
+instance_swap	86	PASS		
+lexical_step_absent	refused:15 A step names no Structure, no declared place	PASS		
+lexical_step_frame	41	PASS		
+lexical_step_nearest	7	PASS		
+lexical_step_outward	4	PASS		
+lexical_step_store	99	PASS		

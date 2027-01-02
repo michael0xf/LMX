@@ -61,7 +61,17 @@ METHOD = """        # THE PLACES OF A PROGRAM'S GRAPH (a check build only; work_
                         continue
                     value :@byte (cast: (@byte) held)
                     structured :int (cast: (int) (Records\\value\\type_of(value) = Types\\arena_to_ref_lmx\\structure(arena)))
-                    c.fprintf(stream "%lu %lu %lu %d\\n" (cast: (ulong) depth) (cast: (ulong) shown) (cast: (ulong) (cast: (uintptr_t) value)) structured)
+                    label :@KernelLmx Names\\arena_slot\\lookup(arena cells + at)
+                    c.fprintf(stream "%lu %lu %lu %d" (cast: (ulong) depth) (cast: (ulong) shown) (cast: (ulong) (cast: (uintptr_t) value)) structured)
+                    if: label != 0 && label\\storage != 0
+                        c.fprintf(stream " name=%.*s" (cast: (int) length(label)) (cast: (@char) label\\storage))
+                    if: Records\\value\\type_of(value) = Types\\arena_to_ref_lmx\\characters(arena)
+                        words :@KernelLmx (cast: (@KernelLmx) held)
+                        shown_length :size_t length(words)
+                        if: shown_length > 40U
+                            shown_length := 40U
+                        c.fprintf(stream " text=%.*s" (cast: (int) shown_length) (cast: (@char) words\\storage))
+                    c.fprintf(stream "\\n")
                     if: structured != 0 && depth < 65536U
                         child :@KernelLmx (cast: (@KernelLmx) held)
                         if: child\\parent = node

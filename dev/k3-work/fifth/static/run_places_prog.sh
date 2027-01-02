@@ -16,7 +16,7 @@ echo "generations: status $? $(grep -a -o 'GENERATIONS [A-Z]*' "$OUT/g.log")"
 [ -x "$OUT/g/b/3/lmx" ] || { grep -a -v "part of a graph" "$OUT/g.log" | tail -12 | cut -c1-240; exit 2; }
 for c in "$@"; do
     O=/tmp/k3-coder-fifth-pp-$c; rm -rf "$O"
-    LMX_PLACES_PROG="$OUT/$c.translation" LMX_PLACES_PROG_START="$OUT/$c.start" LMX_KEEP=0 timeout 2000 bash "$T/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$T" "$OUT/g/b/3/lmx" "$O" --jobs 1 "$c" > "$OUT/$c.log" 2>&1
+    LMX_PLACES_PROG="$OUT/$c.translation" LMX_PLACES_PROG_START="$OUT/$c.start" LMX_KEEP=${LMX_KEEP:-0} timeout 2000 bash "$T/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$T" "$OUT/g/b/3/lmx" "$O" --jobs 1 "$c" > "$OUT/$c.log" 2>&1
     echo "== $c: status $? $(cat "$O"/*/result.tsv 2>/dev/null | cut -c1-120)"
     if [ -f "$OUT/$c.translation" ] && [ -f "$OUT/$c.start" ]; then
         python3 -I "$R/dev/k3-work/fifth/static/places_prog_cmp.py" "$OUT/$c.translation" "$OUT/$c.start"

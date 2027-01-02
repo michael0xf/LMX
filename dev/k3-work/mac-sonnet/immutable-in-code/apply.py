@@ -1,6 +1,9 @@
-# apply.py KERNELFOLDER: `immutable:` in a method body (mac-sonnet, 29 December; mac-opus, for 234; FORM.md). Base: build/texts/mc/f50.
-# Step 1: the block is read as a block on both roads (not as a call), modifier blocks nest, and a write by name or by path under it is refused. A pointer's own
-# replacement is the one exception (one condition, `immutable_written`); the check of the target at a declaration and the marks of new values come in the next step.
+# apply.py KERNELFOLDER: `immutable:` in a method body (mac-sonnet; 29 December; FORM.md, accepted by fable_pc). Written over build/texts/mc/f50; lays over the kernel of
+# 2 January too, not built there yet. Done on both roads: the block is read as a block, modifier blocks nest; a write by name, by path or by an element under it is
+# refused (a pointer's own replacement is the one condition, `immutable_written`); a declaration whose target is not immutable is refused; `@n` of an immutable number
+# is refused as not written yet; on the interpreter's road the Arrays and Structures declared take their rows, so a write through a pointer is refused.
+# Seen on one generation of f50 with the programs of mac-haiku/immutable-code-rows. NOT done: three generations, the table, the two rows of the returned address and of
+# the row that leaves at collection, the price of a program without `immutable:`.
 import pathlib, sys
 
 root = pathlib.Path(sys.argv[1])
@@ -327,4 +330,4 @@ once('''            addressed:
                             return: Interpreter\\state_rule_to_int\\refuse(state "the address of an immutable number is not written yet (LMX_semantics 9.3.2)")
 ''')
 interp.write_text(s, encoding='utf-8', newline='\n')
-print('immutable: in a body, step 1')
+print('immutable: in a method body')

@@ -5,8 +5,8 @@ Model:
     ---
     return: int
     bump:
-        n := n + 1
-        return: n
+        \n := \n + 1
+        return: \n
 Probe:
     import: @layout
     Go:

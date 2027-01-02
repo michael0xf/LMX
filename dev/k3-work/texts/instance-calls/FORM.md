@@ -19,6 +19,11 @@ Asked by opus from the programs of haiku (dev/k3-work/haiku/base-rows). The prob
 `Walk\state_model_to_ref_lmx\of_type` takes a Structure with methods for a Model, but not one that has a `return:` of its own beside its own method: it holds that for a signature. The book says otherwise (LMX_semantics, 7.5):
 «A `return` field or a name ending in Signature does not turn a model into a positional signature.» So `@Model` is a pointer to an instance, and a method that stands straight in it is called as any other.
 
+## What a method writes (measured on both roads, 234in)
+
+A bare name is the call's own place, `\n` is the field of the instance. `n := n + 1` in `bump`, called on an instance whose n is 5: the answer is 6, the instance keeps 5, the Model 7 (72); with `\n := \n + 1` the instance has 6 (73). The same without an instance: 95 and 98. The translator and
+the interpreter agree; a fence `---` changes nothing. The book: «A bare input x in an active call reads the selected logical place; `D\x` addresses the original graph». So the programs of haiku/base-rows, which expect the instance to change by the bare name, need `\n`.
+
 ## The form
 
 1. **The Model.** A Structure that holds a method is a Model wherever the method stands: in a group of it or straight in it. What has a `return:` and no method stays as it is now (Calls\Host of the kernel's layout is used as the type of what is called).

@@ -9,8 +9,8 @@ Probe:
             up:
                 return: int
                 run:
-                    n := n + 1
-                    return: n
+                    \n := \n + 1
+                    return: \n
     return: int
     run:
         a :@Model (merge(@Model ()))

@@ -1,8 +1,9 @@
+# A bare name in a method writes the call's own place; the field of the instance is written by a leading backslash (LMX_semantics 7.2.2: «A bare input x in an active call reads the selected logical place; `D\x` addresses the original graph»)
 # make.py OUT: the probes of plan 72 (opus, 2 January 2027): a method called on an instance; each form with and without `independent:`, with the method straight in the Structure and in a block `up:`
 import sys,os
 O=sys.argv[1]; os.makedirs(O,exist_ok=True)
 def model(ind,up):
-    b=['Model:','    n :int 7']+(['    ---','    up:','        return: int','        run:','            n := n + 1','            return: n'] if up else ['    ---','    return: int','    bump:','        n := n + 1','        return: n'])
+    b=['Model:','    n :int 7']+(['    ---','    up:','        return: int','        run:','            \\n := \\n + 1','            return: \\n'] if up else ['    ---','    return: int','    bump:','        \\n := \\n + 1','        return: \\n'])
     return ['    independent:']+['        '+x for x in b] if ind else b
 def prog(ind,up,before,body):
     m=model(ind,up); out=['ProbeData:','    x :int 1']

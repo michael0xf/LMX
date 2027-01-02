@@ -1,0 +1,13 @@
+Model:
+    n :int 7
+    ---
+    return: int
+    bump:
+        n := n + 1
+        return: n
+Probe:
+    return: int
+    run:
+        r :int Model\bump()
+        q :int Model\bump()
+        return: r * 10 + q + Model\n

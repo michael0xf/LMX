@@ -1,0 +1,13 @@
+Model:
+    n :int 7
+    up:
+        return: int
+        run:
+            n := n + 1
+            return: n
+Probe:
+    return: int
+    run:
+        r :int Model\up\run()
+        q :int Model\up\run()
+        return: r * 10 + q + Model\n

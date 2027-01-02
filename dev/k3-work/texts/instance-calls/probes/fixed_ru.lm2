@@ -6,8 +6,8 @@ Model:
     up:
         return: int
         run:
-            n := n + 1
-            return: n
+            \n := \n + 1
+            return: \n
 Probe:
     import: @layout
     return: int

@@ -1,31 +1,31 @@
 {
-  "LMX-233-r34-freedos-x86.zip": {
-    "run": 53162527700,
-    "sha256": "6b9f9ef48f71f7ebdad7b3b7cc60db24d78a346cddee3247287b9752d659454b"
+  "LMX-233-r36-freedos-x86.zip": {
+    "run": 53324764690,
+    "sha256": "573ae864ff94c9689d325984524df71b14551a83835338e402b8ea54f3a5f2c8"
   },
   "LMX-233-r34-windows-nt4-x86-full198.zip": {
     "run": 53280495304,
     "sha256": "ca98798439a1529cce6cd7a748b14b76938cae6b32638c9760458f5dcc47e45c"
   },
-  "LMX-Compact-233-r34-freedos-x86.zip": {
-    "run": 53162527700,
-    "sha256": "394731ad2423559c2130940acddc5e3ee610ee6d3c8e8e9b85b1392b1ef60a1c"
+  "LMX-Compact-233-r36-freedos-x86.zip": {
+    "run": 53324764690,
+    "sha256": "abcf8a67094f902a3085ea10fa4938f7273458ce9d0bee621933e91d89550e57"
   },
   "LMX-Compact-233-r34-windows-nt4-x86.zip": {
     "run": 53161610572,
     "sha256": "387c8d311a575217487072d7ec8ecea0fa7f2252df86c78ae0cc2fd7ab47c89a"
   },
-  "LMX-Compact-Terminal-233-r34-freedos-x86.zip": {
-    "run": 53162527700,
-    "sha256": "e21623527310e109869557e98f4ccc76d36464550890011c2760973b7ca1e042"
+  "LMX-Compact-Terminal-233-r36-freedos-x86.zip": {
+    "run": 53324764690,
+    "sha256": "f9bf769f2160435d7bc6d7dcd4f823fb1840093d716380c4c96eb8c0733ab5fd"
   },
   "LMX-Compact-Terminal-233-r34-windows-nt4-x86.zip": {
     "run": 53161610572,
     "sha256": "caca145485f8a69760070a57ec128557d8c81694fd284f55631daf2a769a81ab"
   },
-  "LMX-Terminal-233-r34-freedos-x86.zip": {
-    "run": 53162527700,
-    "sha256": "96d0e3817837ccf89b0055baa199ff7d3ff38e7cb40b5c0d2429abf64ca5893a"
+  "LMX-Terminal-233-r36-freedos-x86.zip": {
+    "run": 53324764690,
+    "sha256": "82f37b904372827e46034940874d3a7ab916881e15d96a99e7c3d1758458c0c1"
   },
   "LMX-Terminal-233-r34-windows-nt4-x86-full198.zip": {
     "run": 53280495304,

@@ -1,4 +1,4 @@
-"""Portability diagnostic, never a Full build. No host libraries or object reuse."""
+"""Build and audit target archives. No host libraries or object reuse."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import csv
@@ -67,7 +67,7 @@ def recipes():
     return plans
 
 
-def compile_object(row, obj, log):
+def compile_object(row, obj, log, port):
     # Keep the collection's local include paths and feature definitions,
     # never host system paths, compiler, linker or architecture switches.
     args = [cc, *flags]
@@ -92,7 +92,15 @@ def compile_object(row, obj, log):
         args.append('-DWITHOUT_ICONV_FILTER')
     elif obj.parent.name in ('liblmx_wavelib.a', 'liblmx_documents_pdfgen.a'):
         args.extend(['-include', str(Path(__file__).resolve().with_name('dos-math.h'))])
-    run([*args, '-c', row['file'], '-o', obj], log)
+    source = Path(row['file'])
+    if target == 'freedos-x86':
+        import djgpp
+        source = djgpp.adapt(source, obj.parent)
+        args[1:1] = [f for f in port if f.startswith('-I')]
+        args.extend(f for f in port if not f.startswith('-I'))
+        if source != Path(row['file']):
+            args.append('-I'+str(Path(row['file']).parent))
+    run([*args, '-c', source, '-o', obj], log)
     with obj.open('rb') as stream:
         if stream.read(len(expected)) != expected:
             raise ValueError('wrong object format for '+target)
@@ -110,6 +118,10 @@ def symbols(paths, log):
 
 def check(name):
     units = plans.get(name, [])
+    if target == 'freedos-x86' and name == 'libexpat.a':
+        # Only getentropy is provided by the DOS random driver.
+        units = [u for u in units if Path(u['file']).name not in
+                 ('random_arc4random.c', 'random_arc4random_buf.c', 'random_getrandom.c')]
     row = dict(archive=name, units=len(units), compiled=0, strong=0,
                status='unattempted', reason='')
     if not units:
@@ -122,13 +134,17 @@ def check(name):
     archive.unlink(missing_ok=True)
     with (out / (name+'.log')).open('w') as log:
         try:
+            port = []
+            if target == 'freedos-x86':
+                import djgpp
+                port = djgpp.configure(name, work, build)
             for i, unit in enumerate(units):
                 source = Path(unit['file'])
                 if not source.exists():
                     row.update(status='blocked', reason='Build-time source missing: '+str(source))
                     return row
                 obj = work / f'{i}.o'
-                compile_object(unit, obj, log)
+                compile_object(unit, obj, log, port)
                 objects.append(obj)
                 row['compiled'] += 1
             archive.unlink(missing_ok=True)
@@ -148,8 +164,18 @@ def check(name):
 
 
 plans = recipes()
+ready = []
+if target == 'freedos-x86':
+    import djgpp
+    if len(archives) != 198 or len(set(archives)) != len(archives):
+        raise ValueError('Expected 198 distinct identifiers')
+    os.environ.update(LMX_DOS_WATT=str(out.parent/'watt'), LMX_DOS_OPENSSL=str(out.parent/'netlib'))
+    ready = [check('libz.a'), check('libexpat.a')]
+    ready += djgpp.install(out, archives, ready, symbols)
+done = {row['archive'] for row in ready}
 with ThreadPoolExecutor(max_workers=int(os.getenv('JOBS', '4'))) as pool:
-    rows = list(pool.map(check, archives))
+    rows = ready + list(pool.map(check, [a for a in archives if a not in done]))
+rows.sort(key=lambda r: r['archive'])
 verified = sum(r['status'] == 'archive_verified' for r in rows)
 report = dict(target=target, full=False, verifiedArchives=verified, expectedArchives=len(archives),
               scope='Archive diagnostics only. Native CMake configuration, target objects. '
@@ -161,5 +187,10 @@ with (out / 'report.tsv').open('w') as f:
     writer.writeheader()
     writer.writerows(rows)
 print(f'{target}: {verified}/{len(rows)} target archives verified. Not a Full image.')
+if target == 'freedos-x86' and verified != 198:
+    for row in rows:
+        if row['status'] != 'archive_verified':
+            print(row['archive'], row['reason'])
+    sys.exit(1)
 if not verified:
     sys.exit(1)

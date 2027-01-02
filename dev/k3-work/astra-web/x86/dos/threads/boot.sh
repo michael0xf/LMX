@@ -57,11 +57,15 @@ fi
 # FAT16 disk C: for the kernel executable, graph and application data.
 # DOSBox and mtools must use the same CHS geometry, with track zero
 # reserved for the MBR. All writes target the temporary image.
-truncate -s $((128 * 16 * 63 * 512)) "$tmp/disk.img"
+# The two Full kits exceed the default 63 MiB disk when unpacked.
+cylinders=${DOS_CYLINDERS:-128}
+case "$cylinders" in ''|*[!0-9]*|0*) echo "Invalid DOS_CYLINDERS" >&2; exit 2 ;; esac
+[ "$cylinders" -ge 128 ] && [ "$cylinders" -le 1024 ] || exit 2
+truncate -s $((cylinders * 16 * 63 * 512)) "$tmp/disk.img"
 printf 'drive z: file="%s/disk.img" partition=1\n' "$tmp" > "$tmp/mtools"
-HOME="$tmp" MTOOLSRC="$tmp/mtools" mpartition -I -c -a -t 128 -h 16 -s 63 z:
+HOME="$tmp" MTOOLSRC="$tmp/mtools" mpartition -I -c -a -t "$cylinders" -h 16 -s 63 z:
 disk="$tmp/disk.img@@32256"
-mformat -i "$disk" -T $((128 * 16 * 63 - 63)) -h 16 -s 63 -H 63 ::
+mformat -i "$disk" -T $((cylinders * 16 * 63 - 63)) -h 16 -s 63 -H 63 ::
 mcopy -s -i "$disk" "$@" ::
 if [ -n "${NE2000_COM:-}" ]; then
     mcopy -i "$disk" "$NE2000_COM" ::NE2000.COM
@@ -87,7 +91,7 @@ else
         'cputype=386' 'cycles=max' '[mixer]' 'nosound=true' '[midi]' 'mpu401=none' > dosbox.conf
     export SDL_VIDEODRIVER=${SDL_VIDEODRIVER:-dummy} SDL_AUDIODRIVER=dummy
     set -- "$DOSBOX" -conf dosbox.conf \
-        -c 'imgmount 2 disk.img -size 512,63,16,128 -t hdd -fs none' \
+        -c "imgmount 2 disk.img -size 512,63,16,$cylinders -t hdd -fs none" \
         -c 'boot fd.img'
 fi
 if ! timeout -k 2s "${TIMEOUT:-100}s" "$@" >boot.log 2>&1; then
@@ -100,3 +104,8 @@ if [ -n "${NE2000_COM:-}" ]; then mtype -i fd.img ::NIC.TXT; fi
 mtype -i fd.img ::OUT.TXT
 mtype -i fd.img ::DONE.TXT | grep -q '^OK'
 if [ -n "${DOS_RESULT:-}" ]; then mtype -i disk.img@@32256 "::$DOS_RESULT"; fi
+# Export only a successful guest volume to a new absolute path.
+if [ -n "${DOS_EXPORT_DISK:-}" ]; then
+    case "$DOS_EXPORT_DISK" in /*) ;; *) exit 2 ;; esac
+    ln disk.img "$DOS_EXPORT_DISK" || ( set -C; cat disk.img > "$DOS_EXPORT_DISK" )
+fi

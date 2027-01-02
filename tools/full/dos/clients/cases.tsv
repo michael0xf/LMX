@@ -1,0 +1,198 @@
+libSDL3.a	"54acf0"	sdl3/include
+libapr-1.a	"1 1"	-
+libaprutil-1.a	"TE1Y LMX"	-
+libbson2.a	"LMX 42"	-Dsuseconds_t=long -D_STRUCT_TIMESPEC
+libcares.a	"1234 files.example.invalid"	cares/include -DWATT32 -D_STRUCT_TIMESPEC
+libcrypto.a	"ae85cc0335d45b212522316ed6dceb238a2b27eb87a3c27e7379884661612507"	-
+libcurl.a	"lmx.test 8080 /b q=42"	curl/include -DCURL_STATICLIB -D_STRUCT_TIMESPEC
+libevent_core.a	"00ff014c4d58"	-D_STRUCT_TIMESPEC
+libevent_extra.a	"https example.net 8443 /docs q=42"	-D_STRUCT_TIMESPEC
+libevent_pthreads.a	"0"	-
+libeverest.a	"0"	mbedtls/include mbedtls/3rdparty/everest/include
+libexpat.a	"1 0"	-
+libh3.a	"19"	-
+libhdf5.a	"2 3 4 24"	hdf5/src/H5FDsubfiling hdf5/src
+libhdf5_hl.a	"-123 0 42"	hdf5/src/H5FDsubfiling hdf5/src hdf5/hl/src
+libjansson.a	"42"	-
+liblmx_afan_neural_network.a	"8"	-
+liblmx_arc_cmp.a	"2a"	-
+liblmx_arc_kuba_zip.a	"cbf43926"	-
+liblmx_arc_lzma_sdk.a	"cbf43926"	-
+liblmx_arc_mpack.a	"1 0"	-DMPACK_INTERNAL=1
+liblmx_arc_nanopb.a	"ac02"	-
+liblmx_arc_zstd.a	"abcabc"	-
+liblmx_bundle_gb.a	"lmx.ini ini"	-
+liblmx_canard.a	"7df4"	-
+liblmx_ccd.a	"9"	libccd/src
+liblmx_cephes.a	"0.5 120"	-
+liblmx_cminpack.a	"5"	-
+liblmx_cmpfit.a	"4.000000"	-
+liblmx_coremqtt.a	"1"	coremqtt/source/include coremqtt/source/interface -DMQTT_DO_NOT_USE_CUSTOM_CONFIG
+liblmx_correct.a	"6578616d706c6565d5a8c9ab62ab82"	-
+liblmx_correct_fec.a	"65d5a8c9ab62ab82"	libcorrect/include
+liblmx_cute_aseprite.a	"2 3"	-
+liblmx_cute_c2.a	"1 0"	-
+liblmx_cute_net.a	"127.0.0.1:39500"	-D_STRUCT_TIMESPEC -DCUTE_NET_NO_IPV6
+liblmx_cute_png.a	"3 2"	-
+liblmx_cute_sound.a	"16000 1 1024"	-
+liblmx_cute_spritebatch.a	"4 2048 2048"	-
+liblmx_cute_sync.a	"35 42"	-DLMX_DOS_FULL_THREADS=1
+liblmx_cute_tiled.a	"1 1 8 8"	-
+liblmx_cwalk.a	"/tmp/b"	-
+liblmx_db_hiredis.a	"LMX 198"	hiredis -D_STRUCT_TIMESPEC
+liblmx_db_trilogy.a	"0a0000000353454c454354203432"	trilogy/inc
+liblmx_decnumber.a	"-42"	-DDECNUMDIGITS=34
+liblmx_divsufsort.a	"2 0 1"	-
+liblmx_divsufsort64.a	"2 0 1"	-
+liblmx_dmtx.a	"100010001"	-
+liblmx_documents_cgltf.a	"a b"	-
+liblmx_documents_ezxml.a	"42"	-
+liblmx_documents_fast_obj.a	"4"	-
+liblmx_documents_gumbo.a	"div"	-
+liblmx_documents_libyaml.a	"139661042"	-
+liblmx_documents_md4c.a	"hello"	-
+liblmx_documents_md4c_html.a	"<h1>hello</h1>\n"	-
+liblmx_documents_pdfgen.a	"300 400"	-
+liblmx_documents_tomlc99.a	"044f"	-
+liblmx_documents_yxml.a	"doc x 0"	-
+liblmx_ea_libc.a	"3"	-
+liblmx_erfa.a	"4.712389"	-
+liblmx_extras_cglm.a	"6"	-
+liblmx_extras_qrcodegen.a	"21"	-
+liblmx_extras_quirc.a	"32 64 0"	-
+liblmx_extras_tiny_regex_c.a	"5 2"	-
+liblmx_extras_tinyfiledialogs.a	"0 1"	-
+liblmx_extras_whereami.a	".EXE 1"	-
+liblmx_fixkalman.a	"3 1 0"	libfixmatrix libfixmath libfixmath/libfixmath
+liblmx_fixmath.a	"786432"	-
+liblmx_fixmatrix.a	"327680"	libfixmath libfixmath/libfixmath
+liblmx_fp16.a	"3e00 1.5"	-
+liblmx_fusion.a	"1000"	-
+liblmx_genann.a	"0.5"	-
+liblmx_geodesic.a	"1.570796"	-
+liblmx_graphics_gifdec.a	"1 000000 0"	-
+liblmx_graphics_libspng.a	"1 1"	-
+liblmx_graphics_lodepng.a	"89504e47"	-
+liblmx_graphics_microui.a	"1 2 30 40"	-
+liblmx_graphics_msf_gif.a	"GIF"	-
+liblmx_graphics_nanojpeg.a	"16 16"	-
+liblmx_graphics_nuklear.a	"01020304"	-
+liblmx_graphics_olive.a	"ff336699"	-DOLIVECDEF=extern
+liblmx_graphics_qoi.a	"020408ff"	-
+liblmx_graphics_sokol.a	"0000ffffff0000ff00ff00ffffff00ff"	sokol sokol/util sdl3/include
+liblmx_graphics_tjpgdec.a	"1"	-
+liblmx_graphics_tpng.a	"204080ff"	-
+liblmx_imath.a	"42"	-
+liblmx_inih.a	"a:b=1"	-
+liblmx_isocline.a	"2 0"	-
+liblmx_kann.a	"11.000000"	-
+liblmx_kann_data.a	"2 2 4"	-
+liblmx_kissfft.a	"18"	-
+liblmx_klib.a	"one два three"	-
+liblmx_klib_posix.a	"-1.961659"	-
+liblmx_klib_threads.a	"1 4 9 16"	-DLMX_DOS_FULL_THREADS=1
+liblmx_lbfgs.a	"6"	-
+liblmx_libbf.a	"-1 1"	-
+liblmx_liquid_dsp.a	"5"	-
+liblmx_llhttp.a	"/abc xyz 1"	-
+liblmx_lsoda.a	"2"	-
+liblmx_lwip.a	"cdab"	-
+liblmx_matio.a	"-123 0 42"	matio/src
+liblmx_media_dr_flac.a	"44100"	-
+liblmx_media_dr_mp3.a	"-16384 16384"	-
+liblmx_media_dr_wav.a	"04030201"	-
+liblmx_media_h264bsd.a	"3"	-
+liblmx_media_jo_gif.a	"GIF89a 59"	-DJO_GIF_HEADER_FILE_ONLY
+liblmx_media_jo_mp1.a	"44100"	-
+liblmx_media_jo_mpeg.a	"000001b3"	-
+liblmx_media_miniaudio.a	"-1.0 0.0 0.5"	-DMA_NO_DEVICE_IO -DMA_NO_RUNTIME_LINKING -DLMX_DOS_FULL_THREADS=1
+liblmx_media_minih264.a	"0 1 1"	-
+liblmx_media_minimp3.a	"0"	-
+liblmx_media_nestegg.a	"1 0"	-
+liblmx_media_pl_mpeg.a	"aab"	-
+liblmx_media_tinysoundfont.a	"500000"	-
+liblmx_minizip.a	"0"	zlib
+liblmx_minmea.a	"40"	-
+liblmx_mpdec.a	"42"	-
+liblmx_nanomodbus.a	"374b"	-
+liblmx_nnabla_c_runtime.a	"24"	-
+liblmx_nnom.a	"7f0000"	-
+liblmx_ns_css.a	"1536 3"	libwapcaplet/include libcss/include
+liblmx_ns_dom.a	"1 2"	libdom/include libwapcaplet/include
+liblmx_ns_hubbub.a	"106"	libparserutils/include
+liblmx_ns_nsbmp.a	"010203"	-
+liblmx_ns_nsgif.a	"000000ff"	-
+liblmx_ns_parserutils.a	"106"	libparserutils/include
+liblmx_ns_svgtiny.a	"16 16 1"	-
+liblmx_ns_wapcaplet.a	"abc 1"	-
+liblmx_pcg.a	"78123456"	-
+liblmx_pdfio.a	"%PDF- %%EOF"	pdfio
+liblmx_pffft.a	"1 0"	-
+liblmx_pid.a	"4"	-
+liblmx_pq.a	"000102ff"	postgresql/src/interfaces/libpq postgresql/src/include
+liblmx_quadpack.a	"0.333333"	-
+liblmx_quadrature_api.a	"8.000000"	-
+liblmx_quiet.a	"1 profile"	-
+liblmx_rng.a	"15780b2e0c2ec716 6104d9866d113a7e"	-
+liblmx_rtree.a	"1"	-
+liblmx_ryu.a	"1.25E0"	-
+liblmx_sgp4.a	"1 0"	-
+liblmx_shapelib.a	"Point"	-
+liblmx_sljit.a	"42"	-
+liblmx_sobol.a	"6"	-
+liblmx_softfloat.a	"40c00000"	-
+liblmx_sparse_grid_hw.a	"32"	-
+liblmx_sqlite3.a	"42"	-
+liblmx_sqlite_vec.a	"32"	-
+liblmx_static_embeddings.a	"2 15"	-
+liblmx_stb.a	"ffd8"	-
+liblmx_stc.a	"1 0431"	-
+liblmx_storage_fatfs.a	"LMX WASI LMX WASI"	-
+liblmx_storage_flashdb.a	"cbf43926"	-
+liblmx_storage_heatshrink.a	"128 2a 2a"	-
+liblmx_storage_littlefs.a	"cbf43926"	-
+liblmx_storage_qcbor.a	"42"	qcbor/inc -DQCBOR_DISABLE_FLOAT_HW_USE
+liblmx_storage_spiffs.a	"1 4"	../extensions/storage_extra/config spiffs/src
+liblmx_storage_tinycbor.a	"182a"	../extensions/storage_extra/config
+liblmx_stroud.a	"3.141593"	-
+liblmx_sys_cjson.a	"42"	-
+liblmx_sys_dyad.a	"0 2 0"	-D_STRUCT_TIMESPEC
+liblmx_sys_enet.a	"313233343536373839"	enet/include -D_STRUCT_TIMESPEC
+liblmx_sys_jsmn.a	"3"	-DJSMN_HEADER
+liblmx_sys_libvterm.a	"27 96"	-
+liblmx_sys_lz4.a	"ABABAB"	-
+liblmx_sys_microtar.a	"LMX"	-
+liblmx_sys_miniz.a	"cbf43926"	-
+liblmx_sys_monocypher.a	"0000000000000000"	-
+liblmx_sys_tinycthread.a	"64"	-DLMX_DOS_FULL_THREADS=1
+liblmx_tess2.a	"1"	-
+liblmx_tinn.a	"2 3 1 1"	-
+liblmx_tinyspline.a	"3 4"	-
+liblmx_tlsf.a	"128 0"	-
+liblmx_tomfloat.a	"0"	libtommath
+liblmx_tommath.a	"42"	-
+liblmx_unibreak.a	"044f 2"	-
+liblmx_wavelib.a	"120"	-
+liblmx_xls.a	"d18f"	-
+liblmx_xlsxio_read.a	"0 1"	-
+liblmx_xlsxio_write.a	"Ядро 42"	xlsxio/include
+liblmx_xxhash_modern.a	"02cc5d05"	-
+libmbedcrypto.a	"TE1Y"	mbedtls/include -DMBEDTLS_USER_CONFIG_FILE="tls.h"
+libmbedtls.a	"files.example.invalid"	mbedtls/include -DMBEDTLS_USER_CONFIG_FILE="tls.h"
+libmbedx509.a	"CN=files.example.invalid"	mbedtls/include -DMBEDTLS_USER_CONFIG_FILE="tls.h"
+libmongoc2.a	"demo"	-Dsuseconds_t=long -D_STRUCT_TIMESPEC
+libnetcdf.a	"-123 0 42"	netcdf/include
+libp256m.a	"0 1"	-
+libpcre2-8.a	"1 3 5"	-DPCRE2_CODE_UNIT_WIDTH=8
+libpcre2-posix.a	"3 5"	-
+libpnetcdf.a	"-153 42"	-
+libsharpyuv.a	"16839 11966"	libwebp
+libsodium.a	"4c4d58"	-
+libssh2.a	"1 0"	libssh2/include -DLIBSSH2_STATIC -D_STRUCT_TIMESPEC
+libssl.a	"1 0"	-
+libtiff.a	"8040"	-
+libwebp.a	"00e680ff"	libwebp/src
+libwebpdemux.a	"1 1"	libwebp/src
+libwebpmux.a	"1 1"	libwebp/src
+libxml2.a	"А & B"	-
+libz.a	"01020304"	-

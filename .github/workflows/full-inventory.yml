@@ -212,13 +212,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "L2 test failed ($LASTEXITCODE)" }
 
   bare:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[bare]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[bare]') || contains(github.event.head_commit.message, '[dos-libs]')
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
-        target: [freedos-x86, wasm-wasi-node]
+        target: ${{ fromJSON(contains(github.event.head_commit.message, '[dos-libs]') && '["freedos-x86"]' || '["freedos-x86","wasm-wasi-node"]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -226,6 +226,9 @@ jobs:
           sparse-checkout: |
             tools/full
             tools/platforms
+            tools/embedded/wasi/science
+            dev/k3-work/astra-web/x86/dos
+            docs/com.mtk.map/lmx_commander/native
             third_party/lmx_c99_compact
             lmx-dev/libraries
       - name: Install prerequisites for C99 source generation
@@ -237,10 +240,9 @@ jobs:
         run: |
           set -euo pipefail
           if [[ $TARGET == freedos-x86 ]]; then
-            curl -fsSL --retry 3 'https://github.com/andrewwutw/build-djgpp/releases/download/v3.4/djgpp-linux64-gcc1220.tar.bz2' -o djgpp.tar.bz2
-            echo '8464f17017d6ab1b2bb2df4ed82357b5bf692e6e2b7fee37e315638f3d505f00  djgpp.tar.bz2' | sha256sum -c -
-            tar -xjf djgpp.tar.bz2 -C "$RUNNER_TEMP"
-            export PATH="$RUNNER_TEMP/djgpp/bin:$PATH"
+            sudo bash tools/platforms/dependencies.sh freedos
+            bash tools/platforms/freedos.sh "$RUNNER_TEMP/sdk"
+            source "$RUNNER_TEMP/sdk/env.sh"
             export CC=i586-pc-msdosdjgpp-gcc AR=i586-pc-msdosdjgpp-ar NM=i586-pc-msdosdjgpp-nm
           else
             sudo apt-get install -y --no-install-recommends llvm
@@ -251,6 +253,15 @@ jobs:
             chmod +x "$CC"
           fi
           bash tools/full/bare/build.sh "$TARGET" "$RUNNER_TEMP/bare"
+      - name: Save the generated DJGPP headers for the independent client tests
+        if: matrix.target == 'freedos-x86'
+        run: python3 -B tools/full/dos/clients/headers.py pack "$RUNNER_TEMP" "$RUNNER_TEMP/headers.tar.gz"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.target == 'freedos-x86'
+        with:
+          name: headers-freedos-x86
+          path: ${{ runner.temp }}/headers.tar.gz
+          if-no-files-found: error
       - name: Collect available code for every Full distribution
         if: always()
         run: python3 -B tools/platforms/collect-libraries.py "${{ matrix.target }}" "$RUNNER_TEMP/bare" "$RUNNER_TEMP/code"

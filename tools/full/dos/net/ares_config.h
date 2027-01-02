@@ -1,0 +1,10 @@
+#include "config-dos.h"
+#undef HAVE_GETSERVBYPORT_R
+#undef GETSERVBYPORT_R_ARGS
+#define HAVE_STDBOOL_H 1
+#define HAVE_STDINT_H 1
+#define HAVE_STRUCT_SOCKADDR_STORAGE 1
+#define HAVE_CLOSESOCKET 1
+#define HAVE_INET_NTOP 1
+#define HAVE_INET_PTON 1
+#define CARES_RANDOM_FILE "/dev/urandom$"

@@ -12,6 +12,24 @@
 #ifdef _WIN32
 #include "exchange.h"
 #define REQUIRE(test) do { if (!(test)) return MPI_ERR_IO; } while (0)
+#elif defined(__DJGPP__)
+/* A DOS process has its own single-rank communicator. MPI collectives
+ * complete locally. Reject attempts to use a foreign transport. */
+#define REQUIRE(test) do { if (!(test)) return MPI_ERR_IO; } while (0)
+#define exchange(...) MPI_ERR_NOT_SAME
+/* Each file has a private descriptor. llseek keeps MPI_Offset at 64 bits. */
+static ssize_t dos_read_at(int fd, void *dst, size_t len, MPI_Offset pos)
+{
+    if (llseek(fd, pos, SEEK_SET) != pos) return -1;
+    return read(fd, dst, len);
+}
+static ssize_t dos_write_at(int fd, const void *src, size_t len, MPI_Offset pos)
+{
+    if (llseek(fd, pos, SEEK_SET) != pos) return -1;
+    return write(fd, src, len);
+}
+#define pread dos_read_at
+#define pwrite dos_write_at
 #else
 __attribute__((import_module("lmx_mpi"), import_name("exchange")))
 void wasi_exchange(int tag, const void *src, void *dst, int bytes);
@@ -38,6 +56,8 @@ int lmx_mpi_pair(int rank, uintptr_t read_pipe, uintptr_t write_pipe) {
     world.size = 2;
     return MPI_SUCCESS;
 }
+#elif defined(__DJGPP__)
+struct communicator world = {0,1}, self = {0,1};
 #else
 struct communicator world, self;
 #endif
@@ -240,6 +260,9 @@ static int io_status(void) {
 int MPI_File_open(MPI_Comm c, const char *path, int mode, MPI_Info info, MPI_File *out) {
     REQUIRE(!(mode & ~(MPI_MODE_CREATE|MPI_MODE_EXCL|MPI_MODE_RDONLY|MPI_MODE_RDWR)));
     int flags = (mode & MPI_MODE_RDWR) ? O_RDWR : O_RDONLY;
+#ifdef __DJGPP__
+    flags |= O_BINARY;
+#endif
     int error = 0, fd = -1;
     if (c->rank == 0) {
         int create = (mode & MPI_MODE_CREATE) ? O_CREAT : 0;
@@ -315,7 +338,7 @@ int MPI_File_write_at_all(MPI_File f, MPI_Offset off, const void *src, int n, MP
     return rc;
 }
 
-#ifndef _WIN32
+#if !defined(_WIN32) && !defined(__DJGPP__)
 int lmx_pnetcdf(int rank, int size, int *src, int *dst) {
     REQUIRE((rank == 0 || rank == 1) && size >= 2 && size <= 65536);
     world.rank = rank;

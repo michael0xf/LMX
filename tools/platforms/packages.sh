@@ -6,6 +6,7 @@ target=${1:?expected linux, windows, mac, linux-sdk, windows-sdk, mac-sdk, nt4 o
 out=${2:?specify a new output directory}
 [[ $out == /* ]] || out=$PWD/$out
 default_version=233-r34
+if [[ $target == freedos ]]; then default_version=233-r36; fi
 version=${LMX_VERSION:-$default_version}
 compact=${COMPACT_VERSION:-233-r34}
 embedded=${EMBEDDED_VERSION:-233-abi1-r34}

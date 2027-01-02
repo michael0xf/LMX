@@ -18,4 +18,8 @@ env -u CC -u AR -u NM -u CFLAGS -u LDFLAGS cmake -S tools/full -B "$out/recipe" 
     -DCMAKE_C_COMPILER=/usr/bin/cc -DCMAKE_BUILD_TYPE=MinSizeRel \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
     >"$out/configure.log" 2>&1 || { tail -60 "$out/configure.log"; exit 1; }
+if [[ $target == freedos-x86 ]]; then
+    work=$(dirname "$out")
+    bash tools/full/dos/build.sh "$work"
+fi
 python3 -B tools/full/bare/check.py "$target" "$out"

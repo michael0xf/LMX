@@ -39,6 +39,14 @@ def collect(target, root, output):
             keep(file)
     manifest = dict(target=target, present=sorted(names & copied),
                     missing=sorted(names - copied), files=sorted(copied))
+    if target == 'freedos-x86':
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'full'))
+        from verify_freedos import SERVICES
+        for service in SERVICES:
+            keep(root/'objects'/service/service)
+        if manifest['missing'] or not SERVICES <= copied or len(names) != 198:
+            raise ValueError('Incomplete FreeDOS libraries or runtime')
+        manifest.update(services=sorted(SERVICES), files=sorted(copied))
     (output / 'contents.json').write_text(json.dumps(manifest, indent=2)+'\n')
     print(target, len(names & copied), 'archives, missing', manifest['missing'])
 

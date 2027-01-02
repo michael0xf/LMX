@@ -98,7 +98,7 @@ int MPI_Error_string(int,char *,int *);
 
 /* A new datatype, communication pattern or file operation must be
  * implemented before an additional entry point can depend on it. */
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__DJGPP__)
 #define UNSUPPORTED(name) MPI_ERR_IO
 #else
 __attribute__((import_module("lmx_mpi"), import_name("unsupported"), noreturn))

@@ -1,0 +1,6 @@
+set(LIBXML_VIEW "${WORK}/xml-source")
+set(LIBXML_VENDOR "${KIT}/vendor/libxml2")
+include("${KIT}/extensions/scientific_netcdf/prepare_libxml2.cmake")
+include("${KIT}/extensions/platform_extra/prepare_views.cmake")
+lmx_platform_c99_view(apr-util "${KIT}/vendor/apr-util" "${WORK}/apu-source")
+file(COPY "${KIT}/vendor/apr/" DESTINATION "${WORK}/apr-source")

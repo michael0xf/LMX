@@ -1,4 +1,4 @@
-"""Configure local PnetCDF, then generate the same dispatchers for both ILP32 ports."""
+"""Configure local PnetCDF, then generate the same dispatchers for the ILP32 ports."""
 from pathlib import Path
 import re
 import subprocess
@@ -8,8 +8,8 @@ SRC = VENDOR / "src"
 
 
 def configure(work, target):
-    # Both ILP32 targets have 32-bit pointers and 64-bit MPI file offsets.
-    if target not in ('wasm32-wasi', 'i686-w64-mingw32'):
+    # All ILP32 targets have 32-bit pointers and 64-bit MPI file offsets.
+    if target not in ('wasm32-wasi', 'i686-w64-mingw32', 'i586-pc-msdosdjgpp'):
         raise ValueError(target)
     windows = target == 'i686-w64-mingw32'
     version = re.search(r'AC_INIT\(\[PnetCDF\], \[([^\]]+)\]', (VENDOR / "configure.ac").read_text())[1]
@@ -25,6 +25,9 @@ def configure(work, target):
     sizes = {1: "char schar signed_char uchar unsigned_char", 2: "short ushort unsigned_short unsigned_short_int",
              4: "int uint long unsigned_int float mpi_aint mpi_fint ptrdiff_t size_t",
              8: "double longlong long_long ulonglong unsigned_long_long mpi_count mpi_offset off_t"}
+    if target == 'i586-pc-msdosdjgpp':
+        sizes[8] = sizes[8].removesuffix(' off_t')
+        sizes[4] += ' off_t'
     have = """access dirent_h fcntl_h inttypes_h limits_h lstat open ptrdiff_t stat stdbool_h
               stddef_h stdint_h stdio_h stdlib_h strcasecmp strdup strerror strings_h string_h
               sys_stat_h sys_types_h time_h truncate unistd_h unlink _bool decl_mpi_offset

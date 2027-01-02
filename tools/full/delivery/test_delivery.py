@@ -80,6 +80,21 @@ class DeliveryTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Wrong target'):
                     check.inventory(path, 'linux-arm64')
 
+    def test_same_sdk_binary_is_required(self):
+        sdk, client = self.root/'sdk.zip', self.root/'kit.zip'
+        for platform, lib in [('windows-x64', 'lmx.dll'), ('macos-arm64', 'liblmx.dylib'),
+                              ('linux-arm64', 'liblmx.so')]:
+            with ZipFile(sdk, 'w') as z:
+                z.writestr('LMX-Embedded/' + lib, b'library')
+            for data in (b'library', b'changed'):
+                with ZipFile(client, 'w') as z:
+                    z.writestr('LMX/' + lib, data)
+                if data == b'library':
+                    self.assertIn(lib, check.desktop_sdk(sdk, client, platform))
+                else:
+                    with self.assertRaisesRegex(ValueError, 'SDK and Compact differ'):
+                        check.desktop_sdk(sdk, client, platform)
+
     def test_android_checks_every_shared_library(self):
         sdk, compact, full = (self.root / n for n in ('sdk.zip', 'compact.apk', 'full.apk'))
         row = {'abi': 'x86_64'}

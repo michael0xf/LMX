@@ -9,7 +9,8 @@ from inventory import (ROOT, HERE, MIR, WASI, build_ids, canonical, catalog_rows
 from suite import passed
 
 sys.path.insert(0, str(HERE.parent/'delivery'))
-from check import matrix
+from check import checksums, matrix
+import releases
 
 
 def load(path):
@@ -86,9 +87,11 @@ def collect(root, out, stage):
                     require(target in (WASI,MIR) and receipt['host_only'], 'Missing native Compact')
                 if plan.get('sdk'):
                     images = receipt['sdk_libraries']
-                    require(receipt['sdk'] == plan['sdk'] and receipt['sdk_embeds_compact'] and
-                            images['compact']['liblmx.so'] == images['full']['liblmx.so'],
-                            'SDK and signed APKs disagree')
+                    require(receipt['sdk'] == plan['sdk'] and images, 'Unverified SDK')
+                    if label.endswith('.apk'):
+                        require(receipt['sdk_embeds_compact'] and
+                                images['compact']['liblmx.so'] == images['full']['liblmx.so'],
+                                'SDK and signed APKs disagree')
                 exact(receipt['identifiers'], 'Compact installation')
                 installed = set(receipt['identifiers'])
                 mode = ('host Compact / ' if receipt.get('host_only') else '')+receipt['delivery']
@@ -110,6 +113,11 @@ def collect(root, out, stage):
         writer.writerow(['platform','ABI','variant','package','identifier','built','verified','called',
                          'delivered','installation'])
         writer.writerows(rows)
+    if public and not errors:
+        try:
+            releases.write(out, delivery, checksums(), releases.approvals())
+        except Exception as error:
+            errors.append('Release records: ' + str(error))
     report = dict(stage=stage, commit=os.environ.get('GITHUB_SHA'), run=os.environ.get('GITHUB_RUN_ID'),
                   identifiers=canonical(), rows=summary, errors=errors)
     (out/'summary.json').write_text(json.dumps(report, indent=2)+'\n')

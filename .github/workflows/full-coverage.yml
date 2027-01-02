@@ -42,7 +42,7 @@ jobs:
       fail-fast: false
       matrix:
         target: ${{ fromJSON(needs.plan.outputs.targets) }}
-    runs-on: ${{ matrix.target == 'macos-arm64' && 'macos-15' || matrix.target == 'macos-x86_64' && 'macos-15-intel' || matrix.target == 'linux-arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    runs-on: ${{ matrix.target == 'macos-arm64' && 'macos-latest' || matrix.target == 'macos-x86_64' && 'macos-15-intel' || matrix.target == 'linux-arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     timeout-minutes: 60
     env:
       TARGET: ${{ matrix.target }}
@@ -163,6 +163,7 @@ jobs:
             tools/full
             tools/platforms
             lmx-dev/libraries/install
+            html/downloads
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: proof-*
@@ -173,8 +174,11 @@ jobs:
           python3 -B tools/full/coverage/test_matrix.py
           python3 -B tools/full/test_verify.py
           python3 -B tools/full/test_verify_freedos.py
+          if [[ $STAGE == public ]]; then python3 -B tools/full/delivery/test_delivery.py; fi
       - name: Match every library, variant, image hash and installation
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 -B tools/full/coverage/report.py proof results
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

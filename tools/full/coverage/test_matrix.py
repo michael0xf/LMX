@@ -40,6 +40,25 @@ class MatrixTests(unittest.TestCase):
             b.write_bytes(x)
             self.assertRaises(ValueError, validate_files, path, self.target, self.record)
 
+    def test_release_receipts_are_complete_and_bound_to_the_file(self):
+        import csv
+        from pathlib import Path
+        import releases
+        key = ('linux-arm64','linux-arm64-gnu','terminal')
+        names = ['LMX-'+p+'-linux-arm64-gnu.zip' for p in ('233-r1','Compact-233-r1','Embedded-233-abi1-r1')]
+        pins = {n: dict(run=11, sha256=str(i)*64) for i, n in enumerate(names)}
+        hashes = {n: p['sha256'] for n,p in pins.items()}
+        receipt = dict(status='passed', full=names[0], compact=names[1], sdk=names[2],
+                       sha256=hashes[names[0]], compact_sha256=hashes[names[1]], sdk_sha256=hashes[names[2]])
+        with TemporaryDirectory() as tmp:
+            def run(r):
+                releases.write(Path(tmp), {key:r}, hashes, pins, lambda n:'a'*40)
+            run(receipt)
+            with (Path(tmp)/'releases.csv').open() as f:
+                self.assertEqual([r['file'] for r in csv.DictReader(f)], names)
+            for invalid in (dict(sdk=None), dict(sha256='1'*64), dict(status='failed')):
+                self.assertRaises(ValueError, run, dict(receipt, **invalid))
+
     def test_not_a_call(self):
         ok = dict(status='passed', exit=0, expected='42', actual='42')
         self.assertTrue(passed(ok))

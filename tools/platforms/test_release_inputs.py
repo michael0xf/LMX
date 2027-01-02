@@ -117,6 +117,28 @@ class ReleaseInputs(unittest.TestCase):
             self.assertEqual([(workflow, data['name']) for workflow, _, _, data in records],
                              [('platforms', item['name'])])
 
+    def test_complete_arm_release_joined_only_at_publication(self):
+        names = [f'LMX-{prefix}233-r39-linux-arm64-gnu.zip'
+                 for prefix in ('', 'Terminal-', 'Compact-', 'Compact-Terminal-')]
+        names.append('LMX-Embedded-233-abi1-r39-linux-arm64-gnu.zip')
+        other = 'LMX-233-r39-linux-x86_64.zip'
+        arm = [self.artifact('arm-kits', name) for name in names]
+        normal = self.artifact('release-kits', other)
+        self.assertIn('arm-kits', inputs.PRODUCERS['kit-publication'])
+        self.assertNotIn('arm-kits', inputs.PRODUCERS['kit-inputs'])
+        self.assertNotIn('arm-kits', inputs.PRODUCERS['platform-publication'])
+        for previous in ([other], [other, *names]):
+            template = json.dumps(dict.fromkeys(previous, {})).replace('r39-', 'r38-')
+            actual = inputs.collect('kit-publication', '233-r39', template, [normal, *arm])
+            self.assertEqual(actual, {n: dict(run=31, sha256=inputs.digest(n.encode('ascii')))
+                                      for n in [other, *names]})
+        for partial in (arm[:-1], arm[1:], [('release-kits', *arm[0][1:]), *arm[1:]]):
+            with self.assertRaisesRegex(ValueError, 'Missing .*linux-arm64-gnu'):
+                inputs.collect('kit-publication', '233-r39', template, [normal, *partial])
+        arm[-1][2][0]['conclusion'] = 'failure'
+        with self.assertRaisesRegex(ValueError, 'unsuccessful.*assemble'):
+            inputs.collect('kit-publication', '233-r39', template, [normal, *arm])
+
     def nt_names(self, stage, version):
         suffix = '-full198' if stage == 'platform-publication' else ''
         return [f'LMX-{version}-windows-nt4-x86{suffix}.zip',

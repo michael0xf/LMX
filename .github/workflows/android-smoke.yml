@@ -7,6 +7,7 @@ on:
       - '.github/android-publication.json'
       - '.github/workflows/android-smoke.yml'
       - 'tools/android-touch/signed.py'
+      - 'tools/android-touch/touch.py'
 permissions:
   actions: read
   contents: read

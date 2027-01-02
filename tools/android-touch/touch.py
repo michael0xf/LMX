@@ -70,34 +70,54 @@ def keyboard_disks(w, h, pixels):
     # The ordinary cyan keys have green 170. Allow for colour conversion.
     mask = pixels[1::4].translate(bytes(int(155 <= g <= 185) for g in range(256)))
     rows = [mask[y:y + w] for y in range(0, len(mask), w)]
+    # SDL scales the canvas to the Android surface. A 43-pixel-wide key
+    # can be 50 pixels tall, with its single-pixel tip repeated on two rows.
+    # Match both tips first and measure the horizontal radius independently.
+    tips = []
+    for y, line in enumerate(rows):
+        xs = {m.start() + 1 for m in re.finditer(b"\0\1\0", line)}
+        if len(xs) >= 3:
+            tips.append((y, xs))
     bands = {}
-    for top, line in enumerate(rows):
-        # At the very top of each disk there is one isolated pixel. Verify
-        # bottom, left and right edges too, so text doesn't look like a key.
-        tips = [m.start() + 1 for m in re.finditer(b"\0\1\0", line)]
-        if len(tips) < 3:
-            continue
-        for r in range(6, min(w // 24 + 1, (h - top + 1) // 2)):
-            mid = rows[top + r]
-            bottom = rows[top + 2 * r]
-            centres = [x for x in tips if r <= x < w - r
-                       and bottom[x-1:x+2] == b"\0\1\0"
-                       and mid[x-r] and mid[x+r]
-                       and not mid[x-r-1:x-r].count(1) and not mid[x+r+1:x+r+2].count(1)]
-            if len(centres) >= 3:
-                bands.setdefault(r, []).append((top + r, centres))
+    for i, (top, xs) in enumerate(tips):
+        for bottom, ends in tips[i+1:]:
+            height = bottom - top
+            if height > w // 9:
+                break
+            common = xs & ends
+            if height < 12 or len(common) < 3:
+                continue
+            y = (top + bottom + 1) // 2
+            mid = rows[y]
+            for r in range(max(6, height * 3 // 8), min(w // 24, height * 5 // 8) + 1):
+                centres = [x for x in common if r <= x < w - r and mid[x-r] and mid[x+r]
+                           and not mid[x-r-1:x-r].count(1) and not mid[x+r+1:x+r+2].count(1)]
+                if len(centres) >= 3:
+                    bands.setdefault(r, set()).update((y, x) for x in centres)
     # Alternate keys can have different centre heights. Two tips in the
     # same row are less than one radius apart vertically, whereas different
     # rows are separated by a full diameter. Keep each measured y for taps.
     layouts = []
     for r, scans in bands.items():
         groups = []
-        for y, centres in scans:
-            if not groups or y - groups[-1][0][1] >= r:
-                groups.append([])
-            groups[-1].extend((x, y) for x in centres)
-        lines = [sorted(group) for group in groups if len(group) >= 7]
-        if len(lines) in (6, 7):
+        for y, x in sorted(scans):
+            if not groups or y - groups[-1][0] >= r:
+                groups.append((y, {}))
+            groups[-1][1].setdefault(x, y)
+        lines = [sorted(group.items()) for _, group in groups if len(group) >= 7]
+        if not 5 <= len(lines) <= 7:
+            continue
+        # Esc aligns with F1 in the seven-row layout, and sits half a
+        # step left of 1 when the F keys form a side block. A cropped
+        # final row must never turn the number row into the QWERTY row.
+        inline = abs(lines[0][0][0] - lines[1][0][0]) <= 1
+        expected = 7 if inline else 6
+        if len(lines) == expected - 1:
+            pitch = lines[1][0][1] - lines[0][0][1]
+            if lines[-1][0][1] + pitch + r < h:
+                continue
+            lines.append([])  # Ctrl and Fn are off-screen. Do not tap them.
+        if len(lines) == expected:
             layouts.append((r, lines))
     if len(layouts) != 1:
         return None
@@ -113,9 +133,18 @@ def keyboard_keys(w, h, pixels, record=None):
     top, letters, bottom = lines[0], lines[-4], lines[-1]
     if len(letters) < 12 or abs(top[0][0] - letters[0][0]) > 1:
         return None
+    # Esc to ⇄ spans one key pitch in the wide layout, 1.5 otherwise.
+    # Verify Tab, Q, the staggered number row and the two actual tap colours.
+    pitch = (letters[7][0] - letters[0][0]) / 7
+    if (pitch < 2 * radius or
+            any(abs(x - letters[0][0] - i*pitch) > 1.5 for i, (x, _) in enumerate(letters[:8])) or
+            abs(lines[-5][0][0] - letters[0][0] - pitch/2) > 1.5 or
+            abs(top[1][0] - top[0][0] - (1.5 if len(lines) == 7 else 1)*pitch) > 1.5 or
+            any(button_colour((w, h, pixels), (*key, radius)) != "cyan" for key in (top[1], letters[1]))):
+        return None
     # A lit dead key near the end of the row can also be yellow.
     odd, even = letters[0][1], letters[1][1]
-    if even < odd or any(y != (odd, even)[i % 2] for i, (_, y) in enumerate(letters[:8])):
+    if even < odd or any(abs(y - (odd, even)[i % 2]) > 1 for i, (_, y) in enumerate(letters[:8])):
         return None
     if record:
         axis = (even + odd) // 2
@@ -497,9 +526,9 @@ def check_exit(folder, record):
     record("Android exit overlay drawn, Commander left foreground")
 
 
-def panel():
+def panel(image=None):
     """Sample RGB bytes inside the panes, excluding status and navigation bars."""
-    w, h, frame = screen()
+    w, h, frame = screen() if image is None else image
     return [frame[offset:offset + 3] for y in range(h // 6, h * 3 // 4, 3)
             for offset in range((y * w + w // 10) * 4,
                                 (y * w + w * 9 // 10) * 4, 12)]

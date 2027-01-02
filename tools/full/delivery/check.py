@@ -104,7 +104,7 @@ def matrix():
                     selector, module = abi, 'lmx' if variant == 'window' else 'lmx-terminal'
                 seen.add(platform)
                 yield dict(platform=platform, abi=ANDROID.get(platform, abi or platform), variant=variant,
-                           sdk=target.get('sdk') if module == 'lmx-apk' else None,
+                           sdk=target.get('sdk') if module == 'lmx-apk' or platform not in ANDROID else None,
                            full=full, compact=client, module=module, selector=selector)
     # A successful archive build does not imply a public Compact or even a Full.
     for platform in sorted({t for source in sources for t in source['targets']} - seen):
@@ -198,6 +198,22 @@ def compact(path, row):
             required = {'LMX/lmx-cli', 'LMX/liblmx.dylib' if row['platform'].startswith('macos-')
                         else 'LMX/liblmx.so'}
         require(required <= files and z.testzip() is None, 'Invalid Compact ' + path.name)
+
+
+def desktop_sdk(sdk, client, platform):
+    """Check the exact shared library obtained by a Compact user against Embedded."""
+    lib = ('lmx.dll' if platform == 'windows-x64' else
+           'liblmx.dylib' if platform.startswith('macos-') else 'liblmx.so')
+    def extract(path, root):
+        with ZipFile(path) as z:
+            files = identifiers.unique(z.namelist(), path.name)
+            require(root + lib in files and z.getinfo(root + lib).file_size > 0 and
+                    z.testzip() is None, 'Invalid ABI library in ' + path.name)
+            with z.open(root + lib) as f:
+                return sha256_stream(f)
+    fingerprint = extract(sdk, 'LMX-Embedded/')
+    require(extract(client, 'LMX/') == fingerprint, 'SDK and Compact differ for ' + platform)
+    return {lib: fingerprint}
 
 
 def android_sdk(row, sdk, client, full):
@@ -389,6 +405,14 @@ def check(row, args, work, published, signed, raw, hashes, host, command):
         obtain(client, args.cache, p, None if args.catalogue else hashes)
         compact(p, row)
         row.update(compact_sha256=client['sha256'], compact_checked=True)
+        if row.get('sdk') and row['platform'] not in ANDROID:
+            selector = 'linux-x86_64-gnu' if row['platform'] == 'linux-x86_64' else client['platform']
+            sdk = unique_module(signed, 'lmx-embedded', selector, None if args.catalogue else row['sdk'])
+            row.update(sdk=Path(sdk['path']).name, sdk_sha256=sdk['sha256'])
+            package = work / row['sdk']
+            obtain(sdk, args.cache, package, None if args.catalogue else hashes)
+            row['sdk_libraries'] = desktop_sdk(package, p, row['platform'])
+            package.unlink()
         # Execute only a Compact trusted by the current publication. Candidates
         # may be delivered and inspected without becoming the test runner.
         if row['abi'] == host['platform'] and client in published:

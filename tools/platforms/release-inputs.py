@@ -3,6 +3,7 @@
 
 Run locally with gh. Pass commit SHAs or numeric run IDs. By default print the
 verified JSON. --write replaces only the requested local file, without a push.
+For kit-publication pass both the release-kits and arm-kits runs.
 For kit-inputs or platform-publication, --freedos VERSION or --nt4 VERSION
 updates the four ZIPs of one platform, keeping all other approvals and previews.
 """
@@ -21,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from verify_platform_run import verify
 from embedded.publish import PORTS, REPO, api, metadata
+from platforms.catalog import ARM64_SUFFIX, desktop_files, linux_arm64
 from release_packages import (FREEDOS_SUFFIX, NT4_COMPACT_SUFFIX, NT4_FULL_SUFFIX, NT4_SUFFIXES,
                               edition_version, freedos_version, nt4_editions, nt4_version)
 
@@ -31,7 +33,7 @@ PRODUCERS = {
     "kit-inputs": {"compact-clients", "terminal-desktop", "terminal-cross", "android-release",
                    "embedded-cross", "platforms", *(workflow for workflow, _ in PORTS.values())},
     "platform-publication": {"release-kits"},
-    "kit-publication": {"release-kits"},
+    "kit-publication": {"release-kits", "arm-kits"},
 }
 TARGETS = ["windows-x64", "macos-arm64", "macos-x86_64"]
 X86_PRODUCERS = {"kit-inputs": "platforms", "platform-publication": "release-kits"}
@@ -43,6 +45,8 @@ def require(ok, reason):
 
 
 def origin(stage, name):
+    if stage == "kit-publication":
+        return {"arm-kits"} if name.endswith(ARM64_SUFFIX) else {"release-kits"}
     if stage != "kit-inputs":
         return PRODUCERS[stage]
     if name.endswith(("-freedos-x86.zip", "-windows-nt4-x86.zip")):
@@ -142,6 +146,11 @@ def collect(stage, version, template, artifacts, *, freedos=None, nt4=None):
         doc = json.loads(re.sub(r"\b\d+-(abi1-)?r\d+\b", lambda m: sdk if m[1] else version, template))
     if stage == "terminal-inputs":
         doc["build"] = TARGETS
+    if stage == "kit-publication":
+        # Native ARM builds already produce final kits, including the ABI SDK.
+        # A pre-ARM template must not silently omit any of the five artifacts.
+        for name in sorted(desktop_files(linux_arm64(version))):
+            doc.setdefault(name, None)
     if stage == "kit-inputs" and not suffixes:
         doc.pop("ntFullOnly", None)
         doc["ports"] = {}

@@ -18,7 +18,7 @@ jobs:
         include:
           - {target: linux-x86_64, runner: ubuntu-24.04}
           - {target: windows-x64, runner: windows-2022}
-          - {target: macos-arm64, runner: macos-15}
+          - {target: macos-arm64, runner: macos-latest}
           - {target: macos-x86_64, runner: macos-15-intel}
           - {target: windows-nt4-x86, runner: ubuntu-24.04}
           - {target: freedos-x86, runner: ubuntu-24.04}

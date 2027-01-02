@@ -72,6 +72,40 @@ edit("records.lm2", "        owner_above_to_ref:\n", """        owner_place_to_r
         ---
         owner_above_to_ref:
 """)
+# the climb that `based` writes alone (a hidden input read from an owner above): the ancestor it yields is compared too
+edit("walk.lm2", """                skip@ := level
+                climbed :size_t up
+""", """                skip@ := level
+                climbed :size_t up
+                checked :int 0
+                offset_at :size_t 0U
+                if: up != 0U && Arena\\arena_address_position\\find(state\\arena (cast: (@byte) common) @offset_at) = 0
+                    method_was :@KernelLmx state\\method
+                    callee_was :@KernelLmx state\\callee
+                    if: state\\method = 0
+                        state\\method := owner
+                    compare_call :@KernelLmx Walk\\state_text_to_ref_lmx\\owner_step(state "owner_place_to_ref" @(state\\owner_place_slot))
+                    state\\method := method_was
+                    if: compare_call != 0
+                        state\\callee := compare_call
+                        if: Walk\\state_slot_text_to_int\\named_path(state 0 text) != 0 || LowerOut\\text_char_to_int\\put(text '(') != 0
+                            return: 2
+                        state\\callee := callee_was
+                        checked := 1
+""")
+edit("walk.lm2", """                while: climbed != up
+                    if: LowerOut\\text_char_to_int\\put(text ')') != 0
+                        return: 2
+                    climbed := climbed + 1U
+                return: 0
+""", """                while: climbed != up
+                    if: LowerOut\\text_char_to_int\\put(text ')') != 0
+                        return: 2
+                    climbed := climbed + 1U
+                if: checked != 0 && (LowerOut\\text_word_to_int\\add(text ", ") != 0 || LowerOut\\text_number_to_int\\write(text offset_at + """ + str(skew) + """U) != 0 || LowerOut\\text_word_to_int\\add(text "U, \\"climb\\")") != 0)
+                    return: 2
+                return: 0
+""")
 # a place is of the graph's chunk only if it lies INSIDE it: without this an address of any later chunk would pass with a large offset
 edit("arena.lm2", """                offset@ := (cast: (size_t) ((cast: (uintptr_t) address) - (cast: (uintptr_t) arena\\graph_base)))
                 return: 0

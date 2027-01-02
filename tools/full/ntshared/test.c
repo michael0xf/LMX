@@ -97,6 +97,11 @@ int main(void) {
     CHECK(ssl);
     puts("Checking TLS cleanup");
     SSL_CTX_free(ssl);
+#ifdef LMX_TLS_CHECK
+    extern int lmx_tls_check(void);
+    CHECK(lmx_tls_check()==0);
+    puts("TLS handshake and hostname rejection passed");
+#endif
     puts("Checking curl");
     CHECK(strstr(curl_version(),"libcurl/")!=NULL);
     puts("Checking PostgreSQL and Trilogy");

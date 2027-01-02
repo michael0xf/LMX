@@ -29,6 +29,15 @@ def stage_ssl(work):
     # with 32-bit BN limbs, preserving the library's no-asm build profile.
     src = work/'openssl'
     shutil.copytree(V/'openssl', src, dirs_exist_ok=True)
+    # This target has Win32 mutexes and events but no Vista SRW API.
+    # The upstream version gate otherwise selects empty locks for its
+    # provider name map even though the build enables threading.
+    arch = src/'include/internal/thread_arch.h'
+    gate = '#elif _WIN32_WINNT >= 0x0501'
+    text = arch.read_text()
+    if text.count(gate) != 1 or 'OPENSSL_THREADS_WINNT_LEGACY' not in text:
+        raise ValueError('Review the Win32 OpenSSL threading backend')
+    arch.write_text(text.replace(gate, '#elif _WIN32_WINNT >= 0x0400'))
     for rel in ('bn_conf.h','configuration.h'):
         file = src/'config/mingw64'/rel
         text = file.read_text()
@@ -130,33 +139,15 @@ def klib(work):
 
 
 def pnetcdf(work):
-    # Both ports use 32-bit pointers and 64-bit MPI data offsets. Share the
-    # m4 expansion, type description and collective protocol, but use Win32
-    # files and independent processes in place of WebAssembly imports.
-    wasi = ROOT/'tools/embedded/wasi/mpi'
-    recipe = runpy.run_path(str(wasi/'build.py'))
-    src = V/'pnetcdf/src'
+    common = HERE.parent/'pnetcdf'
+    recipe = runpy.run_path(str(common/'prepare.py'))
+    src = recipe['SRC']
     out = work/'mpi'
     out.mkdir(exist_ok=True)
-    recipe['configure'](out)
-    config = (out/'config.h').read_text()
-    config = re.sub(r'^#define HAVE_LSTAT 1\n','',config,flags=re.M)
-    (out/'config.h').write_text(config)
-    hdr = (out/'pnetcdf.h').read_text().replace('wasm32-wasi', 'i686-w64-mingw32')
-    (out/'pnetcdf.h').write_text(hdr.replace('__declspec(dllimport)', ''))
+    files = [common/'runtime.c', HERE/'resize.c', *recipe['sources'](out, 'i686-w64-mingw32')]
     (out/'sys').mkdir(exist_ok=True)
     (out/'sys/errno.h').write_text('#include <errno.h>\n')
-    shutil.copyfile(wasi/'mpi.h', out/'mpi.h')
-    expand = recipe['expand']
-    expand(src/'drivers/include/ncx_h.m4',out/'ncx.h')
-    files = [wasi/'runtime.c', HERE/'resize.c']
-    for part in ('dispatchers','drivers/common','drivers/ncmpio'):
-        directory=src/part
-        files.extend(sorted(directory.glob('*.c')))
-        for m4 in sorted(directory.glob('*.m4')):
-            unit = out/m4.with_suffix('.c').name
-            expand(m4,unit)
-            files.append(unit)
+    shutil.copyfile(common/'mpi.h', out/'mpi.h')
     posix = src/'drivers/common/error_posix2nc.c'
     body = posix.read_text().replace('case EDQUOT:', '#ifdef EDQUOT\n        case EDQUOT:').replace(
             'return NC_EQUOTA;', 'return NC_EQUOTA;\n        #endif')

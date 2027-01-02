@@ -93,8 +93,12 @@ def build_tests(stage, tmp, require_l2):
     shutil.copyfile(HERE/'test.c','check/test.c')
     with zipfile.ZipFile('check/probe.zip','w') as z:
         z.writestr(zipfile.ZipInfo('probe.txt'),b'LMX')
+    # Exercise the same offline TLS handshake as the WASI archive and reactor.
+    run(CC,*TARGET,'-Os','-I',stage/'tls/include','-Dmain=lmx_tls_check','-c',
+        COMPACT/'vendor/openssl/example.c','-o',tmp/'tls-check.o')
     for mode, libs in [('static',STATIC), ('dynamic',['-DTEST_DLL',*DYNAMIC])]:
-        run(CC,*TARGET,*LINK,'-Os','check/test.c','-o',f'check/nt-{mode}.exe',*libs)
+        run(CC,*TARGET,*LINK,'-Os','-DLMX_TLS_CHECK','check/test.c',tmp/'tls-check.o',
+            '-o',f'check/nt-{mode}.exe',*libs)
     run(CC,*TARGET,*LINK,'-Os','-I',stage/'mpi',FULL/'nt/test-pair.c',*DYNAMIC,'-o','check/nt-pair-dll.exe')
     Path('static.rsp').write_text('\n'.join(LINK+STATIC)+'\n')
     Path('dynamic.rsp').write_text('\n'.join(LINK+DYNAMIC)+'\n')

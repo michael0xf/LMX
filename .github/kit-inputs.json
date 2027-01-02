@@ -180,6 +180,7 @@
   "wasmProfile": "node-full",
   "wasmRevision": 7,
   "ntFullOnly": true,
+  "ntRevision": 2,
   "build": [
     "windows-nt4-x86"
   ]

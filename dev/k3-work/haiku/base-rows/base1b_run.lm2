@@ -1,0 +1,28 @@
+# base1b_run.lm2 (haiku, 2 January 2027; speed's base question, case 1b: a declared instance a :Model (a field of the frame Holder), compiled road). Model's method
+# bump reads and changes the n of the instance it is called on. Holder declares own :Model (not merged); its call sets own's n to 5 (Model's n is 7) and calls
+# own's bump from its own method (another Structure). Book answer: the result is 6 and Model's n stays 7. Return 0 where so; else 2 (the result), 4 (Model's n changed).
+Probe:
+    import: @layout
+    independent:
+        Model:
+            n :int 7
+            ---
+            return: int
+            bump:
+                n := n + 1
+                return: n
+    Holder:
+        own :Model
+        ---
+        return: int
+        call:
+            own\n := 5
+            return: own\bump()
+    return: int
+    run:
+        r :int Probe\Holder\call()
+        if: r != 6
+            return: 2
+        if: Model\n != 7
+            return: 4
+        return: 0

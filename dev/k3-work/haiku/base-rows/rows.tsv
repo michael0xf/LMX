@@ -1,0 +1,8 @@
+base1a_run	base1a_run.lm2	Probe\run	0	speed case 1a: merged instance, compiled road
+base1a_letter	base1a_letter.lm2	BookDriver\start	0	speed case 1a: merged instance, letter road
+base1b_run	base1b_run.lm2	Probe\run	0	speed case 1b: declared instance in Holder, compiled road
+base1b_letter	base1b_letter.lm2	BookDriver\start	0	speed case 1b: declared instance in Holder, letter road
+base2_run	base2_run.lm2	Probe\run	0	speed case 2: xs[i] with i computed, compiled road
+base2_letter	base2_letter.lm2	BookDriver\start	0	speed case 2: xs[i] with i computed, letter road
+base3_run	base3_run.lm2	Probe\run	0	speed case 3: pointer @(a\bump) then @(Model\bump), compiled road
+base3_letter	base3_letter.lm2	BookDriver\start	0	speed case 3: pointer @(a\bump) then @(Model\bump), letter road

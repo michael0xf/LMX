@@ -1,0 +1,16 @@
+rel	base1a_run	base1a_run	REFUSED the tool's exit 15: every method is walked, for: 
+rel	base1a_letter	base1a_letter	PASS 
+rel	base1b_run	base1b_run	REFUSED the tool's exit 11: every method is walked, for: 
+rel	base1b_letter	base1b_letter	PASS 
+rel	base2_run	base2_run	REFUSED the tool's exit 15: every method is walked, for: 
+rel	base2_letter	base2_letter	PASS 
+rel	base3_run	base3_run	REFUSED the tool's exit 15: every method is walked, for: 
+rel	base3_letter	base3_letter	PASS 
+hn	base1a_run	base1a_run	REFUSED the tool's exit 15: every method is walked, for: 
+hn	base1a_letter	base1a_letter	PASS 
+hn	base1b_run	base1b_run	REFUSED the tool's exit 11: every method is walked, for: 
+hn	base1b_letter	base1b_letter	PASS 
+hn	base2_run	base2_run	REFUSED the tool's exit 15: every method is walked, for: 
+hn	base2_letter	base2_letter	PASS 
+hn	base3_run	base3_run	REFUSED the tool's exit 15: every method is walked, for: 
+hn	base3_letter	base3_letter	PASS 

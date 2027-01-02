@@ -1,0 +1,15 @@
+# probe Mb (haiku, 2 January 2027): coder's array-input question. Take takes xs of type @[]Model and uses it as b (a: not at all;
+# b: only length(xs); c: passes xs on to Inner, which takes the same type and returns 0). The program is the root call Probe.run().
+Probe:
+    import: @layout
+    Model:
+        n :int 7
+    Take:
+        xs :@[]Model
+        return: int
+        of:
+            return: (cast: (int) (length(xs)))
+    return: int
+    run:
+        xs :[2]Model
+        return: Probe\Take\of(@xs)

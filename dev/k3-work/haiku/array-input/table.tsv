@@ -1,0 +1,12 @@
+Ma	0	tool: text: 7398781 bytes taken as stored, 423 written 
+Mb	0	tool: text: 7398781 bytes taken as stored, 449 written 
+Mc	11	the native rows and thunks of the unit are not written tool: exit 11 
+Ia	0	tool: text: 7398781 bytes taken as stored, 419 written 
+Ib	0	tool: text: 7398781 bytes taken as stored, 445 written 
+Ic	0	tool: text: 7398781 bytes taken as stored, 496 written 
+Aa	0	tool: text: 7398781 bytes taken as stored, 428 written 
+Ab	0	tool: text: 7398781 bytes taken as stored, 454 written 
+Ac	0	tool: text: 7398781 bytes taken as stored, 508 written 
+Ra	11	a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408) m in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused tool: exit 11 
+Rb	11	a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408) m in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused tool: exit 11 
+Rc	11	a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408) m in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused tool: exit 11 

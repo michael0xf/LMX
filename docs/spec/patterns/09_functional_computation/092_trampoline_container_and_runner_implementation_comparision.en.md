@@ -32,7 +32,7 @@ FxMore:
     return: @
     more:
         throws: FxArity FxKernelFailure FxTypeToken
-        shape :@ FxKernel\signature(subject := thunk)
+        shape :@ FxKernel\signature(thunk)
         if: length(shape\inputTypes) != 0
             throw: FxArity()
         result :@ (merge(@FxBounce, ()))
@@ -101,7 +101,7 @@ object Bounce {
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — shared implementation | 547 | 33 |
+| LMX — shared implementation | 538 | 33 |
 | Haskell | <span style="color:#176233"><u>198</u></span> | 9 |
 | Scala | 303 | 13 |
 

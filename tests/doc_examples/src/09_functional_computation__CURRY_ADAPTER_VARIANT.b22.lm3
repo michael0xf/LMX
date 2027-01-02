@@ -3,5 +3,5 @@ FxLambda:
     return: @
     lambda:
         throws: copy(@(FxThrows\adapter))
-        @: info := FxKernel\signature(subject := operation), emptyPrefix := ()
+        @: info := FxKernel\signature(operation), emptyPrefix := ()
         return: FxLambdaStages\build(operation info emptyPrefix)

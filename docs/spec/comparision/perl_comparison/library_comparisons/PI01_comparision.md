@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 2815 | 4523 | 144 |
+| LMX | 2793 | 4495 | 144 |
 | Perl | <span style="color:#176233"><u>1387</u></span> | 1937 | 85 |
 
 ## LMX
@@ -50,7 +50,7 @@ FxFilter:
             # Keep filter's established ordinary int-result admission channel.
             flag :int flagRecord@
             if: flag != 0
-                FxKernel\arrayWrite(target := result, index := used, value := item)
+                FxKernel\arrayWrite(result, used, item)
                 used += 1
             i += 1
         sys.resize(result used)

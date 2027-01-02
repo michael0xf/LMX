@@ -4,8 +4,8 @@ FxCompose:
     compose:
         throws: copy(@(FxThrows\adapter))
         @:
-            a := FxKernel\signature(subject := outer)
-            b := FxKernel\signature(subject := inner)
+            a := FxKernel\signature(outer)
+            b := FxKernel\signature(inner)
         if: a\explicitArity != 1 || b\hasResult = 0
             throw: FxArity()
         @:

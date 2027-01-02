@@ -1035,7 +1035,7 @@
         "characters_all": 3084,
         "nonblank_lines": 91,
         "utf8_bytes": 3084,
-        "sha256": "1236e1b34db50777955bc5580c01f9133445434692b957eba026788ea85b421f"
+        "sha256": "60fd24587b21be14f6d1b0e972899267486071af61d5e2946ba11a6e5fe8db0e"
       },
       "foreign": {
         "characters_nonwhitespace": 1503,
@@ -1105,7 +1105,7 @@
         "characters_all": 2641,
         "nonblank_lines": 62,
         "utf8_bytes": 2641,
-        "sha256": "5a671c18120e901db4e69e45adba26a0a832ff14e712358b0c1f8650a3beedeb"
+        "sha256": "ce0066fa60609f9dbb02cb67af3bbf58b4058808550c2290413ec46225eabebb"
       },
       "foreign": {
         "characters_nonwhitespace": 1262,
@@ -1127,7 +1127,7 @@
         "characters_all": 697,
         "nonblank_lines": 16,
         "utf8_bytes": 697,
-        "sha256": "bb44c6d999fb66ceb9a241ed106910cfa6232f0ebdf7f38deb91a1fbfa3d9e2f"
+        "sha256": "0f1d3e8a8bc7c5ed95b4a568b984db021846bdbfe1e805256cca4f5339012578"
       },
       "foreign": {
         "characters_nonwhitespace": 454,
@@ -1149,7 +1149,7 @@
         "characters_all": 1649,
         "nonblank_lines": 48,
         "utf8_bytes": 1649,
-        "sha256": "cd9d6fa2e4c7980538a72673ba84d1afefbd9ab777d86736bdecd418fcc3d767"
+        "sha256": "bf0e8dceb3b732dca13ea04c59d4eefcb35a5c1f4ff86067ac0e07265f91edad"
       },
       "foreign": {
         "characters_nonwhitespace": 508,

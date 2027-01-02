@@ -2781,7 +2781,7 @@
               "characters_with_whitespace": 828,
               "nonblank_lines": 33,
               "utf8_bytes": 828,
-              "sha256": "c29502cc5d3d576315dd79e19964997d287bde243d2e012e3d4eba7c553980d3"
+              "sha256": "16c8807a4b263a78e42723fcf57c14217d93a16d62382792978bf2fd2792d225"
             },
             "Haskell": {
               "characters": 198,
@@ -2921,7 +2921,7 @@
               "characters_with_whitespace": 697,
               "nonblank_lines": 16,
               "utf8_bytes": 697,
-              "sha256": "bb44c6d999fb66ceb9a241ed106910cfa6232f0ebdf7f38deb91a1fbfa3d9e2f"
+              "sha256": "0f1d3e8a8bc7c5ed95b4a568b984db021846bdbfe1e805256cca4f5339012578"
             },
             "Haskell": {
               "characters": 699,

@@ -24,7 +24,7 @@ FxBuild:
     make:
         throws: FxIndex FxKernelFailure FxTypeToken
         @:
-            shape := FxKernel\signature(subject := contract)
+            shape := FxKernel\signature(contract)
             bodyGraph := sys.fromLmx(bodyText)
             selectedPolicy := policy
         if: selectedPolicy = 0
@@ -36,7 +36,7 @@ FxCaptureOne:
     return: @
     capture:
         throws: copy(@(FxThrows\selection)) FxRecordArity
-        T :lmx FxKernel\normalizeType(token := requirement)
+        T :lmx FxKernel\normalizeType(requirement)
         return: FxCaptureValue\capture(T sourceRecord@)
 
 FxCapturePrefix:
@@ -305,7 +305,7 @@ FxPartial:
     return: @
     partial:
         throws: copy(@(FxThrows\capture))
-        @: target := operation, info := FxKernel\signature(subject := target)
+        @: target := operation, info := FxKernel\signature(target)
         int: n := length(info\inputTypes), k := length(prefix)
         if: k > n
             throw: FxArity()
@@ -342,7 +342,7 @@ FxSeqAdmit:
     return: @
     admit:
         throws: FxKernelFailure FxTypeToken SequenceElement
-        return: FxKernel\arrayAdmit(target := target, value := value)
+        return: FxKernel\arrayAdmit(target, value)
 
 FxSeqAllocate:
     arrayType :lmx
@@ -374,7 +374,7 @@ FxSeqInfo:
     return: @
     get:
         throws: copy(@(FxThrows\kernel))
-        return: FxKernel\arrayInfo(source := source)
+        return: FxKernel\arrayInfo(source)
 
 FxSeqInteger:
     value :@
@@ -418,7 +418,7 @@ FxSeqPush:
             oldSize := length(target)
             newSize := FxSeqSize\sum(oldSize 1 info\maxLength)
         sys.resize(target newSize)
-        FxKernel\arrayWrite(target := target, index := oldSize, value := ready)
+        FxKernel\arrayWrite(target, oldSize, ready)
         return: target
 
 FxSeqRead:
@@ -427,7 +427,7 @@ FxSeqRead:
     return: @
     read:
         throws: FxKernelFailure FxTypeToken ReceiverIndex
-        return: FxKernel\arrayRead(source := source, index := index)
+        return: FxKernel\arrayRead(source, index)
 
 FxSeqSize:
     int: base extra limit
@@ -447,7 +447,7 @@ FxSeqStore:
     write:
         throws: FxKernelFailure FxTypeToken ReceiverIndex SequenceElement
         ready :@ FxSeqAdmit\admit(target value)
-        FxKernel\arrayWrite(target := target, index := index, value := ready)
+        FxKernel\arrayWrite(target, index, ready)
 
 FxSequenceDifference:
     @: first second same := 0
@@ -492,7 +492,7 @@ FxSignatures:
         throws: copy(@(FxThrows\selection))
         @:
             labels := FxLabels\labels(length(inputs))
-            data := FxKernel\signatureData(inputs := inputs, result := result, labels := labels)
+            data := FxKernel\signatureData(inputs, result, labels)
         Built :: data
         return: @Built
 
@@ -759,7 +759,7 @@ FxTry:
     return: @
     attempt:
         throws: copy(@(FxThrows\kernel))
-        info :@ FxKernel\signature(subject := operation)
+        info :@ FxKernel\signature(operation)
         return: FxKernel\attempt(operation args info\throws)
 
 FxTwo:
@@ -780,12 +780,12 @@ FxValueSame:
         if: same != 0
             return: FxSeqPredicate\truth(FxApply\apply(same, FxTwo\make(first second)))
         firstArray :int FxKernel\acceptsRequirement(
-            candidate := first,
-            requirement := FxEqualityTypes\array[0]
+            first,
+            FxEqualityTypes\array[0]
         )
         secondArray :int FxKernel\acceptsRequirement(
-            candidate := second,
-            requirement := FxEqualityTypes\array[0]
+            second,
+            FxEqualityTypes\array[0]
         )
         if: firstArray != secondArray
             return: 0
@@ -799,7 +799,7 @@ FxWrap:
     make:
         throws: copy(@(FxThrows\selection))
         @:
-            info := FxKernel\signature(subject := contract)
+            info := FxKernel\signature(contract)
             state := (merge(@FxEngineState, ()))
         state\engine := engine
         state\payload := payload
@@ -809,10 +809,10 @@ FxWrap:
             exitText := @valueExit
         text :[]char FxConcat\concat(
             FxConcat\concat("fx_frame :@ FxKernel\\currentCall(\\)\nfx_engine :@ \\state\\engine\nfx_answer :@ fx_engine(state := \\state\\payload, frame := fx_frame)\n", exitText@),
-            "catch:\n    outcome :@\n    FxCallFailure:\n        FxKernel\\raise(name := outcome\\failure, payload := outcome\\payload)\n"
+            "catch:\n    outcome :@\n    FxCallFailure:\n        FxKernel\\raise(outcome\\failure, outcome\\payload)\n"
         )
         @:
-            engineInfo := FxKernel\signature(subject := engine)
+            engineInfo := FxKernel\signature(engine)
             escapingEngine := FxFailureFilter\without(engineInfo\throws "FxCallFailure")
             allFailures := FxFailures\union(failures, FxStageFailures\names())
         allFailures := FxFailures\union(allFailures escapingEngine)

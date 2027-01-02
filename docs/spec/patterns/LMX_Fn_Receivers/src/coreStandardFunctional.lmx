@@ -183,9 +183,9 @@ FxStdIntersperse:
         int: i := 0, at := 0
         while: i < count
             if: i != 0
-                FxKernel\arrayWrite(target := out, index := at, value := ready)
+                FxKernel\arrayWrite(out, at, ready)
                 at += 1
-            FxKernel\arrayWrite(target := out, index := at, value := FxSeqRead\read(items i))
+            FxKernel\arrayWrite(out, at, FxSeqRead\read(items i))
             at += 1
             i += 1
         return: out

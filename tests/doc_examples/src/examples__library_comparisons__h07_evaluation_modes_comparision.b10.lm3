@@ -31,7 +31,7 @@ FxOnce:
     once:
         throws: copy(@(FxThrows\adapter))
         @:
-            info := FxKernel\signature(subject := operation)
+            info := FxKernel\signature(operation)
             contract := FxSignatures\make(info\inputTypes info\resultType)
             state := (merge(@FxLazyState, ()))
         state\operation := operation
@@ -43,7 +43,7 @@ FxLazy:
     return: @
     lazy:
         throws: copy(@(FxThrows\adapter))
-        info :@ FxKernel\signature(subject := operation)
+        info :@ FxKernel\signature(operation)
         if: info\explicitArity != 0
             throw: FxArity()
         return: FxOnce\once(operation := operation)

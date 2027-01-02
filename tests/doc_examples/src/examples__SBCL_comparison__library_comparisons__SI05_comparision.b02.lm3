@@ -3,7 +3,7 @@ FxPartial:
     return: @
     partial:
         throws: copy(@(FxThrows\capture))
-        @: target := operation, info := FxKernel\signature(subject := target)
+        @: target := operation, info := FxKernel\signature(target)
         int: n := length(info\inputTypes), k := length(prefix)
         if: k > n
             throw: FxArity()

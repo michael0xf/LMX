@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 3379 | 5088 | 134 |
+| LMX | 3247 | 4920 | 134 |
 | Perl | <span style="color:#176233"><u>1168</u></span> | 1532 | 50 |
 
 ## LMX
@@ -51,7 +51,7 @@ FxSeqSelection:
         i :int 0
         while: i < count
             value :@ FxSeqRead\read(source, positions[i])
-            FxKernel\arrayWrite(target := out, index := i, value := value)
+            FxKernel\arrayWrite(out, i, value)
             i += 1
         return: out
 
@@ -76,7 +76,7 @@ FxSeqSlice:
         i :int 0
         while: i < count
             value :@ FxSeqRead\read(source, begin + i)
-            FxKernel\arrayWrite(target := out, index := i, value := value)
+            FxKernel\arrayWrite(out, i, value)
             i += 1
         return: out
 
@@ -105,7 +105,7 @@ FxSeqReplaceRange:
             @:
                 sourceValue := FxSeqRead\read(values i)
                 ready := FxSeqAdmit\admit(target sourceValue)
-            FxKernel\arrayWrite(target := stage, index := i, value := ready)
+            FxKernel\arrayWrite(stage, i, ready)
             i += 1
         # Equal-size replacement needs no capacity operation, including for a
         # fixed Array. A size-changing fixed target rejects reserve before any
@@ -121,7 +121,7 @@ FxSeqReplaceRange:
             while: i > end
                 i -= 1
                 value :@ FxSeqRead\read(target i)
-                FxKernel\arrayWrite(target := target, index := i + shift, value := value)
+                FxKernel\arrayWrite(target, i + shift, value)
         ---
         else:
             destination :int (begin + added)
@@ -130,7 +130,7 @@ FxSeqReplaceRange:
             # source tail element that has not yet been read.
             while: i < oldSize
                 value :@ FxSeqRead\read(target i)
-                FxKernel\arrayWrite(target := target, index := destination, value := value)
+                FxKernel\arrayWrite(target, destination, value)
                 destination += 1
                 i += 1
             if: newSize < oldSize
@@ -139,7 +139,7 @@ FxSeqReplaceRange:
         i := 0
         while: i < added
             value :@ FxSeqRead\read(stage i)
-            FxKernel\arrayWrite(target := target, index := begin + i, value := value)
+            FxKernel\arrayWrite(target, begin + i, value)
             i += 1
         return: target
 

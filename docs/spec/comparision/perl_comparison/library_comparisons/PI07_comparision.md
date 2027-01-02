@@ -12,7 +12,7 @@ Perl использует собственный regex engine для распо�
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 8426 | 12192 | 363 |
+| LMX | 8402 | 12164 | 363 |
 | Perl | <span style="color:#176233"><u>3999</u></span> | 5209 | 168 |
 
 ## LMX
@@ -124,7 +124,7 @@ RxRepeated:
         config\minimum := minimum
         config\order := order
         # A copied configuration keeps its role; identity is not its contract.
-        if: FxKernel\acceptsRequirement(candidate := maximum, requirement := @RxUnbounded) = 0
+        if: FxKernel\acceptsRequirement(maximum, @RxUnbounded) = 0
             bound :int maximum@
             if: bound < minimum || bound < 0
                 throw: PatternArgument()

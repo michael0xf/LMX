@@ -35,7 +35,7 @@ FxSeqSelection:
         i :int 0
         while: i < count
             value :@ FxSeqRead\read(source, positions[i])
-            FxKernel\arrayWrite(target := out, index := i, value := value)
+            FxKernel\arrayWrite(out, i, value)
             i += 1
         return: out
 
@@ -69,7 +69,7 @@ FxSeqOmit:
         while: i < count
             if: excluded[i] = 0
                 value :@ FxSeqRead\read(source i)
-                FxKernel\arrayWrite(target := out, index := used, value := value)
+                FxKernel\arrayWrite(out, used, value)
                 used += 1
             i += 1
         sys.resize(out used)

@@ -87,7 +87,7 @@ FxFilter:
             # Keep filter's established ordinary int-result admission channel.
             flag :int flagRecord@
             if: flag != 0
-                FxKernel\arrayWrite(target := result, index := used, value := item)
+                FxKernel\arrayWrite(result, used, item)
                 used += 1
             i += 1
         sys.resize(result used)

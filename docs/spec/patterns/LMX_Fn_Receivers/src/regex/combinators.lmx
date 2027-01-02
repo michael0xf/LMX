@@ -170,7 +170,7 @@ RxRepeated:
         config\minimum := minimum
         config\order := order
         # A copied configuration keeps its role; identity is not its contract.
-        if: FxKernel\acceptsRequirement(candidate := maximum, requirement := @RxUnbounded) = 0
+        if: FxKernel\acceptsRequirement(maximum, @RxUnbounded) = 0
             bound :int maximum@
             if: bound < minimum || bound < 0
                 throw: PatternArgument()

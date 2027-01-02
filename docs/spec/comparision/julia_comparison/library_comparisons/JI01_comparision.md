@@ -41,7 +41,7 @@ FxFilter:
             # Keep filter's established ordinary int-result admission channel.
             flag :int flagRecord@
             if: flag != 0
-                FxKernel\arrayWrite(target := result, index := used, value := item)
+                FxKernel\arrayWrite(result, used, item)
                 used += 1
             i += 1
         sys.resize(result used)
@@ -408,7 +408,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 4619 | 7314 | 244 |
+| LMX | 4597 | 7286 | 244 |
 | Julia | <span style="color:#176233"><u>2758</u></span> | 3610 | 125 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

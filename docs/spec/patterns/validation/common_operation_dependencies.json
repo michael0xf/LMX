@@ -88,10 +88,10 @@
         },
         {
           "name": "FxBuild",
-          "code": "FxBuild:\n    contract :@\n    bodyText :[]char\n    @: state failures policy := 0\n    return: @\n    make:\n        throws: FxIndex FxKernelFailure FxTypeToken\n        @:\n            shape := FxKernel\\signature(subject := contract)\n            bodyGraph := sys.fromLmx(bodyText)\n            selectedPolicy := policy\n        if: selectedPolicy = 0\n            selectedPolicy := FxOwnPolicy\\make(contract)\n        return: FxKernel\\callable(contract shape\\names bodyGraph state failures selectedPolicy)\n",
+          "code": "FxBuild:\n    contract :@\n    bodyText :[]char\n    @: state failures policy := 0\n    return: @\n    make:\n        throws: FxIndex FxKernelFailure FxTypeToken\n        @:\n            shape := FxKernel\\signature(contract)\n            bodyGraph := sys.fromLmx(bodyText)\n            selectedPolicy := policy\n        if: selectedPolicy = 0\n            selectedPolicy := FxOwnPolicy\\make(contract)\n        return: FxKernel\\callable(contract shape\\names bodyGraph state failures selectedPolicy)\n",
           "source": "src/generic_functions.lmx",
-          "characters": 352,
-          "sha256": "89b9f7b9fcc40d62275323bca2d390a0bf42f27b80ba4ca0663e5a93baeeadcd",
+          "characters": 343,
+          "sha256": "4bf4b1d6e1811940674cfd24009d17c20b2e176d855e0c08b0bada3d7af1c43f",
           "nonblank_lines": 14
         },
         {
@@ -256,10 +256,10 @@
         },
         {
           "name": "FxPredicate",
-          "code": "FxPredicate:\n    operation :@\n    return: @\n    predicate:\n        throws: copy(@(FxThrows\\adapter))\n        @:\n            info := FxKernel\\signature(subject := operation)\n            booleanType := FxKernel\\normalizeType(token := FxBooleanToken[0])\n            contract := FxSignatures\\make(info\\inputTypes booleanType)\n            state := (merge(@FxPredicateState, ()))\n        state\\operation := operation\n        return: FxWrap\\make(contract, @(FxPredicateEngine\\run), state, info\\throws, FxFullPolicy\\make(operation))\n",
+          "code": "FxPredicate:\n    operation :@\n    return: @\n    predicate:\n        throws: copy(@(FxThrows\\adapter))\n        @:\n            info := FxKernel\\signature(operation)\n            booleanType := FxKernel\\normalizeType(FxBooleanToken[0])\n            contract := FxSignatures\\make(info\\inputTypes booleanType)\n            state := (merge(@FxPredicateState, ()))\n        state\\operation := operation\n        return: FxWrap\\make(contract, @(FxPredicateEngine\\run), state, info\\throws, FxFullPolicy\\make(operation))\n",
           "source": "src/generic_combinators.lmx",
-          "characters": 397,
-          "sha256": "2c76ec77dcc6598d83f4055fe47ec705c671da05d0b504a383ad870ce7778797",
+          "characters": 381,
+          "sha256": "f5ed6e0613b9117ca38cfffed349dcba2f3a314b9fd017ed4287beb9eb01049e",
           "nonblank_lines": 12
         },
         {
@@ -304,18 +304,18 @@
         },
         {
           "name": "FxSeqConcat",
-          "code": "FxSeqConcat:\n    parts :@\n    return: @\n    concat:\n        throws: copy(@(FxThrows\\sequence))\n        FxSeqInfo\\get(parts)\n        count :int length(parts)\n        @:\n            arrayType := []@\n            elementType\n        int: allDense := 1, i := 0\n        # Inspect all parts, including empty dense parts. Comparison uses\n        # canonical full element TypeRef references from the common type resolver.\n        while: i < count\n            @: part := FxSeqRead\\read(parts i), info := FxSeqInfo\\get(part)\n            if: i = 0\n                arrayType := info\\arrayType\n                elementType := info\\elementType\n            if: info\\dense = 0 || info\\elementType != elementType\n                allDense := 0\n            i += 1\n        if: count = 0 || allDense = 0\n            arrayType := []@\n        @: out := FxSeqAllocate\\make(arrayType 0), outInfo := FxSeqInfo\\get(out)\n        total :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            total := FxSeqSize\\sum(total, length(part), outInfo\\maxLength)\n            i += 1\n        sys.resize(out total)\n        at :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            int: partSize := length(part), j := 0\n            while: j < partSize\n                value :@ FxSeqRead\\read(part j)\n                FxKernel\\arrayWrite(target := out, index := at, value := value)\n                at += 1\n                j += 1\n            i += 1\n        return: out\n",
+          "code": "FxSeqConcat:\n    parts :@\n    return: @\n    concat:\n        throws: copy(@(FxThrows\\sequence))\n        FxSeqInfo\\get(parts)\n        count :int length(parts)\n        @:\n            arrayType := []@\n            elementType\n        int: allDense := 1, i := 0\n        # Inspect all parts, including empty dense parts. Comparison uses\n        # canonical full element TypeRef references from the common type resolver.\n        while: i < count\n            @: part := FxSeqRead\\read(parts i), info := FxSeqInfo\\get(part)\n            if: i = 0\n                arrayType := info\\arrayType\n                elementType := info\\elementType\n            if: info\\dense = 0 || info\\elementType != elementType\n                allDense := 0\n            i += 1\n        if: count = 0 || allDense = 0\n            arrayType := []@\n        @: out := FxSeqAllocate\\make(arrayType 0), outInfo := FxSeqInfo\\get(out)\n        total :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            total := FxSeqSize\\sum(total, length(part), outInfo\\maxLength)\n            i += 1\n        sys.resize(out total)\n        at :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            int: partSize := length(part), j := 0\n            while: j < partSize\n                value :@ FxSeqRead\\read(part j)\n                FxKernel\\arrayWrite(out, at, value)\n                at += 1\n                j += 1\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 909,
-          "sha256": "576d222183dc947c26066f5d28746b529dc11a8f02d62b8d7e0df8cc36ec4e31",
+          "characters": 887,
+          "sha256": "55ead5a021506c8311235b1d0f11b8539b1e27617323256ec10dc0a9b6570679",
           "nonblank_lines": 43
         },
         {
           "name": "FxSeqInfo",
-          "code": "FxSeqInfo:\n    source :@\n    return: @\n    get:\n        throws: copy(@(FxThrows\\kernel))\n        return: FxKernel\\arrayInfo(source := source)\n",
+          "code": "FxSeqInfo:\n    source :@\n    return: @\n    get:\n        throws: copy(@(FxThrows\\kernel))\n        return: FxKernel\\arrayInfo(source)\n",
           "source": "src/sequences_core.lmx",
-          "characters": 102,
-          "sha256": "3d882d16a24d08b8ced23f5ce04a4562d18dd948ac1bf9775179cbf034beb6f7",
+          "characters": 94,
+          "sha256": "f703a0599e552eb5311a2dce6a7202097369579663ff1ab120ffe411e696018d",
           "nonblank_lines": 6
         },
         {
@@ -328,10 +328,10 @@
         },
         {
           "name": "FxSeqRead",
-          "code": "FxSeqRead:\n    source :@\n    index :int\n    return: @\n    read:\n        throws: FxKernelFailure FxTypeToken ReceiverIndex\n        return: FxKernel\\arrayRead(source := source, index := index)\n",
+          "code": "FxSeqRead:\n    source :@\n    index :int\n    return: @\n    read:\n        throws: FxKernelFailure FxTypeToken ReceiverIndex\n        return: FxKernel\\arrayRead(source, index)\n",
           "source": "src/sequences_core.lmx",
-          "characters": 140,
-          "sha256": "00302328403fbf6ebea962b9d954448254ec8494d30aa5c85dc1a2445378cb16",
+          "characters": 125,
+          "sha256": "b55b2eb50df4ad7393f7d4404be55fb91fa82c29f627e0d88192359dd478fe8d",
           "nonblank_lines": 7
         },
         {
@@ -344,10 +344,10 @@
         },
         {
           "name": "FxSeqReverse",
-          "code": "FxSeqReverse:\n    source :@\n    return: @\n    reverse:\n        throws: copy(@(FxThrows\\sequence))\n        info :@ FxSeqInfo\\get(source)\n        count :int length(source)\n        out :@ FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, count - 1 - i)\n            FxKernel\\arrayWrite(target := out, index := i, value := value)\n            i += 1\n        return: out\n",
+          "code": "FxSeqReverse:\n    source :@\n    return: @\n    reverse:\n        throws: copy(@(FxThrows\\sequence))\n        info :@ FxSeqInfo\\get(source)\n        count :int length(source)\n        out :@ FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, count - 1 - i)\n            FxKernel\\arrayWrite(out, i, value)\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 290,
-          "sha256": "967bfcc793ae5a18507be6b4b8e6707e04ac01c6a1e43134fb40a5dd4362c3fa",
+          "characters": 268,
+          "sha256": "3829129ab601876fa2b720d9e70dc5dc46088cdb33368a2b931df52ba290f2c9",
           "nonblank_lines": 14
         },
         {
@@ -360,10 +360,10 @@
         },
         {
           "name": "FxSeqSlice",
-          "code": "FxSeqSlice:\n    source :@\n    int: begin end\n    return: @\n    slice:\n        throws: copy(@(FxThrows\\sequence))\n        count :int FxSeqBounds\\count(source begin end)\n        @:\n            info := FxSeqInfo\\get(source)\n            out := FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, begin + i)\n            FxKernel\\arrayWrite(target := out, index := i, value := value)\n            i += 1\n        return: out\n",
+          "code": "FxSeqSlice:\n    source :@\n    int: begin end\n    return: @\n    slice:\n        throws: copy(@(FxThrows\\sequence))\n        count :int FxSeqBounds\\count(source begin end)\n        @:\n            info := FxSeqInfo\\get(source)\n            out := FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, begin + i)\n            FxKernel\\arrayWrite(out, i, value)\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 317,
-          "sha256": "b608f3fe4dbed92ff1ca3fad953924c050ce66e9fc3fee7826bb488e920103f0",
+          "characters": 295,
+          "sha256": "f9f2e12bbb969a0ccf8a2fc7b859cac12ae8e33ff17d458ef6b7f8237c4af755",
           "nonblank_lines": 16
         },
         {
@@ -376,10 +376,10 @@
         },
         {
           "name": "FxSignatures",
-          "code": "FxSignatures:\n    @: inputs result\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            labels := FxLabels\\labels(length(inputs))\n            data := FxKernel\\signatureData(inputs := inputs, result := result, labels := labels)\n        Built :: data\n        return: @Built\n",
+          "code": "FxSignatures:\n    @: inputs result\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            labels := FxLabels\\labels(length(inputs))\n            data := FxKernel\\signatureData(inputs, result, labels)\n        Built :: data\n        return: @Built\n",
           "source": "src/generic_functions.lmx",
-          "characters": 213,
-          "sha256": "c9c467460f9c1e3ece49baae7a2a8fe48de2ce41ffa66b428b1fb11a3fac2eea",
+          "characters": 189,
+          "sha256": "97b02f6c46d0c51ed4044ed247b03040aed090c262da4df80eea0a8af55c0cc1",
           "nonblank_lines": 10
         },
         {
@@ -416,10 +416,10 @@
         },
         {
           "name": "FxTry",
-          "code": "FxTry:\n    @: operation args\n    return: @\n    attempt:\n        throws: copy(@(FxThrows\\kernel))\n        info :@ FxKernel\\signature(subject := operation)\n        return: FxKernel\\attempt(operation args info\\throws)\n",
+          "code": "FxTry:\n    @: operation args\n    return: @\n    attempt:\n        throws: copy(@(FxThrows\\kernel))\n        info :@ FxKernel\\signature(operation)\n        return: FxKernel\\attempt(operation args info\\throws)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 161,
-          "sha256": "e3bddc02022715bec6e6c643ab21907df387f683f718d945cfa45fca5e72aed2",
+          "characters": 152,
+          "sha256": "deb7380946695f51bc64a4ed889f506a0d8c47a61196a261d7f6c05fe9e4afc0",
           "nonblank_lines": 7
         },
         {
@@ -432,18 +432,18 @@
         },
         {
           "name": "FxValueSame",
-          "code": "FxValueSame:\n    @: first second same := 0\n    return: int\n    test:\n        throws: copy(@(FxThrows\\predicate))\n        if: same != 0\n            return: FxSeqPredicate\\truth(FxApply\\apply(same, FxTwo\\make(first second)))\n        firstArray :int FxKernel\\acceptsRequirement(\n            candidate := first,\n            requirement := FxEqualityTypes\\array[0]\n        )\n        secondArray :int FxKernel\\acceptsRequirement(\n            candidate := second,\n            requirement := FxEqualityTypes\\array[0]\n        )\n        if: firstArray != secondArray\n            return: 0\n        if: firstArray != 0\n            return: FxEqualFields\\equalFields(first second)\n        return: first@ = second@\n",
+          "code": "FxValueSame:\n    @: first second same := 0\n    return: int\n    test:\n        throws: copy(@(FxThrows\\predicate))\n        if: same != 0\n            return: FxSeqPredicate\\truth(FxApply\\apply(same, FxTwo\\make(first second)))\n        firstArray :int FxKernel\\acceptsRequirement(\n            first,\n            FxEqualityTypes\\array[0]\n        )\n        secondArray :int FxKernel\\acceptsRequirement(\n            second,\n            FxEqualityTypes\\array[0]\n        )\n        if: firstArray != secondArray\n            return: 0\n        if: firstArray != 0\n            return: FxEqualFields\\equalFields(first second)\n        return: first@ = second@\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 475,
-          "sha256": "b10a75245844f8f9a62668083c88d1615ada0bf57b1164d031a923ff5262fd54",
+          "characters": 427,
+          "sha256": "5d4a66af7d739faa2bd1fe86e61dd9407f5496cbf258cfb28cd3b2d7e173beb9",
           "nonblank_lines": 20
         },
         {
           "name": "FxWrap",
-          "code": "FxWrap:\n    @: contract engine payload failures policy := 0\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            info := FxKernel\\signature(subject := contract)\n            state := (merge(@FxEngineState, ()))\n        state\\engine := engine\n        state\\payload := payload\n        []char: valueExit := \"return: fx_answer@\\n\", voidExit := \"return\\n\"\n        exitText :@[]char @voidExit\n        if: info\\hasResult != 0\n            exitText := @valueExit\n        text :[]char FxConcat\\concat(\n            FxConcat\\concat(\"fx_frame :@ FxKernel\\\\currentCall(\\\\)\\nfx_engine :@ \\\\state\\\\engine\\nfx_answer :@ fx_engine(state := \\\\state\\\\payload, frame := fx_frame)\\n\", exitText@),\n            \"catch:\\n    outcome :@\\n    FxCallFailure:\\n        FxKernel\\\\raise(name := outcome\\\\failure, payload := outcome\\\\payload)\\n\"\n        )\n        @:\n            engineInfo := FxKernel\\signature(subject := engine)\n            escapingEngine := FxFailureFilter\\without(engineInfo\\throws \"FxCallFailure\")\n            allFailures := FxFailures\\union(failures, FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures escapingEngine)\n        return: FxBuild\\make(contract text state allFailures policy)\n",
+          "code": "FxWrap:\n    @: contract engine payload failures policy := 0\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            info := FxKernel\\signature(contract)\n            state := (merge(@FxEngineState, ()))\n        state\\engine := engine\n        state\\payload := payload\n        []char: valueExit := \"return: fx_answer@\\n\", voidExit := \"return\\n\"\n        exitText :@[]char @voidExit\n        if: info\\hasResult != 0\n            exitText := @valueExit\n        text :[]char FxConcat\\concat(\n            FxConcat\\concat(\"fx_frame :@ FxKernel\\\\currentCall(\\\\)\\nfx_engine :@ \\\\state\\\\engine\\nfx_answer :@ fx_engine(state := \\\\state\\\\payload, frame := fx_frame)\\n\", exitText@),\n            \"catch:\\n    outcome :@\\n    FxCallFailure:\\n        FxKernel\\\\raise(outcome\\\\failure, outcome\\\\payload)\\n\"\n        )\n        @:\n            engineInfo := FxKernel\\signature(engine)\n            escapingEngine := FxFailureFilter\\without(engineInfo\\throws \"FxCallFailure\")\n            allFailures := FxFailures\\union(failures, FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures escapingEngine)\n        return: FxBuild\\make(contract text state allFailures policy)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 925,
-          "sha256": "5c407d4ed266c37e1900e9894163031cc411a81821b033e4117b17d37feedc63",
+          "characters": 892,
+          "sha256": "897b4f107eface4c5d0b3e005b62ad368778a2f4d5245eaa08fcf75e4f3db234",
           "nonblank_lines": 24
         }
       ],
@@ -536,10 +536,10 @@
         },
         {
           "name": "FxBuild",
-          "code": "FxBuild:\n    contract :@\n    bodyText :[]char\n    @: state failures policy := 0\n    return: @\n    make:\n        throws: FxIndex FxKernelFailure FxTypeToken\n        @:\n            shape := FxKernel\\signature(subject := contract)\n            bodyGraph := sys.fromLmx(bodyText)\n            selectedPolicy := policy\n        if: selectedPolicy = 0\n            selectedPolicy := FxOwnPolicy\\make(contract)\n        return: FxKernel\\callable(contract shape\\names bodyGraph state failures selectedPolicy)\n",
+          "code": "FxBuild:\n    contract :@\n    bodyText :[]char\n    @: state failures policy := 0\n    return: @\n    make:\n        throws: FxIndex FxKernelFailure FxTypeToken\n        @:\n            shape := FxKernel\\signature(contract)\n            bodyGraph := sys.fromLmx(bodyText)\n            selectedPolicy := policy\n        if: selectedPolicy = 0\n            selectedPolicy := FxOwnPolicy\\make(contract)\n        return: FxKernel\\callable(contract shape\\names bodyGraph state failures selectedPolicy)\n",
           "source": "src/generic_functions.lmx",
-          "characters": 352,
-          "sha256": "89b9f7b9fcc40d62275323bca2d390a0bf42f27b80ba4ca0663e5a93baeeadcd",
+          "characters": 343,
+          "sha256": "4bf4b1d6e1811940674cfd24009d17c20b2e176d855e0c08b0bada3d7af1c43f",
           "nonblank_lines": 14
         },
         {
@@ -696,10 +696,10 @@
         },
         {
           "name": "FxPredicate",
-          "code": "FxPredicate:\n    operation :@\n    return: @\n    predicate:\n        throws: copy(@(FxThrows\\adapter))\n        @:\n            info := FxKernel\\signature(subject := operation)\n            booleanType := FxKernel\\normalizeType(token := FxBooleanToken[0])\n            contract := FxSignatures\\make(info\\inputTypes booleanType)\n            state := (merge(@FxPredicateState, ()))\n        state\\operation := operation\n        return: FxWrap\\make(contract, @(FxPredicateEngine\\run), state, info\\throws, FxFullPolicy\\make(operation))\n",
+          "code": "FxPredicate:\n    operation :@\n    return: @\n    predicate:\n        throws: copy(@(FxThrows\\adapter))\n        @:\n            info := FxKernel\\signature(operation)\n            booleanType := FxKernel\\normalizeType(FxBooleanToken[0])\n            contract := FxSignatures\\make(info\\inputTypes booleanType)\n            state := (merge(@FxPredicateState, ()))\n        state\\operation := operation\n        return: FxWrap\\make(contract, @(FxPredicateEngine\\run), state, info\\throws, FxFullPolicy\\make(operation))\n",
           "source": "src/generic_combinators.lmx",
-          "characters": 397,
-          "sha256": "2c76ec77dcc6598d83f4055fe47ec705c671da05d0b504a383ad870ce7778797",
+          "characters": 381,
+          "sha256": "f5ed6e0613b9117ca38cfffed349dcba2f3a314b9fd017ed4287beb9eb01049e",
           "nonblank_lines": 12
         },
         {
@@ -744,18 +744,18 @@
         },
         {
           "name": "FxSeqConcat",
-          "code": "FxSeqConcat:\n    parts :@\n    return: @\n    concat:\n        throws: copy(@(FxThrows\\sequence))\n        FxSeqInfo\\get(parts)\n        count :int length(parts)\n        @:\n            arrayType := []@\n            elementType\n        int: allDense := 1, i := 0\n        # Inspect all parts, including empty dense parts. Comparison uses\n        # canonical full element TypeRef references from the common type resolver.\n        while: i < count\n            @: part := FxSeqRead\\read(parts i), info := FxSeqInfo\\get(part)\n            if: i = 0\n                arrayType := info\\arrayType\n                elementType := info\\elementType\n            if: info\\dense = 0 || info\\elementType != elementType\n                allDense := 0\n            i += 1\n        if: count = 0 || allDense = 0\n            arrayType := []@\n        @: out := FxSeqAllocate\\make(arrayType 0), outInfo := FxSeqInfo\\get(out)\n        total :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            total := FxSeqSize\\sum(total, length(part), outInfo\\maxLength)\n            i += 1\n        sys.resize(out total)\n        at :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            int: partSize := length(part), j := 0\n            while: j < partSize\n                value :@ FxSeqRead\\read(part j)\n                FxKernel\\arrayWrite(target := out, index := at, value := value)\n                at += 1\n                j += 1\n            i += 1\n        return: out\n",
+          "code": "FxSeqConcat:\n    parts :@\n    return: @\n    concat:\n        throws: copy(@(FxThrows\\sequence))\n        FxSeqInfo\\get(parts)\n        count :int length(parts)\n        @:\n            arrayType := []@\n            elementType\n        int: allDense := 1, i := 0\n        # Inspect all parts, including empty dense parts. Comparison uses\n        # canonical full element TypeRef references from the common type resolver.\n        while: i < count\n            @: part := FxSeqRead\\read(parts i), info := FxSeqInfo\\get(part)\n            if: i = 0\n                arrayType := info\\arrayType\n                elementType := info\\elementType\n            if: info\\dense = 0 || info\\elementType != elementType\n                allDense := 0\n            i += 1\n        if: count = 0 || allDense = 0\n            arrayType := []@\n        @: out := FxSeqAllocate\\make(arrayType 0), outInfo := FxSeqInfo\\get(out)\n        total :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            total := FxSeqSize\\sum(total, length(part), outInfo\\maxLength)\n            i += 1\n        sys.resize(out total)\n        at :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            int: partSize := length(part), j := 0\n            while: j < partSize\n                value :@ FxSeqRead\\read(part j)\n                FxKernel\\arrayWrite(out, at, value)\n                at += 1\n                j += 1\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 909,
-          "sha256": "576d222183dc947c26066f5d28746b529dc11a8f02d62b8d7e0df8cc36ec4e31",
+          "characters": 887,
+          "sha256": "55ead5a021506c8311235b1d0f11b8539b1e27617323256ec10dc0a9b6570679",
           "nonblank_lines": 43
         },
         {
           "name": "FxSeqInfo",
-          "code": "FxSeqInfo:\n    source :@\n    return: @\n    get:\n        throws: copy(@(FxThrows\\kernel))\n        return: FxKernel\\arrayInfo(source := source)\n",
+          "code": "FxSeqInfo:\n    source :@\n    return: @\n    get:\n        throws: copy(@(FxThrows\\kernel))\n        return: FxKernel\\arrayInfo(source)\n",
           "source": "src/sequences_core.lmx",
-          "characters": 102,
-          "sha256": "3d882d16a24d08b8ced23f5ce04a4562d18dd948ac1bf9775179cbf034beb6f7",
+          "characters": 94,
+          "sha256": "f703a0599e552eb5311a2dce6a7202097369579663ff1ab120ffe411e696018d",
           "nonblank_lines": 6
         },
         {
@@ -768,18 +768,18 @@
         },
         {
           "name": "FxSeqRead",
-          "code": "FxSeqRead:\n    source :@\n    index :int\n    return: @\n    read:\n        throws: FxKernelFailure FxTypeToken ReceiverIndex\n        return: FxKernel\\arrayRead(source := source, index := index)\n",
+          "code": "FxSeqRead:\n    source :@\n    index :int\n    return: @\n    read:\n        throws: FxKernelFailure FxTypeToken ReceiverIndex\n        return: FxKernel\\arrayRead(source, index)\n",
           "source": "src/sequences_core.lmx",
-          "characters": 140,
-          "sha256": "00302328403fbf6ebea962b9d954448254ec8494d30aa5c85dc1a2445378cb16",
+          "characters": 125,
+          "sha256": "b55b2eb50df4ad7393f7d4404be55fb91fa82c29f627e0d88192359dd478fe8d",
           "nonblank_lines": 7
         },
         {
           "name": "FxSeqReverse",
-          "code": "FxSeqReverse:\n    source :@\n    return: @\n    reverse:\n        throws: copy(@(FxThrows\\sequence))\n        info :@ FxSeqInfo\\get(source)\n        count :int length(source)\n        out :@ FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, count - 1 - i)\n            FxKernel\\arrayWrite(target := out, index := i, value := value)\n            i += 1\n        return: out\n",
+          "code": "FxSeqReverse:\n    source :@\n    return: @\n    reverse:\n        throws: copy(@(FxThrows\\sequence))\n        info :@ FxSeqInfo\\get(source)\n        count :int length(source)\n        out :@ FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, count - 1 - i)\n            FxKernel\\arrayWrite(out, i, value)\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 290,
-          "sha256": "967bfcc793ae5a18507be6b4b8e6707e04ac01c6a1e43134fb40a5dd4362c3fa",
+          "characters": 268,
+          "sha256": "3829129ab601876fa2b720d9e70dc5dc46088cdb33368a2b931df52ba290f2c9",
           "nonblank_lines": 14
         },
         {
@@ -792,10 +792,10 @@
         },
         {
           "name": "FxSeqSlice",
-          "code": "FxSeqSlice:\n    source :@\n    int: begin end\n    return: @\n    slice:\n        throws: copy(@(FxThrows\\sequence))\n        count :int FxSeqBounds\\count(source begin end)\n        @:\n            info := FxSeqInfo\\get(source)\n            out := FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, begin + i)\n            FxKernel\\arrayWrite(target := out, index := i, value := value)\n            i += 1\n        return: out\n",
+          "code": "FxSeqSlice:\n    source :@\n    int: begin end\n    return: @\n    slice:\n        throws: copy(@(FxThrows\\sequence))\n        count :int FxSeqBounds\\count(source begin end)\n        @:\n            info := FxSeqInfo\\get(source)\n            out := FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, begin + i)\n            FxKernel\\arrayWrite(out, i, value)\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 317,
-          "sha256": "b608f3fe4dbed92ff1ca3fad953924c050ce66e9fc3fee7826bb488e920103f0",
+          "characters": 295,
+          "sha256": "f9f2e12bbb969a0ccf8a2fc7b859cac12ae8e33ff17d458ef6b7f8237c4af755",
           "nonblank_lines": 16
         },
         {
@@ -808,10 +808,10 @@
         },
         {
           "name": "FxSignatures",
-          "code": "FxSignatures:\n    @: inputs result\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            labels := FxLabels\\labels(length(inputs))\n            data := FxKernel\\signatureData(inputs := inputs, result := result, labels := labels)\n        Built :: data\n        return: @Built\n",
+          "code": "FxSignatures:\n    @: inputs result\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            labels := FxLabels\\labels(length(inputs))\n            data := FxKernel\\signatureData(inputs, result, labels)\n        Built :: data\n        return: @Built\n",
           "source": "src/generic_functions.lmx",
-          "characters": 213,
-          "sha256": "c9c467460f9c1e3ece49baae7a2a8fe48de2ce41ffa66b428b1fb11a3fac2eea",
+          "characters": 189,
+          "sha256": "97b02f6c46d0c51ed4044ed247b03040aed090c262da4df80eea0a8af55c0cc1",
           "nonblank_lines": 10
         },
         {
@@ -856,10 +856,10 @@
         },
         {
           "name": "FxTry",
-          "code": "FxTry:\n    @: operation args\n    return: @\n    attempt:\n        throws: copy(@(FxThrows\\kernel))\n        info :@ FxKernel\\signature(subject := operation)\n        return: FxKernel\\attempt(operation args info\\throws)\n",
+          "code": "FxTry:\n    @: operation args\n    return: @\n    attempt:\n        throws: copy(@(FxThrows\\kernel))\n        info :@ FxKernel\\signature(operation)\n        return: FxKernel\\attempt(operation args info\\throws)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 161,
-          "sha256": "e3bddc02022715bec6e6c643ab21907df387f683f718d945cfa45fca5e72aed2",
+          "characters": 152,
+          "sha256": "deb7380946695f51bc64a4ed889f506a0d8c47a61196a261d7f6c05fe9e4afc0",
           "nonblank_lines": 7
         },
         {
@@ -872,18 +872,18 @@
         },
         {
           "name": "FxValueSame",
-          "code": "FxValueSame:\n    @: first second same := 0\n    return: int\n    test:\n        throws: copy(@(FxThrows\\predicate))\n        if: same != 0\n            return: FxSeqPredicate\\truth(FxApply\\apply(same, FxTwo\\make(first second)))\n        firstArray :int FxKernel\\acceptsRequirement(\n            candidate := first,\n            requirement := FxEqualityTypes\\array[0]\n        )\n        secondArray :int FxKernel\\acceptsRequirement(\n            candidate := second,\n            requirement := FxEqualityTypes\\array[0]\n        )\n        if: firstArray != secondArray\n            return: 0\n        if: firstArray != 0\n            return: FxEqualFields\\equalFields(first second)\n        return: first@ = second@\n",
+          "code": "FxValueSame:\n    @: first second same := 0\n    return: int\n    test:\n        throws: copy(@(FxThrows\\predicate))\n        if: same != 0\n            return: FxSeqPredicate\\truth(FxApply\\apply(same, FxTwo\\make(first second)))\n        firstArray :int FxKernel\\acceptsRequirement(\n            first,\n            FxEqualityTypes\\array[0]\n        )\n        secondArray :int FxKernel\\acceptsRequirement(\n            second,\n            FxEqualityTypes\\array[0]\n        )\n        if: firstArray != secondArray\n            return: 0\n        if: firstArray != 0\n            return: FxEqualFields\\equalFields(first second)\n        return: first@ = second@\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 475,
-          "sha256": "b10a75245844f8f9a62668083c88d1615ada0bf57b1164d031a923ff5262fd54",
+          "characters": 427,
+          "sha256": "5d4a66af7d739faa2bd1fe86e61dd9407f5496cbf258cfb28cd3b2d7e173beb9",
           "nonblank_lines": 20
         },
         {
           "name": "FxWrap",
-          "code": "FxWrap:\n    @: contract engine payload failures policy := 0\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            info := FxKernel\\signature(subject := contract)\n            state := (merge(@FxEngineState, ()))\n        state\\engine := engine\n        state\\payload := payload\n        []char: valueExit := \"return: fx_answer@\\n\", voidExit := \"return\\n\"\n        exitText :@[]char @voidExit\n        if: info\\hasResult != 0\n            exitText := @valueExit\n        text :[]char FxConcat\\concat(\n            FxConcat\\concat(\"fx_frame :@ FxKernel\\\\currentCall(\\\\)\\nfx_engine :@ \\\\state\\\\engine\\nfx_answer :@ fx_engine(state := \\\\state\\\\payload, frame := fx_frame)\\n\", exitText@),\n            \"catch:\\n    outcome :@\\n    FxCallFailure:\\n        FxKernel\\\\raise(name := outcome\\\\failure, payload := outcome\\\\payload)\\n\"\n        )\n        @:\n            engineInfo := FxKernel\\signature(subject := engine)\n            escapingEngine := FxFailureFilter\\without(engineInfo\\throws \"FxCallFailure\")\n            allFailures := FxFailures\\union(failures, FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures escapingEngine)\n        return: FxBuild\\make(contract text state allFailures policy)\n",
+          "code": "FxWrap:\n    @: contract engine payload failures policy := 0\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            info := FxKernel\\signature(contract)\n            state := (merge(@FxEngineState, ()))\n        state\\engine := engine\n        state\\payload := payload\n        []char: valueExit := \"return: fx_answer@\\n\", voidExit := \"return\\n\"\n        exitText :@[]char @voidExit\n        if: info\\hasResult != 0\n            exitText := @valueExit\n        text :[]char FxConcat\\concat(\n            FxConcat\\concat(\"fx_frame :@ FxKernel\\\\currentCall(\\\\)\\nfx_engine :@ \\\\state\\\\engine\\nfx_answer :@ fx_engine(state := \\\\state\\\\payload, frame := fx_frame)\\n\", exitText@),\n            \"catch:\\n    outcome :@\\n    FxCallFailure:\\n        FxKernel\\\\raise(outcome\\\\failure, outcome\\\\payload)\\n\"\n        )\n        @:\n            engineInfo := FxKernel\\signature(engine)\n            escapingEngine := FxFailureFilter\\without(engineInfo\\throws \"FxCallFailure\")\n            allFailures := FxFailures\\union(failures, FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures escapingEngine)\n        return: FxBuild\\make(contract text state allFailures policy)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 925,
-          "sha256": "5c407d4ed266c37e1900e9894163031cc411a81821b033e4117b17d37feedc63",
+          "characters": 892,
+          "sha256": "897b4f107eface4c5d0b3e005b62ad368778a2f4d5245eaa08fcf75e4f3db234",
           "nonblank_lines": 24
         }
       ],
@@ -1031,10 +1031,10 @@
         },
         {
           "name": "FxBuild",
-          "code": "FxBuild:\n    contract :@\n    bodyText :[]char\n    @: state failures policy := 0\n    return: @\n    make:\n        throws: FxIndex FxKernelFailure FxTypeToken\n        @:\n            shape := FxKernel\\signature(subject := contract)\n            bodyGraph := sys.fromLmx(bodyText)\n            selectedPolicy := policy\n        if: selectedPolicy = 0\n            selectedPolicy := FxOwnPolicy\\make(contract)\n        return: FxKernel\\callable(contract shape\\names bodyGraph state failures selectedPolicy)\n",
+          "code": "FxBuild:\n    contract :@\n    bodyText :[]char\n    @: state failures policy := 0\n    return: @\n    make:\n        throws: FxIndex FxKernelFailure FxTypeToken\n        @:\n            shape := FxKernel\\signature(contract)\n            bodyGraph := sys.fromLmx(bodyText)\n            selectedPolicy := policy\n        if: selectedPolicy = 0\n            selectedPolicy := FxOwnPolicy\\make(contract)\n        return: FxKernel\\callable(contract shape\\names bodyGraph state failures selectedPolicy)\n",
           "source": "src/generic_functions.lmx",
-          "characters": 352,
-          "sha256": "89b9f7b9fcc40d62275323bca2d390a0bf42f27b80ba4ca0663e5a93baeeadcd",
+          "characters": 343,
+          "sha256": "4bf4b1d6e1811940674cfd24009d17c20b2e176d855e0c08b0bada3d7af1c43f",
           "nonblank_lines": 14
         },
         {
@@ -1183,10 +1183,10 @@
         },
         {
           "name": "FxPredicate",
-          "code": "FxPredicate:\n    operation :@\n    return: @\n    predicate:\n        throws: copy(@(FxThrows\\adapter))\n        @:\n            info := FxKernel\\signature(subject := operation)\n            booleanType := FxKernel\\normalizeType(token := FxBooleanToken[0])\n            contract := FxSignatures\\make(info\\inputTypes booleanType)\n            state := (merge(@FxPredicateState, ()))\n        state\\operation := operation\n        return: FxWrap\\make(contract, @(FxPredicateEngine\\run), state, info\\throws, FxFullPolicy\\make(operation))\n",
+          "code": "FxPredicate:\n    operation :@\n    return: @\n    predicate:\n        throws: copy(@(FxThrows\\adapter))\n        @:\n            info := FxKernel\\signature(operation)\n            booleanType := FxKernel\\normalizeType(FxBooleanToken[0])\n            contract := FxSignatures\\make(info\\inputTypes booleanType)\n            state := (merge(@FxPredicateState, ()))\n        state\\operation := operation\n        return: FxWrap\\make(contract, @(FxPredicateEngine\\run), state, info\\throws, FxFullPolicy\\make(operation))\n",
           "source": "src/generic_combinators.lmx",
-          "characters": 397,
-          "sha256": "2c76ec77dcc6598d83f4055fe47ec705c671da05d0b504a383ad870ce7778797",
+          "characters": 381,
+          "sha256": "f5ed6e0613b9117ca38cfffed349dcba2f3a314b9fd017ed4287beb9eb01049e",
           "nonblank_lines": 12
         },
         {
@@ -1231,18 +1231,18 @@
         },
         {
           "name": "FxSeqConcat",
-          "code": "FxSeqConcat:\n    parts :@\n    return: @\n    concat:\n        throws: copy(@(FxThrows\\sequence))\n        FxSeqInfo\\get(parts)\n        count :int length(parts)\n        @:\n            arrayType := []@\n            elementType\n        int: allDense := 1, i := 0\n        # Inspect all parts, including empty dense parts. Comparison uses\n        # canonical full element TypeRef references from the common type resolver.\n        while: i < count\n            @: part := FxSeqRead\\read(parts i), info := FxSeqInfo\\get(part)\n            if: i = 0\n                arrayType := info\\arrayType\n                elementType := info\\elementType\n            if: info\\dense = 0 || info\\elementType != elementType\n                allDense := 0\n            i += 1\n        if: count = 0 || allDense = 0\n            arrayType := []@\n        @: out := FxSeqAllocate\\make(arrayType 0), outInfo := FxSeqInfo\\get(out)\n        total :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            total := FxSeqSize\\sum(total, length(part), outInfo\\maxLength)\n            i += 1\n        sys.resize(out total)\n        at :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            int: partSize := length(part), j := 0\n            while: j < partSize\n                value :@ FxSeqRead\\read(part j)\n                FxKernel\\arrayWrite(target := out, index := at, value := value)\n                at += 1\n                j += 1\n            i += 1\n        return: out\n",
+          "code": "FxSeqConcat:\n    parts :@\n    return: @\n    concat:\n        throws: copy(@(FxThrows\\sequence))\n        FxSeqInfo\\get(parts)\n        count :int length(parts)\n        @:\n            arrayType := []@\n            elementType\n        int: allDense := 1, i := 0\n        # Inspect all parts, including empty dense parts. Comparison uses\n        # canonical full element TypeRef references from the common type resolver.\n        while: i < count\n            @: part := FxSeqRead\\read(parts i), info := FxSeqInfo\\get(part)\n            if: i = 0\n                arrayType := info\\arrayType\n                elementType := info\\elementType\n            if: info\\dense = 0 || info\\elementType != elementType\n                allDense := 0\n            i += 1\n        if: count = 0 || allDense = 0\n            arrayType := []@\n        @: out := FxSeqAllocate\\make(arrayType 0), outInfo := FxSeqInfo\\get(out)\n        total :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            total := FxSeqSize\\sum(total, length(part), outInfo\\maxLength)\n            i += 1\n        sys.resize(out total)\n        at :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            int: partSize := length(part), j := 0\n            while: j < partSize\n                value :@ FxSeqRead\\read(part j)\n                FxKernel\\arrayWrite(out, at, value)\n                at += 1\n                j += 1\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 909,
-          "sha256": "576d222183dc947c26066f5d28746b529dc11a8f02d62b8d7e0df8cc36ec4e31",
+          "characters": 887,
+          "sha256": "55ead5a021506c8311235b1d0f11b8539b1e27617323256ec10dc0a9b6570679",
           "nonblank_lines": 43
         },
         {
           "name": "FxSeqInfo",
-          "code": "FxSeqInfo:\n    source :@\n    return: @\n    get:\n        throws: copy(@(FxThrows\\kernel))\n        return: FxKernel\\arrayInfo(source := source)\n",
+          "code": "FxSeqInfo:\n    source :@\n    return: @\n    get:\n        throws: copy(@(FxThrows\\kernel))\n        return: FxKernel\\arrayInfo(source)\n",
           "source": "src/sequences_core.lmx",
-          "characters": 102,
-          "sha256": "3d882d16a24d08b8ced23f5ce04a4562d18dd948ac1bf9775179cbf034beb6f7",
+          "characters": 94,
+          "sha256": "f703a0599e552eb5311a2dce6a7202097369579663ff1ab120ffe411e696018d",
           "nonblank_lines": 6
         },
         {
@@ -1255,10 +1255,10 @@
         },
         {
           "name": "FxSeqRead",
-          "code": "FxSeqRead:\n    source :@\n    index :int\n    return: @\n    read:\n        throws: FxKernelFailure FxTypeToken ReceiverIndex\n        return: FxKernel\\arrayRead(source := source, index := index)\n",
+          "code": "FxSeqRead:\n    source :@\n    index :int\n    return: @\n    read:\n        throws: FxKernelFailure FxTypeToken ReceiverIndex\n        return: FxKernel\\arrayRead(source, index)\n",
           "source": "src/sequences_core.lmx",
-          "characters": 140,
-          "sha256": "00302328403fbf6ebea962b9d954448254ec8494d30aa5c85dc1a2445378cb16",
+          "characters": 125,
+          "sha256": "b55b2eb50df4ad7393f7d4404be55fb91fa82c29f627e0d88192359dd478fe8d",
           "nonblank_lines": 7
         },
         {
@@ -1271,10 +1271,10 @@
         },
         {
           "name": "FxSeqReverse",
-          "code": "FxSeqReverse:\n    source :@\n    return: @\n    reverse:\n        throws: copy(@(FxThrows\\sequence))\n        info :@ FxSeqInfo\\get(source)\n        count :int length(source)\n        out :@ FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, count - 1 - i)\n            FxKernel\\arrayWrite(target := out, index := i, value := value)\n            i += 1\n        return: out\n",
+          "code": "FxSeqReverse:\n    source :@\n    return: @\n    reverse:\n        throws: copy(@(FxThrows\\sequence))\n        info :@ FxSeqInfo\\get(source)\n        count :int length(source)\n        out :@ FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, count - 1 - i)\n            FxKernel\\arrayWrite(out, i, value)\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 290,
-          "sha256": "967bfcc793ae5a18507be6b4b8e6707e04ac01c6a1e43134fb40a5dd4362c3fa",
+          "characters": 268,
+          "sha256": "3829129ab601876fa2b720d9e70dc5dc46088cdb33368a2b931df52ba290f2c9",
           "nonblank_lines": 14
         },
         {
@@ -1287,10 +1287,10 @@
         },
         {
           "name": "FxSeqSlice",
-          "code": "FxSeqSlice:\n    source :@\n    int: begin end\n    return: @\n    slice:\n        throws: copy(@(FxThrows\\sequence))\n        count :int FxSeqBounds\\count(source begin end)\n        @:\n            info := FxSeqInfo\\get(source)\n            out := FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, begin + i)\n            FxKernel\\arrayWrite(target := out, index := i, value := value)\n            i += 1\n        return: out\n",
+          "code": "FxSeqSlice:\n    source :@\n    int: begin end\n    return: @\n    slice:\n        throws: copy(@(FxThrows\\sequence))\n        count :int FxSeqBounds\\count(source begin end)\n        @:\n            info := FxSeqInfo\\get(source)\n            out := FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, begin + i)\n            FxKernel\\arrayWrite(out, i, value)\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 317,
-          "sha256": "b608f3fe4dbed92ff1ca3fad953924c050ce66e9fc3fee7826bb488e920103f0",
+          "characters": 295,
+          "sha256": "f9f2e12bbb969a0ccf8a2fc7b859cac12ae8e33ff17d458ef6b7f8237c4af755",
           "nonblank_lines": 16
         },
         {
@@ -1303,10 +1303,10 @@
         },
         {
           "name": "FxSignatures",
-          "code": "FxSignatures:\n    @: inputs result\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            labels := FxLabels\\labels(length(inputs))\n            data := FxKernel\\signatureData(inputs := inputs, result := result, labels := labels)\n        Built :: data\n        return: @Built\n",
+          "code": "FxSignatures:\n    @: inputs result\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            labels := FxLabels\\labels(length(inputs))\n            data := FxKernel\\signatureData(inputs, result, labels)\n        Built :: data\n        return: @Built\n",
           "source": "src/generic_functions.lmx",
-          "characters": 213,
-          "sha256": "c9c467460f9c1e3ece49baae7a2a8fe48de2ce41ffa66b428b1fb11a3fac2eea",
+          "characters": 189,
+          "sha256": "97b02f6c46d0c51ed4044ed247b03040aed090c262da4df80eea0a8af55c0cc1",
           "nonblank_lines": 10
         },
         {
@@ -1359,10 +1359,10 @@
         },
         {
           "name": "FxTry",
-          "code": "FxTry:\n    @: operation args\n    return: @\n    attempt:\n        throws: copy(@(FxThrows\\kernel))\n        info :@ FxKernel\\signature(subject := operation)\n        return: FxKernel\\attempt(operation args info\\throws)\n",
+          "code": "FxTry:\n    @: operation args\n    return: @\n    attempt:\n        throws: copy(@(FxThrows\\kernel))\n        info :@ FxKernel\\signature(operation)\n        return: FxKernel\\attempt(operation args info\\throws)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 161,
-          "sha256": "e3bddc02022715bec6e6c643ab21907df387f683f718d945cfa45fca5e72aed2",
+          "characters": 152,
+          "sha256": "deb7380946695f51bc64a4ed889f506a0d8c47a61196a261d7f6c05fe9e4afc0",
           "nonblank_lines": 7
         },
         {
@@ -1375,18 +1375,18 @@
         },
         {
           "name": "FxValueSame",
-          "code": "FxValueSame:\n    @: first second same := 0\n    return: int\n    test:\n        throws: copy(@(FxThrows\\predicate))\n        if: same != 0\n            return: FxSeqPredicate\\truth(FxApply\\apply(same, FxTwo\\make(first second)))\n        firstArray :int FxKernel\\acceptsRequirement(\n            candidate := first,\n            requirement := FxEqualityTypes\\array[0]\n        )\n        secondArray :int FxKernel\\acceptsRequirement(\n            candidate := second,\n            requirement := FxEqualityTypes\\array[0]\n        )\n        if: firstArray != secondArray\n            return: 0\n        if: firstArray != 0\n            return: FxEqualFields\\equalFields(first second)\n        return: first@ = second@\n",
+          "code": "FxValueSame:\n    @: first second same := 0\n    return: int\n    test:\n        throws: copy(@(FxThrows\\predicate))\n        if: same != 0\n            return: FxSeqPredicate\\truth(FxApply\\apply(same, FxTwo\\make(first second)))\n        firstArray :int FxKernel\\acceptsRequirement(\n            first,\n            FxEqualityTypes\\array[0]\n        )\n        secondArray :int FxKernel\\acceptsRequirement(\n            second,\n            FxEqualityTypes\\array[0]\n        )\n        if: firstArray != secondArray\n            return: 0\n        if: firstArray != 0\n            return: FxEqualFields\\equalFields(first second)\n        return: first@ = second@\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 475,
-          "sha256": "b10a75245844f8f9a62668083c88d1615ada0bf57b1164d031a923ff5262fd54",
+          "characters": 427,
+          "sha256": "5d4a66af7d739faa2bd1fe86e61dd9407f5496cbf258cfb28cd3b2d7e173beb9",
           "nonblank_lines": 20
         },
         {
           "name": "FxWrap",
-          "code": "FxWrap:\n    @: contract engine payload failures policy := 0\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            info := FxKernel\\signature(subject := contract)\n            state := (merge(@FxEngineState, ()))\n        state\\engine := engine\n        state\\payload := payload\n        []char: valueExit := \"return: fx_answer@\\n\", voidExit := \"return\\n\"\n        exitText :@[]char @voidExit\n        if: info\\hasResult != 0\n            exitText := @valueExit\n        text :[]char FxConcat\\concat(\n            FxConcat\\concat(\"fx_frame :@ FxKernel\\\\currentCall(\\\\)\\nfx_engine :@ \\\\state\\\\engine\\nfx_answer :@ fx_engine(state := \\\\state\\\\payload, frame := fx_frame)\\n\", exitText@),\n            \"catch:\\n    outcome :@\\n    FxCallFailure:\\n        FxKernel\\\\raise(name := outcome\\\\failure, payload := outcome\\\\payload)\\n\"\n        )\n        @:\n            engineInfo := FxKernel\\signature(subject := engine)\n            escapingEngine := FxFailureFilter\\without(engineInfo\\throws \"FxCallFailure\")\n            allFailures := FxFailures\\union(failures, FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures escapingEngine)\n        return: FxBuild\\make(contract text state allFailures policy)\n",
+          "code": "FxWrap:\n    @: contract engine payload failures policy := 0\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            info := FxKernel\\signature(contract)\n            state := (merge(@FxEngineState, ()))\n        state\\engine := engine\n        state\\payload := payload\n        []char: valueExit := \"return: fx_answer@\\n\", voidExit := \"return\\n\"\n        exitText :@[]char @voidExit\n        if: info\\hasResult != 0\n            exitText := @valueExit\n        text :[]char FxConcat\\concat(\n            FxConcat\\concat(\"fx_frame :@ FxKernel\\\\currentCall(\\\\)\\nfx_engine :@ \\\\state\\\\engine\\nfx_answer :@ fx_engine(state := \\\\state\\\\payload, frame := fx_frame)\\n\", exitText@),\n            \"catch:\\n    outcome :@\\n    FxCallFailure:\\n        FxKernel\\\\raise(outcome\\\\failure, outcome\\\\payload)\\n\"\n        )\n        @:\n            engineInfo := FxKernel\\signature(engine)\n            escapingEngine := FxFailureFilter\\without(engineInfo\\throws \"FxCallFailure\")\n            allFailures := FxFailures\\union(failures, FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures escapingEngine)\n        return: FxBuild\\make(contract text state allFailures policy)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 925,
-          "sha256": "5c407d4ed266c37e1900e9894163031cc411a81821b033e4117b17d37feedc63",
+          "characters": 892,
+          "sha256": "897b4f107eface4c5d0b3e005b62ad368778a2f4d5245eaa08fcf75e4f3db234",
           "nonblank_lines": 24
         }
       ],
@@ -1477,10 +1477,10 @@
         },
         {
           "name": "FxBuild",
-          "code": "FxBuild:\n    contract :@\n    bodyText :[]char\n    @: state failures policy := 0\n    return: @\n    make:\n        throws: FxIndex FxKernelFailure FxTypeToken\n        @:\n            shape := FxKernel\\signature(subject := contract)\n            bodyGraph := sys.fromLmx(bodyText)\n            selectedPolicy := policy\n        if: selectedPolicy = 0\n            selectedPolicy := FxOwnPolicy\\make(contract)\n        return: FxKernel\\callable(contract shape\\names bodyGraph state failures selectedPolicy)\n",
+          "code": "FxBuild:\n    contract :@\n    bodyText :[]char\n    @: state failures policy := 0\n    return: @\n    make:\n        throws: FxIndex FxKernelFailure FxTypeToken\n        @:\n            shape := FxKernel\\signature(contract)\n            bodyGraph := sys.fromLmx(bodyText)\n            selectedPolicy := policy\n        if: selectedPolicy = 0\n            selectedPolicy := FxOwnPolicy\\make(contract)\n        return: FxKernel\\callable(contract shape\\names bodyGraph state failures selectedPolicy)\n",
           "source": "src/generic_functions.lmx",
-          "characters": 352,
-          "sha256": "89b9f7b9fcc40d62275323bca2d390a0bf42f27b80ba4ca0663e5a93baeeadcd",
+          "characters": 343,
+          "sha256": "4bf4b1d6e1811940674cfd24009d17c20b2e176d855e0c08b0bada3d7af1c43f",
           "nonblank_lines": 14
         },
         {
@@ -1621,10 +1621,10 @@
         },
         {
           "name": "FxPredicate",
-          "code": "FxPredicate:\n    operation :@\n    return: @\n    predicate:\n        throws: copy(@(FxThrows\\adapter))\n        @:\n            info := FxKernel\\signature(subject := operation)\n            booleanType := FxKernel\\normalizeType(token := FxBooleanToken[0])\n            contract := FxSignatures\\make(info\\inputTypes booleanType)\n            state := (merge(@FxPredicateState, ()))\n        state\\operation := operation\n        return: FxWrap\\make(contract, @(FxPredicateEngine\\run), state, info\\throws, FxFullPolicy\\make(operation))\n",
+          "code": "FxPredicate:\n    operation :@\n    return: @\n    predicate:\n        throws: copy(@(FxThrows\\adapter))\n        @:\n            info := FxKernel\\signature(operation)\n            booleanType := FxKernel\\normalizeType(FxBooleanToken[0])\n            contract := FxSignatures\\make(info\\inputTypes booleanType)\n            state := (merge(@FxPredicateState, ()))\n        state\\operation := operation\n        return: FxWrap\\make(contract, @(FxPredicateEngine\\run), state, info\\throws, FxFullPolicy\\make(operation))\n",
           "source": "src/generic_combinators.lmx",
-          "characters": 397,
-          "sha256": "2c76ec77dcc6598d83f4055fe47ec705c671da05d0b504a383ad870ce7778797",
+          "characters": 381,
+          "sha256": "f5ed6e0613b9117ca38cfffed349dcba2f3a314b9fd017ed4287beb9eb01049e",
           "nonblank_lines": 12
         },
         {
@@ -1677,18 +1677,18 @@
         },
         {
           "name": "FxSeqConcat",
-          "code": "FxSeqConcat:\n    parts :@\n    return: @\n    concat:\n        throws: copy(@(FxThrows\\sequence))\n        FxSeqInfo\\get(parts)\n        count :int length(parts)\n        @:\n            arrayType := []@\n            elementType\n        int: allDense := 1, i := 0\n        # Inspect all parts, including empty dense parts. Comparison uses\n        # canonical full element TypeRef references from the common type resolver.\n        while: i < count\n            @: part := FxSeqRead\\read(parts i), info := FxSeqInfo\\get(part)\n            if: i = 0\n                arrayType := info\\arrayType\n                elementType := info\\elementType\n            if: info\\dense = 0 || info\\elementType != elementType\n                allDense := 0\n            i += 1\n        if: count = 0 || allDense = 0\n            arrayType := []@\n        @: out := FxSeqAllocate\\make(arrayType 0), outInfo := FxSeqInfo\\get(out)\n        total :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            total := FxSeqSize\\sum(total, length(part), outInfo\\maxLength)\n            i += 1\n        sys.resize(out total)\n        at :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            int: partSize := length(part), j := 0\n            while: j < partSize\n                value :@ FxSeqRead\\read(part j)\n                FxKernel\\arrayWrite(target := out, index := at, value := value)\n                at += 1\n                j += 1\n            i += 1\n        return: out\n",
+          "code": "FxSeqConcat:\n    parts :@\n    return: @\n    concat:\n        throws: copy(@(FxThrows\\sequence))\n        FxSeqInfo\\get(parts)\n        count :int length(parts)\n        @:\n            arrayType := []@\n            elementType\n        int: allDense := 1, i := 0\n        # Inspect all parts, including empty dense parts. Comparison uses\n        # canonical full element TypeRef references from the common type resolver.\n        while: i < count\n            @: part := FxSeqRead\\read(parts i), info := FxSeqInfo\\get(part)\n            if: i = 0\n                arrayType := info\\arrayType\n                elementType := info\\elementType\n            if: info\\dense = 0 || info\\elementType != elementType\n                allDense := 0\n            i += 1\n        if: count = 0 || allDense = 0\n            arrayType := []@\n        @: out := FxSeqAllocate\\make(arrayType 0), outInfo := FxSeqInfo\\get(out)\n        total :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            total := FxSeqSize\\sum(total, length(part), outInfo\\maxLength)\n            i += 1\n        sys.resize(out total)\n        at :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            int: partSize := length(part), j := 0\n            while: j < partSize\n                value :@ FxSeqRead\\read(part j)\n                FxKernel\\arrayWrite(out, at, value)\n                at += 1\n                j += 1\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 909,
-          "sha256": "576d222183dc947c26066f5d28746b529dc11a8f02d62b8d7e0df8cc36ec4e31",
+          "characters": 887,
+          "sha256": "55ead5a021506c8311235b1d0f11b8539b1e27617323256ec10dc0a9b6570679",
           "nonblank_lines": 43
         },
         {
           "name": "FxSeqInfo",
-          "code": "FxSeqInfo:\n    source :@\n    return: @\n    get:\n        throws: copy(@(FxThrows\\kernel))\n        return: FxKernel\\arrayInfo(source := source)\n",
+          "code": "FxSeqInfo:\n    source :@\n    return: @\n    get:\n        throws: copy(@(FxThrows\\kernel))\n        return: FxKernel\\arrayInfo(source)\n",
           "source": "src/sequences_core.lmx",
-          "characters": 102,
-          "sha256": "3d882d16a24d08b8ced23f5ce04a4562d18dd948ac1bf9775179cbf034beb6f7",
+          "characters": 94,
+          "sha256": "f703a0599e552eb5311a2dce6a7202097369579663ff1ab120ffe411e696018d",
           "nonblank_lines": 6
         },
         {
@@ -1701,18 +1701,18 @@
         },
         {
           "name": "FxSeqRead",
-          "code": "FxSeqRead:\n    source :@\n    index :int\n    return: @\n    read:\n        throws: FxKernelFailure FxTypeToken ReceiverIndex\n        return: FxKernel\\arrayRead(source := source, index := index)\n",
+          "code": "FxSeqRead:\n    source :@\n    index :int\n    return: @\n    read:\n        throws: FxKernelFailure FxTypeToken ReceiverIndex\n        return: FxKernel\\arrayRead(source, index)\n",
           "source": "src/sequences_core.lmx",
-          "characters": 140,
-          "sha256": "00302328403fbf6ebea962b9d954448254ec8494d30aa5c85dc1a2445378cb16",
+          "characters": 125,
+          "sha256": "b55b2eb50df4ad7393f7d4404be55fb91fa82c29f627e0d88192359dd478fe8d",
           "nonblank_lines": 7
         },
         {
           "name": "FxSeqReverse",
-          "code": "FxSeqReverse:\n    source :@\n    return: @\n    reverse:\n        throws: copy(@(FxThrows\\sequence))\n        info :@ FxSeqInfo\\get(source)\n        count :int length(source)\n        out :@ FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, count - 1 - i)\n            FxKernel\\arrayWrite(target := out, index := i, value := value)\n            i += 1\n        return: out\n",
+          "code": "FxSeqReverse:\n    source :@\n    return: @\n    reverse:\n        throws: copy(@(FxThrows\\sequence))\n        info :@ FxSeqInfo\\get(source)\n        count :int length(source)\n        out :@ FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, count - 1 - i)\n            FxKernel\\arrayWrite(out, i, value)\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 290,
-          "sha256": "967bfcc793ae5a18507be6b4b8e6707e04ac01c6a1e43134fb40a5dd4362c3fa",
+          "characters": 268,
+          "sha256": "3829129ab601876fa2b720d9e70dc5dc46088cdb33368a2b931df52ba290f2c9",
           "nonblank_lines": 14
         },
         {
@@ -1725,10 +1725,10 @@
         },
         {
           "name": "FxSeqSlice",
-          "code": "FxSeqSlice:\n    source :@\n    int: begin end\n    return: @\n    slice:\n        throws: copy(@(FxThrows\\sequence))\n        count :int FxSeqBounds\\count(source begin end)\n        @:\n            info := FxSeqInfo\\get(source)\n            out := FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, begin + i)\n            FxKernel\\arrayWrite(target := out, index := i, value := value)\n            i += 1\n        return: out\n",
+          "code": "FxSeqSlice:\n    source :@\n    int: begin end\n    return: @\n    slice:\n        throws: copy(@(FxThrows\\sequence))\n        count :int FxSeqBounds\\count(source begin end)\n        @:\n            info := FxSeqInfo\\get(source)\n            out := FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, begin + i)\n            FxKernel\\arrayWrite(out, i, value)\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 317,
-          "sha256": "b608f3fe4dbed92ff1ca3fad953924c050ce66e9fc3fee7826bb488e920103f0",
+          "characters": 295,
+          "sha256": "f9f2e12bbb969a0ccf8a2fc7b859cac12ae8e33ff17d458ef6b7f8237c4af755",
           "nonblank_lines": 16
         },
         {
@@ -1741,10 +1741,10 @@
         },
         {
           "name": "FxSignatures",
-          "code": "FxSignatures:\n    @: inputs result\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            labels := FxLabels\\labels(length(inputs))\n            data := FxKernel\\signatureData(inputs := inputs, result := result, labels := labels)\n        Built :: data\n        return: @Built\n",
+          "code": "FxSignatures:\n    @: inputs result\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            labels := FxLabels\\labels(length(inputs))\n            data := FxKernel\\signatureData(inputs, result, labels)\n        Built :: data\n        return: @Built\n",
           "source": "src/generic_functions.lmx",
-          "characters": 213,
-          "sha256": "c9c467460f9c1e3ece49baae7a2a8fe48de2ce41ffa66b428b1fb11a3fac2eea",
+          "characters": 189,
+          "sha256": "97b02f6c46d0c51ed4044ed247b03040aed090c262da4df80eea0a8af55c0cc1",
           "nonblank_lines": 10
         },
         {
@@ -1781,10 +1781,10 @@
         },
         {
           "name": "FxTry",
-          "code": "FxTry:\n    @: operation args\n    return: @\n    attempt:\n        throws: copy(@(FxThrows\\kernel))\n        info :@ FxKernel\\signature(subject := operation)\n        return: FxKernel\\attempt(operation args info\\throws)\n",
+          "code": "FxTry:\n    @: operation args\n    return: @\n    attempt:\n        throws: copy(@(FxThrows\\kernel))\n        info :@ FxKernel\\signature(operation)\n        return: FxKernel\\attempt(operation args info\\throws)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 161,
-          "sha256": "e3bddc02022715bec6e6c643ab21907df387f683f718d945cfa45fca5e72aed2",
+          "characters": 152,
+          "sha256": "deb7380946695f51bc64a4ed889f506a0d8c47a61196a261d7f6c05fe9e4afc0",
           "nonblank_lines": 7
         },
         {
@@ -1797,18 +1797,18 @@
         },
         {
           "name": "FxValueSame",
-          "code": "FxValueSame:\n    @: first second same := 0\n    return: int\n    test:\n        throws: copy(@(FxThrows\\predicate))\n        if: same != 0\n            return: FxSeqPredicate\\truth(FxApply\\apply(same, FxTwo\\make(first second)))\n        firstArray :int FxKernel\\acceptsRequirement(\n            candidate := first,\n            requirement := FxEqualityTypes\\array[0]\n        )\n        secondArray :int FxKernel\\acceptsRequirement(\n            candidate := second,\n            requirement := FxEqualityTypes\\array[0]\n        )\n        if: firstArray != secondArray\n            return: 0\n        if: firstArray != 0\n            return: FxEqualFields\\equalFields(first second)\n        return: first@ = second@\n",
+          "code": "FxValueSame:\n    @: first second same := 0\n    return: int\n    test:\n        throws: copy(@(FxThrows\\predicate))\n        if: same != 0\n            return: FxSeqPredicate\\truth(FxApply\\apply(same, FxTwo\\make(first second)))\n        firstArray :int FxKernel\\acceptsRequirement(\n            first,\n            FxEqualityTypes\\array[0]\n        )\n        secondArray :int FxKernel\\acceptsRequirement(\n            second,\n            FxEqualityTypes\\array[0]\n        )\n        if: firstArray != secondArray\n            return: 0\n        if: firstArray != 0\n            return: FxEqualFields\\equalFields(first second)\n        return: first@ = second@\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 475,
-          "sha256": "b10a75245844f8f9a62668083c88d1615ada0bf57b1164d031a923ff5262fd54",
+          "characters": 427,
+          "sha256": "5d4a66af7d739faa2bd1fe86e61dd9407f5496cbf258cfb28cd3b2d7e173beb9",
           "nonblank_lines": 20
         },
         {
           "name": "FxWrap",
-          "code": "FxWrap:\n    @: contract engine payload failures policy := 0\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            info := FxKernel\\signature(subject := contract)\n            state := (merge(@FxEngineState, ()))\n        state\\engine := engine\n        state\\payload := payload\n        []char: valueExit := \"return: fx_answer@\\n\", voidExit := \"return\\n\"\n        exitText :@[]char @voidExit\n        if: info\\hasResult != 0\n            exitText := @valueExit\n        text :[]char FxConcat\\concat(\n            FxConcat\\concat(\"fx_frame :@ FxKernel\\\\currentCall(\\\\)\\nfx_engine :@ \\\\state\\\\engine\\nfx_answer :@ fx_engine(state := \\\\state\\\\payload, frame := fx_frame)\\n\", exitText@),\n            \"catch:\\n    outcome :@\\n    FxCallFailure:\\n        FxKernel\\\\raise(name := outcome\\\\failure, payload := outcome\\\\payload)\\n\"\n        )\n        @:\n            engineInfo := FxKernel\\signature(subject := engine)\n            escapingEngine := FxFailureFilter\\without(engineInfo\\throws \"FxCallFailure\")\n            allFailures := FxFailures\\union(failures, FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures escapingEngine)\n        return: FxBuild\\make(contract text state allFailures policy)\n",
+          "code": "FxWrap:\n    @: contract engine payload failures policy := 0\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            info := FxKernel\\signature(contract)\n            state := (merge(@FxEngineState, ()))\n        state\\engine := engine\n        state\\payload := payload\n        []char: valueExit := \"return: fx_answer@\\n\", voidExit := \"return\\n\"\n        exitText :@[]char @voidExit\n        if: info\\hasResult != 0\n            exitText := @valueExit\n        text :[]char FxConcat\\concat(\n            FxConcat\\concat(\"fx_frame :@ FxKernel\\\\currentCall(\\\\)\\nfx_engine :@ \\\\state\\\\engine\\nfx_answer :@ fx_engine(state := \\\\state\\\\payload, frame := fx_frame)\\n\", exitText@),\n            \"catch:\\n    outcome :@\\n    FxCallFailure:\\n        FxKernel\\\\raise(outcome\\\\failure, outcome\\\\payload)\\n\"\n        )\n        @:\n            engineInfo := FxKernel\\signature(engine)\n            escapingEngine := FxFailureFilter\\without(engineInfo\\throws \"FxCallFailure\")\n            allFailures := FxFailures\\union(failures, FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures escapingEngine)\n        return: FxBuild\\make(contract text state allFailures policy)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 925,
-          "sha256": "5c407d4ed266c37e1900e9894163031cc411a81821b033e4117b17d37feedc63",
+          "characters": 892,
+          "sha256": "897b4f107eface4c5d0b3e005b62ad368778a2f4d5245eaa08fcf75e4f3db234",
           "nonblank_lines": 24
         }
       ],
@@ -1901,10 +1901,10 @@
         },
         {
           "name": "FxBuild",
-          "code": "FxBuild:\n    contract :@\n    bodyText :[]char\n    @: state failures policy := 0\n    return: @\n    make:\n        throws: FxIndex FxKernelFailure FxTypeToken\n        @:\n            shape := FxKernel\\signature(subject := contract)\n            bodyGraph := sys.fromLmx(bodyText)\n            selectedPolicy := policy\n        if: selectedPolicy = 0\n            selectedPolicy := FxOwnPolicy\\make(contract)\n        return: FxKernel\\callable(contract shape\\names bodyGraph state failures selectedPolicy)\n",
+          "code": "FxBuild:\n    contract :@\n    bodyText :[]char\n    @: state failures policy := 0\n    return: @\n    make:\n        throws: FxIndex FxKernelFailure FxTypeToken\n        @:\n            shape := FxKernel\\signature(contract)\n            bodyGraph := sys.fromLmx(bodyText)\n            selectedPolicy := policy\n        if: selectedPolicy = 0\n            selectedPolicy := FxOwnPolicy\\make(contract)\n        return: FxKernel\\callable(contract shape\\names bodyGraph state failures selectedPolicy)\n",
           "source": "src/generic_functions.lmx",
-          "characters": 352,
-          "sha256": "89b9f7b9fcc40d62275323bca2d390a0bf42f27b80ba4ca0663e5a93baeeadcd",
+          "characters": 343,
+          "sha256": "4bf4b1d6e1811940674cfd24009d17c20b2e176d855e0c08b0bada3d7af1c43f",
           "nonblank_lines": 14
         },
         {
@@ -2037,10 +2037,10 @@
         },
         {
           "name": "FxPredicate",
-          "code": "FxPredicate:\n    operation :@\n    return: @\n    predicate:\n        throws: copy(@(FxThrows\\adapter))\n        @:\n            info := FxKernel\\signature(subject := operation)\n            booleanType := FxKernel\\normalizeType(token := FxBooleanToken[0])\n            contract := FxSignatures\\make(info\\inputTypes booleanType)\n            state := (merge(@FxPredicateState, ()))\n        state\\operation := operation\n        return: FxWrap\\make(contract, @(FxPredicateEngine\\run), state, info\\throws, FxFullPolicy\\make(operation))\n",
+          "code": "FxPredicate:\n    operation :@\n    return: @\n    predicate:\n        throws: copy(@(FxThrows\\adapter))\n        @:\n            info := FxKernel\\signature(operation)\n            booleanType := FxKernel\\normalizeType(FxBooleanToken[0])\n            contract := FxSignatures\\make(info\\inputTypes booleanType)\n            state := (merge(@FxPredicateState, ()))\n        state\\operation := operation\n        return: FxWrap\\make(contract, @(FxPredicateEngine\\run), state, info\\throws, FxFullPolicy\\make(operation))\n",
           "source": "src/generic_combinators.lmx",
-          "characters": 397,
-          "sha256": "2c76ec77dcc6598d83f4055fe47ec705c671da05d0b504a383ad870ce7778797",
+          "characters": 381,
+          "sha256": "f5ed6e0613b9117ca38cfffed349dcba2f3a314b9fd017ed4287beb9eb01049e",
           "nonblank_lines": 12
         },
         {
@@ -2117,18 +2117,18 @@
         },
         {
           "name": "FxSeqConcat",
-          "code": "FxSeqConcat:\n    parts :@\n    return: @\n    concat:\n        throws: copy(@(FxThrows\\sequence))\n        FxSeqInfo\\get(parts)\n        count :int length(parts)\n        @:\n            arrayType := []@\n            elementType\n        int: allDense := 1, i := 0\n        # Inspect all parts, including empty dense parts. Comparison uses\n        # canonical full element TypeRef references from the common type resolver.\n        while: i < count\n            @: part := FxSeqRead\\read(parts i), info := FxSeqInfo\\get(part)\n            if: i = 0\n                arrayType := info\\arrayType\n                elementType := info\\elementType\n            if: info\\dense = 0 || info\\elementType != elementType\n                allDense := 0\n            i += 1\n        if: count = 0 || allDense = 0\n            arrayType := []@\n        @: out := FxSeqAllocate\\make(arrayType 0), outInfo := FxSeqInfo\\get(out)\n        total :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            total := FxSeqSize\\sum(total, length(part), outInfo\\maxLength)\n            i += 1\n        sys.resize(out total)\n        at :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            int: partSize := length(part), j := 0\n            while: j < partSize\n                value :@ FxSeqRead\\read(part j)\n                FxKernel\\arrayWrite(target := out, index := at, value := value)\n                at += 1\n                j += 1\n            i += 1\n        return: out\n",
+          "code": "FxSeqConcat:\n    parts :@\n    return: @\n    concat:\n        throws: copy(@(FxThrows\\sequence))\n        FxSeqInfo\\get(parts)\n        count :int length(parts)\n        @:\n            arrayType := []@\n            elementType\n        int: allDense := 1, i := 0\n        # Inspect all parts, including empty dense parts. Comparison uses\n        # canonical full element TypeRef references from the common type resolver.\n        while: i < count\n            @: part := FxSeqRead\\read(parts i), info := FxSeqInfo\\get(part)\n            if: i = 0\n                arrayType := info\\arrayType\n                elementType := info\\elementType\n            if: info\\dense = 0 || info\\elementType != elementType\n                allDense := 0\n            i += 1\n        if: count = 0 || allDense = 0\n            arrayType := []@\n        @: out := FxSeqAllocate\\make(arrayType 0), outInfo := FxSeqInfo\\get(out)\n        total :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            total := FxSeqSize\\sum(total, length(part), outInfo\\maxLength)\n            i += 1\n        sys.resize(out total)\n        at :int 0\n        i := 0\n        while: i < count\n            part :@ FxSeqRead\\read(parts i)\n            int: partSize := length(part), j := 0\n            while: j < partSize\n                value :@ FxSeqRead\\read(part j)\n                FxKernel\\arrayWrite(out, at, value)\n                at += 1\n                j += 1\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 909,
-          "sha256": "576d222183dc947c26066f5d28746b529dc11a8f02d62b8d7e0df8cc36ec4e31",
+          "characters": 887,
+          "sha256": "55ead5a021506c8311235b1d0f11b8539b1e27617323256ec10dc0a9b6570679",
           "nonblank_lines": 43
         },
         {
           "name": "FxSeqInfo",
-          "code": "FxSeqInfo:\n    source :@\n    return: @\n    get:\n        throws: copy(@(FxThrows\\kernel))\n        return: FxKernel\\arrayInfo(source := source)\n",
+          "code": "FxSeqInfo:\n    source :@\n    return: @\n    get:\n        throws: copy(@(FxThrows\\kernel))\n        return: FxKernel\\arrayInfo(source)\n",
           "source": "src/sequences_core.lmx",
-          "characters": 102,
-          "sha256": "3d882d16a24d08b8ced23f5ce04a4562d18dd948ac1bf9775179cbf034beb6f7",
+          "characters": 94,
+          "sha256": "f703a0599e552eb5311a2dce6a7202097369579663ff1ab120ffe411e696018d",
           "nonblank_lines": 6
         },
         {
@@ -2141,18 +2141,18 @@
         },
         {
           "name": "FxSeqRead",
-          "code": "FxSeqRead:\n    source :@\n    index :int\n    return: @\n    read:\n        throws: FxKernelFailure FxTypeToken ReceiverIndex\n        return: FxKernel\\arrayRead(source := source, index := index)\n",
+          "code": "FxSeqRead:\n    source :@\n    index :int\n    return: @\n    read:\n        throws: FxKernelFailure FxTypeToken ReceiverIndex\n        return: FxKernel\\arrayRead(source, index)\n",
           "source": "src/sequences_core.lmx",
-          "characters": 140,
-          "sha256": "00302328403fbf6ebea962b9d954448254ec8494d30aa5c85dc1a2445378cb16",
+          "characters": 125,
+          "sha256": "b55b2eb50df4ad7393f7d4404be55fb91fa82c29f627e0d88192359dd478fe8d",
           "nonblank_lines": 7
         },
         {
           "name": "FxSeqReverse",
-          "code": "FxSeqReverse:\n    source :@\n    return: @\n    reverse:\n        throws: copy(@(FxThrows\\sequence))\n        info :@ FxSeqInfo\\get(source)\n        count :int length(source)\n        out :@ FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, count - 1 - i)\n            FxKernel\\arrayWrite(target := out, index := i, value := value)\n            i += 1\n        return: out\n",
+          "code": "FxSeqReverse:\n    source :@\n    return: @\n    reverse:\n        throws: copy(@(FxThrows\\sequence))\n        info :@ FxSeqInfo\\get(source)\n        count :int length(source)\n        out :@ FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, count - 1 - i)\n            FxKernel\\arrayWrite(out, i, value)\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 290,
-          "sha256": "967bfcc793ae5a18507be6b4b8e6707e04ac01c6a1e43134fb40a5dd4362c3fa",
+          "characters": 268,
+          "sha256": "3829129ab601876fa2b720d9e70dc5dc46088cdb33368a2b931df52ba290f2c9",
           "nonblank_lines": 14
         },
         {
@@ -2165,10 +2165,10 @@
         },
         {
           "name": "FxSeqSlice",
-          "code": "FxSeqSlice:\n    source :@\n    int: begin end\n    return: @\n    slice:\n        throws: copy(@(FxThrows\\sequence))\n        count :int FxSeqBounds\\count(source begin end)\n        @:\n            info := FxSeqInfo\\get(source)\n            out := FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, begin + i)\n            FxKernel\\arrayWrite(target := out, index := i, value := value)\n            i += 1\n        return: out\n",
+          "code": "FxSeqSlice:\n    source :@\n    int: begin end\n    return: @\n    slice:\n        throws: copy(@(FxThrows\\sequence))\n        count :int FxSeqBounds\\count(source begin end)\n        @:\n            info := FxSeqInfo\\get(source)\n            out := FxSeqAllocate\\make(info\\arrayType count)\n        i :int 0\n        while: i < count\n            value :@ FxSeqRead\\read(source, begin + i)\n            FxKernel\\arrayWrite(out, i, value)\n            i += 1\n        return: out\n",
           "source": "src/sequences.lmx",
-          "characters": 317,
-          "sha256": "b608f3fe4dbed92ff1ca3fad953924c050ce66e9fc3fee7826bb488e920103f0",
+          "characters": 295,
+          "sha256": "f9f2e12bbb969a0ccf8a2fc7b859cac12ae8e33ff17d458ef6b7f8237c4af755",
           "nonblank_lines": 16
         },
         {
@@ -2181,10 +2181,10 @@
         },
         {
           "name": "FxSignatures",
-          "code": "FxSignatures:\n    @: inputs result\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            labels := FxLabels\\labels(length(inputs))\n            data := FxKernel\\signatureData(inputs := inputs, result := result, labels := labels)\n        Built :: data\n        return: @Built\n",
+          "code": "FxSignatures:\n    @: inputs result\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            labels := FxLabels\\labels(length(inputs))\n            data := FxKernel\\signatureData(inputs, result, labels)\n        Built :: data\n        return: @Built\n",
           "source": "src/generic_functions.lmx",
-          "characters": 213,
-          "sha256": "c9c467460f9c1e3ece49baae7a2a8fe48de2ce41ffa66b428b1fb11a3fac2eea",
+          "characters": 189,
+          "sha256": "97b02f6c46d0c51ed4044ed247b03040aed090c262da4df80eea0a8af55c0cc1",
           "nonblank_lines": 10
         },
         {
@@ -2221,10 +2221,10 @@
         },
         {
           "name": "FxTry",
-          "code": "FxTry:\n    @: operation args\n    return: @\n    attempt:\n        throws: copy(@(FxThrows\\kernel))\n        info :@ FxKernel\\signature(subject := operation)\n        return: FxKernel\\attempt(operation args info\\throws)\n",
+          "code": "FxTry:\n    @: operation args\n    return: @\n    attempt:\n        throws: copy(@(FxThrows\\kernel))\n        info :@ FxKernel\\signature(operation)\n        return: FxKernel\\attempt(operation args info\\throws)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 161,
-          "sha256": "e3bddc02022715bec6e6c643ab21907df387f683f718d945cfa45fca5e72aed2",
+          "characters": 152,
+          "sha256": "deb7380946695f51bc64a4ed889f506a0d8c47a61196a261d7f6c05fe9e4afc0",
           "nonblank_lines": 7
         },
         {
@@ -2237,18 +2237,18 @@
         },
         {
           "name": "FxValueSame",
-          "code": "FxValueSame:\n    @: first second same := 0\n    return: int\n    test:\n        throws: copy(@(FxThrows\\predicate))\n        if: same != 0\n            return: FxSeqPredicate\\truth(FxApply\\apply(same, FxTwo\\make(first second)))\n        firstArray :int FxKernel\\acceptsRequirement(\n            candidate := first,\n            requirement := FxEqualityTypes\\array[0]\n        )\n        secondArray :int FxKernel\\acceptsRequirement(\n            candidate := second,\n            requirement := FxEqualityTypes\\array[0]\n        )\n        if: firstArray != secondArray\n            return: 0\n        if: firstArray != 0\n            return: FxEqualFields\\equalFields(first second)\n        return: first@ = second@\n",
+          "code": "FxValueSame:\n    @: first second same := 0\n    return: int\n    test:\n        throws: copy(@(FxThrows\\predicate))\n        if: same != 0\n            return: FxSeqPredicate\\truth(FxApply\\apply(same, FxTwo\\make(first second)))\n        firstArray :int FxKernel\\acceptsRequirement(\n            first,\n            FxEqualityTypes\\array[0]\n        )\n        secondArray :int FxKernel\\acceptsRequirement(\n            second,\n            FxEqualityTypes\\array[0]\n        )\n        if: firstArray != secondArray\n            return: 0\n        if: firstArray != 0\n            return: FxEqualFields\\equalFields(first second)\n        return: first@ = second@\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 475,
-          "sha256": "b10a75245844f8f9a62668083c88d1615ada0bf57b1164d031a923ff5262fd54",
+          "characters": 427,
+          "sha256": "5d4a66af7d739faa2bd1fe86e61dd9407f5496cbf258cfb28cd3b2d7e173beb9",
           "nonblank_lines": 20
         },
         {
           "name": "FxWrap",
-          "code": "FxWrap:\n    @: contract engine payload failures policy := 0\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            info := FxKernel\\signature(subject := contract)\n            state := (merge(@FxEngineState, ()))\n        state\\engine := engine\n        state\\payload := payload\n        []char: valueExit := \"return: fx_answer@\\n\", voidExit := \"return\\n\"\n        exitText :@[]char @voidExit\n        if: info\\hasResult != 0\n            exitText := @valueExit\n        text :[]char FxConcat\\concat(\n            FxConcat\\concat(\"fx_frame :@ FxKernel\\\\currentCall(\\\\)\\nfx_engine :@ \\\\state\\\\engine\\nfx_answer :@ fx_engine(state := \\\\state\\\\payload, frame := fx_frame)\\n\", exitText@),\n            \"catch:\\n    outcome :@\\n    FxCallFailure:\\n        FxKernel\\\\raise(name := outcome\\\\failure, payload := outcome\\\\payload)\\n\"\n        )\n        @:\n            engineInfo := FxKernel\\signature(subject := engine)\n            escapingEngine := FxFailureFilter\\without(engineInfo\\throws \"FxCallFailure\")\n            allFailures := FxFailures\\union(failures, FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures escapingEngine)\n        return: FxBuild\\make(contract text state allFailures policy)\n",
+          "code": "FxWrap:\n    @: contract engine payload failures policy := 0\n    return: @\n    make:\n        throws: copy(@(FxThrows\\selection))\n        @:\n            info := FxKernel\\signature(contract)\n            state := (merge(@FxEngineState, ()))\n        state\\engine := engine\n        state\\payload := payload\n        []char: valueExit := \"return: fx_answer@\\n\", voidExit := \"return\\n\"\n        exitText :@[]char @voidExit\n        if: info\\hasResult != 0\n            exitText := @valueExit\n        text :[]char FxConcat\\concat(\n            FxConcat\\concat(\"fx_frame :@ FxKernel\\\\currentCall(\\\\)\\nfx_engine :@ \\\\state\\\\engine\\nfx_answer :@ fx_engine(state := \\\\state\\\\payload, frame := fx_frame)\\n\", exitText@),\n            \"catch:\\n    outcome :@\\n    FxCallFailure:\\n        FxKernel\\\\raise(outcome\\\\failure, outcome\\\\payload)\\n\"\n        )\n        @:\n            engineInfo := FxKernel\\signature(engine)\n            escapingEngine := FxFailureFilter\\without(engineInfo\\throws \"FxCallFailure\")\n            allFailures := FxFailures\\union(failures, FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures escapingEngine)\n        return: FxBuild\\make(contract text state allFailures policy)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 925,
-          "sha256": "5c407d4ed266c37e1900e9894163031cc411a81821b033e4117b17d37feedc63",
+          "characters": 892,
+          "sha256": "897b4f107eface4c5d0b3e005b62ad368778a2f4d5245eaa08fcf75e4f3db234",
           "nonblank_lines": 24
         }
       ],

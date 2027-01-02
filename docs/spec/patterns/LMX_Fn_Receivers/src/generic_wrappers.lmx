@@ -39,7 +39,7 @@ FxOnce:
     once:
         throws: copy(@(FxThrows\adapter))
         @:
-            info := FxKernel\signature(subject := operation)
+            info := FxKernel\signature(operation)
             contract := FxSignatures\make(info\inputTypes info\resultType)
             state := (merge(@FxLazyState, ()))
         state\operation := operation
@@ -52,7 +52,7 @@ FxLazy:
     return: @
     lazy:
         throws: copy(@(FxThrows\adapter))
-        info :@ FxKernel\signature(subject := operation)
+        info :@ FxKernel\signature(operation)
         if: info\explicitArity != 0
             throw: FxArity()
         return: FxOnce\once(operation := operation)
@@ -192,8 +192,8 @@ FxRecover:
     recover:
         throws: copy(@(FxThrows\adapter))
         @:
-            info := FxKernel\signature(subject := operation)
-            handlerInfo := FxKernel\signature(subject := handler)
+            info := FxKernel\signature(operation)
+            handlerInfo := FxKernel\signature(handler)
             contract := FxSignatures\make(info\inputTypes info\resultType)
             state := (merge(@FxRecoverState, ()))
         state\operation := operation
@@ -239,7 +239,7 @@ FxTraceEngine:
         ---
         @:
             value := FxFrameApply\apply(activeFrame)
-            info := FxKernel\signature(subject := activeState\operation)
+            info := FxKernel\signature(activeState\operation)
         FxTraceEmit\emit(activeState\sink, "return", FxFrameObserve\observe(activeFrame), value, info\hasResult)
         succeeded := 1
         return: value
@@ -252,8 +252,8 @@ FxTrace:
     trace:
         throws: copy(@(FxThrows\adapter))
         @:
-            info := FxKernel\signature(subject := operation)
-            sinkInfo := FxKernel\signature(subject := sink)
+            info := FxKernel\signature(operation)
+            sinkInfo := FxKernel\signature(sink)
             contract := FxSignatures\make(info\inputTypes info\resultType)
             failures := FxFailures\union(info\throws sinkInfo\throws)
             state := (merge(@FxTraceState, ()))

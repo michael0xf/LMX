@@ -63,7 +63,7 @@ FxSeqSlice:
         i :int 0
         while: i < count
             value :@ FxSeqRead\read(source, begin + i)
-            FxKernel\arrayWrite(target := out, index := i, value := value)
+            FxKernel\arrayWrite(out, i, value)
             i += 1
         return: out
 
@@ -78,7 +78,7 @@ FxSeqReverse:
         i :int 0
         while: i < count
             value :@ FxSeqRead\read(source, count - 1 - i)
-            FxKernel\arrayWrite(target := out, index := i, value := value)
+            FxKernel\arrayWrite(out, i, value)
             i += 1
         return: out
 
@@ -108,7 +108,7 @@ FxSeqCompress:
         while: i < count
             if: flags[i] != 0
                 value :@ FxSeqRead\read(source i)
-                FxKernel\arrayWrite(target := out, index := written, value := value)
+                FxKernel\arrayWrite(out, written, value)
                 written += 1
             i += 1
         return: out
@@ -151,7 +151,7 @@ FxSeqConcat:
             int: partSize := length(part), j := 0
             while: j < partSize
                 value :@ FxSeqRead\read(part j)
-                FxKernel\arrayWrite(target := out, index := at, value := value)
+                FxKernel\arrayWrite(out, at, value)
                 at += 1
                 j += 1
             i += 1
@@ -316,7 +316,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 3620 | 5884 | 174 |
+| LMX | 3532 | 5772 | 174 |
 | Julia | <span style="color:#176233"><u>2529</u></span> | 3417 | 114 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

@@ -34,8 +34,8 @@ FxCompose:
     compose:
         throws: copy(@(FxThrows\adapter))
         @:
-            a := FxKernel\signature(subject := outer)
-            b := FxKernel\signature(subject := inner)
+            a := FxKernel\signature(outer)
+            b := FxKernel\signature(inner)
         if: a\explicitArity != 1 || b\hasResult = 0
             throw: FxArity()
         @:
@@ -89,7 +89,7 @@ func Pipe[A,B,C any](first func(A) B, second func(B) C) func(A) C {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 708 |
+| LMX | 690 |
 | Java | 308 |
 | Go | 178 |
 

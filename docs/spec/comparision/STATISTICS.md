@@ -150,27 +150,27 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 
 | Набор / ID | Операции | LMX — реализация | Контроль |
 | --- | --- | --- | --- |
-| Julia / JI01 | Упорядоченные обходы, предикаты и свёртки | 4619 | <span style="color:#176233"><u>2758</u></span> |
-| Julia / JI02 | Границы, маски и устройство массивов | 3620 | <span style="color:#176233"><u>2529</u></span> |
-| Julia / JI03 | Изменение диапазона с сохранением target | 2408 | <span style="color:#176233"><u>1230</u></span> |
+| Julia / JI01 | Упорядоченные обходы, предикаты и свёртки | 4597 | <span style="color:#176233"><u>2758</u></span> |
+| Julia / JI02 | Границы, маски и устройство массивов | 3532 | <span style="color:#176233"><u>2529</u></span> |
+| Julia / JI03 | Изменение диапазона с сохранением target | 2320 | <span style="color:#176233"><u>1230</u></span> |
 | Julia / JI04 | Сортировка, уникальность и группировка | 2366 | <span style="color:#176233"><u>1614</u></span> |
-| Perl / PI01 | Общие последовательные коллекции | 2815 | <span style="color:#176233"><u>1387</u></span> |
-| Perl / PI02 | Срез и изменение диапазона | 3379 | <span style="color:#176233"><u>1168</u></span> |
+| Perl / PI01 | Общие последовательные коллекции | 2793 | <span style="color:#176233"><u>1387</u></span> |
+| Perl / PI02 | Срез и изменение диапазона | 3247 | <span style="color:#176233"><u>1168</u></span> |
 | Perl / PI03 | Стабильная сортировка и unique | 1614 | <span style="color:#176233"><u>1174</u></span> |
 | Perl / PI04 | Группировка с произвольным ключом | 752 | <span style="color:#176233"><u>568</u></span> |
 | Perl / PI05 | Композиция записей и копирование data-графа | <span style="color:#176233"><u>68</u></span> | 1002 |
 | Perl / PI06 | Полный синхронный bracket | <span style="color:#176233"><u>401</u></span> | 454 |
-| Perl / PI07 | Построение шаблонов и операции над regex-движком | 8328 | <span style="color:#176233"><u>3999</u></span> |
-| Common Lisp (SBCL) / SI01 | Обходы, фильтрация и свёртка | 2005 | <span style="color:#176233"><u>1503</u></span> |
+| Perl / PI07 | Построение шаблонов и операции над regex-движком | 8402 | <span style="color:#176233"><u>3999</u></span> |
+| Common Lisp (SBCL) / SI01 | Обходы, фильтрация и свёртка | 1961 | <span style="color:#176233"><u>1503</u></span> |
 | Common Lisp (SBCL) / SI02 | Короткие предикаты, первый индекс и запись значения | 1375 | <span style="color:#176233"><u>674</u></span> |
 | Common Lisp (SBCL) / SI03 | Устойчивая сортировка и первые уникальные элементы | 1614 | <span style="color:#176233"><u>1218</u></span> |
-| Common Lisp (SBCL) / SI04 | Замена диапазона и сохранение target | 1705 | <span style="color:#176233"><u>1262</u></span> |
-| Common Lisp (SBCL) / SI05 | Частичное применение произвольной конечной функции | 505 | <span style="color:#176233"><u>454</u></span> |
-| Common Lisp (SBCL) / SI06 | Мемоизация с явным равенством полного ключа | 1138 | <span style="color:#176233"><u>508</u></span> |
-| Haskell / H01 | apply | 2051 | <span style="color:#176233"><u>79</u></span> |
-| Haskell / H03 | partial | 14381 | <span style="color:#176233"><u>699</u></span> |
-| Haskell / H06 | compose | 13610 | <span style="color:#176233"><u>389</u></span> |
-| Haskell / H07 | lazy, once | 13836 | <span style="color:#176233"><u>1309</u></span> |
+| Common Lisp (SBCL) / SI04 | Замена диапазона и сохранение target | 1617 | <span style="color:#176233"><u>1262</u></span> |
+| Common Lisp (SBCL) / SI05 | Частичное применение произвольной конечной функции | 496 | <span style="color:#176233"><u>454</u></span> |
+| Common Lisp (SBCL) / SI06 | Мемоизация с явным равенством полного ключа | 1120 | <span style="color:#176233"><u>508</u></span> |
+| Haskell / H01 | apply | 2042 | <span style="color:#176233"><u>79</u></span> |
+| Haskell / H03 | partial | 14137 | <span style="color:#176233"><u>699</u></span> |
+| Haskell / H06 | compose | 13364 | <span style="color:#176233"><u>389</u></span> |
+| Haskell / H07 | lazy, once | 13590 | <span style="color:#176233"><u>1309</u></span> |
 | Haskell / H09 | Cycles\iterate | <span style="color:#176233"><u>73</u></span> | 644 |
 | Haskell / V02 | between | <span style="color:#176233"><u>169</u></span> | 315 |
 | Haskell / R01 | derive / record composition | <span style="color:#176233"><u>68</u></span> | 108 |

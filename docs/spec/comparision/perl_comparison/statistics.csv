@@ -71,9 +71,9 @@ client,P23,"Ленивый итератор, в котором ноль не о�
 client,P24,Освобождение ресурса при успехе и исключении,LMX процедурный,procedural,791,1274,53,1274,8eff5300303dc7d9579cc073fb47f4c9f1cb976892df149b4eb55423a18d73a1
 client,P24,Освобождение ресурса при успехе и исключении,LMX функциональный,functional,674,1104,46,1104,5cdd9773ecdf2c6c186ce3397459ca2165da41ec39dd72cda823b1555c8312f7
 client,P24,Освобождение ресурса при успехе и исключении,Perl,foreign,365,521,18,521,15c07abce9af1e0a0d3137b3c5109405e2b1f5ff2f5e43b6ea34c6fd9e271327
-implementation,PI01,Общие последовательные коллекции,LMX,shared,2815,4523,144,4523,bdd5e827177c90ec245dd01d130fb5dfe6110a48f4312277aa92edd883360432
+implementation,PI01,Общие последовательные коллекции,LMX,shared,2815,4523,144,4523,82debaa17575597fa3945f54886c91bdcc30641af30de5a4f5a70a97256f9e5c
 implementation,PI01,Общие последовательные коллекции,Perl,shared,1387,1937,85,1937,2cdb73ee39d5da97327beecdf4be8d8540ef8caed8955e653a11bfa6acad17d9
-implementation,PI02,Срез и изменение диапазона,LMX,shared,3379,5088,134,5088,0d493a3e54b08098f3a89e4705e726c14db3a763c236d75a82f54a5a288e4658
+implementation,PI02,Срез и изменение диапазона,LMX,shared,3379,5088,134,5088,170558bf60d2ba04378ed0aac110c09d8b03a155df45f67ead10ee548c4e5683
 implementation,PI02,Срез и изменение диапазона,Perl,shared,1168,1532,50,1532,e235b4787c9f5f40323dc2db5295dfacbd468a3d90cf70abe493a052e5b48c53
 implementation,PI03,Стабильная сортировка и unique,LMX,shared,1614,3137,84,3137,0f670168b901b92239a65c744be9c89017508d0ef747a0d3d39c6364610f6e8a
 implementation,PI03,Стабильная сортировка и unique,Perl,shared,1174,1745,55,1745,739b7dbb19e3cb89f723fdbdc12e5eb4c60899f79aa000d7ccca01c669317937
@@ -83,5 +83,5 @@ implementation,PI05,Композиция записей и копировани�
 implementation,PI05,Композиция записей и копирование data-графа,Perl,shared,1002,1370,44,1370,6054dc4848b78f150aea41928f188ed697294741d0a93929c7fc785d5b2509dc
 implementation,PI06,Полный синхронный bracket,LMX,shared,401,575,16,575,9e4f0c5d70c903d33151c563d85bfd87cbeb78dbec0895fb5c2bf2ff4d82496d
 implementation,PI06,Полный синхронный bracket,Perl,shared,454,637,23,637,913d7320a0c14f895b748ad654921fb7b147efe214d74c3afd01fe2defa26f0e
-implementation,PI07,Построение шаблонов и операции над regex-движком,LMX,shared,8426,12192,363,12192,306062f656c49472c33a926cff8210bb1ac99a02dd7dbde263e737492adc25f6
+implementation,PI07,Построение шаблонов и операции над regex-движком,LMX,shared,8426,12192,363,12192,642be05709975c785541d9b7611a13b34e72bfe7cd3581e38e005b100fa12ceb
 implementation,PI07,Построение шаблонов и операции над regex-движком,Perl,shared,3999,5209,168,5209,e1ab33074a7c5b5b6327e6d01bc6fadd8fb255ada654584034cd3ad676e0286d

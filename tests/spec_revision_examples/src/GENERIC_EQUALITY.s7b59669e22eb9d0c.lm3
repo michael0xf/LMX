@@ -10,12 +10,12 @@ FxValueSame:
         if: same != 0
             return: FxSeqPredicate\truth(FxApply\apply(same, FxTwo\make(first second)))
         firstArray :int FxKernel\acceptsRequirement(
-            candidate := first,
-            requirement := FxEqualityTypes\array[0]
+            first,
+            FxEqualityTypes\array[0]
         )
         secondArray :int FxKernel\acceptsRequirement(
-            candidate := second,
-            requirement := FxEqualityTypes\array[0]
+            second,
+            FxEqualityTypes\array[0]
         )
         if: firstArray != secondArray
             return: 0

@@ -48,7 +48,7 @@ FxOnce:
     once:
         throws: copy(@(FxThrows\adapter))
         @:
-            info := FxKernel\signature(subject := operation)
+            info := FxKernel\signature(operation)
             contract := FxSignatures\make(info\inputTypes info\resultType)
             state := (merge(@FxLazyState, ()))
         state\operation := operation
@@ -60,7 +60,7 @@ FxLazy:
     return: @
     lazy:
         throws: copy(@(FxThrows\adapter))
-        info :@ FxKernel\signature(subject := operation)
+        info :@ FxKernel\signature(operation)
         if: info\explicitArity != 0
             throw: FxArity()
         return: FxOnce\once(operation := operation)
@@ -226,8 +226,8 @@ separate interruption models. All runtime statuses remain NOT_RUN.
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 1014 | 46 | 1469 |
-| All reachable LMX source roots, counted once | 13836 | 711 | 21102 |
+| LMX entry definitions shown above | 996 | 46 | 1447 |
+| All reachable LMX source roots, counted once | 13590 | 711 | 20798 |
 | Complete Haskell comparison module | 1309 | 35 | 1639 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

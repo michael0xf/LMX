@@ -28,7 +28,7 @@ FxFilter:
             # Keep filter's established ordinary int-result admission channel.
             flag :int flagRecord@
             if: flag != 0
-                FxKernel\arrayWrite(target := result, index := used, value := item)
+                FxKernel\arrayWrite(result, used, item)
                 used += 1
             i += 1
         sys.resize(result used)
@@ -60,7 +60,7 @@ FxSeqCompress:
         while: i < count
             if: flags[i] != 0
                 value :@ FxSeqRead\read(source i)
-                FxKernel\arrayWrite(target := out, index := written, value := value)
+                FxKernel\arrayWrite(out, written, value)
                 written += 1
             i += 1
         return: out

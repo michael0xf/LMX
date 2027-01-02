@@ -158,7 +158,7 @@ FxSignatures:
         throws: copy(@(FxThrows\selection))
         @:
             labels := FxLabels\labels(length(inputs))
-            data := FxKernel\signatureData(inputs := inputs, result := result, labels := labels)
+            data := FxKernel\signatureData(inputs, result, labels)
         Built :: data
         return: @Built
 
@@ -170,7 +170,7 @@ FxBuild:
     make:
         throws: FxIndex FxKernelFailure FxTypeToken
         @:
-            shape := FxKernel\signature(subject := contract)
+            shape := FxKernel\signature(contract)
             bodyGraph := sys.fromLmx(bodyText)
             selectedPolicy := policy
         if: selectedPolicy = 0
@@ -235,7 +235,7 @@ FxCaptureOne:
     return: @
     capture:
         throws: copy(@(FxThrows\selection)) FxRecordArity
-        T :lmx FxKernel\normalizeType(token := requirement)
+        T :lmx FxKernel\normalizeType(requirement)
         return: FxCaptureValue\capture(T sourceRecord@)
 
 FxCapturePrefix:
@@ -262,7 +262,7 @@ FxPartial:
     return: @
     partial:
         throws: copy(@(FxThrows\capture))
-        @: target := operation, info := FxKernel\signature(subject := target)
+        @: target := operation, info := FxKernel\signature(target)
         int: n := length(info\inputTypes), k := length(prefix)
         if: k > n
             throw: FxArity()
@@ -314,7 +314,7 @@ FxLambdaStages:
             engine := @(FxForwardEngine\run)
             failures := info\throws
         if: k + 1 < n
-            ownResult := FxKernel\normalizeType(token := FxTypeTokens\reference[0])
+            ownResult := FxKernel\normalizeType(FxTypeTokens\reference[0])
             engine := @(FxLambdaMiddleEngine\run)
             failures := FxFailures\union(failures, FxStageFailures\names())
         @:
@@ -336,7 +336,7 @@ FxLambda:
     return: @
     lambda:
         throws: copy(@(FxThrows\adapter))
-        @: info := FxKernel\signature(subject := operation), emptyPrefix := ()
+        @: info := FxKernel\signature(operation), emptyPrefix := ()
         return: FxLambdaStages\build(operation info emptyPrefix)
 
 FxFlip:
@@ -344,7 +344,7 @@ FxFlip:
     return: @
     flip:
         throws: copy(@(FxThrows\permutation))
-        info :@ FxKernel\signature(subject := operation)
+        info :@ FxKernel\signature(operation)
         n :int length(info\inputTypes)
         if: n < 2
             throw: FxArity()
@@ -386,7 +386,7 @@ FxUncurryEngine:
             ---
             entries :@ (copy(()))
             if: n != 0
-                supplied :@ FxKernel\frameSlot(activeFrame, i, demand := 0)
+                supplied :@ FxKernel\frameSlot(activeFrame, i, 0)
                 if: supplied\supplied != 0
                     entries := FxOne\make(FxActualEntry\make(0 activeFrame i))
             ---
@@ -410,7 +410,7 @@ FxUncurry:
     uncurry:
         throws: copy(@(FxThrows\selection))
         @:
-            info := FxKernel\signature(subject := contract)
+            info := FxKernel\signature(contract)
             state := (merge(@FxUncurryState, ()))
         state\operation := operation
         state\contract := contract

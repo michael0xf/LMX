@@ -112,7 +112,7 @@ FxCaptureOne:
     return: @
     capture:
         throws: copy(@(FxThrows\selection)) FxRecordArity
-        T :lmx FxKernel\normalizeType(token := requirement)
+        T :lmx FxKernel\normalizeType(requirement)
         return: FxCaptureValue\capture(T \sourceRecord)
 ```
 

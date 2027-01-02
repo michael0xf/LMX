@@ -47,7 +47,7 @@ FxFnReadyCodesExample:
         throws: copy(@(FxThrows\fixture))
         @:
             made := (type(FxFnReadySamples\number) FxToOperand\`->` (type(FxFnReadySamples\scale) type(FxFnReadySamples\reference) type(FxFnReadySamples\number)))
-            info := FxKernel\signature(subject := made)
+            info := FxKernel\signature(made)
         sys.assert(length(info\inputTypes) = 3)
         sys.assert(info\hasResult = 1)
         selected :@made @(FxFnMixedTarget\run)
@@ -75,7 +75,7 @@ FxFnUninitExample:
         tokens[2] := FxFnUninitSamples\reference[0]
         @:
             made := FxToTypes\`->`(inputs := tokens, result := FxFnUninitSamples\integral[0])
-            info := FxKernel\signature(subject := made)
+            info := FxKernel\signature(made)
         sys.assert(length(info\inputTypes) = 3)
         sys.assert(info\hasResult = 1)
         selected :@made @(FxFnMixedTarget\run)
@@ -103,12 +103,12 @@ FxFnProcedureExample:
     run:
         throws: copy(@(FxThrows\capture))
         FxFnProcedureState\calls := 0
-        original :@ FxKernel\signature(subject := @(FxFnProcedureTarget\run))
+        original :@ FxKernel\signature(@(FxFnProcedureTarget\run))
         sys.assert(original\hasResult = 0)
         tokens :[]@ []
         @:
             made := FxToTypes\`->`(inputs := tokens, result := original\resultType)
-            info := FxKernel\signature(subject := made)
+            info := FxKernel\signature(made)
         sys.assert(length(info\inputTypes) = 0)
         sys.assert(info\hasResult = 0)
         sys.assert(FxFnProcedureState\calls = 0)

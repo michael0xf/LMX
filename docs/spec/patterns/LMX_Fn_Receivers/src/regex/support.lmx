@@ -165,7 +165,7 @@ RxIsPattern:
         throws: copy(@(FxThrows\pattern))
         # Read the existing directed interface check without trial execution.
         # Unresolved compatibility is a service failure, never a false result.
-        return: FxKernel\acceptsRequirement(candidate := value, requirement := Pattern)
+        return: FxKernel\acceptsRequirement(value, Pattern)
 
 RxNormalize:
     value :@

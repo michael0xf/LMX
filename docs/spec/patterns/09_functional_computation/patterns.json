@@ -593,15 +593,15 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxBounce:\n    done :int 0\n    value :@ 0\n    next :@ 0\n\nFxDone:\n    value :@\n    return: @FxBounce\n    done:\n        result :@ (merge(@FxBounce, ()))\n        result\\done := 1\n        result\\value := value\n        return: result\n\nFxMore:\n    thunk :@\n    return: @\n    more:\n        throws: FxArity FxKernelFailure FxTypeToken\n        shape :@ FxKernel\\signature(subject := thunk)\n        if: length(shape\\inputTypes) != 0\n            throw: FxArity()\n        result :@ (merge(@FxBounce, ()))\n        result\\next := thunk\n        return: result\n\nFxTrampoline:\n    current :@FxBounce\n    return: @\n    trampoline:\n        throws: copy(@(FxThrows\\call))\n        empty :@ (copy(()))\n        while: current\\done = 0\n            record :@ FxApply\\apply(current\\next empty)\n            current := record@\n        return: current\\value\n",
+          "code": "FxBounce:\n    done :int 0\n    value :@ 0\n    next :@ 0\n\nFxDone:\n    value :@\n    return: @FxBounce\n    done:\n        result :@ (merge(@FxBounce, ()))\n        result\\done := 1\n        result\\value := value\n        return: result\n\nFxMore:\n    thunk :@\n    return: @\n    more:\n        throws: FxArity FxKernelFailure FxTypeToken\n        shape :@ FxKernel\\signature(thunk)\n        if: length(shape\\inputTypes) != 0\n            throw: FxArity()\n        result :@ (merge(@FxBounce, ()))\n        result\\next := thunk\n        return: result\n\nFxTrampoline:\n    current :@FxBounce\n    return: @\n    trampoline:\n        throws: copy(@(FxThrows\\call))\n        empty :@ (copy(()))\n        while: current\\done = 0\n            record :@ FxApply\\apply(current\\next empty)\n            current := record@\n        return: current\\value\n",
           "notes_ru": "Основной листинг — точные определения FxBounce, FxDone, FxMore, FxTrampoline из действующих исходников пакета. Публичные операции являются частью ядра; общие зависимости посчитаны отдельно в [реестре](IMPLEMENTATION_DEPENDENCIES.md). Другая версия библиотеки для этого примера не выбирается. Сам этот фрагмент не объявлен самостоятельной реализацией ядра.",
           "notes_en": "The primary listing is the exact production definitions FxBounce, FxDone, FxMore, FxTrampoline. Public operations belong to the single core; shared dependencies are measured separately in the dependency ledger. No alternate library edition is selected. This component fragment is not presented as a standalone kernel implementation.",
           "primary_variant": "core",
           "metrics": {
-            "characters": 547,
+            "characters": 538,
             "nonblank_lines": 33,
-            "utf8_bytes": 828,
-            "sha256": "c29502cc5d3d576315dd79e19964997d287bde243d2e012e3d4eba7c553980d3"
+            "utf8_bytes": 817,
+            "sha256": "16c8807a4b263a78e42723fcf57c14217d93a16d62382792978bf2fd2792d225"
           }
         },
         {
@@ -651,7 +651,7 @@
       ],
       "variants": {
         "LMX": {
-          "core": "FxBounce:\n    done :int 0\n    value :@ 0\n    next :@ 0\n\nFxDone:\n    value :@\n    return: @FxBounce\n    done:\n        result :@ (merge(@FxBounce, ()))\n        result\\done := 1\n        result\\value := value\n        return: result\n\nFxMore:\n    thunk :@\n    return: @\n    more:\n        throws: FxArity FxKernelFailure FxTypeToken\n        shape :@ FxKernel\\signature(subject := thunk)\n        if: length(shape\\inputTypes) != 0\n            throw: FxArity()\n        result :@ (merge(@FxBounce, ()))\n        result\\next := thunk\n        return: result\n\nFxTrampoline:\n    current :@FxBounce\n    return: @\n    trampoline:\n        throws: copy(@(FxThrows\\call))\n        empty :@ (copy(()))\n        while: current\\done = 0\n            record :@ FxApply\\apply(current\\next empty)\n            current := record@\n        return: current\\value\n"
+          "core": "FxBounce:\n    done :int 0\n    value :@ 0\n    next :@ 0\n\nFxDone:\n    value :@\n    return: @FxBounce\n    done:\n        result :@ (merge(@FxBounce, ()))\n        result\\done := 1\n        result\\value := value\n        return: result\n\nFxMore:\n    thunk :@\n    return: @\n    more:\n        throws: FxArity FxKernelFailure FxTypeToken\n        shape :@ FxKernel\\signature(thunk)\n        if: length(shape\\inputTypes) != 0\n            throw: FxArity()\n        result :@ (merge(@FxBounce, ()))\n        result\\next := thunk\n        return: result\n\nFxTrampoline:\n    current :@FxBounce\n    return: @\n    trampoline:\n        throws: copy(@(FxThrows\\call))\n        empty :@ (copy(()))\n        while: current\\done = 0\n            record :@ FxApply\\apply(current\\next empty)\n            current := record@\n        return: current\\value\n"
         },
         "Haskell": {
           "implementation": "module Bounce (Bounce, done, more, run) where\n\ndata Bounce a = Done a | More (() -> Bounce a)\n\ndone :: a -> Bounce a\ndone = Done\n\nmore :: (() -> Bounce a) -> Bounce a\nmore = More\n\nrun :: Bounce a -> a\nrun (Done answer) = answer\nrun (More next) = run (next ())\n"
@@ -1300,15 +1300,15 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxPartial:\n    @: operation prefix\n    return: @\n    partial:\n        throws: copy(@(FxThrows\\capture))\n        @: target := operation, info := FxKernel\\signature(subject := target)\n        int: n := length(info\\inputTypes), k := length(prefix)\n        if: k > n\n            throw: FxArity()\n        @:\n            captured := FxCapturePrefix\\capture(info\\inputTypes prefix)\n            remaining := FxSlice\\slice(info\\inputTypes, k, n - k)\n            contract := FxSignatures\\make(remaining info\\resultType)\n            policy := FxPrefixPolicy\\make(target captured)\n            emptyPayload := ()\n        return: FxWrap\\make(contract, @(FxForwardEngine\\run), emptyPayload, info\\throws, policy)\n",
+          "code": "FxPartial:\n    @: operation prefix\n    return: @\n    partial:\n        throws: copy(@(FxThrows\\capture))\n        @: target := operation, info := FxKernel\\signature(target)\n        int: n := length(info\\inputTypes), k := length(prefix)\n        if: k > n\n            throw: FxArity()\n        @:\n            captured := FxCapturePrefix\\capture(info\\inputTypes prefix)\n            remaining := FxSlice\\slice(info\\inputTypes, k, n - k)\n            contract := FxSignatures\\make(remaining info\\resultType)\n            policy := FxPrefixPolicy\\make(target captured)\n            emptyPayload := ()\n        return: FxWrap\\make(contract, @(FxForwardEngine\\run), emptyPayload, info\\throws, policy)\n",
           "notes_ru": "Основной листинг — точные определения FxPartial из действующих исходников пакета. Публичные операции являются частью ядра; общие зависимости посчитаны отдельно в [реестре](IMPLEMENTATION_DEPENDENCIES.md). Другая версия библиотеки для этого примера не выбирается. Сам этот фрагмент не объявлен самостоятельной реализацией ядра.",
           "notes_en": "The primary listing is the exact production definitions FxPartial. Public operations belong to the single core; shared dependencies are measured separately in the dependency ledger. No alternate library edition is selected. This component fragment is not presented as a standalone kernel implementation.",
           "primary_variant": "core",
           "metrics": {
-            "characters": 505,
+            "characters": 496,
             "nonblank_lines": 16,
-            "utf8_bytes": 697,
-            "sha256": "bb44c6d999fb66ceb9a241ed106910cfa6232f0ebdf7f38deb91a1fbfa3d9e2f"
+            "utf8_bytes": 686,
+            "sha256": "0f1d3e8a8bc7c5ed95b4a568b984db021846bdbfe1e805256cca4f5339012578"
           }
         },
         {
@@ -1346,7 +1346,7 @@
       ],
       "variants": {
         "LMX": {
-          "core": "FxPartial:\n    @: operation prefix\n    return: @\n    partial:\n        throws: copy(@(FxThrows\\capture))\n        @: target := operation, info := FxKernel\\signature(subject := target)\n        int: n := length(info\\inputTypes), k := length(prefix)\n        if: k > n\n            throw: FxArity()\n        @:\n            captured := FxCapturePrefix\\capture(info\\inputTypes prefix)\n            remaining := FxSlice\\slice(info\\inputTypes, k, n - k)\n            contract := FxSignatures\\make(remaining info\\resultType)\n            policy := FxPrefixPolicy\\make(target captured)\n            emptyPayload := ()\n        return: FxWrap\\make(contract, @(FxForwardEngine\\run), emptyPayload, info\\throws, policy)\n"
+          "core": "FxPartial:\n    @: operation prefix\n    return: @\n    partial:\n        throws: copy(@(FxThrows\\capture))\n        @: target := operation, info := FxKernel\\signature(target)\n        int: n := length(info\\inputTypes), k := length(prefix)\n        if: k > n\n            throw: FxArity()\n        @:\n            captured := FxCapturePrefix\\capture(info\\inputTypes prefix)\n            remaining := FxSlice\\slice(info\\inputTypes, k, n - k)\n            contract := FxSignatures\\make(remaining info\\resultType)\n            policy := FxPrefixPolicy\\make(target captured)\n            emptyPayload := ()\n        return: FxWrap\\make(contract, @(FxForwardEngine\\run), emptyPayload, info\\throws, policy)\n"
         },
         "Haskell": {
           "implementation": "{-# LANGUAGE DataKinds, GADTs, KindSignatures, TypeFamilies, TypeOperators #-}\nmodule Partial (Args(..), Callable(..), Append, appendArgs, partial) where\nimport Data.Kind (Type)\n\ndata Args (types :: [Type]) where\n  Nil :: Args '[]\n  (:&) :: value -> Args rest -> Args (value ': rest)\ninfixr 5 :&\n\ntype family Append prefix rest where\n  Append '[] rest = rest\n  Append (value ': prefix) rest = value ': Append prefix rest\n\nappendArgs :: Args prefix -> Args rest -> Args (Append prefix rest)\nappendArgs Nil rest = rest\nappendArgs (value :& prefix) rest = value :& appendArgs prefix rest\n\nnewtype Callable inputs result = Callable { invoke :: Args inputs -> result }\n\npartial :: Callable (Append prefix rest) result -> Args prefix -> Callable rest result\npartial (Callable operation) prefix =\n  Callable (\\rest -> operation (appendArgs prefix rest))\n"

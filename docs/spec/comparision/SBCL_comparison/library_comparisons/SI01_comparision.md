@@ -43,7 +43,7 @@ FxFilter:
             # Keep filter's established ordinary int-result admission channel.
             flag :int flagRecord@
             if: flag != 0
-                FxKernel\arrayWrite(target := result, index := used, value := item)
+                FxKernel\arrayWrite(result, used, item)
                 used += 1
             i += 1
         sys.resize(result used)
@@ -75,7 +75,7 @@ FxSeqCompress:
         while: i < count
             if: flags[i] != 0
                 value :@ FxSeqRead\read(source i)
-                FxKernel\arrayWrite(target := out, index := written, value := value)
+                FxKernel\arrayWrite(out, written, value)
                 written += 1
             i += 1
         return: out
@@ -171,7 +171,7 @@ FxZipWith:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 2005 | 91 | 3084 |
+| LMX | 1961 | 91 | 3028 |
 | Common Lisp | 1503 | 47 | 1912 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.

@@ -118,7 +118,7 @@ FxMore:
     return: @
     more:
         throws: FxArity FxKernelFailure FxTypeToken
-        shape :@ FxKernel\signature(subject := thunk)
+        shape :@ FxKernel\signature(thunk)
         if: shape\explicitArity != 0
             throw: FxArity()
         result :@ (merge(@FxBounce, ()))

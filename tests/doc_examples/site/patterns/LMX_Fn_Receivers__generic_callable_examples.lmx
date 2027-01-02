@@ -97,7 +97,7 @@ FxGenericExamples:
         flipped :@ FxFlip\flip(operation := @(FxMixedTarget\evaluate))
         sys.assert(flipped(p0 := 1.5, p1 := 2, p2 := "abc") = 6.0)
         @:
-            mixedInfo := FxKernel\signature(subject := @(FxMixedTarget\evaluate))
+            mixedInfo := FxKernel\signature(@(FxMixedTarget\evaluate))
             mixedContract := FxSignatures\make(mixedInfo\inputTypes mixedInfo\resultType)
             flattened := FxUncurry\uncurry(mixed, mixedContract, FxStageFailures\names())
         sys.assert(flattened(p0 := 2, p1 := 1.5, p2 := "abc") = 6.0)

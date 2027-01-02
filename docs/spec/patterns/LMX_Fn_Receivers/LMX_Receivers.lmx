@@ -555,7 +555,7 @@ FxFrameRead:
     return: @
     read:
         throws: FxCallFailure FxIndex FxKernelFailure FxTypeToken
-        slot :@ FxKernel\frameSlot(frame, index, demand := 1)
+        slot :@ FxKernel\frameSlot(frame, index, 1)
         return: slot\value
 
 FxFrameAttempt:
@@ -648,7 +648,7 @@ FxFrameObserve:
         i :int 0
         while: i < length(out)
             @:
-                slot := FxKernel\frameSlot(frame, i, demand := 0)
+                slot := FxKernel\frameSlot(frame, i, 0)
                 observation := (merge(@FxArgumentObservation, ()))
             observation\position := i
             observation\supplied := slot\supplied
@@ -833,7 +833,7 @@ FxSignatures:
         throws: copy(@(FxThrows\selection))
         @:
             labels := FxLabels\labels(length(inputs))
-            data := FxKernel\signatureData(inputs := inputs, result := result, labels := labels)
+            data := FxKernel\signatureData(inputs, result, labels)
         Built :: data
         return: @Built
 
@@ -845,7 +845,7 @@ FxBuild:
     make:
         throws: FxIndex FxKernelFailure FxTypeToken
         @:
-            shape := FxKernel\signature(subject := contract)
+            shape := FxKernel\signature(contract)
             bodyGraph := sys.fromLmx(bodyText)
             selectedPolicy := policy
         if: selectedPolicy = 0
@@ -910,7 +910,7 @@ FxCaptureOne:
     return: @
     capture:
         throws: copy(@(FxThrows\selection)) FxRecordArity
-        T :lmx FxKernel\normalizeType(token := requirement)
+        T :lmx FxKernel\normalizeType(requirement)
         return: FxCaptureValue\capture(T sourceRecord@)
 
 FxCapturePrefix:
@@ -937,7 +937,7 @@ FxPartial:
     return: @
     partial:
         throws: copy(@(FxThrows\capture))
-        @: target := operation, info := FxKernel\signature(subject := target)
+        @: target := operation, info := FxKernel\signature(target)
         int: n := length(info\inputTypes), k := length(prefix)
         if: k > n
             throw: FxArity()
@@ -989,7 +989,7 @@ FxLambdaStages:
             engine := @(FxForwardEngine\run)
             failures := info\throws
         if: k + 1 < n
-            ownResult := FxKernel\normalizeType(token := FxTypeTokens\reference[0])
+            ownResult := FxKernel\normalizeType(FxTypeTokens\reference[0])
             engine := @(FxLambdaMiddleEngine\run)
             failures := FxFailures\union(failures, FxStageFailures\names())
         @:
@@ -1011,7 +1011,7 @@ FxLambda:
     return: @
     lambda:
         throws: copy(@(FxThrows\adapter))
-        @: info := FxKernel\signature(subject := operation), emptyPrefix := ()
+        @: info := FxKernel\signature(operation), emptyPrefix := ()
         return: FxLambdaStages\build(operation info emptyPrefix)
 
 FxFlip:
@@ -1019,7 +1019,7 @@ FxFlip:
     return: @
     flip:
         throws: copy(@(FxThrows\permutation))
-        info :@ FxKernel\signature(subject := operation)
+        info :@ FxKernel\signature(operation)
         n :int length(info\inputTypes)
         if: n < 2
             throw: FxArity()
@@ -1061,7 +1061,7 @@ FxUncurryEngine:
             ---
             entries :@ (copy(()))
             if: n != 0
-                supplied :@ FxKernel\frameSlot(activeFrame, i, demand := 0)
+                supplied :@ FxKernel\frameSlot(activeFrame, i, 0)
                 if: supplied\supplied != 0
                     entries := FxOne\make(FxActualEntry\make(0 activeFrame i))
             ---
@@ -1085,7 +1085,7 @@ FxUncurry:
     uncurry:
         throws: copy(@(FxThrows\selection))
         @:
-            info := FxKernel\signature(subject := contract)
+            info := FxKernel\signature(contract)
             state := (merge(@FxUncurryState, ()))
         state\operation := operation
         state\contract := contract
@@ -1146,12 +1146,12 @@ FxSignatureOperand:
     return: @
     make:
         throws: copy(@(FxThrows\selection))
-        resultType :@ FxKernel\normalizeType(token := result)
+        resultType :@ FxKernel\normalizeType(result)
         inputTypes :[]@ []
         sys.resize(inputTypes, length(inputs))
         i :int 0
         while: i < length(inputs)
-            inputTypes[i] := FxKernel\normalizeType(token := inputs[i])
+            inputTypes[i] := FxKernel\normalizeType(inputs[i])
             i += 1
         return: FxSignatures\make(inputs := inputTypes, result := resultType)
 
@@ -1311,7 +1311,7 @@ FxArguments:
     return: @
     capture:
         throws: copy(@(FxThrows\capture))
-        info :@ FxKernel\signature(subject := operation)
+        info :@ FxKernel\signature(operation)
         if: length(args) > length(info\inputTypes)
             throw: FxArity()
         return: FxCapturePrefix\capture(info\inputTypes args)
@@ -1339,7 +1339,7 @@ FxWrap:
     make:
         throws: copy(@(FxThrows\selection))
         @:
-            info := FxKernel\signature(subject := contract)
+            info := FxKernel\signature(contract)
             state := (merge(@FxEngineState, ()))
         state\engine := engine
         state\payload := payload
@@ -1349,10 +1349,10 @@ FxWrap:
             exitText := @valueExit
         text :[]char FxConcat\concat(
             FxConcat\concat("fx_frame :@ FxKernel\\currentCall(\\)\nfx_engine :@ \\state\\engine\nfx_answer :@ fx_engine(state := \\state\\payload, frame := fx_frame)\n", exitText@),
-            "catch:\n    outcome :@\n    FxCallFailure:\n        FxKernel\\raise(name := outcome\\failure, payload := outcome\\payload)\n"
+            "catch:\n    outcome :@\n    FxCallFailure:\n        FxKernel\\raise(outcome\\failure, outcome\\payload)\n"
         )
         @:
-            engineInfo := FxKernel\signature(subject := engine)
+            engineInfo := FxKernel\signature(engine)
             escapingEngine := FxFailureFilter\without(engineInfo\throws "FxCallFailure")
             allFailures := FxFailures\union(failures, FxStageFailures\names())
         allFailures := FxFailures\union(allFailures escapingEngine)
@@ -1369,7 +1369,7 @@ FxTry:
     return: @
     attempt:
         throws: copy(@(FxThrows\kernel))
-        info :@ FxKernel\signature(subject := operation)
+        info :@ FxKernel\signature(operation)
         return: FxKernel\attempt(operation args info\throws)
 
 FxFailures:
@@ -1415,12 +1415,12 @@ FxValueSame:
         if: same != 0
             return: FxSeqPredicate\truth(FxApply\apply(same, FxTwo\make(first second)))
         firstArray :int FxKernel\acceptsRequirement(
-            candidate := first,
-            requirement := FxEqualityTypes\array[0]
+            first,
+            FxEqualityTypes\array[0]
         )
         secondArray :int FxKernel\acceptsRequirement(
-            candidate := second,
-            requirement := FxEqualityTypes\array[0]
+            second,
+            FxEqualityTypes\array[0]
         )
         if: firstArray != secondArray
             return: 0
@@ -1456,7 +1456,7 @@ RxSignature:
     return: @
     signature:
         throws: copy(@(FxThrows\selection))
-        info :@ FxKernel\signature(subject := operation)
+        info :@ FxKernel\signature(operation)
         return: FxSignatures\make(inputs := info\inputTypes, result := info\resultType)
 
 # Один элемент на физическое поле, порядок и повторы сохраняются.
@@ -1468,7 +1468,7 @@ RxNames:
     return: @
     names:
         throws: copy(@(FxThrows\kernel))
-        return: FxKernel\fieldNames(source := source)
+        return: FxKernel\fieldNames(source)
 
 # copy создаёт отдельные storage-слоты с теми же хранимыми адресами.
 # Цели ссылок и их parent сохраняются; переименование относится к новым слотам.
@@ -1493,7 +1493,7 @@ RxRename:
                 j += 1
             i += 1
         result :@ (copy(source))
-        FxKernel\renameFields(target := result, indices := indices, labels := labels)
+        FxKernel\renameFields(result, indices, labels)
         return: result
 
 # SOURCE: src/containers.lmx
@@ -1617,7 +1617,7 @@ FxMore:
     return: @
     more:
         throws: FxArity FxKernelFailure FxTypeToken
-        shape :@ FxKernel\signature(subject := thunk)
+        shape :@ FxKernel\signature(thunk)
         if: shape\explicitArity != 0
             throw: FxArity()
         result :@ (merge(@FxBounce, ()))
@@ -1712,7 +1712,7 @@ FxSeqInfo:
     return: @
     get:
         throws: copy(@(FxThrows\kernel))
-        return: FxKernel\arrayInfo(source := source)
+        return: FxKernel\arrayInfo(source)
 
 FxSeqRead:
     source :@
@@ -1720,7 +1720,7 @@ FxSeqRead:
     return: @
     read:
         throws: FxKernelFailure FxTypeToken ReceiverIndex
-        return: FxKernel\arrayRead(source := source, index := index)
+        return: FxKernel\arrayRead(source, index)
 
 # The declaration head is an existing complete canonical TypeRef, resolved by the
 # common TYPE-role path. It is not a separate sequence type constructor.
@@ -1781,7 +1781,7 @@ FxSeqAdmit:
     return: @
     admit:
         throws: FxKernelFailure FxTypeToken SequenceElement
-        return: FxKernel\arrayAdmit(target := target, value := value)
+        return: FxKernel\arrayAdmit(target, value)
 
 FxSeqStore:
     target :@
@@ -1790,7 +1790,7 @@ FxSeqStore:
     write:
         throws: FxKernelFailure FxTypeToken ReceiverIndex SequenceElement
         ready :@ FxSeqAdmit\admit(target value)
-        FxKernel\arrayWrite(target := target, index := index, value := ready)
+        FxKernel\arrayWrite(target, index, ready)
 
 FxSeqPush:
     @: target value
@@ -1802,7 +1802,7 @@ FxSeqPush:
             oldSize := length(target)
             newSize := FxSeqSize\sum(oldSize 1 info\maxLength)
         sys.resize(target newSize)
-        FxKernel\arrayWrite(target := target, index := oldSize, value := ready)
+        FxKernel\arrayWrite(target, oldSize, ready)
         return: target
 
 # Explicitly requested record vector / call transport. Collections themselves
@@ -2261,7 +2261,7 @@ FxSeqSelection:
         i :int 0
         while: i < count
             value :@ FxSeqRead\read(source, positions[i])
-            FxKernel\arrayWrite(target := out, index := i, value := value)
+            FxKernel\arrayWrite(out, i, value)
             i += 1
         return: out
 
@@ -2295,7 +2295,7 @@ FxSeqOmit:
         while: i < count
             if: excluded[i] = 0
                 value :@ FxSeqRead\read(source i)
-                FxKernel\arrayWrite(target := out, index := used, value := value)
+                FxKernel\arrayWrite(out, used, value)
                 used += 1
             i += 1
         sys.resize(out used)
@@ -2430,7 +2430,7 @@ FxSeqSlice:
         i :int 0
         while: i < count
             value :@ FxSeqRead\read(source, begin + i)
-            FxKernel\arrayWrite(target := out, index := i, value := value)
+            FxKernel\arrayWrite(out, i, value)
             i += 1
         return: out
 
@@ -2453,7 +2453,7 @@ FxSeqReverse:
         i :int 0
         while: i < count
             value :@ FxSeqRead\read(source, count - 1 - i)
-            FxKernel\arrayWrite(target := out, index := i, value := value)
+            FxKernel\arrayWrite(out, i, value)
             i += 1
         return: out
 
@@ -2495,7 +2495,7 @@ FxSeqConcat:
             int: partSize := length(part), j := 0
             while: j < partSize
                 value :@ FxSeqRead\read(part j)
-                FxKernel\arrayWrite(target := out, index := at, value := value)
+                FxKernel\arrayWrite(out, at, value)
                 at += 1
                 j += 1
             i += 1
@@ -2527,7 +2527,7 @@ FxSeqCompress:
         while: i < count
             if: flags[i] != 0
                 value :@ FxSeqRead\read(source i)
-                FxKernel\arrayWrite(target := out, index := written, value := value)
+                FxKernel\arrayWrite(out, written, value)
                 written += 1
             i += 1
         return: out
@@ -2648,7 +2648,7 @@ FxSeqReplaceRange:
             @:
                 sourceValue := FxSeqRead\read(values i)
                 ready := FxSeqAdmit\admit(target sourceValue)
-            FxKernel\arrayWrite(target := stage, index := i, value := ready)
+            FxKernel\arrayWrite(stage, i, ready)
             i += 1
         # Equal-size replacement needs no capacity operation, including for a
         # fixed Array. A size-changing fixed target rejects reserve before any
@@ -2664,7 +2664,7 @@ FxSeqReplaceRange:
             while: i > end
                 i -= 1
                 value :@ FxSeqRead\read(target i)
-                FxKernel\arrayWrite(target := target, index := i + shift, value := value)
+                FxKernel\arrayWrite(target, i + shift, value)
         ---
         else:
             destination :int (begin + added)
@@ -2673,7 +2673,7 @@ FxSeqReplaceRange:
             # source tail element that has not yet been read.
             while: i < oldSize
                 value :@ FxSeqRead\read(target i)
-                FxKernel\arrayWrite(target := target, index := destination, value := value)
+                FxKernel\arrayWrite(target, destination, value)
                 destination += 1
                 i += 1
             if: newSize < oldSize
@@ -2682,7 +2682,7 @@ FxSeqReplaceRange:
         i := 0
         while: i < added
             value :@ FxSeqRead\read(stage i)
-            FxKernel\arrayWrite(target := target, index := begin + i, value := value)
+            FxKernel\arrayWrite(target, begin + i, value)
             i += 1
         return: target
 
@@ -2869,7 +2869,7 @@ FxFilter:
             # Keep filter's established ordinary int-result admission channel.
             flag :int flagRecord@
             if: flag != 0
-                FxKernel\arrayWrite(target := result, index := used, value := item)
+                FxKernel\arrayWrite(result, used, item)
                 used += 1
             i += 1
         sys.resize(result used)
@@ -3291,8 +3291,8 @@ FxCompose:
     compose:
         throws: copy(@(FxThrows\adapter))
         @:
-            a := FxKernel\signature(subject := outer)
-            b := FxKernel\signature(subject := inner)
+            a := FxKernel\signature(outer)
+            b := FxKernel\signature(inner)
         if: a\explicitArity != 1 || b\hasResult = 0
             throw: FxArity()
         @:
@@ -3327,7 +3327,7 @@ FxPermute:
     permute:
         throws: copy(@(FxThrows\permutation))
         @:
-            info := FxKernel\signature(subject := operation)
+            info := FxKernel\signature(operation)
             reordered := RxReorder\reorder(info\inputTypes permutation)
             state := (merge(@FxPermutationState, ()))
         state\operation := operation
@@ -3382,7 +3382,7 @@ FxMemo:
     memo:
         throws: copy(@(FxThrows\adapter))
         @:
-            info := FxKernel\signature(subject := operation)
+            info := FxKernel\signature(operation)
             state := (merge(@FxMemoState, ()))
         state\operation := operation
         state\sameKey := sameKey
@@ -3392,7 +3392,7 @@ FxMemo:
             contract := FxSignatures\make(info\inputTypes info\resultType)
             failures := info\throws
         if: sameKey != 0
-            equality :@ FxKernel\signature(subject := sameKey)
+            equality :@ FxKernel\signature(sameKey)
             failures := FxFailures\union(failures equality\throws)
         return: FxWrap\make(contract, @(FxMemoEngine\run), state, failures, FxFullPolicy\make(operation))
 
@@ -3414,7 +3414,7 @@ FxFix:
     return: @
     fix:
         throws: copy(@(FxThrows\capture))
-        info :@ FxKernel\signature(subject := operation)
+        info :@ FxKernel\signature(operation)
         if: length(info\inputTypes) = 0
             throw: FxArity()
         @:
@@ -3446,7 +3446,7 @@ FxAdapterEngine:
             mappedRecord := FxFrameApply\apply(activeFrame)
             mapped := mappedRecord@
             result := FxApply\apply(activeState\operation mapped)
-            info := FxKernel\signature(subject := activeState\operation)
+            info := FxKernel\signature(activeState\operation)
             afterArgs := (copy(()))
         if: info\hasResult != 0
             afterArgs := FxOne\make(result)
@@ -3461,9 +3461,9 @@ FxAdapter:
     adapter:
         throws: copy(@(FxThrows\adapter))
         @:
-            a := FxKernel\signature(subject := operation)
-            b := FxKernel\signature(subject := before)
-            c := FxKernel\signature(subject := after)
+            a := FxKernel\signature(operation)
+            b := FxKernel\signature(before)
+            c := FxKernel\signature(after)
             failures := FxFailures\union(a\throws, FxFailures\union(b\throws c\throws))
             state := (merge(@FxAdapterState, ()))
         state\operation := operation
@@ -3492,8 +3492,8 @@ FxPredicate:
     predicate:
         throws: copy(@(FxThrows\adapter))
         @:
-            info := FxKernel\signature(subject := operation)
-            booleanType := FxKernel\normalizeType(token := FxBooleanToken[0])
+            info := FxKernel\signature(operation)
+            booleanType := FxKernel\normalizeType(FxBooleanToken[0])
             contract := FxSignatures\make(info\inputTypes booleanType)
             state := (merge(@FxPredicateState, ()))
         state\operation := operation
@@ -3519,7 +3519,7 @@ FxContractEngine:
         value :@ FxFrameApply\apply(activeFrame)
         if: activeState\post != 0
             @:
-                info := FxKernel\signature(subject := activeState\operation)
+                info := FxKernel\signature(activeState\operation)
                 postArgs := FxFrameEntries\make(activeFrame)
             if: info\hasResult != 0
                 postArgs := FxAppend\append(postArgs, FxOne\make(FxReadyEntry\make(length(postArgs), value)))
@@ -3536,13 +3536,13 @@ FxContract:
     contract:
         throws: copy(@(FxThrows\adapter))
         @:
-            info := FxKernel\signature(subject := operation)
+            info := FxKernel\signature(operation)
             failures := FxAppend\append(info\throws, ("FxPredicate"))
         if: pre != 0
-            preInfo :@ FxKernel\signature(subject := pre)
+            preInfo :@ FxKernel\signature(pre)
             failures := FxFailures\union(failures preInfo\throws)
         if: post != 0
-            postInfo :@ FxKernel\signature(subject := post)
+            postInfo :@ FxKernel\signature(post)
             failures := FxFailures\union(failures postInfo\throws)
         state :@ (merge(@FxContractState, ()))
         state\operation := operation
@@ -3601,8 +3601,8 @@ FxOverload:
             @:
                 candidate := candidates[i]@
                 test := accepts[i]@
-                a := FxKernel\signature(subject := candidate)
-                b := FxKernel\signature(subject := test)
+                a := FxKernel\signature(candidate)
+                b := FxKernel\signature(test)
             failures := FxFailures\union(failures, FxFailures\union(a\throws b\throws))
             i += 1
         state :@ (merge(@FxOverloadState, ()))
@@ -3652,7 +3652,7 @@ FxOnce:
     once:
         throws: copy(@(FxThrows\adapter))
         @:
-            info := FxKernel\signature(subject := operation)
+            info := FxKernel\signature(operation)
             contract := FxSignatures\make(info\inputTypes info\resultType)
             state := (merge(@FxLazyState, ()))
         state\operation := operation
@@ -3665,7 +3665,7 @@ FxLazy:
     return: @
     lazy:
         throws: copy(@(FxThrows\adapter))
-        info :@ FxKernel\signature(subject := operation)
+        info :@ FxKernel\signature(operation)
         if: info\explicitArity != 0
             throw: FxArity()
         return: FxOnce\once(operation := operation)
@@ -3805,8 +3805,8 @@ FxRecover:
     recover:
         throws: copy(@(FxThrows\adapter))
         @:
-            info := FxKernel\signature(subject := operation)
-            handlerInfo := FxKernel\signature(subject := handler)
+            info := FxKernel\signature(operation)
+            handlerInfo := FxKernel\signature(handler)
             contract := FxSignatures\make(info\inputTypes info\resultType)
             state := (merge(@FxRecoverState, ()))
         state\operation := operation
@@ -3852,7 +3852,7 @@ FxTraceEngine:
         ---
         @:
             value := FxFrameApply\apply(activeFrame)
-            info := FxKernel\signature(subject := activeState\operation)
+            info := FxKernel\signature(activeState\operation)
         FxTraceEmit\emit(activeState\sink, "return", FxFrameObserve\observe(activeFrame), value, info\hasResult)
         succeeded := 1
         return: value
@@ -3865,8 +3865,8 @@ FxTrace:
     trace:
         throws: copy(@(FxThrows\adapter))
         @:
-            info := FxKernel\signature(subject := operation)
-            sinkInfo := FxKernel\signature(subject := sink)
+            info := FxKernel\signature(operation)
+            sinkInfo := FxKernel\signature(sink)
             contract := FxSignatures\make(info\inputTypes info\resultType)
             failures := FxFailures\union(info\throws sinkInfo\throws)
             state := (merge(@FxTraceState, ()))
@@ -4799,7 +4799,7 @@ RxIsPattern:
         throws: copy(@(FxThrows\pattern))
         # Read the existing directed interface check without trial execution.
         # Unresolved compatibility is a service failure, never a false result.
-        return: FxKernel\acceptsRequirement(candidate := value, requirement := Pattern)
+        return: FxKernel\acceptsRequirement(value, Pattern)
 
 RxNormalize:
     value :@
@@ -6012,7 +6012,7 @@ RxRepeated:
         config\minimum := minimum
         config\order := order
         # A copied configuration keeps its role; identity is not its contract.
-        if: FxKernel\acceptsRequirement(candidate := maximum, requirement := @RxUnbounded) = 0
+        if: FxKernel\acceptsRequirement(maximum, @RxUnbounded) = 0
             bound :int maximum@
             if: bound < minimum || bound < 0
                 throw: PatternArgument()
@@ -6842,9 +6842,9 @@ FxStdIntersperse:
         int: i := 0, at := 0
         while: i < count
             if: i != 0
-                FxKernel\arrayWrite(target := out, index := at, value := ready)
+                FxKernel\arrayWrite(out, at, ready)
                 at += 1
-            FxKernel\arrayWrite(target := out, index := at, value := FxSeqRead\read(items i))
+            FxKernel\arrayWrite(out, at, FxSeqRead\read(items i))
             at += 1
             i += 1
         return: out
@@ -7637,7 +7637,7 @@ FxOperandValueEngine:
             else:
                 args := FxAppend\append(FxOne\make(first) second@)
         ---
-        depthSlot :@ FxKernel\frameSlot(heldFrame, depthIndex, demand := 0)
+        depthSlot :@ FxKernel\frameSlot(heldFrame, depthIndex, 0)
         if: depthSlot\supplied = 0
             return: FxApply\apply(heldState\target args)
         depth :int (FxFrameRead\read(heldFrame depthIndex))@
@@ -10186,7 +10186,7 @@ FxGenericExamples:
         flipped :@ FxFlip\flip(operation := @(FxMixedTarget\evaluate))
         sys.assert(flipped(p0 := 1.5, p1 := 2, p2 := "abc") = 6.0)
         @:
-            mixedInfo := FxKernel\signature(subject := @(FxMixedTarget\evaluate))
+            mixedInfo := FxKernel\signature(@(FxMixedTarget\evaluate))
             mixedContract := FxSignatures\make(mixedInfo\inputTypes mixedInfo\resultType)
             flattened := FxUncurry\uncurry(mixed, mixedContract, FxStageFailures\names())
         sys.assert(flattened(p0 := 2, p1 := 1.5, p2 := "abc") = 6.0)
@@ -10346,7 +10346,7 @@ FxFnReadyCodesExample:
         throws: copy(@(FxThrows\fixture))
         @:
             made := (type(FxFnReadySamples\number) FxToOperand\`->` (type(FxFnReadySamples\scale) type(FxFnReadySamples\reference) type(FxFnReadySamples\number)))
-            info := FxKernel\signature(subject := made)
+            info := FxKernel\signature(made)
         sys.assert(length(info\inputTypes) = 3)
         sys.assert(info\hasResult = 1)
         selected :@made @(FxFnMixedTarget\run)
@@ -10374,7 +10374,7 @@ FxFnUninitExample:
         tokens[2] := FxFnUninitSamples\reference[0]
         @:
             made := FxToTypes\`->`(inputs := tokens, result := FxFnUninitSamples\integral[0])
-            info := FxKernel\signature(subject := made)
+            info := FxKernel\signature(made)
         sys.assert(length(info\inputTypes) = 3)
         sys.assert(info\hasResult = 1)
         selected :@made @(FxFnMixedTarget\run)
@@ -10402,12 +10402,12 @@ FxFnProcedureExample:
     run:
         throws: copy(@(FxThrows\capture))
         FxFnProcedureState\calls := 0
-        original :@ FxKernel\signature(subject := @(FxFnProcedureTarget\run))
+        original :@ FxKernel\signature(@(FxFnProcedureTarget\run))
         sys.assert(original\hasResult = 0)
         tokens :[]@ []
         @:
             made := FxToTypes\`->`(inputs := tokens, result := original\resultType)
-            info := FxKernel\signature(subject := made)
+            info := FxKernel\signature(made)
         sys.assert(length(info\inputTypes) = 0)
         sys.assert(info\hasResult = 0)
         sys.assert(FxFnProcedureState\calls = 0)
@@ -10502,7 +10502,7 @@ FxFnEquivalenceExamples:
         throws: copy(@(FxThrows\capture))
         @:
             empty := (copy(()))
-            originalInfo := FxKernel\signature(subject := @(FxMixedTarget\evaluate))
+            originalInfo := FxKernel\signature(@(FxMixedTarget\evaluate))
             tokenContract := FxToTypes\`->`(inputs := originalInfo\inputTypes, result := originalInfo\resultType)
         # Именованная сигнатура принимает callable с прежним именованным DATA.
         acceptsNamed :@tokenContract FxMixedTarget\evaluate
@@ -10513,15 +10513,15 @@ FxFnEquivalenceExamples:
         sys.assert(acceptsGenerated(2 1.5 "abc") = 6.0)
         # Оба описания передаются одному общему introspection/construction API.
         @:
-            legacyInfo := FxKernel\signature(subject := FxLegacyMixedContract)
-            tokenInfo := FxKernel\signature(subject := tokenContract)
+            legacyInfo := FxKernel\signature(FxLegacyMixedContract)
+            tokenInfo := FxKernel\signature(tokenContract)
         sys.assert(length(legacyInfo\inputTypes) = length(tokenInfo\inputTypes))
         sys.assert(legacyInfo\hasResult = tokenInfo\hasResult)
         generatedForToken :@tokenContract generated
         sys.assert(generatedForToken(p0 := 1, p1 := 2.0, p2 := "x") = 3.0)
         # void остаётся отсутствием return, не @0, int0 или пустой Structure.
         @:
-            procedureInfo := FxKernel\signature(subject := @(FxProcedureTarget\run))
+            procedureInfo := FxKernel\signature(@(FxProcedureTarget\run))
             procedureType := FxToTypes\`->`(inputs := procedureInfo\inputTypes, result := procedureInfo\resultType)
         newAcceptsOldProcedure :@procedureType FxProcedureTarget\run
         generatedProcedure :@ FxPartial\partial(@(FxProcedureTarget\run), prefix := empty)
@@ -10532,7 +10532,7 @@ FxFnEquivalenceExamples:
         sys.assert(FxGenericCounter\calls = before + 8)
         # Нулевая арность не подменяется одним фиктивным void-параметром.
         @:
-            nullaryInfo := FxKernel\signature(subject := @(FxNullaryTarget\value))
+            nullaryInfo := FxKernel\signature(@(FxNullaryTarget\value))
             nullaryType := FxToTypes\`->`(inputs := empty, result := nullaryInfo\resultType)
         typedNullary :@nullaryType FxNullaryTarget\value
         generatedNullary :@ FxPartial\partial(@(FxNullaryTarget\value), prefix := empty)

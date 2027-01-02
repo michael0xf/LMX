@@ -261,7 +261,7 @@ FxOperandValueEngine:
             else:
                 args := FxAppend\append(FxOne\make(first) second@)
         ---
-        depthSlot :@ FxKernel\frameSlot(heldFrame, depthIndex, demand := 0)
+        depthSlot :@ FxKernel\frameSlot(heldFrame, depthIndex, 0)
         if: depthSlot\supplied = 0
             return: FxApply\apply(heldState\target args)
         depth :int (FxFrameRead\read(heldFrame depthIndex))@

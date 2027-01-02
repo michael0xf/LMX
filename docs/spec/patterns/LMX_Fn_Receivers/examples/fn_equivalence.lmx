@@ -16,7 +16,7 @@ FxFnEquivalenceExamples:
         throws: copy(@(FxThrows\capture))
         @:
             empty := (copy(()))
-            originalInfo := FxKernel\signature(subject := @(FxMixedTarget\evaluate))
+            originalInfo := FxKernel\signature(@(FxMixedTarget\evaluate))
             tokenContract := FxToTypes\`->`(inputs := originalInfo\inputTypes, result := originalInfo\resultType)
         # Именованная сигнатура принимает callable с прежним именованным DATA.
         acceptsNamed :@tokenContract FxMixedTarget\evaluate
@@ -27,15 +27,15 @@ FxFnEquivalenceExamples:
         sys.assert(acceptsGenerated(2 1.5 "abc") = 6.0)
         # Оба описания передаются одному общему introspection/construction API.
         @:
-            legacyInfo := FxKernel\signature(subject := FxLegacyMixedContract)
-            tokenInfo := FxKernel\signature(subject := tokenContract)
+            legacyInfo := FxKernel\signature(FxLegacyMixedContract)
+            tokenInfo := FxKernel\signature(tokenContract)
         sys.assert(length(legacyInfo\inputTypes) = length(tokenInfo\inputTypes))
         sys.assert(legacyInfo\hasResult = tokenInfo\hasResult)
         generatedForToken :@tokenContract generated
         sys.assert(generatedForToken(p0 := 1, p1 := 2.0, p2 := "x") = 3.0)
         # void остаётся отсутствием return, не @0, int0 или пустой Structure.
         @:
-            procedureInfo := FxKernel\signature(subject := @(FxProcedureTarget\run))
+            procedureInfo := FxKernel\signature(@(FxProcedureTarget\run))
             procedureType := FxToTypes\`->`(inputs := procedureInfo\inputTypes, result := procedureInfo\resultType)
         newAcceptsOldProcedure :@procedureType FxProcedureTarget\run
         generatedProcedure :@ FxPartial\partial(@(FxProcedureTarget\run), prefix := empty)
@@ -46,7 +46,7 @@ FxFnEquivalenceExamples:
         sys.assert(FxGenericCounter\calls = before + 8)
         # Нулевая арность не подменяется одним фиктивным void-параметром.
         @:
-            nullaryInfo := FxKernel\signature(subject := @(FxNullaryTarget\value))
+            nullaryInfo := FxKernel\signature(@(FxNullaryTarget\value))
             nullaryType := FxToTypes\`->`(inputs := empty, result := nullaryInfo\resultType)
         typedNullary :@nullaryType FxNullaryTarget\value
         generatedNullary :@ FxPartial\partial(@(FxNullaryTarget\value), prefix := empty)

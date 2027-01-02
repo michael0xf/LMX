@@ -38,7 +38,7 @@ FxSeqReplaceRange:
             @:
                 sourceValue := FxSeqRead\read(values i)
                 ready := FxSeqAdmit\admit(target sourceValue)
-            FxKernel\arrayWrite(target := stage, index := i, value := ready)
+            FxKernel\arrayWrite(stage, i, ready)
             i += 1
         # Equal-size replacement needs no capacity operation, including for a
         # fixed Array. A size-changing fixed target rejects reserve before any
@@ -54,7 +54,7 @@ FxSeqReplaceRange:
             while: i > end
                 i -= 1
                 value :@ FxSeqRead\read(target i)
-                FxKernel\arrayWrite(target := target, index := i + shift, value := value)
+                FxKernel\arrayWrite(target, i + shift, value)
         ---
         else:
             destination :int (begin + added)
@@ -63,7 +63,7 @@ FxSeqReplaceRange:
             # source tail element that has not yet been read.
             while: i < oldSize
                 value :@ FxSeqRead\read(target i)
-                FxKernel\arrayWrite(target := target, index := destination, value := value)
+                FxKernel\arrayWrite(target, destination, value)
                 destination += 1
                 i += 1
             if: newSize < oldSize
@@ -72,7 +72,7 @@ FxSeqReplaceRange:
         i := 0
         while: i < added
             value :@ FxSeqRead\read(stage i)
-            FxKernel\arrayWrite(target := target, index := begin + i, value := value)
+            FxKernel\arrayWrite(target, begin + i, value)
             i += 1
         return: target
 ```
@@ -125,7 +125,7 @@ FxSeqReplaceRange:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1705 | 62 | 2641 |
+| LMX | 1617 | 62 | 2529 |
 | Common Lisp | 1262 | 38 | 1732 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -136,7 +136,7 @@ FxSeqReplaceRange:
 
 ## Происхождение LMX
 
-- `FxSeqReplaceRange` — [patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx](../../../patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx), SHA-256 `5a671c18120e901db4e69e45adba26a0a832ff14e712358b0c1f8650a3beedeb`.
+- `FxSeqReplaceRange` — [patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx](../../../patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx), SHA-256 `ce0066fa60609f9dbb02cb67af3bbf58b4058808550c2290413ec46225eabebb`.
 
 ## Первичные источники Common Lisp
 

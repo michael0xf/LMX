@@ -67,7 +67,7 @@ FxLambdaStages:
             engine := @(FxForwardEngine\run)
             failures := info\throws
         if: k + 1 < n
-            ownResult := FxKernel\normalizeType(token := FxTypeTokens\reference[0])
+            ownResult := FxKernel\normalizeType(FxTypeTokens\reference[0])
             engine := @(FxLambdaMiddleEngine\run)
             failures := FxFailures\union(failures, FxStageFailures\names())
         @:
@@ -91,7 +91,7 @@ FxLambda:
     return: @
     lambda:
         throws: copy(@(FxThrows\adapter))
-        @: info := FxKernel\signature(subject := operation), emptyPrefix := ()
+        @: info := FxKernel\signature(operation), emptyPrefix := ()
         return: FxLambdaStages\build(operation info emptyPrefix)
 ```
 

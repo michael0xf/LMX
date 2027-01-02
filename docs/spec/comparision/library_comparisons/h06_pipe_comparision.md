@@ -21,8 +21,8 @@ FxCompose:
     compose:
         throws: copy(@(FxThrows\adapter))
         @:
-            a := FxKernel\signature(subject := outer)
-            b := FxKernel\signature(subject := inner)
+            a := FxKernel\signature(outer)
+            b := FxKernel\signature(inner)
         if: a\explicitArity != 1 || b\hasResult = 0
             throw: FxArity()
         @:
@@ -81,8 +81,8 @@ pipeIO2 first second input = first input >>= second
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 465 | 17 | 656 |
-| All reachable LMX source roots, counted once | 13610 | 703 | 20784 |
+| LMX entry definitions shown above | 447 | 17 | 634 |
+| All reachable LMX source roots, counted once | 13364 | 703 | 20480 |
 | Complete Haskell comparison module | 389 | 15 | 517 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

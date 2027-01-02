@@ -51,7 +51,7 @@ apply operation value = operation value
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
 | LMX entry definitions shown above | 184 | 9 | 265 |
-| All reachable LMX source roots, counted once | 2051 | 163 | 3423 |
+| All reachable LMX source roots, counted once | 2042 | 163 | 3412 |
 | Complete Haskell comparison module | 79 | 3 | 99 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

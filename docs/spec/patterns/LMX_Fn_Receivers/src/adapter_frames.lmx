@@ -191,7 +191,7 @@ FxFrameRead:
     return: @
     read:
         throws: FxCallFailure FxIndex FxKernelFailure FxTypeToken
-        slot :@ FxKernel\frameSlot(frame, index, demand := 1)
+        slot :@ FxKernel\frameSlot(frame, index, 1)
         return: slot\value
 
 FxFrameAttempt:
@@ -284,7 +284,7 @@ FxFrameObserve:
         i :int 0
         while: i < length(out)
             @:
-                slot := FxKernel\frameSlot(frame, i, demand := 0)
+                slot := FxKernel\frameSlot(frame, i, 0)
                 observation := (merge(@FxArgumentObservation, ()))
             observation\position := i
             observation\supplied := slot\supplied

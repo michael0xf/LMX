@@ -15,7 +15,7 @@ FxSeqInfo:
     return: @
     get:
         throws: copy(@(FxThrows\kernel))
-        return: FxKernel\arrayInfo(source := source)
+        return: FxKernel\arrayInfo(source)
 
 FxSeqRead:
     source :@
@@ -23,7 +23,7 @@ FxSeqRead:
     return: @
     read:
         throws: FxKernelFailure FxTypeToken ReceiverIndex
-        return: FxKernel\arrayRead(source := source, index := index)
+        return: FxKernel\arrayRead(source, index)
 
 # The declaration head is an existing complete canonical TypeRef, resolved by the
 # common TYPE-role path. It is not a separate sequence type constructor.
@@ -84,7 +84,7 @@ FxSeqAdmit:
     return: @
     admit:
         throws: FxKernelFailure FxTypeToken SequenceElement
-        return: FxKernel\arrayAdmit(target := target, value := value)
+        return: FxKernel\arrayAdmit(target, value)
 
 FxSeqStore:
     target :@
@@ -93,7 +93,7 @@ FxSeqStore:
     write:
         throws: FxKernelFailure FxTypeToken ReceiverIndex SequenceElement
         ready :@ FxSeqAdmit\admit(target value)
-        FxKernel\arrayWrite(target := target, index := index, value := ready)
+        FxKernel\arrayWrite(target, index, ready)
 
 FxSeqPush:
     @: target value
@@ -105,7 +105,7 @@ FxSeqPush:
             oldSize := length(target)
             newSize := FxSeqSize\sum(oldSize 1 info\maxLength)
         sys.resize(target newSize)
-        FxKernel\arrayWrite(target := target, index := oldSize, value := ready)
+        FxKernel\arrayWrite(target, oldSize, ready)
         return: target
 
 # Explicitly requested record vector / call transport. Collections themselves

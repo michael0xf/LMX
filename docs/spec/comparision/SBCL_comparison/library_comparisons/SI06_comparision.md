@@ -51,7 +51,7 @@ FxMemo:
     memo:
         throws: copy(@(FxThrows\adapter))
         @:
-            info := FxKernel\signature(subject := operation)
+            info := FxKernel\signature(operation)
             state := (merge(@FxMemoState, ()))
         state\operation := operation
         state\sameKey := sameKey
@@ -61,7 +61,7 @@ FxMemo:
             contract := FxSignatures\make(info\inputTypes info\resultType)
             failures := info\throws
         if: sameKey != 0
-            equality :@ FxKernel\signature(subject := sameKey)
+            equality :@ FxKernel\signature(sameKey)
             failures := FxFailures\union(failures equality\throws)
         return: FxWrap\make(contract, @(FxMemoEngine\run), state, failures, FxFullPolicy\make(operation))
 ```
@@ -91,7 +91,7 @@ FxMemo:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1138 | 48 | 1649 |
+| LMX | 1120 | 48 | 1627 |
 | Common Lisp | 508 | 15 | 680 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.

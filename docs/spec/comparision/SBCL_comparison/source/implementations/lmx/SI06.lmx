@@ -36,7 +36,7 @@ FxMemo:
     memo:
         throws: copy(@(FxThrows\adapter))
         @:
-            info := FxKernel\signature(subject := operation)
+            info := FxKernel\signature(operation)
             state := (merge(@FxMemoState, ()))
         state\operation := operation
         state\sameKey := sameKey
@@ -46,6 +46,6 @@ FxMemo:
             contract := FxSignatures\make(info\inputTypes info\resultType)
             failures := info\throws
         if: sameKey != 0
-            equality :@ FxKernel\signature(subject := sameKey)
+            equality :@ FxKernel\signature(sameKey)
             failures := FxFailures\union(failures equality\throws)
         return: FxWrap\make(contract, @(FxMemoEngine\run), state, failures, FxFullPolicy\make(operation))

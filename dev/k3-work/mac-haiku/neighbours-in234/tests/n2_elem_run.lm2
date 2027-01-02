@@ -1,0 +1,8 @@
+# n2_elem (mac-haiku, 2 January 2027): neighbour 2, the address of an element of a root Array in a list (LMX_semantics.en.md:2186: a pointer to an Array element stores the descriptor and an explicit index).
+xs :[2]int [1 2]
+Probe:
+    return: int
+    run:
+        t :[]@int [@xs[1] @xs[0]]
+        return: t[0]@
+end: Probe

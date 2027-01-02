@@ -1,0 +1,6 @@
+n1_group_run	n1_group_run.lm2	Probe\run	2	neighbour, translator road
+n1_group_letter	n1_group_letter.lm2	BookDriver\start	2	neighbour, letter road
+n2_elem_run	n2_elem_run.lm2	Probe\run	2	neighbour, translator road
+n2_elem_letter	n2_elem_letter.lm2	BookDriver\start	2	neighbour, letter road
+n3_list_arg_run	n3_list_arg_run.lm2	Probe\run	2	neighbour, translator road
+n3_list_arg_letter	n3_list_arg_letter.lm2	BookDriver\start	2	neighbour, letter road

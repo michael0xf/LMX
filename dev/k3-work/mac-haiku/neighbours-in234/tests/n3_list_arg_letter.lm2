@@ -1,0 +1,36 @@
+# n3_list_arg (mac-haiku, 2 January 2027): neighbour 3, the list [@A @B] of root addresses given as an argument (LMX_semantics.en.md:2946: a pointer formal such as @[]int; Array formal initialization is initial construction).
+A :int 1
+B :int 2
+Probe:
+    take:
+        t :[]@int
+        ---
+        return: int
+        call:
+            return: t[1]@
+    return: int
+    run:
+        return: Probe\take\call([@A @B])
+end: Probe
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

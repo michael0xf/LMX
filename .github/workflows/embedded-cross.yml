@@ -42,16 +42,48 @@ jobs:
       - name: Match Android packages to their approved APK revision
         if: matrix.target == 'android'
         id: android
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           gradle=docs/com.mtk.map/lmx_commander/native/android/app/build.gradle
           current=$(awk -F'"' '/^ *versionName / {print $2}' "$gradle")
-          approved=$(jq -er .version .github/android-publication.json)
-          if [[ "$current" == "$approved" ]]; then
-            echo 'ready=true' >> "$GITHUB_OUTPUT"
-          else
-            echo "Building the Android SDK for $current. Package it with its matching APK when android-publication.json advances from $approved."
+          request=.github/android-publication.json
+          version=$(jq -er .version "$request")
+          if [[ "$current" != "$version" ]]; then
+            echo "Building the SDK only. Android is at $current, approved APK at $version."
             echo 'ready=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          id=$(jq -er .run "$request")
+          [[ "$version" =~ ^[0-9]+-r[0-9]+$ && "$id" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" > "$RUNNER_TEMP/apk-run.json"
+          sha=$(jq -er 'select(.head_branch=="main" and .conclusion=="success" and
+            .path==".github/workflows/android-release.yml" and
+            .repository.id==.head_repository.id) | .head_sha' "$RUNNER_TEMP/apk-run.json")
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+          # Native sources can change before the Android version is bumped.
+          # A newer signed catalogue alone is fine: the packaging step restores
+          # the approved catalogue before performing the binary comparison.
+          git fetch --quiet --no-tags --depth=1 --filter=blob:none origin "$sha"
+          set -f  # Pass wildcards to Git so removed source files are included.
+          native=(
+            seed/linux src html/c-api/lmx.h
+            lmx-dev/libraries/{crypto,process}
+            lmx-dev/libraries/api/{api.inc,column.h,table.lm2,kernel.sh,session.sh}
+            lmx-dev/libraries/install/{build.sh,embed.sh,*.lm2,*.h,install.defines,install.sources,modules.v2.pub,https}
+            lmx-dev/libraries/install/compact/{host.c,exports.map,lmx_loader.h,*.lm2,graph.sh,pic.sh,sdk.sh}
+            tools/embedded/android/{build,cc}.sh
+          )
+          changed=$(git diff --no-renames --name-only "$sha" HEAD -- "${native[@]}")
+          if [[ -n "$changed" ]]; then
+            echo "Building and checking both SDK libraries only. Native inputs changed since APK $version ($sha)."
+            printf '%s\n' "$changed"
+            echo 'SDK checks run separately. Packaging requires a matching approved APK.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+          else
+            echo "sha=$sha" >> "$GITHUB_OUTPUT"
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Build and link both Android ABIs and include the approved signed Compact APK
         if: matrix.target == 'android'
@@ -72,13 +104,7 @@ jobs:
           request=.github/android-publication.json
           version=$(jq -er .version "$request")
           id=$(jq -er .run "$request")
-          [[ "$version" =~ ^[0-9]+-r[0-9]+$ && "$id" =~ ^[0-9]+$ ]]
-          # Rebuild with the exact signed snapshot in the APK even when a different
-          # platform has published a newer catalogue since the native build.
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" > "$RUNNER_TEMP/apk-run.json"
-          sha=$(jq -er 'select(.head_branch=="main" and .conclusion=="success" and
-            .path==".github/workflows/android-release.yml" and
-            .repository.id==.head_repository.id) | .head_sha' "$RUNNER_TEMP/apk-run.json")
+          sha="${{ steps.android.outputs.sha }}"
           [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
           file=lmx-dev/libraries/install/modules.v2.lmx
           gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=$sha" --jq .content | base64 -d > "$RUNNER_TEMP/apk-catalogue"

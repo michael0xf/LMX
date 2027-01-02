@@ -139,4 +139,9 @@ Commander). Texts appended while running need no repeatable places and go as don
 `reader.lm2`, `emit.lm2` and the call in `splice.lm2` are mine; how the tool reads the PROGRAM (`tool.lm2`, as one text) is fifth's. A product with its own text of items carries
 none of the kernel's and reads the program by the ordinary chain, not sealed (fifth).
 
+**The base before the join (helper, 2 January, hn234's generation-3 tool).** Unreached 43, 44, 14 at start; 43, 44, 43, 44 with a program of 7 or of 700 lines. The owner at start:
+used 41 709 476 bytes in 22 chunks (26 after the second append). After the program's text: 7 lines (185 bytes) used 41 748 728; 700 lines (15 243 bytes) 41 850 517, that is 101 789
+bytes more for 15 058 bytes of source (6.8 by byte, tables and names in it). **A one-line append `x :int 1`: used +6 156, capacity +6 151, one chunk more** (the root's list, larger
+than a chunk, takes a chunk of its own). Records' bytes by source byte: helper is counting.
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

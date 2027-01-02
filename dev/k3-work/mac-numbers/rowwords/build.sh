@@ -1,4 +1,5 @@
-# The parts of mac-numbers over opus's last tree of 234 (base234/234hn over main): openaxis and rowwords, with the rows given for them;
+# The parts of mac-numbers over opus's last tree of 234 (base234/234hn over main): openaxis, rowwords and rulewins; every row that asks
+# 15 is run too, with the rows given for them;
 # three generations from the seed's tool, then those rows and the neighbours (Arrays, slices, merge, copy, every row of rows233/rows234).
 #   sh dev/k3-work/mac-numbers/rowwords/build.sh OUTDIR [ROWSDIR]     (ROWSDIR: ACCEPTANCE-ROWS.tsv and tests/; OUTDIR under build/<agent>/,
 # must not exist; from the root, through window.py)
@@ -14,6 +15,7 @@ git archive HEAD lmx-dev/kernel-3 lmx-dev/libraries tools/lmx_dev tests/parser t
 (cd "$D/tree" && git init -q . && git -c core.autocrlf=false apply --whitespace=nowarn --exclude='docs/*' "$W/opus/base234/234hn-over-main.patch")
 python3 -B "$W/mac-numbers/openaxis/apply.py" "$D/tree"
 python3 -B "$W/mac-numbers/rowwords/apply.py" "$D/tree"
+python3 -B "$W/mac-numbers/rulewins/apply.py" "$D/tree"
 [ -z "$ROWS" ] || python3 -B - "$D/tree" "$ROWS" <<'PYEOF'
 import pathlib, shutil, sys
 tree, rows = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
@@ -58,7 +60,7 @@ for r in table:
         continue
     f = K / p[1]
     s = re.sub(r"(?m)^\s*#.*$", "", f.read_text(errors="replace") if f.is_file() else "")
-    if (p[0] in own or re.search(r"matrix|vector|array|slice|merge|copy", p[0]) or re.search(r"\]\s*\[[^\]]*\]\s*[A-Za-z_@]", s)
+    if (p[0] in own or p[3].startswith("refused:15") or re.search(r"matrix|vector|array|slice|merge|copy", p[0]) or re.search(r"\]\s*\[[^\]]*\]\s*[A-Za-z_@]", s)
             or re.search(r":\[[^\]]*\][^\n]*\[", s)):
         pick.append(r)
 (D / "near.tsv").write_text("\n".join(pick) + "\n")
@@ -68,3 +70,10 @@ LMX_PACKAGES=$D/tree/lmx-dev/libraries LMX_LIBRARIES=$D/vendor LMX_CASE_PREPARE=
 grep -v '| PASS' "$D/near.log" | grep '| \(FAIL\|REFUSED\|TCC\)' | cut -c1-220 || true
 grep -h '=== .*PASS' "$D/near.log" || echo "no PASS line"
 sh tools/lmx_dev/own_judge.sh "$D/near" "$D/near.tsv" 2>&1 | tail -8 || true
+# opus: which rows that asked 15 answer 11 now, and with what words (each is then changed by the book, one by one)
+echo "---- rows of 15 that answer 11"
+awk -F'\t' '$4 ~ /^refused:15/ { print $1 }' "$D/near.tsv" | while read -r name; do
+  if grep -q "^$name .*exit 11, expected a refusal 15" "$D/near.log"; then
+    printf '%s: %s\n' "$name" "$(grep -v 'bytes taken\|is walked\|another kernel\|kernel of the graph\|^warning\|^$' "$D/near/$name/tool.out" 2>/dev/null | head -1 | cut -c1-200)"
+  fi
+done

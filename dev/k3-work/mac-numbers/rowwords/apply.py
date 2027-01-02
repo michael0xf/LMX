@@ -5,7 +5,7 @@
    LMX_semantics :2189): the test of a pointer element is gone from the condition of listlinks.
 3. The translator: the same refusal for an Array of one axis whose element is a number or a pointer (listlinks asked it of several axes
    only), so `u[1] := [...]` no longer falls to the walk of a scalar («A square that is not an index…»).
-4. The translator: a written list is no longer typed as one value when a declaration asks its route (a note left there hid the rule).
+The stale note that a declaration left there (the words of a scalar, 15) is mac-numbers/rulewins' now: a rule replaces it (opus).
 
     python3 apply.py <tree>          (tree/lmx-dev/kernel-3/kernel; over base234/234dm, which has listlinks)
 """
@@ -41,16 +41,5 @@ new = ("one_element :@KernelLmx (cast: (@KernelLmx) (one_fields\\target)@)\n" + 
        "|| Walk\\arena_type_to_int\\pointer(arena one_element) != 0 || one_element = Types\\arena_to_ref_lmx\\lmx_pointer(arena)))\n")
 text = text.replace(old, new)
 
-# 4. a written list typed as a scalar leaves a note «not written» behind, which then stands in place of a later refusal by a rule (the
-# first one met is kept): `t :[][3]@ [[@A …]]` with a later `t[1] := [...]` said «A square that is not an index…» with 15
-typed = "                shown :@WalkType Walk\\state_to_ref_type\\cell(state)\n                if: shown = 0\n                    return: 1\n"
-start = text.index("            routed_into:\n", text.index("        state_route_into_to_int:\n"))
-at = text.index(typed, start)
-assert at < text.index("\n        state_", start), "not in routed_into"
-text = text[:at] + ("                # a written list is not typed as one value: its writer asks its items itself\n"
-                    "                if: Printer\\arena_place\\field(arena value) = Printer\\field\\square\n"
-                    "                    list_head :@KernelLmx Names\\arena_slot\\lookup(arena value)\n"
-                    "                    if: list_head = 0 || length(list_head) < 2U\n"
-                    "                        return: 1\n") + text[at:]
 walk.write_text(text)
 print("the three «not yet» refusals of one index and of an open axis say the rule")

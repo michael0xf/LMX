@@ -9,6 +9,7 @@ note marks itself as no rule.
 """
 
 import pathlib
+import re
 import sys
 
 walk = pathlib.Path(sys.argv[1]) / "lmx-dev" / "kernel-3" / "kernel" / "walk.lm2"
@@ -25,5 +26,38 @@ one("                    state\\form := form\n                    state\\form_se
     "                    state\\form := form\n                    state\\form_sentence := sentence\n                    state\\ruled := 0\n")
 one("            refuse:\n                if: state\\form = 0\n                    state\\form := words\n",
     "            refuse:\n                if: state\\form = 0 || state\\ruled = 0\n                    state\\form := words\n")
+
+# a try that saves the kept refusal and puts it back puts back all four of its fields: a rule may now replace a note inside the try, and
+# a note put back as its words alone would be told with 11
+FIELDS = (("form_sentence", ":@char"), ("form_name", ":@KernelLmx"), ("ruled", ":int"))
+lines = text.split("\n")
+heads = [i for i, l in enumerate(lines) if re.match(r"^            [A-Za-z_0-9]+:$", l)] + [len(lines)]
+completed = []
+for at in range(len(heads) - 2, -1, -1):
+    body = range(heads[at], heads[at + 1])
+    saves = [(i, m) for i in body for m in [re.match(r"^(\s*)(\w+)_form :@char state\\form$", lines[i])] if m]
+    for i, m in reversed(saves):
+        pad, stem = m.group(1), m.group(2)
+        restores = [j for j in body if lines[j].strip() == "state\\form := %s_form" % stem]
+        assert restores, (lines[heads[at]].strip(), stem)
+        have = {f for f, _ in FIELDS if any(lines[j].strip().startswith("state\\%s := %s_" % (f, stem)) for j in body)}
+        missing = [(f, t) for f, t in FIELDS if f not in have]
+        if not missing:
+            continue
+        for j in reversed(restores):
+            lines[j + 1:j + 1] = [lines[j][:len(lines[j]) - len(lines[j].lstrip())] + "state\\%s := %s_%s" % (f, stem, f) for f, _ in missing]
+        lines[i + 1:i + 1] = [pad + "%s_%s %s state\\%s" % (stem, f, t, f) for f, t in missing]
+        completed.append((lines[heads[at]].strip(), stem, [f for f, _ in missing]))
+text = "\n".join(lines)
+assert len(completed) == 6, completed
+for c in completed:
+    print("  completed", *c)
+
+# where a note was forgotten before a refusal by a rule, the forgetting is not needed any more (only the name of the place stays); before
+# a note it still is, a note never replaces a note
+forgot = re.compile(r"( +)if: state\\ruled = 0\n\1    state\\form := 0\n\1    state\\form_sentence := 0\n\1    state\\wanted := (.+)\n"
+                    r"(\1return: Walk\\state_rule_to_int\\refuse)")
+text, removed = forgot.subn(lambda m: m.group(1) + "state\\wanted := " + m.group(2) + "\n" + m.group(3), text)
+assert removed == 3, removed
 walk.write_text(text)
 print("a refusal by a rule replaces a kept note of a form not written")

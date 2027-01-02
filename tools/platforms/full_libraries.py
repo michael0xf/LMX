@@ -6,7 +6,11 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"full"))
+from identifiers import validate_files
 
 
 def digest(path):
@@ -41,8 +45,7 @@ def fetch_code(sources, dest):
             folder.mkdir()
             run("gh", "run", "download", str(run_id), "-n", "code-" + target, "-D", folder)
             manifest = json.loads((folder/"contents.json").read_text())
-            if manifest["target"] != target or set(manifest["files"]) != {p.name for p in folder.iterdir()} - {"contents.json"}:
-                raise ValueError(f"Inconsistent archive transfer for {target}")
+            validate_files(folder, target, manifest, staged=True)
             # Older Win64 producers shipped the MinGW runtimes only with
             # the tested L2 client. Match its DLL before reusing them.
             if (target == "windows-x64" and (folder/"lmx_full.dll").is_file()

@@ -9,7 +9,10 @@
 #include <string.h>
 #include <limits.h>
 
-#ifdef _WIN32
+#if defined(LMX_MPI_POSIX)
+#include "sockets.h"
+#define REQUIRE(test) do { if (!(test)) return MPI_ERR_IO; } while (0)
+#elif defined(_WIN32)
 #include "exchange.h"
 #define REQUIRE(test) do { if (!(test)) return MPI_ERR_IO; } while (0)
 #elif defined(__DJGPP__)
@@ -44,14 +47,21 @@ static int exchange(int tag, const void *src, void *dst, int bytes) {
 
 enum {KEYS=4};
 struct communicator { int rank, size; void *attr[KEYS]; unsigned present; };
-#ifdef _WIN32
+#if defined(_WIN32) || defined(LMX_MPI_POSIX)
 static struct communicator world = {0,1}, self = {0,1};
 MPI_Comm lmx_mpi_world(void) { return &world; }
 MPI_Comm lmx_mpi_self(void) { return &self; }
 int lmx_mpi_pair(int rank, uintptr_t read_pipe, uintptr_t write_pipe) {
-    REQUIRE((rank == 0 || rank == 1) && read_pipe && write_pipe);
+    REQUIRE(rank == 0 || rank == 1);
+#ifdef LMX_MPI_POSIX
+    REQUIRE(read_pipe <= INT_MAX && write_pipe <= INT_MAX);
+    incoming = (int)read_pipe;
+    outgoing = (int)write_pipe;
+#else
+    REQUIRE(read_pipe && write_pipe);
     incoming = (HANDLE)read_pipe;
     outgoing = (HANDLE)write_pipe;
+#endif
     my_rank = world.rank = rank;
     world.size = 2;
     return MPI_SUCCESS;
@@ -135,7 +145,7 @@ int MPI_Comm_split_type(MPI_Comm c, int kind, int key, MPI_Info info, MPI_Comm *
 }
 
 static int item_size(MPI_Datatype type) {
-    static const unsigned char sizes[] = {0,1,1,1,1,2,2,4,4,4,4,8,8,4,8};
+    static const unsigned char sizes[] = {0,1,1,1,1,2,2,4,4,sizeof(long),sizeof(long),8,8,4,8};
     if (type <= 0 || type >= (int)sizeof(sizes)) return 0;
     return sizes[type];
 }
@@ -250,7 +260,7 @@ int MPI_Info_set(MPI_Info p, const char *key, const char *value) {
 }
 
 /* Separate fd per worker, one preopened directory for a single new dataset. */
-struct file_handle { int fd; MPI_Offset view; int collective; };
+struct lmx_mpi_file_handle { int fd; MPI_Offset view; int collective; };
 static int io_status(void) {
     if (errno == EEXIST) return MPI_ERR_FILE_EXISTS;
     if (errno == ENOENT) return MPI_ERR_NO_SUCH_FILE;
@@ -338,7 +348,7 @@ int MPI_File_write_at_all(MPI_File f, MPI_Offset off, const void *src, int n, MP
     return rc;
 }
 
-#if !defined(_WIN32) && !defined(__DJGPP__)
+#if !defined(_WIN32) && !defined(__DJGPP__) && !defined(LMX_MPI_POSIX)
 int lmx_pnetcdf(int rank, int size, int *src, int *dst) {
     REQUIRE((rank == 0 || rank == 1) && size >= 2 && size <= 65536);
     world.rank = rank;

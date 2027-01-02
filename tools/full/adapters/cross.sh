@@ -39,6 +39,7 @@ while IFS= read -r method; do
 done < "$src/methods.txt"
 cp "$src/sample.zip" "$out/"
 printf 'invalid' > "$out/invalid.zip"
+mpi=(-Os -std=gnu11 "-I$build/mpi" "-I$PWD/tools/full/pnetcdf" "$PWD/tools/full/pnetcdf/test-local.c")
 cd "$out"
 flags=(-Os -DSLJIT_CONFIG_AUTO=1 -DSLJIT_SINGLE_THREADED=1 "-I$src/include"
        -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES)
@@ -47,6 +48,7 @@ case $target in
         cc=x86_64-w64-mingw32-gcc-posix
         "$cc" "${flags[@]}" -std=gnu11 -Wl,-stack,67108864 -o lmx.exe lmx.c \
             "$build/dll/liblmx_full.dll.a" -static -lm
+        "$cc" "${mpi[@]}" -o pnetcdf-check.exe "$build/dll/liblmx_full.dll.a" -static
         cp "$build/dll/lmx_full.dll" lmx_full.dll
         for dep in libgcc_s_seh-1.dll libwinpthread-1.dll; do
             cp "$("$cc" -print-file-name="$dep")" .
@@ -58,6 +60,7 @@ case $target in
         ;;
     linux-riscv64-musl)
         "$build/rv-cc" "${flags[@]}" -std=c99 -D_GNU_SOURCE -pthread -o lmx lmx.c -L"$build" -llmx_full -lm -ldl
+        "$build/rv-cc" "${mpi[@]}" -DLMX_MPI_POSIX -o pnetcdf-check -L"$build" -llmx_full -lm -ldl
         if [[ -z ${RV_SYSROOT:-} ]]; then
             RV_SYSROOT=$build/rv-root
             mkdir -p "$RV_SYSROOT/lib"
@@ -68,6 +71,8 @@ case $target in
         timeout 90 "${QEMU_RV:-qemu-riscv64}" -s 67108864 -L "$RV_SYSROOT" \
             -E "LD_LIBRARY_PATH=$build:$build/vulkan/usr/lib" ./lmx
         echo 'Five RISC-V L2 checks passed.'
+        timeout 90 "${QEMU_RV:-qemu-riscv64}" -s 67108864 -L "$RV_SYSROOT" \
+            -E "LD_LIBRARY_PATH=$build:$build/vulkan/usr/lib" ./pnetcdf-check
         ;;
     android-arm64|android-x86_64)
         cpu=x86_64
@@ -75,6 +80,8 @@ case $target in
         triplet=$cpu-linux-android
         "$ndkbin/${triplet}30-clang" "${flags[@]}" -std=gnu11 -D_GNU_SOURCE -fPIE -pie \
             -Wl,-z,max-page-size=16384 -o lmx lmx.c -L"$build" -llmx_full -lm -ldl -latomic
+        "$ndkbin/${triplet}30-clang" "${mpi[@]}" -DLMX_MPI_POSIX -fPIE -pie \
+            -Wl,-z,max-page-size=16384 -o pnetcdf-check -L"$build" -llmx_full -lm -ldl -latomic
         cp "$build/liblmx_full.so" "$ndkbin/../sysroot/usr/lib/$triplet/libc++_shared.so" .
         ;;
 esac

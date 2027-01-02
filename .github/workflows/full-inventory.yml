@@ -164,6 +164,14 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/cross/l2"
           bash "$GITHUB_WORKSPACE/tools/full/adapters/android.sh"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.target == 'android-arm64' && success()
+        with:
+          name: diagnostic-android-arm64
+          path: |
+            ${{ runner.temp }}/cross/l2/pnetcdf-check
+            ${{ runner.temp }}/cross/l2/*.so
+          if-no-files-found: error
       - name: Collect available code for every Full distribution
         if: always()
         run: python3 -B tools/platforms/collect-libraries.py "${{ matrix.target }}" "$RUNNER_TEMP/cross" "$RUNNER_TEMP/code"
@@ -210,6 +218,8 @@ jobs:
         run: |
           .\lmx.exe
           if ($LASTEXITCODE -ne 0) { throw "L2 test failed ($LASTEXITCODE)" }
+          .\pnetcdf-check.exe
+          if ($LASTEXITCODE -ne 0) { throw "PnetCDF/klib test failed ($LASTEXITCODE)" }
 
   bare:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[bare]') || contains(github.event.head_commit.message, '[dos-libs]')

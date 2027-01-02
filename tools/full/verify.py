@@ -8,6 +8,8 @@ import sys
 from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from identifiers import canonical
 
 
 def require(ok, message):
@@ -16,7 +18,7 @@ def require(ok, message):
 
 
 def check_inventory(report):
-    names = (HERE / 'archives.txt').read_text().splitlines()
+    names = canonical()
     rows = [row for row in report['libraries'] if row['path'].endswith('.a')]
     require(all(r['ok'] and r['objects'] == r['mapped'] and not any(
             r[k] for k in ('missingObjects', 'missingSymbols', 'discarded'))
@@ -36,7 +38,7 @@ def check_inventory(report):
 
 def check_cross_inventory(report):
     """Validate the shipped ABI and describe every target-specific build failure."""
-    names = (HERE / 'archives.txt').read_text().splitlines()
+    names = canonical()
     rows = report['libraries']
     require(report['expected'] == len(names) and sorted(row['library'] for row in rows) == names,
             'Cross inventory does not match the archive manifest')
@@ -54,8 +56,8 @@ def check_cross_inventory(report):
             print(target, row['library'], row['profile'], row['reasonParallel'], file=sys.stderr)
     missing = shared.get('missingStrong', len(shared.get('missing', [])))
     losses = missing or report.get('relocatableMissing') or any(r.get('missing') for r in built)
-    require(not report.get('full') or (len(built) == len(names) and not losses),
-            'The inventory claims a complete image despite missing inputs or symbols')
+    require(report.get('full') is True and len(built) == len(names) and not losses,
+            'Incomplete Full image or missing inputs or symbols')
     print(target, len(built), 'of', len(names), 'archives,',
           shared['strong'], 'strong symbols,', missing, 'missing from the image')
 

@@ -6,8 +6,11 @@ import shutil
 import subprocess
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'full'))
+from identifiers import canonical, validate_files
+
 def collect(target, root, output):
-    names = set(Path('tools/full/archives.txt').read_text().splitlines())
+    names = set(canonical())
     output.mkdir(parents=True, exist_ok=True)
     copied = set()
     def keep(src):
@@ -40,13 +43,13 @@ def collect(target, root, output):
     manifest = dict(target=target, present=sorted(names & copied),
                     missing=sorted(names - copied), files=sorted(copied))
     if target == 'freedos-x86':
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'full'))
         from verify_freedos import SERVICES
         for service in SERVICES:
             keep(root/'objects'/service/service)
         if manifest['missing'] or not SERVICES <= copied or len(names) != 198:
             raise ValueError('Incomplete FreeDOS libraries or runtime')
         manifest.update(services=sorted(SERVICES), files=sorted(copied))
+    manifest['archiveSHA256'] = validate_files(output, target, manifest, staged=True)
     (output / 'contents.json').write_text(json.dumps(manifest, indent=2)+'\n')
     print(target, len(names & copied), 'archives, missing', manifest['missing'])
 

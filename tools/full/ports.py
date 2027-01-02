@@ -6,9 +6,10 @@ import re
 import subprocess
 import sys
 import audit
+from identifiers import canonical
 
 target, directory = sys.argv[1:]
-manifest = Path(__file__).with_name('archives.txt').read_text().splitlines()
+manifest = canonical()
 root = Path(directory).resolve()
 os.chdir(root)
 reasons = {}

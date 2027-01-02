@@ -78,26 +78,29 @@ class TestKit(TestCase):
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / 'LMX-233-r32-android.apk'
 
-            def package(claim=False, corrupt=False):
+            def package(claim=False, corrupt=False, complete=False):
                 with ZipFile(path, 'w') as out:
                     for abi, target, arch in [('arm64-v8a', 'android-arm64', 183),
                                               ('x86_64', 'android-x86_64', 62)]:
                         binary = self.binary[:18] + struct.pack('<H', arch)
                         digest = sha256(binary).hexdigest()
                         rows = [dict(library=r['path'], members=1) for r in self.report['libraries']]
-                        rows[-1] = dict(library=rows[-1]['library'], reason='target compiler failed')
+                        if not complete:
+                            rows[-1] = dict(library=rows[-1]['library'], reason='target compiler failed')
                         shared = dict(linked=True, sha256=digest, image='liblmx_full.so', strong=197)
                         report = dict(target=target, binary='liblmx_full.so', sha256=digest,
-                                      full=claim, built=197, expected=198, shared=shared, libraries=rows)
+                                      full=claim, built=198 if complete else 197, expected=198, shared=shared, libraries=rows)
                         out.writestr(f'assets/full/{abi}/inventory.json', json.dumps(report))
                         out.writestr(f'lib/{abi}/liblmx_full.so', binary + (b'x' if corrupt else b''))
             with redirect_stderr(StringIO()) as errors:
                 package()
-                verify.verify(path)
-                self.assertEqual(errors.getvalue().count('target compiler failed'), 2)
+                self.assertRaises(ValueError, verify.verify, path)
+                self.assertIn('target compiler failed', errors.getvalue())
                 package(claim=True)
                 self.assertRaises(ValueError, verify.verify, path)
-                package(corrupt=True)
+                package(claim=True, complete=True)
+                verify.verify(path)
+                package(claim=True, complete=True, corrupt=True)
                 self.assertRaises(ValueError, verify.verify, path)
 
     def test_compact_and_embedded_independent(self):

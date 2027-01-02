@@ -1,4 +1,4 @@
-"""Configure local PnetCDF, then generate the same dispatchers for the ILP32 ports."""
+"""Configure local PnetCDF, then generate its dispatchers for each target ABI."""
 from pathlib import Path
 import re
 import subprocess
@@ -8,10 +8,10 @@ SRC = VENDOR / "src"
 
 
 def configure(work, target):
-    # All ILP32 targets have 32-bit pointers and 64-bit MPI file offsets.
-    if target not in ('wasm32-wasi', 'i686-w64-mingw32', 'i586-pc-msdosdjgpp'):
+    wide = target in ('x86_64-w64-mingw32', 'linux-lp64')
+    if not wide and target not in ('wasm32-wasi', 'i686-w64-mingw32', 'i586-pc-msdosdjgpp'):
         raise ValueError(target)
-    windows = target == 'i686-w64-mingw32'
+    windows = target.endswith('-w64-mingw32')
     version = re.search(r'AC_INIT\(\[PnetCDF\], \[([^\]]+)\]', (VENDOR / "configure.ac").read_text())[1]
     major, minor, patch = version.split(".")
     props = dict(PNETCDF_VERSION=version, PNETCDF_VERSION_MAJOR=major,
@@ -25,6 +25,10 @@ def configure(work, target):
     sizes = {1: "char schar signed_char uchar unsigned_char", 2: "short ushort unsigned_short unsigned_short_int",
              4: "int uint long unsigned_int float mpi_aint mpi_fint ptrdiff_t size_t",
              8: "double longlong long_long ulonglong unsigned_long_long mpi_count mpi_offset off_t"}
+    if wide:
+        # Win64 has LLP64, while Android and RISC-V musl have LP64.
+        sizes[4] = "int uint unsigned_int float mpi_fint" + (" long" if windows else "")
+        sizes[8] += " mpi_aint ptrdiff_t size_t" + ("" if windows else " long")
     if target == 'i586-pc-msdosdjgpp':
         sizes[8] = sizes[8].removesuffix(' off_t')
         sizes[4] += ' off_t'

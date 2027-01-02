@@ -43,9 +43,9 @@ static inline MPI_Aint MPI_Aint_add(MPI_Aint base, MPI_Aint displacement) { retu
 typedef long long MPI_Offset, MPI_Count;
 typedef struct { int bytes; } MPI_Status;
 typedef struct info *MPI_Info;
-typedef struct file_handle *MPI_File;
+typedef struct lmx_mpi_file_handle *MPI_File;
 typedef struct communicator *MPI_Comm;
-#ifdef _WIN32
+#if defined(_WIN32) || defined(LMX_MPI_POSIX)
 /* Single-rank by default. A launcher connects two ranks with anonymous pipes.
  * Accessors keep the ABI identical for DLL imports and static linking. */
 MPI_Comm lmx_mpi_world(void);
@@ -98,7 +98,7 @@ int MPI_Error_string(int,char *,int *);
 
 /* A new datatype, communication pattern or file operation must be
  * implemented before an additional entry point can depend on it. */
-#if defined(_WIN32) || defined(__DJGPP__)
+#if defined(_WIN32) || defined(__DJGPP__) || defined(LMX_MPI_POSIX)
 #define UNSUPPORTED(name) MPI_ERR_IO
 #else
 __attribute__((import_module("lmx_mpi"), import_name("unsupported"), noreturn))

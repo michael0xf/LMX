@@ -102,6 +102,8 @@ def probe(root, result):
         break
     run(strip, '--strip-unneeded', '-o', 'dll/lmx_full.dll', binary)
     required = CALLS | {'bson_new', 'XML_ParserCreate', 'sodium_init', 'zlibVersion', 'lmx_ea_memset'}
+    required.update(('kopen', 'kclose', 'knet_open', 'lmx_mpi_pair', 'ncmpi_create', 'ncmpi_open',
+                     'ncmpi_put_vara_int_all', 'ncmpi_get_vara_int_all'))
     if include_clients:
         required.update(('lmx_mysql_open', 'lmx_postgresql_open', 'lmx_mongodb_open', 'lmx_remote_open'))
     for name, symbol in [('libxml2.a', 'xmlReadMemory'), ('libssl.a', 'SSL_new'),

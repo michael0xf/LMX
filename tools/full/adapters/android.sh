@@ -27,9 +27,10 @@ for _ in {1..90}; do
   if timeout 5 adb -s emulator-5582 shell getprop sys.boot_completed | tr -d '\r' | grep -Fx 1; then
     work=/data/local/tmp/lmx-abi
     adb -s emulator-5582 shell mkdir -p "$work"
-    adb -s emulator-5582 push ./lmx ./lmx.lmx ./*.so ./sample.zip ./invalid.zip "$work/"
+    adb -s emulator-5582 push ./pnetcdf-check ./lmx ./lmx.lmx ./*.so ./sample.zip ./invalid.zip "$work/"
     timeout 90 adb -s emulator-5582 shell "cd $work && chmod +x lmx && LD_LIBRARY_PATH=$work ./lmx"
     echo 'Five Android L2 checks passed.'
+    timeout 90 adb -s emulator-5582 shell "cd $work && chmod +x pnetcdf-check && LD_LIBRARY_PATH=$work ./pnetcdf-check"
     exit 0
   fi
   sleep 3

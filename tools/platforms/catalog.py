@@ -1,4 +1,4 @@
-"""Generate download lists and the size comparison in the library API guide."""
+"""Generate download lists, release instructions and the library API size comparison."""
 import argparse
 import html
 import json
@@ -40,6 +40,19 @@ def version(file):
     found = re.search(r'-(\d+(?:-abi1)?-r\d+)(?:-|\.)', file)
     check(found, f'Missing version in {file}')
     return found[1]
+
+def wasi_commander():
+    """Return the shared Commander ZIP, or None for the old standalone panels."""
+    wasi = [t for t in targets if t.get('previewNote') == 'commander-wasi']
+    if not wasi:
+        return None
+    check(len(wasi) == 1, 'Expected one WASI target')
+    preview = wasi[0].get('previews', {})
+    check(set(preview) == set(views) and len(set(preview.values())) == 1,
+          'Expected one WASI ZIP for both Commander interfaces')
+    file = preview['window']
+    return file if tuple(map(int, version(file).split('-r'))) >= (233, 35) else None
+
 
 def validate():
     seen, files = set(), set()
@@ -151,6 +164,7 @@ def rows(lang, compact, fallback=False, *, interface=None):
     def word(k):
         return words[k][0 if ru else 1]
     ordered = compact_targets() if compact else targets
+    wasi = wasi_commander()
     for t in ordered:
         for view in views:
             if interface is not None and interface != view:
@@ -163,6 +177,9 @@ def rows(lang, compact, fallback=False, *, interface=None):
                 title += " " + t["display"][view]
             file = preview or t[view]
             notes = [word(t['previewNote']).format(*t.get('wasmCoverage', []))] if preview else []
+            if preview and preview == wasi:
+                launch = 'Запуск Commander' if ru else 'Start Commander'
+                notes.insert(0, 'Commander' if fallback else f'[{launch}](commander-download.{lang}.md#wasm)')
             if compact:
                 if 'clients' not in t:
                     continue
@@ -246,7 +263,62 @@ def section(text, start, end, lines):
     j = text.index(end, i+len(start))
     return text[:i] + '\n'.join(lines) + '\n' + text[j:]
 
-def render(path, text):
+
+def verification_guide(text, ru, wasi, files):
+    # A partial release keeps the manifests for unaffected platforms. Group
+    # links by the versions in the registry, including subsequent reunifications.
+    lang = 'ru' if ru else 'en'
+    def checksums(tags):
+        def link(tag):
+            title = f'контрольные суммы {tag}' if ru else f'{tag} checksums'
+            return f'[{title}](downloads/{tag}/SHA256SUMS)'
+        return ', '.join(link(tag) for tag in sorted(tags))
+
+    packages = {version(f) for f in files if f != wasi and not f.startswith('LMX-Embedded-')}
+    sdk = {version(f) for f in files if f.startswith('LMX-Embedded-')}
+    full_label = 'Full, Compact и Preview' if ru else 'Full, Compact and Preview'
+    sdk_label = 'SDK LMX Embedded' if ru else 'LMX Embedded SDK'
+    separate = version(wasi) not in packages
+    qualifier = (' кроме WASM' if ru else ' except WASM') if separate else ''
+    lines = [f'- [{full_label}](index.html?lang={lang}#downloads){qualifier} — {checksums(packages)}.']
+    if separate:
+        label = 'WASM для Node.js' if ru else 'WASM for Node.js'
+        lines.append(f'- [{label}](commander-download.{lang}.md#wasm) — {checksums([version(wasi)])}.')
+    lines.append(f'- [{sdk_label}](read.html?doc=language&lang={lang}#compact-sdk) — {checksums(sdk)}.')
+    # Retire the original "all packages belong to one release" sentence.
+    following = 'В имени SDK' if ru else 'In SDK filenames'
+    return section(text, '- [Full, Compact ', following, lines + [''])
+
+
+def wasi_guide(text, ru, release):
+    if ru:
+        title = 'Экспериментальные сборки'
+        lines = [
+            f'- **WASM · WASI · Node.js.** В ZIP {release} входят терминальная и графическая версии [Commander](commander.ru.md). Обе программы собраны из тех же исходников LMX, что и версии для Linux. В `programs/commander/` лежат исходники и рецепты сборки.',
+            '',
+            '<a id="wasm"></a>Распакуйте ZIP целиком и установите Node.js 24. В папке с `commander.mjs` выполните `node commander.mjs --terminal` для запуска в терминале или `node commander.mjs --gui` для запуска в окне. Можно указать две папки для левой и правой панелей, например `node commander.mjs --gui . /tmp`.',
+            '',
+            'На Linux для окна нужен X11 или XWayland с глубиной цвета 24 бита. Клиент X11 входит в ZIP. Для запуска через Tk установите Python 3 с Tk и задайте `LMX_WASI_WINDOW=tk`. Для встроенной консоли и некоторых операций с файлами нужен Python 3. Для воспроизведения звука нужен один из проигрывателей `paplay`, `aplay` или `ffplay`.',
+            '',
+            'Сценарий `commander.mjs` загружает `terminal/lmx.wasm` или `window/lmx.wasm` в зависимости от режима. Программы переводит `LMX-Tool/lmx.wasm`. Команда `node LMX-Tool/lmx.mjs --check` строит граф ядра из `core/src` и сверяет его с поставкой. Для самосборки переводчика установите Zig 0.17.1 и выполните `node LMX-Tool/rebuild.mjs`.',
+        ]
+    else:
+        title = 'Experimental builds'
+        lines = [
+            f'- **WASM · WASI · Node.js.** One ZIP for {release} contains both the terminal and graphical versions of [Commander](commander.en.md). Both use the same LMX sources as the Linux builds. The sources and build recipes are in `programs/commander/`.',
+            '',
+            '<a id="wasm"></a>Extract the entire ZIP and install Node.js 24. In the folder containing `commander.mjs`, run `node commander.mjs --terminal` for a terminal session or `node commander.mjs --gui` for a window. You can specify the left and right folders, for example `node commander.mjs --gui . /tmp`.',
+            '',
+            'On Linux, the window requires a 24-bit X11 or XWayland display. The ZIP includes the X11 client. To use Tk, install Python 3 with Tk and set `LMX_WASI_WINDOW=tk`. The embedded shell and some file operations require Python 3. Audio playback requires `paplay`, `aplay` or `ffplay`.',
+            '',
+            'The `commander.mjs` script loads either `terminal/lmx.wasm` or `window/lmx.wasm` according to the selected mode. The translator is `LMX-Tool/lmx.wasm`. Run `node LMX-Tool/lmx.mjs --check` to translate the kernel from `core/src` and compare the graph with the copy in the ZIP. To rebuild the translator, install Zig 0.17.1 and run `node LMX-Tool/rebuild.mjs`.',
+        ]
+    following = ('Выполните ' if ru else 'Run ') + '`node abi/full/run.mjs programs/services`'
+    text = re.sub(r'\*\*' + title + r'(?: for)? \d+-r\d+\*\*', f'**{title}**', text)
+    return section(text, '- **WASM · WASI · Node.js.**', following, lines + [''])
+
+
+def render(path, text, files=None):
     if path.suffix == '.html':
         prefix = 'html/' if path.parent == ROOT else ''
         lines = ['      <h3 id="downloads">Full</h3>']
@@ -264,6 +336,13 @@ def render(path, text):
         return section(text, '    <section><h2>Download LMX</h2>', '      <p><a href="'+prefix+'read.html?doc=commander', ['    <section><h2>Download LMX</h2>']+lines)
     lang = path.name.split('.')[1]
     ru = lang=='ru'
+    if path.name.startswith(('commander-download.', 'verify-downloads.')):
+        wasi = wasi_commander()
+        if not wasi:
+            return text
+        if path.name.startswith('verify-downloads.'):
+            return verification_guide(text, ru, wasi, files if files is not None else validate())
+        return wasi_guide(text, ru, version(wasi))
     if path.name.startswith('c-api.'):
         # The opening example compares these two Linux x86-64 downloads.
         linux = next(t for t in targets if 'linux-x86_64-gnu' in t['loader'])
@@ -330,15 +409,23 @@ if __name__ == '__main__':
     names = ['index.html','html/index.html','html/index.ru.md','html/index.en.md','html/language.ru.md','html/language.en.md']
     if sizes:
         names += ['html/c-api.ru.md', 'html/c-api.en.md']
+    if wasi_commander():
+        names += [f'html/{page}.{lang}.md' for page in ('commander-download', 'verify-downloads') for lang in ('ru', 'en')]
     if opts.sizes:
         store_sizes()
     for name in names:
         path = ROOT / name
         old = path.read_text(encoding='utf8')
-        new = render(path,old)
+        new = render(path, old, files)
         if new != old:
             check(opts.write, f'Stale {name}. Run python3 tools/platforms/catalog.py --write')
             path.write_text(new,encoding='utf8')
     if opts.check:
-        check(set(inventory()) == files, 'Check the SHA256SUMS manifests')
+        checksums = inventory()
+        check(set(checksums) == files, 'Check the SHA256SUMS manifests')
+        for tag in {version(f) for f in files}:
+            manifest = ROOT / 'html/downloads' / tag / 'SHA256SUMS'
+            rows_for_tag = {f'{digest}  {f}' for f, digest in checksums.items() if version(f) == tag}
+            check(manifest.is_file() and set(manifest.read_text(encoding='ascii').splitlines()) == rows_for_tag,
+                  f'Check package versions in {manifest}')
     print(f'{len(targets)} targets, {len(list(rows("en",False)))} Full rows, {len(list(rows("en",True)))} Compact rows, {len(adapters)} languages, {len(files)} files')

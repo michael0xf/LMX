@@ -33,7 +33,9 @@ python3 -B tools/platforms/prepare-release.py --check
 
 ## Проверка WASM на Node.js 24
 
-При изменениях в `src` и `seed/linux` [Commander WASI](../../.github/workflows/commander-wasi.yml) собирает панели и переводчик, проверяет самосборку, терминал, X11 и Tk. Для [локальной сборки](../../dev/k3-work/astra-web/wasm/README.md) нужен Zig 0.17.1. В `kit-inputs` этому порту соответствует отдельное задание `wasm-wasi-node`. Оно берёт архивы wasm32 из `.github/library-inputs.json`, собирает Expat и компонует `libraries.wasm`. После распаковки проверяются все три модуля и повторяется самосборка Tool из `core/src`.
+[Commander WASI](../../.github/workflows/commander-wasi.yml) собирает и проверяет переводчик на небольшой программе с панелями. Для [сборки Full](../../dev/k3-work/astra-web/wasm/commander/README.md) нужен Zig 0.17.1. Задание `wasm-wasi-node` в [release-kits](../../.github/workflows/release-kits.yml) собирает общий Commander в режимах терминала и окна, сверяет графы с Linux и запускает обе программы после распаковки. Дополнительно проверяются X11, Tk, обмен через буфер, пересборка Tool и вызовы всех 198 библиотек.
+
+Для отдельного выпуска WASI обновите `previewVersion` и оставьте в `build` только `wasm-wasi-node` в файле `.github/kit-inputs.json`. Сохраните проверенный номер `previewInput`. После успешной сборки замените запись WASI в `.github/kit-publication.json` и проверьте публикацию ZIP. В `.github/site-release.json` укажите номер WASI в поле `wasm`, сохранив текущие `version` и `sdk`. Для следующего общего выпуска уберите поле `wasm`.
 
 ## Выпуск и учёт
 

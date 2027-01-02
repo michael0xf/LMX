@@ -39,3 +39,69 @@ jobs:
             /html/downloads/*/SHA256SUMS
       - name: Measure final downloads and print the verified site changes
         run: python3 -Bu tools/platforms/update-downloads.py
+  wasi:
+    # Exercise the actual release URL before switching the download pages.
+    if: github.repository == 'michael0xf/LMX' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            dev/k3-work/astra-web/wasm/commander
+            docs/com.mtk.map/lmx_commander
+            docs/com.mtk.map/validation/native
+            lmx-dev/libraries/check
+            lmx-dev/libraries/process
+            seed/linux
+            third_party/lmx_c99_compact/vendor/cjson
+            third_party/lmx_c99_compact/vendor/libvterm
+            third_party/lmx_c99_compact/vendor/miniz
+            third_party/lmx_c99_compact/vendor/sqlite3
+            tools/embedded
+            tools/full
+            tools/lmx_dev
+            tools/platforms
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Match the public WASI archive to the approved build
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.wasm // .version' .github/site-release.json)
+          [[ "$version" =~ ^[0-9]+-r[0-9]+$ ]]
+          name=LMX-Preview-$version-wasm-wasi-node-full198.zip
+          digest=$(jq -er --arg name "$name" '.[$name].sha256' .github/kit-publication.json)
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/lmx-downloads/$name"
+          dir="$RUNNER_TEMP/public"
+          mkdir "$dir"
+          curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 3 -o "$dir/$name" "$url"
+          echo "$digest  $dir/$name" | sha256sum -c -
+          python3 -B tools/platforms/verify_full.py "$dir/$name"
+          unzip -q "$dir/$name" -d "$dir/kit"
+          port="$GITHUB_WORKSPACE/dev/k3-work/astra-web/wasm/commander"
+          python3 -B "$port/parity/test_runtime.py" --kit "$dir/kit" "$dir/$name"
+          echo "PORT=$port" >> "$GITHUB_ENV"
+          echo "KIT=$dir/kit" >> "$GITHUB_ENV"
+      - name: Launch the public terminal and both window hosts, then check the shared Commander API
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get install -y --no-install-recommends python3-tk xvfb xauth xdotool
+          /usr/bin/python3 -B "$PORT/parity/live.py" "$KIT"
+          LMX_PYTHON=/usr/bin/python3 xvfb-run -a timeout 45 node --no-addons "$PORT/gui/test_clipboard.mjs" "$KIT"
+          (cd "$KIT" && node --no-addons abi/full/check-all.mjs)
+          ulimit -s 65536
+          tool="$RUNNER_TEMP/native"
+          mkdir "$tool"
+          cp seed/linux/lmx.{c,build,lmx} "$tool/"
+          gcc -O0 -w $(sed -n 's/^default\.switches=//p' "$tool/lmx.build") "$tool/lmx.c" -lm -latomic -o "$tool/lmx"
+          printf '#!/bin/bash\nexec %q --no-addons --no-warnings %q --terminal "$@"\n' \
+            "$(command -v node)" "$KIT/commander.mjs" > "$tool/launch"
+          chmod +x "$tool/launch"
+          CC=gcc sh docs/com.mtk.map/lmx_commander/native/tests/pty.sh "$tool/lmx" "$tool/launch" api | tee "$tool/results"
+          grep -Fq 'PASS LMX API via FIFO and PTY' "$tool/results"
+          if grep -q '^SKIP ' "$tool/results"; then exit 1; fi

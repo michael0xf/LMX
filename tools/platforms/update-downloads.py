@@ -5,6 +5,9 @@ It never commits or writes to a remote. SITE lines carry a numbered JSON stream.
 For each [path, old_blob, new_blob, edits] apply [start, stop, replacement] edits
 in order to text.split('\\n'), then join with '\\n'. Null blob IDs denote missing
 files. Verify both blob IDs before publishing any of the changes.
+
+In site-release.json, "wasm" can advance independently of "version" and
+"sdk". Omit it to include WASI in the next common release.
 """
 import difflib
 import json
@@ -14,13 +17,15 @@ import re
 import subprocess
 import sys
 import tempfile
+from zipfile import ZipFile
 
 import catalog
 from measure import measure
 from verify_full import verify
-from release_packages import BASE, PACKAGE
+from release_packages import BASE, PACKAGE, inventory
 
 REGISTRY = 'tools/platforms/catalog.json'
+WASI_SUFFIX = '-wasm-wasi-node-full198.zip'
 GUIDES = {f'html/{page}.{lang}.md'
           for page in ('language', 'commander-download', 'verify-downloads', 'c-api')
           for lang in ('en', 'ru')}
@@ -44,6 +49,28 @@ def generate(*args):
     subprocess.run([sys.executable, '-B', 'tools/platforms/catalog.py', *args], check=True)
 
 
+def release_names(request, old_files, previous, old_sdk):
+    version, sdk = request.get('version'), request.get('sdk')
+    wasm = request.get('wasm', version)
+    require(set(request) <= {'version', 'sdk', 'wasm'} and
+            all(isinstance(v, str) and re.fullmatch(r'\d+-r\d+', v) for v in (version, wasm))
+            and sdk == version.replace('-r', '-abi1-r'), 'Check version, sdk and wasm in site-release.json')
+    require(previous != version or 'wasm' in request, 'Site already points to this release')
+    require(sum(name.endswith(WASI_SUFFIX) for name in old_files) == 1, 'Expected one WASI ZIP')
+    rename = {}
+    for name in old_files:
+        old = catalog.version(name)
+        if name.endswith(WASI_SUFFIX):
+            tag = wasm
+        else:
+            require(old in (previous, old_sdk), f'Unexpected current version for {name}')
+            tag = sdk if old == old_sdk else version
+        rename[name] = name.replace(old, tag, 1)
+    require(len(set(rename.values())) == len(old_files), 'Duplicate release filename')
+    require(any(old != new for old, new in rename.items()), 'Site already points to this release')
+    return rename
+
+
 def pins(names, version):
     expected = {}
 
@@ -56,15 +83,19 @@ def pins(names, version):
         for name, item in load(f'.github/{group}-publication.json').items():
             if name in names:
                 add(name, item['sha256'])
-    android = load('.github/android-publication.json')
-    require(android['version'] == version, 'APK version mismatch')
-    for name in (f'LMX-{version}-android.apk', f'LMX-Compact-{version}-android.apk'):
-        add(name, android['sha256'][name])
+    if any(name.endswith('.apk') for name in names):
+        android = load('.github/android-publication.json')
+        require(android['version'] == version, 'APK version mismatch')
+        for name in (f'LMX-{version}-android.apk', f'LMX-Compact-{version}-android.apk'):
+            add(name, android['sha256'][name])
     require(set(expected) == names, f'Check approvals for {sorted(names ^ expected.keys())}')
     return expected
 
 
-def measure_all(folder, digests):
+def measure_all(folder, digests, *, wasi_only=False):
+    if wasi_only:
+        require(len(digests) == 1 and next(iter(digests)).endswith(WASI_SUFFIX),
+                'A WASI-only release must replace exactly one ZIP')
     sizes = {}
     wasi = None
     images = []
@@ -79,12 +110,18 @@ def measure_all(folder, digests):
         require(subprocess.check_output(['sha256sum', path], text=True).split()[0] == digest,
                 f'Published SHA-256 differs from approval for {name}')
         sizes[name] = measure(path)
-        if name.endswith('-wasm-wasi-node-full198.zip'):
+        if name.endswith(WASI_SUFFIX):
             wasi = verify(path)
+            with ZipFile(path) as archive:
+                files = set(archive.namelist())
+                require({'commander.mjs', 'commander/launch.mjs', 'terminal/lmx.wasm', 'window/lmx.wasm'} <= files
+                        and 'lmx.wasm' not in files and not any(f.startswith('programs/panels/') for f in files),
+                        'Expected the shared Commander for both WASI interfaces')
         if name.endswith('-windows-nt4-x86-full198.zip'):
             images.append(verify(path)['image'])
         path.unlink()
-    require(len(images) == 2 and images[0] == images[1], 'Different or missing NT images')
+    if not wasi_only:
+        require(len(images) == 2 and images[0] == images[1], 'Different or missing NT images')
     require(wasi is not None, 'Missing WASI Full kit')
     return sizes, wasi
 
@@ -100,7 +137,7 @@ def render_guides(previous, old_sdk, version, sdk, wasi):
         page = Path(name)
         text = page.read_text(encoding='utf8').replace(old_sdk, sdk).replace(previous, version)
         # Apply the guide migration once, keeping any unrelated text in place.
-        if previous == edits['from']:
+        if previous != version and previous == edits['from']:
             for old, new in edits['changes'][name]:
                 before, after = expand(old), expand(new)
                 require(text.count(before) == 1, f'Review changed release paragraph in {name}')
@@ -145,36 +182,46 @@ def main():
     require(os.environ.get('GITHUB_SHA', head) == head and not git('status', '--porcelain'),
             'Use a clean checkout of the requested commit')
     request = load('.github/site-release.json')
-    version, sdk = request['version'], request['sdk']
-    require(re.fullmatch(r'\d+-r\d+', version) and sdk == version.replace('-r', '-abi1-r'),
-            'Check version and sdk in site-release.json')
     linux = next(t for t in catalog.targets if 'linux-x86_64-gnu' in t['loader'])
     previous, old_sdk = catalog.version(linux['window']), catalog.version(linux['sdk'])
-    require(version != previous, 'Site already points to this release')
     old_files = catalog.validate()
+    rename = release_names(request, old_files, previous, old_sdk)
+    version, sdk = request['version'], request['sdk']
     generate('--check')
-    manifests = {f'html/downloads/{v}/SHA256SUMS' for v in (previous, old_sdk)}
+    manifests = {f'html/downloads/{catalog.version(f)}/SHA256SUMS' for f in old_files}
     require(set(git('ls-files', '--', 'html/downloads/*/SHA256SUMS').splitlines()) == manifests,
             'Unexpected existing checksum manifest')
-    names = {f.replace(old_sdk, sdk).replace(previous, version) for f in old_files}
-    digests = pins(names, version)
-    allowed = PAGES | {REGISTRY} | manifests | {f'html/downloads/{v}/SHA256SUMS' for v in (version, sdk)}
+    # An unchanged package stays pinned to its published digest even if its
+    # approval is no longer present in the current publication request.
+    names = set(rename.values())
+    retained = {name: digest for name, digest in inventory().items() if name in names}
+    pending = pins(names - retained.keys(), version)
+    digests = retained | pending
+    tags = {catalog.version(name) for name in names}
+    allowed = PAGES | {REGISTRY} | manifests | {f'html/downloads/{v}/SHA256SUMS' for v in tags}
     require(not any(Path(f).is_symlink() or Path(f).resolve() != Path.cwd() / f for f in allowed),
             'Unexpected symlink in site output')
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        sizes, wasi = measure_all(folder, digests)
+        wasi_only = previous == version
+        downloads = pending if wasi_only else digests
+        sizes, wasi = measure_all(folder, downloads, wasi_only=wasi_only)
+        if wasi_only:
+            sizes.update({name: catalog.sizes[name] for name in retained})
         data = folder / 'sizes.json'
         data.write_text(json.dumps(sizes), encoding='utf8')
         registry = Path(REGISTRY)
-        text = registry.read_text(encoding='utf8').replace(old_sdk, sdk).replace(previous, version)
+        text = registry.read_text(encoding='utf8')
+        for old, new in rename.items():
+            text = text.replace(f'"{old}"', f'"{new}"')
+        text = text.replace(f'"{previous}"', f'"{version}"')  # Compact versions
         text, n = re.subn(r'"wasmCoverage": \[\d+, \d+\]', f'"wasmCoverage": [{wasi["static"]}, {wasi["dynamic"]}]', text)
         require(n == 1, 'Check WASM counts in the download list')
         registry.write_text(text, encoding='utf8')
         render_guides(previous, old_sdk, version, sdk, wasi)
         for name in manifests:
             Path(name).unlink()
-        for tag in (version, sdk):
+        for tag in sorted(tags):
             path = Path('html/downloads') / tag / 'SHA256SUMS'
             path.parent.mkdir(parents=True, exist_ok=True)
             rows = [f'{digest}  {name}\n' for name, digest in sorted(digests.items())
@@ -189,7 +236,7 @@ def main():
     require(changed <= allowed and REGISTRY in changed, 'Unexpected site changes')
     require(not git('diff', '--name-only') and not git('ls-files', '--others', '--exclude-standard'),
             'Unexpected working tree changes')
-    print(f'Checked {len(digests)} downloads and {len(changed)} changed site files')
+    print(f'Checked {len(downloads)} downloads, {len(digests)} active files and {len(changed)} changed site files')
     emit(head, changed)
 
 

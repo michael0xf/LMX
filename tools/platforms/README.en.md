@@ -33,7 +33,9 @@ For kernel and Tool changes alone, keep the verified C library builds pinned in 
 
 ## Testing WASM with Node.js 24
 
-On changes to `src` or `seed/linux`, [Commander WASI](../../.github/workflows/commander-wasi.yml) builds the panels and translator and tests self-hosting, terminal, X11 and Tk. [Local builds](../../dev/k3-work/astra-web/wasm/README.md) use Zig 0.17.1. The dedicated `wasm-wasi-node` job in `kit-inputs` uses the wasm32 archives pinned in `.github/library-inputs.json`, builds Expat and links `libraries.wasm`. After extraction the job tests all three modules and rebuilds Tool from `core/src`.
+[Commander WASI](../../.github/workflows/commander-wasi.yml) builds and tests the translator with a small panel program. The [Full build](../../dev/k3-work/astra-web/wasm/commander/README.md) uses Zig 0.17.1. The `wasm-wasi-node` job in [release-kits](../../.github/workflows/release-kits.yml) builds both shared Commander programs, compares their graphs with Linux and runs them from the extracted kit. It checks the terminal, X11, Tk, clipboard transfers, a Tool rebuild and all 198 libraries.
+
+For a WASI-only release, update `previewVersion` and select only `wasm-wasi-node` in the `build` list in `.github/kit-inputs.json`. Keep the verified `previewInput` version. After the build passes, replace the WASI entry in `.github/kit-publication.json` and verify the published ZIP. Set `wasm` in `.github/site-release.json` to the WASI release and keep the current `version` and `sdk`. Omit `wasm` for the next common release.
 
 ## Package contents
 

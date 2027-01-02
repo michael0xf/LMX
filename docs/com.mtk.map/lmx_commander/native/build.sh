@@ -2,7 +2,9 @@
 # Build one distributable executable from the seed Tool and the Mix documents.
 set -eu
 . "$(dirname "$0")/build_options.sh"
-[ "$#" = 2 ] || { echo "usage: build.sh TOOL OUT" >&2; exit 2; }
+mode=build
+if [ "${1:-}" = --translate-only ]; then mode=translate; shift; fi
+[ "$#" = 2 ] || { echo "usage: build.sh [--translate-only] TOOL OUT" >&2; exit 2; }
 if command -v realpath >/dev/null; then
     tool=$(realpath "$1")
 else
@@ -14,9 +16,21 @@ here=$root/docs/com.mtk.map/lmx_commander/native
 docs=$here/..
 mkdir -p "$2"
 out=$(cd "$2" && pwd)
-dir=$(mktemp -d "$out/.commander.XXXXXXXX")
-trap 'rm -rf "$dir"' EXIT
-trap 'exit 1' INT TERM HUP
+# A cross build consumes exactly the inputs, documents and recipe below.
+# Keep its intermediate directory. Never merge sources from a prior build.
+if [ "$mode" = translate ]; then
+    [ -z "$(ls -A "$out")" ] || { echo "Expected an empty directory: $out" >&2; exit 2; }
+    dir=$out
+else
+    dir=$(mktemp -d "$out/.commander.XXXXXXXX")
+    trap 'rm -rf "$dir"' EXIT
+    trap 'exit 1' INT TERM HUP
+fi
+build_transport() {
+    if [ "$mode" = build ]; then
+        sh "$lib/install/https/build.sh" "$dir/https"
+    fi
+}
 mkdir -p "$dir/src/modules" "$dir/product"
 for name in document syntax tools playlist list shell terminal viewer; do
     cp "$docs/$name.lm2" "$dir/src/modules/"
@@ -117,13 +131,14 @@ mkdir "$dir/src/install"
     sed -e '/^include: "transport.lm2"$/d' -e 's/transport\.transport\\fetch/transport\\fetch/g' "$lib/install/install.lm2"
 } >"$dir/src/install/install.lm2"
 sh "$lib/install/embed.sh" "$dir/install_list.h" "${INSTALL_LIST:-$lib/install/modules.v2.lmx}" "${INSTALL_PUB:-$lib/install/modules.v2.pub}"
-LMX_CHAT=1 CC="${CC:-tcc}" TARGET="$target" sh "$lib/install/https/build.sh" "$dir/https"
+LMX_CHAT=1 CC="${CC:-tcc}" TARGET="$target" build_transport
 if [ "$target" = win ]; then export LMX_DB_TARGET=win; fi
 cp "$lib/db/clients/check.lm2" "$here/db_command.lm2" "$dir/src/modules/"
 printf '%s\n' 'NcDbCommand.app\run()' > "$dir/src/program.lm2"
 printf '%s\n' 'recipe:' '    start: full' '    packages: modules door mcp db crypto install' '    product: "lmx.c"' \
     '    catalogue: "lmx.rows"' '    checks:' > "$dir/src/recipe.lm2"
 "$tool" "$dir/src/recipe.lm2" "$dir/src" "$dir/src/program.lm2" "$dir/product"
+if [ "$mode" = translate ]; then exit 0; fi
 . "$root/tools/lmx_dev/target_row.sh"
 if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
     export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1

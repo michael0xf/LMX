@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Inspect the two staged Commander builds and run the same cases on native and WASI."""
+import argparse
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[6]
+TESTS = ROOT / 'docs/com.mtk.map/lmx_commander/native/tests'
+MODES = ('terminal', 'window')
+ENTRY = r'NcDbCommand.app\run()'
+# Use the native suite's actual input, events and assertions. These scripts take
+# the path to an executable implementing the NC_SDL_CHECK event interface.
+GUI = ('apps', 'menu_items', 'navigation', 'workspace', 'keyboard',
+       'calculator', 'connections', 'state')
+SHORTCUT = re.compile(r'(?<![\w+])(?:(?:Ctrl|Alt|Shift)\+)+(?:F[0-9αβγ]+|\w+|[+\-*/])'
+                      r'|(?<![\w+])F(?:[1-9]|1[0-2]|[αβγ])(?!\w)')
+FRAME_DATE = re.compile(rb'(?<=  )\d\d-\d\d-\d\d \d\d:\d\d(?= |\n|$)')
+
+
+def require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def asset(header, name):
+    # build.sh writes the exact UTF-8 document as decimal bytes plus a NUL.
+    match = re.search(r'nc_' + name + r'_doc\[\]\s*=\s*\{([\d,\s]+)\};', header)
+    require(match, f'missing nc_{name}_doc in assets.h')
+    raw = bytes(int(v) for v in match[1].split(','))
+    require(raw.endswith(b'\0') and b'\0' not in raw[:-1], f'invalid nc_{name}_doc')
+    return raw[:-1].decode('utf8')
+
+
+def menus(text):
+    # An id may appear under several menus with a different label or action.
+    # Preserve its parent, position and multiplicity.
+    groups = {}
+    for block in re.split(r'(?m)^    item:\s*\n', text)[1:]:
+        heading, *items = re.split(r'(?m)^            item:\s*\n', block)
+        key = re.search(r'(?m)^        key: "([^"]+)"$', heading)
+        require(key and key[1] not in groups, f'invalid menu {heading!r}')
+        group = key[1]
+        groups[group] = []
+        for item in items:
+            fields = dict(re.findall(r'(?m)^                (key|caption|action): "(.*)"$', item))
+            require(fields.get('key') and fields.get('caption'), f'invalid entry in {group}: {item!r}')
+            groups[group].append(fields)
+    require({'APPS', 'COMMANDS', 'FILES', 'F9'} <= groups.keys(), 'missing Commander menus')
+    return groups
+
+
+def inventory(stage, mode):
+    src = stage / 'src'
+    require((src/'program.lm2').is_file(),
+            f'{stage}: missing Commander sources, expected src/program.lm2')
+    program = (src/'program.lm2').read_text(encoding='utf8').strip()
+    require(program == ENTRY, f'{stage}: expected {ENTRY}, got {program!r}')
+    recipe = (src/'recipe.lm2').read_text(encoding='utf8')
+    require(re.search(r'(?m)^    start: full$', recipe), f'{stage}: full recipe required')
+    graph = (stage/'product/lmx.lmx').read_bytes()
+    require(graph.rstrip().endswith(b'\n' + ENTRY.encode()), f'{stage}: wrong translated entry point')
+    required = {'NcWindow', 'NcState', 'CommanderTools', 'NcKeyboard', 'NcApi', 'NcDbCommand', 'NcConsole'}
+    if mode == 'window':
+        required |= {'NcPaint', 'NcMath'}
+    names = {v.decode() for v in re.findall(rb'^([A-Za-z_][A-Za-z_0-9]*):', graph, re.M)}
+    require(required <= names, f'{stage}: missing graph definitions {sorted(required - names)}')
+    header = (stage/'assets.h').read_text(encoding='ascii')
+    layout, menu = (asset(header, name) for name in ('layout', 'menus'))
+    groups = menus(menu)
+    commands = sorted({row['key'] for rows in groups.values() for row in rows})
+    apps = [row['key'] for row in groups['APPS']]
+    require({'CALC', 'NOTES', 'ARCHIVE', 'DATABASES', 'IDE'} <= set(apps), f'{stage}: incomplete Applications')
+    for key in ('PAINT', 'MATH', 'TERMPANE'):
+        require((key in commands) == (mode == 'window'), f'{stage}: wrong {mode} menu for {key}')
+    api = list(dict.fromkeys(v.decode() for v in re.findall(rb'McpActions\.add\\tool\("([^"]+)"', graph)))
+    require({'status', 'list', 'focus', 'copy', 'move', 'delete'} <= set(api), f'{stage}: missing Commander API commands')
+    # Hints are an inventory of advertised keys. The PTY and GUI cases exercise
+    # the bindings. An identical list alone says nothing about host support.
+    shortcuts = sorted(set(SHORTCUT.findall(menu + '\n' + layout + '\n' + graph.decode('utf8'))))
+    sources = {str(p.relative_to(src)): sha256(p.read_bytes()).hexdigest()
+               for p in sorted(src.rglob('*.lm2'))}
+    for name in ('window', 'actions_ui', 'db_command', 'console', 'keyboard', 'extra_state'):
+        require(f'modules/{name}.lm2' in sources, f'{stage}: missing module {name}')
+    return dict(applications=apps, menus=groups, commands=commands, api=api, shortcuts=shortcuts,
+                sources=sources, graph=sha256(graph).hexdigest(), assets=sha256(header.encode()).hexdigest())
+
+
+def inventory_pair(root, window=None):
+    return {mode: inventory(folder, mode) for mode, folder in zip(MODES,
+            (root, window) if window else (root/'terminal', root/'window'))}
+
+
+def compare(left, right, label):
+    if left == right:
+        return
+    if isinstance(left, dict) and isinstance(right, dict):
+        for key in left.keys() | right.keys():
+            require(key in left and key in right, f'{label}: missing or additional {key}')
+        for key in left:
+            compare(left[key], right[key], f'{label}/{key}')
+    if isinstance(left, list) and isinstance(right, list):
+        for i, (a, b) in enumerate(zip(left, right)):
+            compare(a, b, f'{label}[{i}]')
+        raise ValueError(f'{label}: {len(left)} native entries, {len(right)} WASI entries')
+    if isinstance(left, bytes) and isinstance(right, bytes):
+        compare(left.decode('utf8').splitlines(keepends=True),
+                right.decode('utf8').splitlines(keepends=True), label)
+    raise ValueError(f'{label}: native {left!r}, WASI {right!r}')
+
+
+def terminal_cases():
+    source = (TESTS/'checks.lm2').read_text(encoding='utf8')
+    cases = re.findall(r'c\.strcmp\(name "(\w+)"\) = 0', source)
+    require({'api', 'actions', 'screens', 'archive', 'viewer', 'editor', 'trail', 'find',
+             'apps', 'db_panels', 'terminals', 'ide'} <= set(cases), 'check PTY dispatch in checks.lm2')
+    return cases
+
+
+def checked(command, **kwargs):
+    print('+', *command, file=sys.stderr, flush=True)
+    subprocess.run(command, cwd=ROOT, check=True, stdout=sys.stderr, **kwargs)
+
+
+def terminal(tool, executable, path, cases):
+    path.mkdir()
+    env = os.environ.copy()
+    for name in ('CHECK_SILENT', 'CHECK_FAILURES', 'PYTHONOPTIMIZE', 'LMX_TEST_AUDIO'):
+        env.pop(name, None)
+    env.setdefault('CC', 'gcc')
+    env['CHECK_FRAMES'] = str(path)
+    checked(['sh', TESTS/'pty.sh', tool, executable, *cases], env=env)
+    # Only the modification time of freshly created file fixtures varies.
+    return {f.name: FRAME_DATE.sub(b'<mtime>', f.read_bytes()) for f in sorted(path.glob('*.txt'))}
+
+
+def window(executable, path):
+    for case in GUI:
+        if case != 'state':
+            checked([sys.executable, '-B', TESTS/f'{case}_sdl.py', executable])
+    # Use the same restart/restore assertions and retain the final workspace
+    # for direct comparison before deleting the private temporary directory.
+    path.mkdir()
+    checked([sys.executable, '-B', '-c',
+             'import sys; from pathlib import Path; sys.path.insert(0, sys.argv[1]); '
+             'from state_sdl import check; check(Path(sys.argv[2]), Path(sys.argv[3]))',
+             TESTS, executable, path])
+    return (path/'data/lastState.lmx').read_bytes().replace(os.fsencode(path), b'$HOME')
+
+
+def run(args):
+    require(__debug__ and not os.environ.get('PYTHONOPTIMIZE'), 'test assertions must be enabled')
+    cases = terminal_cases()
+    with TemporaryDirectory(prefix='lmx-parity-') as work:
+        results = {}
+        for mode, scenario in [('terminal', terminal), ('window', window)]:
+            native = getattr(args, 'native_' + mode).resolve(strict=True)
+            wasm = getattr(args, 'wasm_' + mode).resolve(strict=True)
+            require(not native.samefile(wasm), f'{mode}: supply two independent executables')
+            for host, exe in [('native', native), ('wasm', wasm)]:
+                folder = Path(work) / (host + '-' + mode)
+                results[host] = (scenario(args.tool.resolve(strict=True), exe, folder, cases)
+                                 if mode == 'terminal' else scenario(exe, folder))
+            if mode == 'terminal':
+                # AppsCheck saves player.txt only in the special CHECK_SILENT build.
+                expected = {f.name for f in (TESTS/'frames').glob('*.txt')} - {'player.txt'}
+                require(expected and expected <= results['native'].keys(), 'missing native PTY frames')
+            compare(results['native'], results['wasm'], mode)
+    return dict(pty=cases, window=GUI)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(required=True, dest='action')
+    inv = sub.add_parser('inventory')
+    inv.add_argument('stage', type=Path)
+    inv.add_argument('window', nargs='?', type=Path, help='if supplied, stage is the terminal directory')
+    for action in ('compare', 'run'):
+        cmd = sub.add_parser(action)
+        for name in ('native', 'wasm'):
+            cmd.add_argument(name, type=Path)
+        if action == 'run':
+            for name in ('tool', 'native-terminal', 'wasm-terminal', 'native-window', 'wasm-window'):
+                cmd.add_argument('--' + name, required=True, type=Path)
+    args = parser.parse_args()
+    if args.action == 'inventory':
+        report = dict(stage=inventory_pair(args.stage, args.window))
+    else:
+        native = inventory_pair(args.native)
+        wasm = inventory_pair(args.wasm)
+        for mode in MODES:
+            require(not (args.native/mode/'product/lmx.lmx').samefile(args.wasm/mode/'product/lmx.lmx'),
+                    f'{mode}: supply two independent builds')
+        compare(native, wasm, 'Commander')
+        report = dict(stage=native)
+        if args.action == 'run':
+            report['scenarios'] = run(args)
+    report['check'] = args.action
+    json.dump(report, sys.stdout, ensure_ascii=False, indent=2)
+    print()
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        sys.exit(f'Commander comparison failed: {error}')

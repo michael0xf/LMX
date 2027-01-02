@@ -1,8 +1,13 @@
 #!/bin/sh
-# Compile the shared Commander panel graph once for both Node front ends.
+# Build the full Commander objects or assemble the existing panel distribution.
 set -eu
-[ "$#" = 2 ] || { echo 'usage: ZIG=zig sh build.sh HOST_TOOL OUT_DIR' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
+if [ "${1:-}" = --full-objects ]; then
+    shift
+    sh "$here/commander/translate.sh" "$@"
+    exec sh "$here/commander/objects.sh" "$3/wasi"
+fi
+[ "$#" = 2 ] || { echo 'usage: sh build.sh HOST_TOOL OUT_DIR | sh build.sh --full-objects HOST_TOOL WASI_TOOL_DIR NEW_OUTPUT' >&2; exit 2; }
 root=$(cd "$here/../../../.." && pwd)
 wasi=$root/dev/k3-work/cloud-opus-2/wasm
 mkdir -p "$2"

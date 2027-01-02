@@ -148,7 +148,7 @@ def reader_document(doc, base, lang="en"):
     return method_help_document(doc, lang).as_posix()
 
 
-def local_document(href, source, base, reader=False):
+def local_document(href, source, base, reader=False, *, resolve=Path.resolve):
     """Resolve a local document link; reader links to the six books use html/."""
     if href.startswith("#"):
         return None
@@ -173,7 +173,7 @@ def local_document(href, source, base, reader=False):
     if (url.scheme, url.netloc) != (site.scheme, site.netloc) or not url.path.startswith(site.path):
         return None
     relative = Path(unquote(url.path[len(site.path):]))
-    resolved = (ROOT / relative).resolve()
+    resolved = resolve(ROOT / relative)
     if (not resolved.is_relative_to(ROOT) or
             (not resolved.is_relative_to(ROOT / DOWNLOADS_ROOT)
              and relative.suffix.lower() not in PUBLISHED_SUFFIXES
@@ -284,19 +284,8 @@ def _pattern_matcher(patterns):
     return matches
 
 
-def published_git_files(root=None, filters=None, candidates=None):
-    """Actual Pages eligibility, without ignored local build trees.
-
-    Basename overrides can expose more files than the hand-picked staging set.
-    Search and staging use this same superset rather than silently omitting it.
-    """
-    root = Path(root or ROOT)
-    filters = filters if filters is not None else jekyll_filters()
-    if candidates is None:
-        listing = subprocess.check_output(
-            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=root)
-        candidates = [Path(value.decode("utf-8")) for value in listing.split(b"\0") if value]
-
+def _allowed_paths(filters):
+    """Reuse one immutable allowlist and its directory decisions for this traversal."""
     include_matches = _pattern_matcher(filters["include"])
     exclude_matches = _pattern_matcher(filters["exclude"])
 
@@ -316,6 +305,23 @@ def published_git_files(root=None, filters=None, candidates=None):
         return not (entry.startswith((".", "_", "#", "~")) or entry.endswith("~")
                     or exclude_matches(name.as_posix()))
 
+    return allowed
+
+
+def published_git_files(root=None, filters=None, candidates=None):
+    """Actual Pages eligibility, without ignored local build trees.
+
+    Basename overrides can expose more files than the hand-picked staging set.
+    Search and staging use this same superset rather than silently omitting it.
+    """
+    root = Path(root or ROOT)
+    filters = filters if filters is not None else jekyll_filters()
+    if candidates is None:
+        listing = subprocess.check_output(
+            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=root)
+        candidates = [Path(value.decode("utf-8")) for value in listing.split(b"\0") if value]
+
+    allowed = _allowed_paths(filters)
     return sorted({Path(name) for name in candidates
                    if not Path(name).is_absolute() and ".." not in Path(name).parts
                    and allowed(Path(name)) and (root / name).is_file() and not (root / name).is_symlink()})
@@ -1293,10 +1299,14 @@ def refresh_adapter_help(base):
     return result
 
 
-def linked_documents(seeds, base, filters=None):
+def linked_documents(seeds, base, filters=None, *, allowed=None):
     """Include reachable public files; only Markdown is scanned for links."""
-    published = {Path(name) for name in seeds
-                 if filters is None or jekyll_blocked_at(Path(name), filters) is None}
+    if allowed is None and filters is not None:
+        allowed = _allowed_paths(filters)
+    published = {Path(name) for name in seeds if allowed is None or allowed(Path(name))}
+    # Many different links resolve to the same document. Keep resolution local
+    # to this read-only scan. Later invocations must see a new checkout.
+    resolve = lru_cache(maxsize=16384)(Path.resolve)
     pending = list(published)
     while pending:
         name = pending.pop()
@@ -1311,11 +1321,15 @@ def linked_documents(seeds, base, filters=None):
         elif match := re.search(r"\.(en|ru)\.md$", name.name):
             other = "ru" if match[1] == "en" else "en"
             targets.append(name.name[:match.start()] + f".{other}.md")
-        for href in targets:
-            relative = local_document(href, name, base)
+        # A manual can point at thousands of anchors in the same source.
+        # Resolve each destination once per page, retaining its query and
+        # its first position. An escaped %23 is part of the URL itself.
+        destinations = (href.partition("#")[0] for href in targets if not href.startswith("#"))
+        for href in dict.fromkeys(destinations):
+            relative = local_document(href, name, base, resolve=resolve)
             if relative is None or relative in published or not (ROOT / relative).is_file():
                 continue
-            if filters is not None and jekyll_blocked_at(relative, filters) is not None:
+            if allowed is not None and not allowed(relative):
                 continue
             published.add(relative)
             pending.append(relative)
@@ -1506,7 +1520,8 @@ def stage_site(target, docs, search_inputs):
     seeds = [*docs, *(p.relative_to(ROOT) for p in (ROOT / "html").rglob("*.md"))]
     filters = jekyll_filters()
     published = set()
-    for name in linked_documents(seeds, base, filters):
+    allowed = _allowed_paths(filters)
+    for name in linked_documents(seeds, base, allowed=allowed):
         if name.parts[0] not in site_roots:
             continue
         published.add(name)
@@ -1521,7 +1536,7 @@ def stage_site(target, docs, search_inputs):
             name = path.relative_to(ROOT)
             if bindings_bulk_skipped(name):
                 continue
-            if name in published or jekyll_blocked_at(name, filters) is not None:
+            if name in published or not allowed(name):
                 continue
             dest = target / name
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -1598,7 +1613,12 @@ def main():
                         if line.startswith("Sitemap: ")]
         base = urljoin(sitemap_url, "./")
         sitemap_content, docs = sitemap_document(base)
-        report = stage_site(args.publish_to, docs, search_publication_inputs())
+        # stage_site consumes only docs/ from this list. It copies html/
+        # separately and computes the public index from the final site tree.
+        listing = subprocess.check_output(
+            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "docs"], cwd=ROOT)
+        candidates = (Path(value.decode("utf-8")) for value in listing.split(b"\0") if value)
+        report = stage_site(args.publish_to, docs, search_publication_inputs(candidates=candidates))
         (args.publish_to / "sitemap.xml").write_bytes(sitemap_content)
         print(json.dumps({"result": "PASS", **report}, ensure_ascii=False))
         return

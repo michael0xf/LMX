@@ -4,6 +4,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 MODULE = Path(__file__).resolve().parents[2] / "tools/build_site_index.py"
 SPEC = importlib.util.spec_from_file_location("site_index", MODULE)
@@ -22,6 +23,33 @@ class SearchPublicationTests(unittest.TestCase):
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(data)
         return Path(path)
+
+    def test_link_scan_keeps_distinct_queries_and_paths_with_hash_characters(self):
+        base = "https://example.org/LMX/"
+        page = self.put("html/index.md", (
+            "[a](../docs/a.md#first) [b](../docs/a.md#next)\n"
+            "[x](../docs/a%23b.md#one) [self](#local)\n"
+            "[fr](read.html?doc=language&lang=ru#one)\n"
+            "[c](read.html?doc=commander&lang=en#two)\n"
+            "[excluded](../docs/hidden/draft.md#copy)\n"
+            "[outside](https://elsewhere.example/a.md#here)\n").encode())
+        documents = {self.put(name, b"# Example") for name in (
+            "docs/a.md", "docs/a#b.md", "html/language.ru.md", "html/commander.en.md")}
+        hidden = self.put("docs/hidden/draft.md", b"# Private")
+        filters = {"include": ["*.md"], "exclude": ["docs/hidden"]}
+        with mock.patch.object(site, "ROOT", self.root):
+            self.assertEqual(set(site.linked_documents([page], base, filters)), documents | {page})
+            filters["exclude"].clear()
+            self.assertEqual(set(site.linked_documents([page], base, filters)), documents | {page, hidden})
+
+    def test_cached_filter_matches_publication_rules(self):
+        filters = {"include": ["docs", "*.md", "[p]ublic", "_part"],
+                   "exclude": ["docs", "tmp", "*/draft", "html/_*"]}
+        allowed = site._allowed_paths(filters)
+        for name in ("docs/public/a.md", "docs/draft/file.md", "docs/test.md", "html/_part/data",
+                     "html/.hidden.md", "html/_tmp", "html/draft.png", "tmp/file.md", "html/test~"):
+            path = Path(name)
+            self.assertEqual(allowed(path), site.jekyll_blocked_at(path, filters) is None, name)
 
     def test_screenshot_versions_follow_only_the_published_image_bytes(self):
         base = "https://example.org/LMX/"

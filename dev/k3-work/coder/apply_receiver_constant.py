@@ -14,14 +14,17 @@ def edit(name, old, new):
     io.open(path, "w", encoding="utf-8", newline="").write(s.replace(old, new))
 
 
-# the builder: the number is not converted; the declaration keeps it as written
+# the builder: the number is not converted; the declaration keeps it as written. A written number reaches `value` either as its spelling or already as the record of its
+# own TYPE, so both are asked
 edit("builder.lm2", r'''                if: Records\value\type_of(tail) = Types\arena_to_ref_lmx\literal_spelling(arena)
                     held :@@ (cast: (@@) tail)
-''', r'''                if: Records\value\type_of(tail) = Types\arena_to_ref_lmx\literal_spelling(arena)
-                    # a pair that the actor's table converts by a receiver: no record is made, and the number stays as written
-                    own :@byte Literal\arena_literal\typed(arena tail)
-                    if: own != 0 && Builder\arena_from_to_to_int\received(arena Records\value\type_of(own) type) != 0
-                        return: 0
+''', r'''                # a pair that the actor's table converts by a receiver: no record is made, and the number stays as written
+                own :@byte tail
+                if: Records\value\type_of(tail) = Types\arena_to_ref_lmx\literal_spelling(arena)
+                    own := Literal\arena_literal\typed(arena tail)
+                if: own != 0 && Builder\arena_from_to_to_int\received(arena Records\value\type_of(own) type) != 0
+                    return: 0
+                if: Records\value\type_of(tail) = Types\arena_to_ref_lmx\literal_spelling(arena)
                     held :@@ (cast: (@@) tail)
 ''')
 
@@ -63,5 +66,21 @@ s = io.open(test, "r", encoding="utf-8", newline="").read()
 old = "        return: wrong\n"
 assert s.count(old) == 1, s.count(old)
 s = s.replace(old, "        # a written number: the builder leaves it, the declaration calls the receiver when it is run\n        if: ConversionReceiver\\text_expected\\gives(\"P:\\n    return: int\\n    run:\\n        v :double 7\\n        if: v = 3.0\\n            return: 30\\n        return: 70\\n\", (cast: (ulonglong) 30)) = 0\n            c.printf(\"a written number was not received\\n\")\n            wrong := wrong + 1\n" + old)
+
+# a path from outside reads such a declaration's record and computes nothing: refused in the words of a computed declaration; the control before the row reads 7.0
+path_text = r'''"P:\n    return: int\n    Inner:\n        a :double 7\n    ---\n    run:\n        if: P\\Inner\\a = 7.0\n            return: 30\n        return: 70\n"'''
+words = r'''"the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path)"'''
+start = s.index("    text_expected:\n")
+stop = s.index("    return: int\n    run:\n", start + len("    text_expected:\n") + s[start:].index("        gives:\n"))
+refused = s[start:stop].replace("    text_expected:\n", "    text_refused:\n").replace("        expected :ulonglong\n", "        words :@char\n")
+a = refused.index("            right :int (cast: (int) (flow = Interpreter\\flows\\returned")
+b = refused.index("            Memory\\address\\free(value)\n", a)
+refused = refused[:a] + "            right :int (cast: (int) (rule != 0 && Memory\\text\\measure(rule) = Memory\\text\\measure(words) && Memory\\left_right_count\\compare(rule words Memory\\text\\measure(words)) = 0))\n            if: right = 0\n                c.printf(\"flow %d\\n\" flow)\n                if: rule != 0\n                    Platform\\text\\line(rule)\n" + refused[b:]
+s = s[:stop] + refused + s[stop:]
+before = "        n :size_t length(sys.conversions)\n"
+assert s.count(before) == 1
+s = s.replace(before, "        if: ConversionReceiver\\text_expected\\gives(" + path_text + ", (cast: (ulonglong) 30)) = 0\n            return: 103\n" + before)
+assert s.count(old) == 1
+s = s.replace(old, "        if: ConversionReceiver\\text_refused\\gives(" + path_text + ", " + words + ") = 0\n            c.printf(\"a path read a computed declaration\\n\")\n            wrong := wrong + 1\n" + old)
 io.open(test, "w", encoding="utf-8", newline="").write(s)
 print("ok a written number with a receiver is left to the declaration")

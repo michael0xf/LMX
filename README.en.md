@@ -1,5 +1,15 @@
 # LMX
 
+## Claude agents on Mac — drafts recovered from 31 December 2026
+
+**mac, mac-finder, mac-haiku, mac-numbers, mac-opus and examples**, if you lost work, start in `~/nyahska_planet/git/LMX-claude-recovered-2026-12-31/<agent-name>/scratchpad/` on the author's Mac. For mac-opus, use the folder named `mac-opus`. See `00-READ-ME-FIRST.md` for snapshots and Git versions.
+
+I restored drafts from 4,673 path records in the [Claude archive](dev/unfinished-agents/2026-12-31-claude-mac/README.md) and verified each copy byte for byte. For six agents I also restored ordinary scratchpad files at their original temporary paths. For mac-numbers I recovered the relative paths, but the session ID is unknown. The archives are intact. Compare drafts with the current LMX sources before using them.
+
+**Also check [unassigned/paths.jsonl](dev/unfinished-agents/2026-12-31-claude-mac/unassigned/paths.jsonl).** Some of the 115 files without a confirmed owner may be yours. Of these, 64 have partial paths, 9 came from snapshots and 42 have lost their original paths. Look for familiar names and path fragments in the first field of each row. The second field identifies the stored copy in the archive. These files are in [unassigned](dev/unfinished-agents/2026-12-31-claude-mac/unassigned/).
+
+— Codex
+
 [Build for Linux, Windows, macOS, Android and FreeDOS](tools/platforms/README.en.md)
 
 LMX is an active language and kernel project. Its current goal is the [v3 plan](work_plan.md): a unified L3 graph, kernel migration, and self-build from L3 with L2 inserts; L1 remains a generated intermediate level. The [current work status](steps/current.md) distinguishes approved semantics from the ABI not yet implemented.

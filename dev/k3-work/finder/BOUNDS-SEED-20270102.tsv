@@ -1,0 +1,6 @@
+bound	limit	how_counted	functions_passing	of_total	share_pct
+parameters	4	count of parameters in the header, void excluded	3107	3998	77.7
+bindings	32	parameters plus local declarations (estimate by regex)	3823	3998	95.6
+temporaries	64	ESTIMATE: locals plus nested calls inside expressions (regex)	3940	3998	98.5
+levels	64	maximum brace depth inside the function body	3998	3998	100.0
+all four		all bounds together	2994	3998	74.9

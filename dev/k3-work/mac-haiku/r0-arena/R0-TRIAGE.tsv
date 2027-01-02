@@ -1,0 +1,69 @@
+class	index	caller	line	variable	set_at	verdict	reason
+other	1	arena_root_library_to_int\laid	1523	total	1217	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	2	arena_root_library_to_int\laid	1523	settled_out	1216	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	3	arena_root_library_to_int\laid	1523	paths	1375	not R0	heap allocation (Memory\count_size\allocate), not an arena
+other	4	arena_root_library_to_int\laid	1523	texts	1376	not R0	heap allocation (Memory\count_size\allocate), not an arena
+other	5	arena_root_library_to_int\laid	1523	sizes	1377	not R0	heap allocation (Memory\count_size\allocate), not an arena
+other	6	arena_root_library_to_int\laid	1523	needed	1419	not R0	heap allocation (Memory\count_size\allocate), not an arena
+other	7	arena_root_library_to_int\laid	1523	refusal	1513	not R0	P0Document: its record lives in its own scratch KernelArena (source_document.lm2)
+other	8	arena_root_library_to_int\laid	1538	refusal	1513	not R0	P0Document: its record lives in its own scratch KernelArena (source_document.lm2)
+other	9	arena_root_library_to_int\laid	1538	settled_out	1216	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	10	folder_name_text_index\sources	1040	total (input :@size_t)	1995	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	11	arena_root_folder_name_to_int\framed	590	word	580	LINE	interior pointer into the interned library name (R0, tool.lm2:2061); read at 602 after the boundary inside path_total (590 -> 739); name held by no field; reachable only when catalogue.lm2:88-124 gives named = 0
+other	12	arena_root_folder_name_to_int\framed	590	settled_out	573	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	13	arena_root_folder_name_to_int\framed	590	total	574	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	14	arena_root_folder_name_to_int\framed	613	refusal	605	not R0	P0Document: its record lives in its own scratch KernelArena (source_document.lm2)
+other	15	arena_root_folder_name_to_int\framed	613	settled_out	573	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	16	path_total\preview	739	refusal	738	not R0	P0Document: its record lives in its own scratch KernelArena (source_document.lm2)
+other	17	arena_recipe_sources_program_product\translate	1995	root_read	1995	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	18	arena_recipe_sources_program_product\translate	1995	home	1988	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	19	arena_recipe_sources_program_product\translate	1995	made_read	2056	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	20	arena_recipe_sources_program_product\translate	1995	onto	1968	not R0	null on this path: holds no address
+other	21	arena_recipe_sources_program_product\translate	1997	components	1952	not R0	null on this path: holds no address
+other	22	arena_recipe_sources_program_product\translate	2053	home	1988	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	23	arena_recipe_sources_program_product\translate	2053	root	2001	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	24	arena_recipe_sources_program_product\translate	2053	made_read	2056	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	25	arena_recipe_sources_program_product\translate	2068	pinned	2065	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	26	arena_recipe_sources_program_product\translate	2068	home	1988	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	27	arena_recipe_sources_program_product\translate	2068	root	2001	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	28	arena_recipe_sources_program_product\translate	2068	made_read	2056	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	29	arena_recipe_sources_program_product\translate	2068	asked	2063	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	30	arena_recipe_sources_program_product\translate	2086	home	1988	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	31	arena_recipe_sources_program_product\translate	2086	root	2001	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	32	arena_recipe_sources_program_product\translate	2086	made_read	2056	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	33	arena_recipe_sources_program_product\translate	2086	asked	2063	not R0	new arena of the components != 0 route (tool.lm2:1988); not attached to a thread, so the R0 sweep does not touch it
+other	34	timed_sources\read	1703	settled_out (input, out-pointer)	1652	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	35	timed_sources\read	1703	before_out (input, out-pointer)	1653	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	36	timed_sources\read	1703	root_out (input, out-pointer)	1654	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	37	timed_sources\read	1703	total (input, size_t pointer)	1655	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	38	timed_sources\read	1703	refusal (local)	1665	not R0	P0Document: its record lives in its own scratch KernelArena (source_document.lm2)
+other	39	timed_sources\read	1710	settled_out (input, out-pointer)	1652	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	40	timed_sources\read	1710	before_out (input, out-pointer)	1653	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	41	timed_sources\read	1710	root_out (input, out-pointer)	1654	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	42	timed_sources\read	1710	total (input, size_t pointer)	1655	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	43	timed_sources\read	1710	refusal (local)	1665	not R0	P0Document: its record lives in its own scratch KernelArena (source_document.lm2)
+other	44	timed_sources\read	1738	settled_out (input, out-pointer)	1652	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	45	timed_sources\read	1738	before_out (input, out-pointer)	1653	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	46	timed_sources\read	1738	root_out (input, out-pointer)	1654	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	47	timed_sources\read	1738	total (input, size_t pointer)	1655	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	48	timed_sources\read	1738	refusal (local)	1665	not R0	P0Document: its record lives in its own scratch KernelArena (source_document.lm2)
+other	49	timed_sources\read	1778	settled_out (input, out-pointer)	1652	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	50	timed_sources\read	1778	before_out (input, out-pointer)	1653	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	51	timed_sources\read	1778	root_out (input, out-pointer)	1654	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	52	timed_sources\read	1778	total (input, size_t pointer)	1655	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	53	timed_sources\read	1778	refusal (local)	1665	not R0	P0Document: its record lives in its own scratch KernelArena (source_document.lm2)
+other	54	timed_sources\read	1790	root_out (input, out-pointer)	1654	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	55	arena_include_path_to_int\lay	914	settled_out	832	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	56	arena_include_path_to_int\lay	914	total	833	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	57	arena_include_path_to_int\lay	914	refusal	906	not R0	P0Document: its record lives in its own scratch KernelArena (source_document.lm2)
+other	58	arena_structure_include_to_int\followed	812	settled_out	793	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	59	arena_structure_include_to_int\followed	812	total	794	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	60	arena_structure_include_to_int\followed\else	815	settled_out	793	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	61	arena_structure_include_to_int\followed\else	815	total	794	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	62	arena_root_include_to_int\laid	665	settled_out	638	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+other	63	arena_root_include_to_int\laid	665	total	639	not R0	C pointer into translate/caller frame (out-parameter or counter), not an arena address
+R0 none	framed	613	frame	611	not a problem	cells[old] of root (tool.lm2:611): the cell is reached from root (a field of the thread graph) and the sweep marks from the thread through it (collection.lm2:331); read at 615 after the boundary at 613 only through that cell: held
+R0 none	include (arena_include_path_to_int\lay)	912	frame	912	not a problem	same as framed 613: cells[old] of root; read at 916/927 after the boundary at 914: held through root
+R0 none	translate	2053/2068/2086	made_read	2056	not a problem	compile output in home (R0, components = 0 route). Dereferenced (2104) only when result = 0; after the boundary at 2086 result is 3 until a fresh compile at 2087 sets it; in the else branch no boundary is reached (report and its printer do not reach it)
+R0 none	translate	2068	pinned	2065	not a problem	ExecutionRoots retain protects made_read across laid (2065-2069)
+R0 none	translate	2086/2097	asked	2063	not a problem	alias of made_read; read at 2090-2097 only in the else branch of 2084, which reaches no boundary (tool.lm2:1548-1611 checked)

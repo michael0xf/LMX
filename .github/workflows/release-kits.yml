@@ -45,7 +45,7 @@ jobs:
         run: |
           sudo apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20 update -qq
           sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            m4 openssh-client openssh-server \
+            m4 openssh-client openssh-server fonts-dejavu-core python3-tk xvfb xauth xdotool \
             postgresql-16 postgresql-client-16 redis-server
           python3 -m pip install --target "$RUNNER_TEMP/compiler" --no-deps ziglang==0.17.1
           echo "ZIG=$RUNNER_TEMP/compiler/ziglang/zig" >> "$GITHUB_ENV"
@@ -78,7 +78,15 @@ jobs:
         id: kit
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -B tools/platforms/release-kits.py "$TARGET"
+        run: |
+          set -euo pipefail
+          args=("$TARGET")
+          if [[ "$TARGET" == wasm-wasi-node ]] && jq -e '.wasmRevision >= 8' .github/kit-inputs.json >/dev/null; then
+            args+=(--full-commander)
+            echo "LMX_CHECK_COMMANDER=1" >> "$GITHUB_ENV"
+            export LMX_CHECK_COMMANDER=1
+          fi
+          python3 -B tools/platforms/release-kits.py "${args[@]}"
       - name: Check all PE imports in the final NT ZIPs
         if: matrix.platform == 'windows-nt4-x86'
         run: python3 -B tools/platforms/check-desktop.py dist/LMX-*-windows-nt4-x86-full198/*.zip
@@ -105,10 +113,16 @@ jobs:
           LMX_TEST_PG_TCP=1 LMX_PG_BINDIR=/usr/lib/postgresql/16/bin node abi/full/host/db-check.mjs
           node "$GITHUB_WORKSPACE/tools/embedded/wasi/check-servers.mjs" "$PWD/abi/full"
           port="$GITHUB_WORKSPACE/dev/k3-work/astra-web/wasm"
-          node "$port/check-files.mjs" "$PWD"
-          node "$port/check-system.mjs" "$PWD"
-          node "$port/check.mjs" "$PWD"
-          python3 "$port/check-terminal.py" "$PWD"
+          if [[ "${LMX_CHECK_COMMANDER:-}" == 1 ]]; then
+            test -f terminal/lmx.wasm && test -f window/lmx.wasm
+            test ! -e programs/panels && test ! -e lmx.wasm
+            /usr/bin/python3 -B "$port/commander/parity/live.py" "$PWD"
+          else
+            node "$port/check-files.mjs" "$PWD"
+            node "$port/check-system.mjs" "$PWD"
+            node "$port/check.mjs" "$PWD"
+            python3 "$port/check-terminal.py" "$PWD"
+          fi
           node LMX-Tool/lmx.mjs --check
           node LMX-Tool/rebuild.mjs
           cmp rebuilt/lmx.wasm LMX-Tool/lmx.wasm

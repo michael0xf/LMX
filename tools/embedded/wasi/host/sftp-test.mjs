@@ -2,14 +2,16 @@ import assert from 'node:assert/strict';
 import {once} from 'node:events';
 import {mkdtemp, writeFile, rm} from 'node:fs/promises';
 import {spawn, execFileSync} from 'node:child_process';
-import {tmpdir, userInfo} from 'node:os';
+import {userInfo} from 'node:os';
 import {join} from 'node:path';
 import net from 'node:net';
 
 export async function checkSFTP(api) {
     if (process.getuid() === 0) throw Error('Run the SFTP test as a non-root user');
-    const dir = await mkdtemp(join(tmpdir(), 'lmx-sftp-'));
-    let daemon;
+    // OpenSSH checks every ancestor of AuthorizedKeysFile up to the
+    // account's home. Shared /tmp is world-writable on standard Linux.
+    const dir = await mkdtemp(join(userInfo().homedir, '.lmx-sftp-'));
+    let daemon, text = '';
     try {
         const host = join(dir, 'host'), identity = join(dir, 'user'), conf = join(dir, 'sshd.conf');
         const username = userInfo().username;
@@ -35,7 +37,6 @@ export async function checkSFTP(api) {
         daemon = spawn('/usr/sbin/sshd', ['-D', '-e', '-f', conf], {stdio: ['ignore', 'ignore', 'pipe'],
             env: {...process.env, LC_ALL: 'C'}});
         await new Promise((resolve, reject) => {
-            let text = '';
             const timer = setTimeout(() => reject(Error('Local SFTP service timeout')), 5000);
             daemon.once('error', e => { clearTimeout(timer); reject(e); });
             daemon.once('exit', () => { clearTimeout(timer); reject(Error(text)); });
@@ -46,6 +47,9 @@ export async function checkSFTP(api) {
         });
         const result = api.read({host: '127.0.0.1', port, username, fingerprint, identity, path, maxBytes: data.length});
         assert.deepEqual(result, data);
+    } catch (error) {
+        if (text) console.error(text.slice(-2000));
+        throw error;
     } finally {
         if (daemon?.pid && daemon.exitCode === null && daemon.signalCode === null) {
             const ended = once(daemon, 'exit');

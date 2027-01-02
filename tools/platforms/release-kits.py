@@ -325,7 +325,7 @@ def main():
         legacy(inputs, work, target)
         return outputs(inputs)
     if target == "wasm-wasi-node":
-        require(request["wasmProfile"] == "node-linux-host-v2", "Expected WASI Full profile")
+        require(request["wasmProfile"] == "node-linux-host" and request["wasmRevision"] >= 1, "Expected WASI Full profile")
         src, = inputs
         subprocess.run([sys.executable, "-B", "tools/platforms/source-kit.py",
                         work / "full/core", "--full"], check=True)

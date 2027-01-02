@@ -75,7 +75,7 @@
     {
       "name": "Windows NT x86", "verification": "nt32checks", "loader": ["windows-i686"],
       "display": {"window": "GDI · NT 4.0 SP6a · i686", "terminal": "Win32 Console · NT 4.0 SP6a · i686"},
-      "window": "LMX-233-r34-windows-nt4-x86.zip", "terminal": "LMX-Terminal-233-r34-windows-nt4-x86.zip",
+      "window": "LMX-233-r34-windows-nt4-x86-full198.zip", "terminal": "LMX-Terminal-233-r34-windows-nt4-x86-full198.zip",
       "tested": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Ruby", "VB.NET", "Zig", "Julia", "Free Pascal", "Fortran"],
       "nt4": ["C", "C++", "Python", "Free Pascal", "Fortran"], "python": "CPython 2.4.4",
       "clients": {"window":"LMX-Compact-233-r34-windows-nt4-x86.zip", "terminal":"LMX-Compact-Terminal-233-r34-windows-nt4-x86.zip"}
@@ -90,9 +90,9 @@
     {
       "name": "WASM · WASI · Node.js", "loader": [],
       "terminal": "missing", "port": "missing",
-      "previewNote": "commander-wasi", "wasmCoverage": [196, 198],
-      "previews": {"terminal": "LMX-Preview-233-r34-wasm-wasi-node-portable-full.zip",
-                   "window": "LMX-Preview-233-r34-wasm-wasi-node-portable-full.zip"}
+      "previewNote": "commander-wasi", "wasmCoverage": [198, 198],
+      "previews": {"terminal": "LMX-Preview-233-r34-wasm-wasi-node-full198.zip",
+                   "window": "LMX-Preview-233-r34-wasm-wasi-node-full198.zip"}
     }
   ],
   "sizes": {
@@ -101,7 +101,7 @@
     "LMX-233-r34-linux-x86_64.zip": {"size": 74819550, "unpacked": 237837418},
     "LMX-233-r34-macos-arm64.zip": {"size": 69996708, "unpacked": 224329368},
     "LMX-233-r34-macos-x86_64.zip": {"size": 70289766, "unpacked": 223968714},
-    "LMX-233-r34-windows-nt4-x86.zip": {"size": 31439641, "unpacked": 101166365},
+    "LMX-233-r34-windows-nt4-x86-full198.zip": {"size": 62736219, "unpacked": 228315712},
     "LMX-233-r34-windows-x64.zip": {"size": 64133255, "unpacked": 232024939},
     "LMX-Compact-233-r34-android.apk": {"size": 19916764, "unpacked": 78668440},
     "LMX-Compact-233-r34-freedos-x86.zip": {"size": 15457592, "unpacked": 52094013},
@@ -129,7 +129,7 @@
     "LMX-Preview-233-r34-linux-riscv64-musl-graphics.zip": {"size": 63767709, "unpacked": 203251581},
     "LMX-Preview-233-r34-mir-linux-x86_64-graphics.zip": {"size": 66239872, "unpacked": 201887945},
     "LMX-Preview-233-r34-mir-linux-x86_64-terminal.zip": {"size": 58791456, "unpacked": 185048470},
-    "LMX-Preview-233-r34-wasm-wasi-node-portable-full.zip": {"size": 23252709, "unpacked": 80195076},
+    "LMX-Preview-233-r34-wasm-wasi-node-full198.zip": {"size": 35188367, "unpacked": 124664572},
     "LMX-Terminal-233-r34-android-arm64.zip": {"size": 107808107, "unpacked": 408437240},
     "LMX-Terminal-233-r34-android-x86_64.zip": {"size": 108004964, "unpacked": 397499379},
     "LMX-Terminal-233-r34-freedos-x86.zip": {"size": 26802661, "unpacked": 84416182},
@@ -137,7 +137,7 @@
     "LMX-Terminal-233-r34-linux-x86_64.zip": {"size": 58226735, "unpacked": 192279141},
     "LMX-Terminal-233-r34-macos-arm64.zip": {"size": 58859974, "unpacked": 188213918},
     "LMX-Terminal-233-r34-macos-x86_64.zip": {"size": 59283332, "unpacked": 188209137},
-    "LMX-Terminal-233-r34-windows-nt4-x86.zip": {"size": 31418764, "unpacked": 101128808},
+    "LMX-Terminal-233-r34-windows-nt4-x86-full198.zip": {"size": 62715342, "unpacked": 228278155},
     "LMX-Terminal-233-r34-windows-x64.zip": {"size": 54976211, "unpacked": 203842694}
   }
 }

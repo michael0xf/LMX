@@ -59,9 +59,9 @@ Run `node abi/full/run.mjs programs/services`. The LMX program gets 42 from SQLi
 
 The WASM modules process audio in memory and read and write HDF5, MAT and NetCDF files. PnetCDF uses two local Node.js workers and requires no Open MPI installation. The Node.js application can provide audio output and grant access to specific programs, PostgreSQL, MariaDB, MySQL, MongoDB, Redis and SFTP downloads. See `abi/full/README.md` for examples.
 
-Run `node abi/full/check-all.mjs` with Node.js 24 to test the whole kit. WebAssembly tests cover 196 of 198 libraries directly. The remaining 2, `libcrypto` and `libssl`, are part of the OpenSSL built into Node.js. The tests exercise selected functions of each library. For example, SDL draws to a memory surface and tinyfiledialogs validates filenames and parses colors.
+Run `node abi/full/check-all.mjs` with Node.js 24. The test calls selected functions from each library in WebAssembly. For example, OpenSSL performs a TLS handshake in memory and SDL draws to a software surface. The same LMX program tests SQLite, LZ4, Zstd, miniz and cglm with both types of linkage.
 
-WASI includes 179 of 198 static libraries. The `abi/full/libraries.wasm` module links 176, including 2 with partial support. Some code ships in separate WASM modules without standalone `.a` files. To locate a library, see `abi/full/providers.json`. Run `node abi/full/libraries.mjs --info` for a summary.
+The kit contains 198 static libraries and 198 dynamically loadable libraries. The individual `.a` files are in `abi/full/`. The loader in `full.mjs` selects a WebAssembly module by library and function name. See `link.json` for the available functions. Run `node abi/full/libraries.mjs --info` for a summary.
 
 To embed LMX on Linux RISC-V, use `LMX/abi/` from the graphical or terminal build. In MIR, `LMX-Tool` and `abi/liblmx.so` run on the Linux x86-64 host. The library requires glibc. [Choose an adapter](read.html?doc=language&lang=en#embedded).
 
@@ -70,7 +70,7 @@ The RISC-V graphical build and both MIR builds include SQLite and clients for My
 The MIR and RISC-V window builds use the `alsa/` directory next to the program. They read user settings from `~/.asoundrc` and `$XDG_CONFIG_HOME/alsa/asoundrc`. You can override the defaults with `ALSA_CONFIG_DIR` or `ALSA_CONFIG_PATH`. System plugins built for glibc may be incompatible with musl.
 
 <a id="nt4"></a>
-**Windows NT x86**. Each edition uses the same ZIP for NT 4.0 SP6a, XP SP3 and Windows 7 SP1. The program detects the available Windows functions at runtime. VM testing covered NT 4.0 SP6a. XP and Windows 7 VM tests are pending.
+**Windows NT x86**. Each edition uses one ZIP for NT 4.0 SP6a, XP SP3 and Windows 7 SP1. The Commander panels were tested in an NT 4.0 SP6a VM. Both Full editions include 198 static libraries, the shared `lmx_full.dll` and the import library `liblmx_full.dll.a` in `LMX/abi/full/`. The new DLL and examples were tested in 32-bit processes on Windows Server 2025. See `LMX/abi/full/README.md` for test commands.
 
 Use an i686 CPU (Pentium Pro or later) and allow 256 MiB in a VM. Choose GDI for a window or Win32 Console for a terminal. Extract each edition to a separate writable folder and start `lmx.exe`. For Full, keep `lmx.exe`, `lmx.lmx` and `lmx.sqlite` from the same ZIP together. Use GDI for the image editor. Audio is disabled. The target libraries are in `ABI/FULL/`. Update the signed module list in Compact before installing the new Full.
 

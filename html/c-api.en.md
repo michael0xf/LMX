@@ -158,7 +158,18 @@ On **Android 11 or later**, select `jniLibs/arm64-v8a/liblmx.so` or `jniLibs/x86
 
 The **Linux RISC-V 64** library `liblmx.so` requires an application built for RV64GC, LP64D and musl. The build runs the C example under QEMU. [Build and test instructions](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/README.md).
 
-In **WASI for Node.js 24**, the C libraries use separate linear memory. The `openLibraries()` function in `abi/full/libraries.mjs` loads `libraries.wasm`. From the extracted ZIP root, run `node abi/full/libraries.mjs --sql "SELECT 6*7 AS answer"` to test SQLite. It returns one row with the value 42.
+On **Windows NT x86**, `lmx.dll` provides the language API. Full includes a separate DLL for C libraries. In `LMX/abi/full/`, use `static.rsp` for static linking or `dynamic.rsp` to use `lmx_full.dll`. Both cover 198 libraries. See `check/l2/src/` for a sample LMX program.
+
+In **WASI for Node.js 24**, the same 198 libraries are available as `.a` files and in loadable WebAssembly modules. See `abi/full/link.json` for their functions. From the extracted ZIP root, run `node abi/full/libraries.mjs --sql "SELECT 6*7 AS answer"`. It returns one row with the value 42. To call a SQLite function by name, save the example below as `test.mjs` next to `commander.mjs` and run `node test.mjs`.
+
+```js
+import {openFull} from './abi/full/full.mjs';
+const full = await openFull();
+const sqlite = await full.resolve('liblmx_sqlite3.a', 'sqlite3_libversion_number');
+console.log(sqlite.fn());
+```
+
+Each module has its own linear memory. Pointers from this module refer to `sqlite.memory`. Pass values or copy data between modules.
 
 Run `node abi/full/run.mjs programs/services` for an example in LMX. The `lmx_call` function passes an operation name and UTF-8 data. Read the reply with `lmx_result` before the next call. The `openHost()` function in `abi/full/host/index.mjs` provides Node.js applications with parallel computations, scientific formats, database clients and SFTP. Use `await` for network calls. LMX can only use operations granted by the application. See [library coverage and checks](commander-download.en.md#wasm) and the examples in `abi/full/README.md`.
 

@@ -29,7 +29,7 @@ words = {
     # The loader offers Preview ZIPs as intact files.
     'rv64-graphics': ('musl и SDL3 в архиве', 'includes musl and SDL3'),
     'commander-mir': ('musl и библиотеки в архиве', 'bundled musl and libraries'),
-    'commander-wasi': ('общий ZIP · проверено библиотек в WASM — {0}, вместе с Node.js — {1}', 'shared ZIP · {0} libraries tested in WASM, {1} including Node.js'),
+    'commander-wasi': ('общий ZIP · {0} статических библиотек · {1} доступны для динамической загрузки', 'shared ZIP · {0} static libraries · {1} dynamically loadable'),
 }
 
 def check(ok, message):
@@ -81,6 +81,7 @@ def validate():
                 full = file
                 if file == 'missing' and view == 'window' and view in t.get('previews', {}):
                     full = t['terminal'].replace('LMX-Terminal-', 'LMX-', 1)
+                full = full.replace('-windows-nt4-x86-full198.zip', '-windows-nt4-x86.zip')
                 check(client == full.replace('LMX-', 'LMX-Compact-', 1), client)
                 files.add(client)
             if 'standalone' in t:
@@ -161,6 +162,8 @@ def rows(lang, compact, fallback=False, *, interface=None):
                     notes.append(library + ' · ABI 1')
             if view == 'terminal' and t.get('note') == 'ndk':
                 notes.append('нужна оболочка' if ru else 'requires a shell')
+            if not compact and file.endswith('-windows-nt4-x86-full198.zip'):
+                notes.append('198 статических библиотек и общая DLL' if ru else '198 static libraries and a shared DLL')
             if t.get('verification'):
                 notes.append(word(t['verification']))
             if file in words:

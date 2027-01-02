@@ -25,6 +25,8 @@ jobs:
             /tools/platforms/catalog.json
             /tools/platforms/catalog.py
             /tools/platforms/measure.py
+            /tools/platforms/verify_full.py
+            /tools/full/archives.txt
             /tools/platforms/site-text.json
             /tools/platforms/update-downloads.py
             /index.html

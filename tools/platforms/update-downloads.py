@@ -7,7 +7,6 @@ in order to text.split('\\n'), then join with '\\n'. Null blob IDs denote missin
 files. Verify both blob IDs before publishing any of the changes.
 """
 import difflib
-from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -15,10 +14,10 @@ import re
 import subprocess
 import sys
 import tempfile
-from zipfile import ZipFile
 
 import catalog
 from measure import measure
+from verify_full import verify
 from release_packages import BASE, PACKAGE
 
 REGISTRY = 'tools/platforms/catalog.json'
@@ -65,35 +64,10 @@ def pins(names, version):
     return expected
 
 
-def wasi_counts(path):
-    with ZipFile(path) as archive:
-        inventory = json.loads(archive.read('abi/full/contents.json'))
-        reactor = json.loads(archive.read('abi/full/reactor.json'))
-        built, missing = set(inventory['present']), set(inventory['missing'])
-        linked, unlinked, partial = (set(reactor[k]) for k in ('linked', 'unlinked', 'partial'))
-        require({n.removeprefix('abi/full/') for n in archive.namelist()
-                 if n.startswith('abi/full/') and n.endswith('.a')} == built and not built & missing,
-                'Check WASI library inventory')
-        require(linked | unlinked == built and not linked & unlinked and partial <= linked,
-                'Check WASI linked libraries')
-        providers = json.loads(archive.read('abi/full/providers.json'))
-        direct, node = set(providers['wasm']), set(providers['node'])
-        seen = set()
-        for module, record in providers['modules'].items():
-            names = record['archives']
-            require(module.endswith('.wasm') and sha256(archive.read('abi/full/' + module)).hexdigest() == record['sha256']
-                    and len(set(names)) == len(names) and not seen.intersection(names), 'Check ' + module)
-            seen.update(names)
-        require(linked - partial <= direct == seen and not direct & node and
-                node == set(providers['builtins']) == {'libcrypto.a', 'libssl.a'} and
-                set(providers['archives']) == direct | node == built | missing,
-                'Check WebAssembly and Node coverage')
-        return len(built), len(built | missing), len(linked), len(partial), len(direct), len(node)
-
-
 def measure_all(folder, digests):
     sizes = {}
     wasi = None
+    images = []
     # Discard each verified file before fetching the next.
     for i, (name, digest) in enumerate(sorted(digests.items()), 1):
         print(f'Verifying {i}/{len(digests)} {name}')
@@ -105,9 +79,12 @@ def measure_all(folder, digests):
         require(subprocess.check_output(['sha256sum', path], text=True).split()[0] == digest,
                 f'Published SHA-256 differs from approval for {name}')
         sizes[name] = measure(path)
-        if name.endswith('-wasm-wasi-node-portable-full.zip'):
-            wasi = wasi_counts(path)
+        if name.endswith('-wasm-wasi-node-full198.zip'):
+            wasi = verify(path)
+        if name.endswith('-windows-nt4-x86-full198.zip'):
+            images.append(verify(path)['image'])
         path.unlink()
+    require(len(images) == 2 and images[0] == images[1], 'Different or missing NT images')
     require(wasi is not None, 'Missing WASI Full kit')
     return sizes, wasi
 
@@ -129,24 +106,12 @@ def render_guides(previous, old_sdk, version, sdk, wasi):
                 require(text.count(before) == 1, f'Review changed release paragraph in {name}')
                 text = text.replace(before, after)
         if name.startswith('html/commander-download.'):
-            marker = (r'Для WASI собрано \d+ из \d+ статических библиотек\. '
-                      r'В `abi/full/libraries\.wasm` подключено \d+, из них частично — \d+\.'
+            marker = (r'В комплекте (\d+) статических библиотек и (\d+) библиотек для динамической загрузки'
                       if name.endswith('.ru.md') else
-                      r'WASI includes \d+ of \d+ static libraries\. '
-                      r'The `abi/full/libraries\.wasm` module links \d+, including \d+ with partial support\.')
-            coverage = (r'Прямо в WebAssembly прошли проверки для \d+ из \d+ библиотек\. Остальные \d+'
-                        if name.endswith('.ru.md') else
-                        r'WebAssembly tests cover \d+ of \d+ libraries directly\. The remaining \d+')
-
-            def totals(match):
-                values = iter((wasi[4], wasi[1], wasi[5]))
-                return re.sub(r'\d+', lambda _: str(next(values)), match[0])
-
-            text, n = re.subn(coverage, totals, text)
-            require(n == 1, f'Review WASI coverage in {name}')
+                      r'The kit contains (\d+) static libraries and (\d+) dynamically loadable libraries')
 
             def counts(match):
-                values = iter(wasi)
+                values = iter((wasi["static"], wasi["dynamic"]))
                 return re.sub(r'\d+', lambda _: str(next(values)), match[0])
             text, n = re.subn(marker, counts, text)
             require(n == 1, f'Review WASI inventory in {name}')
@@ -203,7 +168,7 @@ def main():
         data.write_text(json.dumps(sizes), encoding='utf8')
         registry = Path(REGISTRY)
         text = registry.read_text(encoding='utf8').replace(old_sdk, sdk).replace(previous, version)
-        text, n = re.subn(r'"wasmCoverage": \[\d+, \d+\]', f'"wasmCoverage": [{wasi[4]}, {wasi[1]}]', text)
+        text, n = re.subn(r'"wasmCoverage": \[\d+, \d+\]', f'"wasmCoverage": [{wasi["static"]}, {wasi["dynamic"]}]', text)
         require(n == 1, 'Check WASM counts in the download list')
         registry.write_text(text, encoding='utf8')
         render_guides(previous, old_sdk, version, sdk, wasi)

@@ -158,7 +158,18 @@ if (!five) goto error;
 
 В сборке **Linux RISC-V 64** для `liblmx.so` нужно приложение под RV64GC, LP64D и musl. Пример на C проверяется под QEMU. [Условия сборки и проверки](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/README.md).
 
-В **WASI для Node.js 24** у библиотек C отдельная линейная память. Функция `openLibraries()` из `abi/full/libraries.mjs` загружает `libraries.wasm`. Для проверки SQLite выполните из корня распакованного ZIP команду `node abi/full/libraries.mjs --sql "SELECT 6*7 AS answer"`. Она вернёт строку со значением 42.
+В **Windows NT x86** библиотека `lmx.dll` предоставляет API языка. В Full для подключения библиотек C есть ещё одна DLL. В папке `LMX/abi/full/` выберите `static.rsp` для статической линковки или `dynamic.rsp` для работы с `lmx_full.dll`. Оба варианта охватывают 198 библиотек. В `check/l2/src/` находится пример программы на LMX.
+
+В **WASI для Node.js 24** те же 198 библиотек есть в виде файлов `.a` и загружаемых модулей WebAssembly. В `abi/full/link.json` перечислены функции каждого модуля. Из корня распакованного ZIP выполните `node abi/full/libraries.mjs --sql "SELECT 6*7 AS answer"`. Получится одна строка со значением 42. Чтобы вызвать функцию SQLite по имени, сохраните этот пример в файле `test.mjs` рядом с `commander.mjs` и выполните `node test.mjs`.
+
+```js
+import {openFull} from './abi/full/full.mjs';
+const full = await openFull();
+const sqlite = await full.resolve('liblmx_sqlite3.a', 'sqlite3_libversion_number');
+console.log(sqlite.fn());
+```
+
+У каждого модуля своя линейная память. Указатели, которые возвращают функции SQLite, относятся к `sqlite.memory`. Между модулями передавайте значения или копируйте данные.
 
 В `programs/services` есть пример вызова из LMX. Запустите его командой `node abi/full/run.mjs programs/services`. Функция `lmx_call` передаёт имя операции и данные в UTF-8. Ответ можно прочитать через `lmx_result` до следующего вызова. Функция `openHost()` из `abi/full/host/index.mjs` даёт приложению на Node.js доступ к вычислениям в потоках, научным форматам, СУБД и SFTP. Сетевые операции асинхронны. Вызывайте их через `await`. Программа LMX может вызвать только те операции, которые ей предоставило приложение. [Состав и проверка библиотек](commander-download.ru.md#wasm). Примеры есть в `abi/full/README.md`.
 

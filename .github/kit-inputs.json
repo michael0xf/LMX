@@ -177,7 +177,7 @@
       "input": "729c486fd271f1fc73145d57861508b25f0077fce12444e49e7933ed20073438"
     }
   },
-  "wasmProfile": "node-linux-host-v1",
+  "wasmProfile": "node-linux-host-v2",
   "build": [
     "wasm-wasi-node"
   ]

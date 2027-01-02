@@ -80,6 +80,8 @@ function mysqlFixture(socket) {
             frame(3, eof);
             frame(4, [2, 52, 50]);
             frame(5, eof);
+        } else if (n === 5 && data[4] === 1) {
+            socket.end();
         }
         return n;
     };

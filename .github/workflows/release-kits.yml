@@ -43,8 +43,10 @@ jobs:
       - name: Install the WASI compiler
         if: matrix.platform == 'wasm-wasi-node'
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends openmpi-bin libopenmpi-dev libopengl0 libuuid1 libcrypt1 openssh-client openssh-server postgresql-16 postgresql-client-16 redis-server
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20 update -qq
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            openmpi-bin libopengl0 libuuid1 libcrypt1 openssh-client openssh-server \
+            postgresql-16 postgresql-client-16 redis-server
           python3 -m pip install --target "$RUNNER_TEMP/compiler" --no-deps ziglang==0.17.1
           echo "ZIG=$RUNNER_TEMP/compiler/ziglang/zig" >> "$GITHUB_ENV"
       - name: Select the native or cross toolchain
@@ -86,6 +88,7 @@ jobs:
           node abi/full/check-all.mjs
           LMX_WASI_TEST_SSH=1 LMX_WASI_TEST_TLS=1 UCX_VFS_ENABLE=n node abi/full/check-all.mjs --host
           LMX_TEST_PG_TCP=1 LMX_PG_BINDIR=/usr/lib/postgresql/16/bin node abi/full/host/db-check.mjs
+          node "$GITHUB_WORKSPACE/tools/embedded/wasi/check-servers.mjs" "$PWD/abi/full"
           port="$GITHUB_WORKSPACE/dev/k3-work/astra-web/wasm"
           node "$port/check-files.mjs" "$PWD"
           node "$port/check-system.mjs" "$PWD"

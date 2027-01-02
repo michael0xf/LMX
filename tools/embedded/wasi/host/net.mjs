@@ -465,6 +465,10 @@ export function network(koffi, lib) {
                 rows.push(columns.map((_, i) => values[24 * i] ? null :
                     cell(koffi.decode(values, 24 * i + 8, 'void *'), koffi.decode(values, 24 * i + 16, 'size_t'))));
             }
+            // Send COM_QUIT before freeing the socket, also for a bounded
+            // result. With unread rows close may return a pending packet.
+            const closed = call('int trilogy_close(void *)', conn);
+            if (rows.length < limit) success(closed, 'MySQL close');
             return {columns, rows};
         } finally { call('void trilogy_free(void *)', conn); }
     }

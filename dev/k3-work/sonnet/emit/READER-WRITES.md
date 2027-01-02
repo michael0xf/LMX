@@ -90,4 +90,10 @@ TEXTS above falls away. On the usual road (`apart`) the Reader and the builder w
 straight in the owner's arena: taken by the text appended after a collection (`collection.lm2` sets `waiting_lost`, `owing` clears it). With a collection on each turn it may be the
 usual road of the tool's texts (not measured; helper). R has to say for that road: the Reader refuses before its first record, or R always builds in the builder's arena.
 
+**First slice (2 January, opus: do not wait for 234): ONE road, `apply_one_road.py`** over hn234 + `fifth/static/apply_libname.py`. `direct` is gone; a text appended is always built
+in the builder's arena; where a collection has dropped the list of waiting cells, the pass of the Builder goes after the `Emit` over the root's cells that stood before the text
+(`arena_root_from` takes `last`; the root is then neither settled nor marked, as on the road with the list). Generations equal. The tool's own texts never took `direct` (helper:
+72 calls, all `apart`, `waiting_lost` 0), and no case of the table appends after a collection (finder, `TEXT-AFTER-BUILT-GRAPH-20270102.tsv`): haiku writes one.
+Of the 43 at start 38 are referred to from reached bytes (a table the judge does not walk; helper names it), 5 only from unreached ones.
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

@@ -1,0 +1,227 @@
+file	line	method	kind	refusal_text_or_call
+reader.lm2	197	immutable\Reader\state_code_at_message\refuse	refusal word	refuse:
+reader.lm2	277	immutable\Reader\state_list_seen_to_int\unfinished	refusal word	unclosed Mix mark
+reader.lm2	280	immutable\Reader\state_list_seen_to_int\unfinished	refusal word	blank line inside an unclosed form (the opening delimiter is at 
+reader.lm2	282	immutable\Reader\state_list_seen_to_int\unfinished	refusal word	unclosed index bracket form
+reader.lm2	283	immutable\Reader\state_list_seen_to_int\unfinished	refusal word	unclosed parenthesized form
+reader.lm2	312	immutable\Reader\state_list_to_int\close	refusal word	out of memory while building the graph
+reader.lm2	314	immutable\Reader\state_list_to_int\close	refusal word	out of memory while building the graph
+reader.lm2	319	immutable\Reader\state_list_to_int\close	refusal word	an expression that the rules of the operations refuse
+reader.lm2	331	immutable\Reader\state_list_to_int\close	refusal word	out of memory while building the graph
+reader.lm2	546	immutable\Reader\state_at_stop_to_int_user\operator	refusal word	out of memory while building the graph
+reader.lm2	548	immutable\Reader\state_at_stop_to_int_user\operator	refusal word	return: Reader\state_ops_to_int\refused(state ops outcome at)
+reader.lm2	565	immutable\Reader\state_list_index_to_int\reopen	refusal word	out of memory while building the graph
+reader.lm2	569	immutable\Reader\state_list_index_to_int\reopen	refusal word	out of memory while building the graph
+reader.lm2	572	immutable\Reader\state_list_index_to_int\reopen	refusal word	out of memory while building the graph
+reader.lm2	577	immutable\Reader\state_list_index_to_int\reopen	refusal word	out of memory while building the graph
+reader.lm2	580	immutable\Reader\state_list_index_to_int\reopen	refusal word	out of memory while building the graph
+reader.lm2	582	immutable\Reader\state_list_index_to_int\reopen	refusal word	return: Reader\state_ops_to_int\refused(state list\ops outcome at)
+reader.lm2	596	immutable\Reader\state_list_index_to_int\called	refusal word	out of memory while building the graph
+reader.lm2	598	immutable\Reader\state_list_index_to_int\called	refusal word	out of memory while building the graph
+reader.lm2	602	immutable\Reader\state_list_index_to_int\called	refusal word	out of memory while building the graph
+reader.lm2	626	immutable\Reader\state_expression_end_to_int\expression_done	refusal word	out of memory while building the graph
+reader.lm2	628	immutable\Reader\state_expression_end_to_int\expression_done	refusal word	return: Reader\state_ops_to_int\refused(state list\ops outcome at)
+reader.lm2	644	immutable\Reader\state_list_event_to_int\note	refusal word	out of memory while building the graph
+reader.lm2	749	immutable\Reader\state_at_closer_to_ref_char\block_value	refusal word	out of memory while building the graph
+reader.lm2	788	immutable\Reader\state_run_first_to_int\fenced_line	refusal word	block string fence length exceeds 80 characters
+reader.lm2	792	immutable\Reader\state_run_first_to_int\fenced_line	refusal word	block string fence line must contain only the equals fence and whitespace
+reader.lm2	796	immutable\Reader\state_run_first_to_int\fenced_line	refusal word	unterminated block string literal
+reader.lm2	797	immutable\Reader\state_run_first_to_int\fenced_line	refusal word	unterminated raw comment block
+reader.lm2	859	immutable\Reader\state_square_to_int\close	refusal word	out of memory while building the graph
+reader.lm2	886	immutable\Reader\state_square_to_int\close	refusal word	out of memory while building the graph
+reader.lm2	916	immutable\Reader\state_square_to_int\close	refusal word	out of memory while building the graph
+reader.lm2	918	immutable\Reader\state_square_to_int\close	refusal word	return: Reader\state_ops_to_int\refused(state list\ops outcome list\opened)
+reader.lm2	938	immutable\Reader\state_list_part_to_int\part	refusal word	out of memory while building the graph
+reader.lm2	1000	immutable\Reader\state_list_part_to_int\part	refusal word	out of memory while building the graph
+reader.lm2	1014	immutable\Reader\state_list_part_to_int\part	refusal word	out of memory while building the graph
+reader.lm2	1110	immutable\Reader\state_list_to_ref_lmx\made	refusal word	Reader\state_ops_to_int\refused(state ops outcome state\at)
+reader.lm2	1115	immutable\Reader\state_list_to_ref_lmx\made	refusal word	out of memory while building the graph
+reader.lm2	1118	immutable\Reader\state_list_to_ref_lmx\made	refusal word	out of memory while building the graph
+reader.lm2	1125	immutable\Reader\state_list_to_ref_lmx\made	refusal word	out of memory while building the graph
+reader.lm2	1140	immutable\Reader\state_list_to_ref_lmx\made	refusal word	out of memory while building the graph
+reader.lm2	1158	immutable\Reader\state_kind_head_level_to_ref_list\start	refusal word	out of memory while building the graph
+reader.lm2	1170	immutable\Reader\state_kind_head_level_to_ref_list\start	refusal word	out of memory while building the graph
+reader.lm2	1228	immutable\Reader\state_list_value_to_int\append	refusal word	out of memory while building the graph
+reader.lm2	1230	immutable\Reader\state_list_value_to_int\append	refusal word	return: Reader\state_ops_to_int\refused(state list\ops outcome state\at)
+reader.lm2	1245	immutable\Reader\state_list_text_count_to_int\comment	refusal word	out of memory while building the graph
+reader.lm2	1247	immutable\Reader\state_list_text_count_to_int\comment	refusal word	out of memory while building the graph
+reader.lm2	1304	immutable\Reader\state_end_to_int\blank	refusal word	out of memory while building the graph
+reader.lm2	1597	immutable\Reader\state_level_indent_to_int\settle	refusal word	out of memory while building the graph
+reader.lm2	1638	immutable\Reader\state_level_first_to_int\enter	refusal word	source level jumps too deep
+reader.lm2	1665	immutable\Reader\state_level_first_to_int\marker	refusal word	source level has no open parent structure
+reader.lm2	1718	immutable\Reader\state_run_first_indent_stop_end_to_int\level_of	refusal word	bounded form continuation must stay inside the form
+reader.lm2	1724	immutable\Reader\state_run_first_indent_stop_end_to_int\level_of	refusal word	bounded form continuation must stay inside the form
+reader.lm2	1727	immutable\Reader\state_run_first_indent_stop_end_to_int\level_of	refusal word	unindent does not match any outer indentation level
+reader.lm2	1740	immutable\Reader\state_run_first_indent_stop_end_to_int\fence	refusal word	dash delimiter fence length exceeds 80 characters
+reader.lm2	1758	immutable\Reader\state_run_first_indent_stop_end_to_int\fence	refusal word	dash delimiter line must contain only the dash fence, whitespace, or a line comment
+reader.lm2	1765	immutable\Reader\state_run_first_indent_stop_end_to_int\fence	refusal word	dash delimiter line must contain only the dash fence, whitespace, or a line comment
+reader.lm2	1774	immutable\Reader\state_run_first_indent_stop_end_to_int\item	refusal word	dash delimiter line must contain only the dash fence, whitespace, or a line comment
+reader.lm2	1788	immutable\Reader\state_run_first_indent_stop_end_to_int\item	refusal word	dash delimiter line must contain only the dash fence, whitespace, or a line comment
+reader.lm2	1853	immutable\Reader\state_run_first_indent_stop_end_to_int\item	refusal word	source level increase must be one step
+reader.lm2	1970	immutable\Reader\state_stop_to_int\elements	refusal word	a kernel error: the reader did not advance past this element
+reader.lm2	2001	immutable\Reader\state_at_stop_to_int\square_head	refusal word	unexpected character in field list
+reader.lm2	2005	immutable\Reader\state_at_stop_to_int\square_head	refusal word	out of memory while building the graph
+reader.lm2	2135	immutable\Reader\state_at_stop_to_int\element	refusal word	out of memory while building the graph
+reader.lm2	2226	immutable\Reader\state_at_stop_to_int\disabled	refusal word	unexpected character in field list
+reader.lm2	2243	immutable\Reader\state_at_stop_to_int\disabled	refusal word	unexpected character in field list
+reader.lm2	2256	immutable\Reader\state_at_stop_to_int\disabled	refusal word	unexpected character in field list
+reader.lm2	2259	immutable\Reader\state_at_stop_to_int\disabled	refusal word	out of memory while building the graph
+reader.lm2	2281	immutable\Reader\state_at_stop_to_int\open	refusal word	a mark glued to what is no word
+reader.lm2	2282	immutable\Reader\state_at_stop_to_int\open	refusal word	missing separator
+reader.lm2	2302	immutable\Reader\state_at_stop_to_int\open	refusal word	out of memory while building the graph
+reader.lm2	2307	immutable\Reader\state_at_stop_to_int\open	refusal word	out of memory while building the graph
+reader.lm2	2320	immutable\Reader\state_at_stop_to_int\open	refusal word	out of memory while building the graph
+reader.lm2	2330	immutable\Reader\state_at_stop_to_int\open	refusal word	out of memory while building the graph
+reader.lm2	2368	immutable\Reader\state_at_stop_to_int\open	refusal word	out of memory while building the graph
+reader.lm2	2405	immutable\Reader\state_at_stop_to_int\shut	refusal word	unclosed index bracket form
+reader.lm2	2408	immutable\Reader\state_at_stop_to_int\shut	refusal word	unmatched closing parenthesis
+reader.lm2	2410	immutable\Reader\state_at_stop_to_int\shut	refusal word	unmatched closing brace
+reader.lm2	2411	immutable\Reader\state_at_stop_to_int\shut	refusal word	unmatched closing bracket
+reader.lm2	2416	immutable\Reader\state_at_stop_to_int\shut	refusal word	missing separator
+reader.lm2	2459	immutable\Reader\state_at_stop_to_int\separator	refusal word	out of memory while building the graph
+reader.lm2	2497	immutable\Reader\state_at_stop_to_int\semicolon	refusal word	out of memory while building the graph
+reader.lm2	2523	immutable\Reader\state_at_stop_to_int\sign	refusal word	unexpected character in field list
+reader.lm2	2546	immutable\Reader\state_at_stop_to_int\sign	refusal word	out of memory while building the graph
+reader.lm2	2547	immutable\Reader\state_at_stop_to_int\sign	refusal word	return: Reader\state_ops_to_int\refused(state ops outcome at)
+reader.lm2	2553	immutable\Reader\state_at_stop_to_int\sign	refusal word	out of memory while building the graph
+reader.lm2	2566	immutable\Reader\state_at_stop_to_int\sign	refusal word	a question mark needs its own colon, both spaced
+reader.lm2	2616	immutable\Reader\state_at_stop_to_int\sign\else	refusal word	an expression that the rules of the operations refuse
+reader.lm2	2625	immutable\Reader\state_at_stop_to_int\sign\else	refusal word	an expression that the rules of the operations refuse
+reader.lm2	2628	immutable\Reader\state_at_stop_to_int\sign\else	refusal word	out of memory while building the graph
+reader.lm2	2638	immutable\Reader\state_at_stop_to_int\sign	refusal word	out of memory while building the graph
+reader.lm2	2640	immutable\Reader\state_at_stop_to_int\sign	refusal word	return: Reader\state_ops_to_int\refused(state ops outcome at)
+reader.lm2	2666	immutable\Reader\state_at_stop_to_int\computed	refusal word	an expression that the rules of the operations refuse
+reader.lm2	2672	immutable\Reader\state_at_stop_to_int\computed	refusal word	out of memory while building the graph
+reader.lm2	2722	immutable\Reader\state_at_stop_to_int\declaration	refusal word	an expression that the rules of the operations refuse
+reader.lm2	2775	immutable\Reader\state_at_stop_to_int\declaration	refusal word	an expression that the rules of the operations refuse
+reader.lm2	2789	immutable\Reader\state_at_stop_to_int\declaration	refusal word	out of memory while building the graph
+reader.lm2	2810	immutable\Reader\state_at_stop_to_int\address	refusal word	out of memory while building the graph
+reader.lm2	2821	immutable\Reader\state_at_stop_to_int\address\else	refusal word	missing separator
+reader.lm2	2850	immutable\Reader\state_at_stop_to_int\continued	refusal word	out of memory while building the graph
+reader.lm2	2854	immutable\Reader\state_at_stop_to_int\continued	refusal word	NUL byte outside raw text and comments
+reader.lm2	2866	immutable\Reader\state_at_stop_to_int\continued	refusal word	an unescaped line break before the closing quote
+reader.lm2	2888	immutable\Reader\state_at_stop_to_int\continued	refusal word	missing separator
+reader.lm2	2906	immutable\Reader\state_at_stop_to_int\continued	refusal word	an escape that C99 does not define (a backslash itself is written twice, or the text in three quotes)
+reader.lm2	2926	immutable\Reader\state_at_stop_to_int\over_lines	refusal word	NUL byte outside raw text and comments
+reader.lm2	2935	immutable\Reader\state_at_stop_to_int\over_lines	refusal word	an exact name is not closed
+reader.lm2	2964	immutable\Reader\state_at_stop_to_int\quoted	refusal word	missing separator
+reader.lm2	2966	immutable\Reader\state_at_stop_to_int\quoted	refusal word	missing separator
+reader.lm2	2972	immutable\Reader\state_at_stop_to_int\quoted	refusal word	a quoted text of more than 80 quotes
+reader.lm2	2975	immutable\Reader\state_at_stop_to_int\quoted	refusal word	unterminated multiline quoted text
+reader.lm2	3016	immutable\Reader\state_at_stop_to_int\quoted\else	refusal word	an escape that C99 does not define (a backslash itself is written twice, or the text in three quotes)
+reader.lm2	3020	immutable\Reader\state_at_stop_to_int\quoted	refusal word	NUL byte outside raw text and comments
+reader.lm2	3061	immutable\Reader\state_at_stop_to_int\piece	refusal word	a depth dot with its group and no operation after it
+reader.lm2	3067	immutable\Reader\state_at_stop_to_int\piece	refusal word	a depth dot with its group and no operation after it
+reader.lm2	3083	immutable\Reader\state_at_stop_to_int\piece	refusal word	a dot before an operation needs its group: .(depth)op
+reader.lm2	3084	immutable\Reader\state_at_stop_to_int\piece	refusal word	a sign of two operands is separated from both
+reader.lm2	3086	immutable\Reader\state_at_stop_to_int\piece	refusal word	no sign is spelled ..
+reader.lm2	3092	immutable\Reader\state_at_stop_to_int\piece	refusal word	a dot before an operation needs its group: .(depth)op
+reader.lm2	3093	immutable\Reader\state_at_stop_to_int\piece	refusal word	a dot joins a name and its first member only
+reader.lm2	3095	immutable\Reader\state_at_stop_to_int\piece	refusal word	a dot before an operation needs its group: .(depth)op
+reader.lm2	3111	immutable\Reader\state_at_stop_to_int\piece	refusal word	a dot joins a name and its first member only
+reader.lm2	3113	immutable\Reader\state_at_stop_to_int\piece	refusal word	NUL byte outside raw text and comments
+reader.lm2	3114	immutable\Reader\state_at_stop_to_int\piece	refusal word	unexpected character in field list
+reader.lm2	3136	immutable\Reader\state_at_stop_to_int\piece	refusal word	missing separator
+reader.lm2	3138	immutable\Reader\state_at_stop_to_int\piece	refusal word	missing separator
+reader.lm2	3230	immutable\Reader\state_ops_at_to_int\asked	refusal word	out of memory while building the graph
+reader.lm2	3294	immutable\Reader\state_ops_to_int\refused	refusal word	refused:
+reader.lm2	3296	immutable\Reader\state_ops_to_int\refused	refusal word	an expression that the rules of the operations refuse
+reader.lm2	3316	immutable\Reader\state_ops_to_int\refused	refusal word	return: Reader\state_code_at_message\refuse(state 200 + outcome where words)
+reader.lm2	3357	immutable\Reader\state_at_stop_past_spelled_to_int\operand	refusal word	out of memory while building the graph
+reader.lm2	3362	immutable\Reader\state_at_stop_past_spelled_to_int\operand	refusal word	missing separator
+reader.lm2	3365	immutable\Reader\state_at_stop_past_spelled_to_int\operand	refusal word	missing separator
+reader.lm2	3378	immutable\Reader\state_at_stop_past_spelled_to_int\operand	refusal word	out of memory while building the graph
+reader.lm2	3383	immutable\Reader\state_at_stop_past_spelled_to_int\operand	refusal word	out of memory while building the graph
+reader.lm2	3429	immutable\Reader\state_quoted_value_to_int\triple	refusal word	out of memory while building the graph
+reader.lm2	3470	immutable\Reader\state_value_size_mask_to_int\written	refusal word	out of memory while building the graph
+reader.lm2	3784	immutable\Reader\state_at_past_to_ref_byte\value	refusal word	out of memory while building the graph
+reader.lm2	3789	immutable\Reader\state_at_past_to_ref_byte\value	refusal word	out of memory while building the graph
+reader.lm2	3794	immutable\Reader\state_at_past_to_ref_byte\value	refusal word	out of memory while building the graph
+reader.lm2	3797	immutable\Reader\state_at_past_to_ref_byte\value	refusal word	out of memory while building the graph
+reader.lm2	3802	immutable\Reader\state_at_past_to_ref_byte\value	refusal word	out of memory while building the graph
+reader.lm2	3811	immutable\Reader\state_at_past_to_ref_byte\atom	refusal word	out of memory while building the graph
+reader.lm2	3844	immutable\Reader\state_at_past_colon_to_ref_lmx\parts	refusal word	out of memory while building the graph
+reader.lm2	3942	immutable\Reader\state_at_past_to_ref_lmx\square	refusal word	out of memory while building the graph
+reader.lm2	3949	immutable\Reader\state_at_past_to_ref_lmx\square	refusal word	out of memory while building the graph
+reader.lm2	3952	immutable\Reader\state_at_past_to_ref_lmx\square	refusal word	Reader\state_code_at_message\refuse(state document\code at + 1U document\message)
+reader.lm2	3968	immutable\Reader\state_at_past_to_ref_lmx\square	refusal word	out of memory while building the graph
+reader.lm2	3990	immutable\Reader\state_at_past_to_ref_lmx\square	refusal word	out of memory while building the graph
+reader.lm2	3999	immutable\Reader\state_at_past_to_ref_lmx\path	refusal word	out of memory while building the graph
+reader.lm2	4003	immutable\Reader\state_at_past_to_ref_lmx\path	refusal word	an expression that the rules of the operations refuse
+reader.lm2	4020	immutable\Reader\state_at_past_to_ref_lmx\group	refusal word	out of memory while building the graph
+reader.lm2	4025	immutable\Reader\state_at_past_to_ref_lmx\group	refusal word	out of memory while building the graph
+reader.lm2	4028	immutable\Reader\state_at_past_to_ref_lmx\group	refusal word	Reader\state_code_at_message\refuse(state document\code at + 1U document\message)
+reader.lm2	4048	immutable\Reader\state_value_to_int\sound	refusal word	out of memory while building the graph
+reader.lm2	4053	immutable\Reader\state_value_to_int\sound	refusal word	an operation in a square leaves an operand empty
+reader.lm2	4079	immutable\Reader\state_at_open_closed_to_int\attach	refusal word	out of memory while building the graph
+reader.lm2	4084	immutable\Reader\state_at_open_closed_to_int\attach	refusal word	out of memory while building the graph
+reader.lm2	4092	immutable\Reader\state_at_open_closed_to_int\attach	refusal word	out of memory while building the graph
+reader.lm2	4105	immutable\Reader\state_at_open_closed_to_int\attach	refusal word	out of memory while building the graph
+reader.lm2	4107	immutable\Reader\state_at_open_closed_to_int\attach	refusal word	out of memory while building the graph
+reader.lm2	4159	immutable\Reader\state_at_stop_past_to_int\joined	refusal word	out of memory while building the graph
+reader.lm2	4167	immutable\Reader\state_at_stop_past_to_int\joined	refusal word	missing separator
+reader.lm2	4175	immutable\Reader\state_at_stop_past_to_int\joined	refusal word	unclosed Mix mark
+reader.lm2	4182	immutable\Reader\state_at_stop_past_to_int\joined	refusal word	out of memory while building the graph
+reader.lm2	4187	immutable\Reader\state_at_stop_past_to_int\joined	refusal word	out of memory while building the graph
+reader.lm2	4190	immutable\Reader\state_at_stop_past_to_int\joined	refusal word	unmatched closing parenthesis or an unreadable Mix mark
+reader.lm2	4219	immutable\Reader\state_at_stop_past_to_int\joined	refusal word	out of memory while building the graph
+reader.lm2	4247	immutable\Reader\state_at_past_to_int\marks	refusal word	out of memory while building the graph
+reader.lm2	4254	immutable\Reader\state_at_past_to_int\marks	refusal word	out of memory while building the graph
+reader.lm2	4303	immutable\Reader\state_at_past_to_int\dereferenced	refusal word	an expression that the rules of the operations refuse
+reader.lm2	4310	immutable\Reader\state_at_past_to_int\dereferenced	refusal word	out of memory while building the graph
+reader.lm2	4320	immutable\Reader\state_at_past_to_int\suffixes	refusal word	out of memory while building the graph
+reader.lm2	4327	immutable\Reader\state_at_past_to_int\suffixes	refusal word	out of memory while building the graph
+reader.lm2	4329	immutable\Reader\state_at_past_to_int\suffixes	refusal word	return: Reader\state_ops_to_int\refused(state state\open\ops outcome at)
+reader.lm2	4337	immutable\Reader\state_at_past_to_int\prefixes	refusal word	out of memory while building the graph
+reader.lm2	4344	immutable\Reader\state_at_past_to_int\prefixes	refusal word	out of memory while building the graph
+reader.lm2	4346	immutable\Reader\state_at_past_to_int\prefixes	refusal word	return: Reader\state_ops_to_int\refused(state state\open\ops outcome at)
+reader.lm2	4392	immutable\Reader\state_at_past_to_int\counted_call	refusal word	out of memory while building the graph
+reader.lm2	4400	immutable\Reader\state_at_past_to_int\counted_call	refusal word	out of memory while building the graph
+reader.lm2	4413	immutable\Reader\state_at_past_to_int\counted_call	refusal word	out of memory while building the graph
+reader.lm2	4418	immutable\Reader\state_at_past_to_int\counted_call	refusal word	out of memory while building the graph
+reader.lm2	4441	immutable\Reader\state_at_past_to_int\bare	refusal word	out of memory while building the graph
+reader.lm2	4457	immutable\Reader\state_at_past_to_int\bracketed\else	refusal word	out of memory while building the graph
+reader.lm2	4462	immutable\Reader\state_at_past_to_int\bracketed	refusal word	out of memory while building the graph
+reader.lm2	4481	immutable\Reader\state_at_past_to_int\separating	refusal word	a question mark needs its own colon, both spaced
+reader.lm2	4501	immutable\Reader\state_at_past_to_int\word	refusal word	out of memory while building the graph
+builder.lm2	229	immutable\Builder\arena_root_bytes_count_refusal	refusal word	arena_root_bytes_count_refusal:
+builder.lm2	234	immutable\Builder\arena_root_bytes_count_refusal	refusal word	refusal :@@P0Document
+builder.lm2	243	immutable\Builder\arena_root_bytes_count_refusal\direct	refusal word	refusal@ := 0
+builder.lm2	251	immutable\Builder\arena_root_bytes_count_refusal\direct	refusal word	refusal@ := document
+builder.lm2	283	immutable\Builder\arena_root_bytes_count_refusal\apart	refusal word	refusal@ := 0
+builder.lm2	305	immutable\Builder\arena_root_bytes_count_refusal\apart	refusal word	refusal@ := document
+builder.lm2	2508	immutable\Builder\arena_head_status_to_ref_lmx\classify	refusal word	if: Builder\arena_square_refusal\refusal(arena, (cast: (@KernelLmx) slots[i - 1U])) != 0
+builder.lm2	2527	immutable\Builder\arena_head_status_to_ref_lmx\classify	refusal word	refused_at :size_t first
+builder.lm2	2528	immutable\Builder\arena_head_status_to_ref_lmx\classify	refusal word	while: refused_at < i
+builder.lm2	2529	immutable\Builder\arena_head_status_to_ref_lmx\classify	refusal word	if: Builder\arena_square_refusal\refusal(arena, (cast: (@KernelLmx) slots[refused_at])) != 0
+builder.lm2	2532	immutable\Builder\arena_head_status_to_ref_lmx\classify	refusal word	refused_at := refused_at + 1U
+builder.lm2	2800	immutable\Builder\arena_square_refusal	refusal word	arena_square_refusal:
+builder.lm2	2808	immutable\Builder\arena_square_refusal\refusal	refusal word	refusal:
+emit.lm2	61	immutable\Emit\from_to_root_behind_to_ref_lmx\made	refusal call	no memory for the lists beside the graph
+emit.lm2	119	immutable\Emit\emit_value_to_int\met	refusal call	a record with no TYPE
+emit.lm2	205	immutable\Emit\emit_value_to_int\referred\else	refusal call	an Array of records
+emit.lm2	220	immutable\Emit\emit_value_to_ref_byte\mapped	refusal call	a record that the walk did not reach
+emit.lm2	295	immutable\Emit\emit_type_to_ref_lmx\localize	refusal call	a computed TYPE
+emit.lm2	307	immutable\Emit\emit_type_to_ref_lmx\localize	refusal call	no TYPE in the owner's arena
+emit.lm2	352	immutable\Emit\emit_to_int\rehashed	refusal call	no memory for the walk
+emit.lm2	375	immutable\Emit\emit_to_int\widened	refusal call	no memory for the walk
+emit.lm2	401	immutable\Emit\emit_to_int\deepened	refusal call	no memory for the walk
+emit.lm2	454	immutable\Emit\emit_to_int\listed	refusal call	no memory for the rows of addresses
+emit.lm2	506	immutable\Emit\emit_to_int\spelled	refusal call	no memory for the spellings
+emit.lm2	517	immutable\Emit\emit_to_int\spelled	refusal call	a spelling that is not interned
+emit.lm2	520	immutable\Emit\emit_to_int\spelled	refusal call	no memory for the table of spellings
+emit.lm2	534	immutable\Emit\emit_to_int\created	refusal call	a record that is not made
+emit.lm2	569	immutable\Emit\emit_to_int\reserved	refusal call	no memory for the table of names
+emit.lm2	641	immutable\Emit\emit_to_int\appended	refusal call	no memory for the cells of the appended text
+emit.lm2	653	immutable\Emit\emit_to_int\appended	refusal call	a cell that the walk did not take
+emit.lm2	745	immutable\Emit\emit_more_to_int\lengthened	refusal call	no memory for the walk
+emit.lm2	783	immutable\Emit\emit_value_made_to_int\filled	refusal call	a name that is not bound
+emit.lm2	819	immutable\Emit\emit_value_made_to_int\filled	refusal call	a cell that the walk did not take
+l1_graph.lm2	85	immutable\L1Graph\arena_bytes_count\read	refusal word	refusal :@P0Document 0
+l1_graph.lm2	86	immutable\L1Graph\arena_bytes_count\read	refusal word	graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena bytes count @refusal)
+l1_graph.lm2	87	immutable\L1Graph\arena_bytes_count\read	refusal word	if: graph = 0 && refusal != 0
+l1_graph.lm2	88	immutable\L1Graph\arena_bytes_count\read	refusal word	Document\document\close(refusal)
+l1_graph.lm2	91	immutable\L1Graph\arena_bytes_count_refusal	refusal word	arena_bytes_count_refusal:
+l1_graph.lm2	95	immutable\L1Graph\arena_bytes_count_refusal	refusal word	refusal :@@P0Document
+l1_graph.lm2	106	immutable\L1Graph\arena_bytes_count_refusal\read	refusal word	refusal@ := 0
+l1_graph.lm2	127	immutable\L1Graph\arena_bytes_count_refusal\read	refusal word	refusal@ := document

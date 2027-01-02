@@ -1,0 +1,172 @@
+file	line	method	kind	what_is_allocated_or_freed	who_frees (same file, nearest free line)
+reader.lm2	59	immutable\Reader\arena_source_count_list\read	arena raw bytes (other arena)	stripped :@char (cast: (@char) Arena\arena_count_alignment\allocate(arena count - crs + 1U 1U))	
+reader.lm2	114	immutable\Reader\arena_source_count_list\read	heap free	Memory\address\free(signs)	
+reader.lm2	204	immutable\Reader\state_code_at_message\refuse	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	kept :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch size + 1U 1U))	
+reader.lm2	403	immutable\Reader\state_to_int_users\gathered	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	state\users := (cast: (@@KernelLmx) Arena\arena_count_alignment\allocate(state\scratch 256U * sizeof(@) sys.alignof(@)))	
+reader.lm2	487	immutable\Reader\state_method_to_ref_lmx\path	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	spelled :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch total 1U))	
+reader.lm2	642	immutable\Reader\state_list_event_to_int\note	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	grown :@size_t (cast: (@size_t) Arena\arena_count_alignment\allocate(state\scratch room * sizeof(size_t) sys.alignof(size_t)))	
+reader.lm2	747	immutable\Reader\state_at_closer_to_ref_char\block_value	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	value :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch to - from + 1U 1U))	
+reader.lm2	934	immutable\Reader\state_list_part_to_int\part	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	flags :@size_t (cast: (@size_t) Arena\arena_count_alignment\allocate(state\scratch (count + 1U) * sizeof(size_t) sys.alignof(size_t)))	
+reader.lm2	935	immutable\Reader\state_list_part_to_int\part	heap allocate (C heap, not LMX)	out :@@ (cast: (@@) Memory\count_size\allocate(count + 1U sizeof(@)))	free at line 937
+reader.lm2	937	immutable\Reader\state_list_part_to_int\part	heap free	Memory\address\free(out)	
+reader.lm2	982	immutable\Reader\state_list_part_to_int\part	heap free	Memory\address\free(out)	
+reader.lm2	999	immutable\Reader\state_list_part_to_int\part	heap free	Memory\address\free(out)	
+reader.lm2	1013	immutable\Reader\state_list_part_to_int\part	heap free	Memory\address\free(out)	
+reader.lm2	1019	immutable\Reader\state_list_part_to_int\part	heap free	Memory\address\free(ops\roots)	
+reader.lm2	1156	immutable\Reader\state_kind_head_level_to_ref_list\start	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	made :@ReadList (cast: (@ReadList) Arena\arena_count_alignment\allocate(state\scratch sizeof(ReadList) sys.alignof(ReadList)))	
+reader.lm2	1595	immutable\Reader\state_level_indent_to_int\settle	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	grown :@size_t (cast: (@size_t) Arena\arena_count_alignment\allocate(state\scratch room * sizeof(size_t) sys.alignof(size_t)))	
+reader.lm2	2082	immutable\Reader\state_at_stop_to_int\argued	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	spelled :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch width 1U))	
+reader.lm2	2318	immutable\Reader\state_at_stop_to_int\open	heap allocate (C heap, not LMX)	spelled :@char (cast: (@char) Memory\count_size\allocate(width 1U))	free at line 2328
+reader.lm2	2328	immutable\Reader\state_at_stop_to_int\open	heap free	Memory\address\free(spelled)	
+reader.lm2	2366	immutable\Reader\state_at_stop_to_int\open	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	own :@size_t (cast: (@size_t) Arena\arena_count_alignment\allocate(state\scratch 8U * sizeof(size_t) sys.alignof(size_t)))	
+reader.lm2	2848	immutable\Reader\state_at_stop_to_int\continued	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	whole :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch limit - at + 1U 1U))	
+reader.lm2	3228	immutable\Reader\state_ops_at_to_int\asked	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	grown :@size_t (cast: (@size_t) Arena\arena_count_alignment\allocate(state\scratch wider * sizeof(size_t) sys.alignof(size_t)))	
+reader.lm2	3277	immutable\Reader\state_sign_words_to_ref_char\unknown	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	words :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch size 1U))	
+reader.lm2	3376	immutable\Reader\state_at_stop_past_spelled_to_int\operand	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	named :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch size + 1U 1U))	
+reader.lm2	3427	immutable\Reader\state_quoted_value_to_int\triple	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	value :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch to - from + 1U 1U))	
+reader.lm2	3468	immutable\Reader\state_value_size_mask_to_int\written	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	buffer :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch 4U * size + 3U 1U))	
+reader.lm2	3940	immutable\Reader\state_at_past_to_ref_lmx\square	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	bracket :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch inner + 3U 1U))	
+reader.lm2	4018	immutable\Reader\state_at_past_to_ref_lmx\group	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	body :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch inner + 1U 1U))	
+reader.lm2	4051	immutable\Reader\state_value_to_int\sound	heap free	Memory\address\free(signs)	
+reader.lm2	4090	immutable\Reader\state_at_open_closed_to_int\attach	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	spelled :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch 24U 1U))	
+reader.lm2	4157	immutable\Reader\state_at_stop_past_to_int\joined	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	buffer :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch past - at + 2U 1U))	
+reader.lm2	4245	immutable\Reader\state_at_past_to_int\marks	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	value :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch past - at + 1U 1U))	
+reader.lm2	4252	immutable\Reader\state_at_past_to_int\marks	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	bad_mask :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch past - at + 1U 1U))	
+reader.lm2	4411	immutable\Reader\state_at_past_to_int\counted_call	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	spelled :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch size + 1U 1U))	
+reader.lm2	4455	immutable\Reader\state_at_past_to_int\bracketed\else	scratch arena raw bytes (arena_count_alignment allocate on state\scratch)	spelled :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch size + 1U 1U))	
+builder.lm2	44	immutable\Builder\arena_root_from\owing	heap allocate (C heap, not LMX)	olds := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))	free at line 90
+builder.lm2	45	immutable\Builder\arena_root_from\owing	heap allocate (C heap, not LMX)	brought := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))	free at line 90
+builder.lm2	90	immutable\Builder\arena_root_from\owing	heap free	Memory\address\free(olds\met)	
+builder.lm2	91	immutable\Builder\arena_root_from\owing	heap free	Memory\address\free(olds\table)	
+builder.lm2	92	immutable\Builder\arena_root_from\owing	heap free	Memory\address\free(olds)	
+builder.lm2	94	immutable\Builder\arena_root_from\owing	heap free	Memory\address\free(brought\met)	
+builder.lm2	95	immutable\Builder\arena_root_from\owing	heap free	Memory\address\free(brought\table)	
+builder.lm2	96	immutable\Builder\arena_root_from\owing	heap free	Memory\address\free(brought)	
+builder.lm2	118	immutable\Builder\arena_root_from\graph	heap allocate (C heap, not LMX)	steps :@BuilderStep (cast: (@BuilderStep) Memory\count_size\allocate(capacity sizeof(BuilderStep)))	free at line 96
+builder.lm2	140	immutable\Builder\arena_root_from\graph	heap allocate (C heap, not LMX)	grown :@BuilderStep (cast: (@BuilderStep) Memory\count_size\allocate(2U * capacity, sizeof(BuilderStep)))	free at line 145
+builder.lm2	145	immutable\Builder\arena_root_from\graph	heap free	Memory\address\free(steps)	
+builder.lm2	208	immutable\Builder\arena_root_from\graph	arena raw bytes (other arena)	waiting :@@ (cast: (@@) Arena\arena_count_alignment\allocate(Emit\arena_to_ref_KernelArena\waiting(arena) 4U * sizeof(@) sys.alignof(@)))	
+builder.lm2	224	immutable\Builder\arena_root_from\graph	heap free	Memory\address\free(steps)	
+builder.lm2	260	immutable\Builder\arena_root_bytes_count_refusal\direct	arena raw bytes (other arena)	cells :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena made * sizeof(@) sys.alignof(@)))	
+builder.lm2	844	immutable\Builder\arena_int_count_to_ref_ref\ordered	heap allocate (C heap, not LMX)	pairs :@@ (cast: (@@) Memory\count_size\allocate(2U * (last + 1U) sizeof(@)))	free at line 1460
+builder.lm2	1356	immutable\Builder\arena_package_to_ref_lmx\reached	arena raw bytes (other arena)	made_table :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena 64U * sizeof(@) sys.alignof(@)))	
+builder.lm2	1456	immutable\Builder\arena_levels_slot_to_int\kept	heap allocate (C heap, not LMX)	slots :@@ (cast: (@@) Memory\count_size\allocate(wide sizeof(@)))	free at line 1460
+builder.lm2	1457	immutable\Builder\arena_levels_slot_to_int\kept	heap allocate (C heap, not LMX)	owners :@@ (cast: (@@) Memory\count_size\allocate(wide sizeof(@)))	free at line 1460
+builder.lm2	1458	immutable\Builder\arena_levels_slot_to_int\kept	heap allocate (C heap, not LMX)	tolds :@size_t (cast: (@size_t) Memory\count_size\allocate(wide sizeof(size_t)))	free at line 1460
+builder.lm2	1460	immutable\Builder\arena_levels_slot_to_int\kept	heap free	Memory\address\free(slots)	
+builder.lm2	1461	immutable\Builder\arena_levels_slot_to_int\kept	heap free	Memory\address\free(owners)	
+builder.lm2	1462	immutable\Builder\arena_levels_slot_to_int\kept	heap free	Memory\address\free(tolds)	
+builder.lm2	1481	immutable\Builder\arena_levels_slot_to_int\kept	heap free	Memory\address\free(old_slots)	
+builder.lm2	1482	immutable\Builder\arena_levels_slot_to_int\kept	heap free	Memory\address\free(old_owners)	
+builder.lm2	1483	immutable\Builder\arena_levels_slot_to_int\kept	heap free	Memory\address\free(old_tolds)	
+builder.lm2	1855	immutable\Builder\arena_to_ref_levels\open	heap allocate (C heap, not LMX)	made :@BuilderLevels (cast: (@BuilderLevels) Memory\count_size\allocate(1U sizeof(BuilderLevels)))	free at line 1870
+builder.lm2	1870	immutable\Builder\levels_to_int\close	heap free	Memory\address\free(levels\rows)	
+builder.lm2	1871	immutable\Builder\levels_to_int\close	heap free	Memory\address\free(levels\sources_slot)	
+builder.lm2	1872	immutable\Builder\levels_to_int\close	heap free	Memory\address\free(levels\sources_owner)	
+builder.lm2	1873	immutable\Builder\levels_to_int\close	heap free	Memory\address\free(levels\sources_told)	
+builder.lm2	1874	immutable\Builder\levels_to_int\close	heap free	Memory\address\free(levels)	
+builder.lm2	1883	immutable\Builder\row_to_int\release	heap free	Memory\address\free(row\names)	
+builder.lm2	1884	immutable\Builder\row_to_int\release	heap free	Memory\address\free(row\held)	
+builder.lm2	1885	immutable\Builder\row_to_int\release	heap free	Memory\address\free(row\matches)	
+builder.lm2	1886	immutable\Builder\row_to_int\release	heap free	Memory\address\free(row\places)	
+builder.lm2	1887	immutable\Builder\row_to_int\release	heap free	Memory\address\free(row\os_slots)	
+builder.lm2	1888	immutable\Builder\row_to_int\release	heap free	Memory\address\free(row\import_slots)	
+builder.lm2	1889	immutable\Builder\row_to_int\release	heap free	Memory\address\free(row)	
+builder.lm2	1954	immutable\Builder\row_to_int_wide\grow	heap allocate (C heap, not LMX)	names :@@ (cast: (@@) Memory\count_size\allocate(wide sizeof(@)))	free at line 1959
+builder.lm2	1955	immutable\Builder\row_to_int_wide\grow	heap allocate (C heap, not LMX)	held :@@ (cast: (@@) Memory\count_size\allocate(wide sizeof(@)))	free at line 1959
+builder.lm2	1956	immutable\Builder\row_to_int_wide\grow	heap allocate (C heap, not LMX)	matches :@size_t (cast: (@size_t) Memory\count_size\allocate(wide sizeof(size_t)))	free at line 1959
+builder.lm2	1957	immutable\Builder\row_to_int_wide\grow	heap allocate (C heap, not LMX)	places :@size_t (cast: (@size_t) Memory\count_size\allocate(wide sizeof(size_t)))	free at line 1959
+builder.lm2	1959	immutable\Builder\row_to_int_wide\grow	heap free	Memory\address\free(places)	
+builder.lm2	1960	immutable\Builder\row_to_int_wide\grow	heap free	Memory\address\free(names)	
+builder.lm2	1961	immutable\Builder\row_to_int_wide\grow	heap free	Memory\address\free(held)	
+builder.lm2	1962	immutable\Builder\row_to_int_wide\grow	heap free	Memory\address\free(matches)	
+builder.lm2	1986	immutable\Builder\row_to_int_wide\grow	heap free	Memory\address\free(old_names)	
+builder.lm2	1987	immutable\Builder\row_to_int_wide\grow	heap free	Memory\address\free(old_held)	
+builder.lm2	1988	immutable\Builder\row_to_int_wide\grow	heap free	Memory\address\free(old_matches)	
+builder.lm2	1989	immutable\Builder\row_to_int_wide\grow	heap free	Memory\address\free(old_places)	
+builder.lm2	2000	immutable\Builder\row_slot_to_int\keep_os	heap allocate (C heap, not LMX)	made :@@ (cast: (@@) Memory\count_size\allocate(wide sizeof(@)))	free at line 2006
+builder.lm2	2006	immutable\Builder\row_slot_to_int\keep_os	heap free	Memory\address\free(old)	
+builder.lm2	2016	immutable\Builder\row_slot_to_int\keep_imported	heap allocate (C heap, not LMX)	made :@@ (cast: (@@) Memory\count_size\allocate(wide sizeof(@)))	free at line 2022
+builder.lm2	2022	immutable\Builder\row_slot_to_int\keep_imported	heap free	Memory\address\free(old)	
+builder.lm2	2081	immutable\Builder\arena_levels_to_ref_row\get	heap allocate (C heap, not LMX)	rows :@@ (cast: (@@) Memory\count_size\allocate(wide sizeof(@)))	free at line 2094
+builder.lm2	2094	immutable\Builder\arena_levels_to_ref_row\get	heap free	Memory\address\free(levels\rows)	
+builder.lm2	2109	immutable\Builder\arena_levels_to_ref_row\get	heap allocate (C heap, not LMX)	row := (cast: (@BuilderLevel) Memory\count_size\allocate(1U sizeof(BuilderLevel)))	free at line 2094
+builder.lm2	2559	immutable\Builder\arena_slot_to_ref_lmx\marked	heap allocate (C heap, not LMX)	made :@char (cast: (@char) Memory\count_size\allocate(marks + length(word) 1U))	free at line 2568
+builder.lm2	2568	immutable\Builder\arena_slot_to_ref_lmx\marked	heap free	Memory\address\free(made)	
+builder.lm2	2853	immutable\Builder\arena_square_names\walk	heap allocate (C heap, not LMX)	lists :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))	free at line 2856
+builder.lm2	2854	immutable\Builder\arena_square_names\walk	heap allocate (C heap, not LMX)	nexts :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))	free at line 2856
+builder.lm2	2856	immutable\Builder\arena_square_names\walk	heap free	Memory\address\free(lists)	
+builder.lm2	2857	immutable\Builder\arena_square_names\walk	heap free	Memory\address\free(nexts)	
+builder.lm2	2906	immutable\Builder\arena_square_names\walk	heap allocate (C heap, not LMX)	grown_lists :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))	free at line 2909
+builder.lm2	2907	immutable\Builder\arena_square_names\walk	heap allocate (C heap, not LMX)	grown_nexts :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))	free at line 2909
+builder.lm2	2909	immutable\Builder\arena_square_names\walk	heap free	Memory\address\free(grown_lists)	
+builder.lm2	2910	immutable\Builder\arena_square_names\walk	heap free	Memory\address\free(grown_nexts)	
+builder.lm2	2911	immutable\Builder\arena_square_names\walk	heap free	Memory\address\free(lists)	
+builder.lm2	2912	immutable\Builder\arena_square_names\walk	heap free	Memory\address\free(nexts)	
+builder.lm2	2916	immutable\Builder\arena_square_names\walk	heap free	Memory\address\free(lists)	
+builder.lm2	2917	immutable\Builder\arena_square_names\walk	heap free	Memory\address\free(nexts)	
+builder.lm2	2924	immutable\Builder\arena_square_names\walk	heap free	Memory\address\free(lists)	
+builder.lm2	2925	immutable\Builder\arena_square_names\walk	heap free	Memory\address\free(nexts)	
+emit.lm2	34	immutable\Emit\from_to_root_behind_to_ref_lmx\made	heap allocate (C heap, not LMX)	emit :@KernelEmit (cast: (@KernelEmit) Memory\count_size\allocate(1U sizeof(KernelEmit)))	free at line 329
+emit.lm2	47	immutable\Emit\from_to_root_behind_to_ref_lmx\made	heap allocate (C heap, not LMX)	emit\spellings := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))	free at line 329
+emit.lm2	322	immutable\Emit\emit_to_int\sized	heap allocate (C heap, not LMX)	met :@@ (cast: (@@) Memory\count_size\allocate(most sizeof(@)))	free at line 329
+emit.lm2	323	immutable\Emit\emit_to_int\sized	heap allocate (C heap, not LMX)	made :@@ (cast: (@@) Memory\count_size\allocate(most sizeof(@)))	free at line 329
+emit.lm2	324	immutable\Emit\emit_to_int\sized	heap allocate (C heap, not LMX)	names :@@ (cast: (@@) Memory\count_size\allocate(most sizeof(@)))	free at line 329
+emit.lm2	325	immutable\Emit\emit_to_int\sized	heap allocate (C heap, not LMX)	base :@uint (cast: (@uint) Memory\count_size\allocate(most sizeof(uint)))	free at line 329
+emit.lm2	326	immutable\Emit\emit_to_int\sized	heap allocate (C heap, not LMX)	word :@uint (cast: (@uint) Memory\count_size\allocate(most sizeof(uint)))	free at line 329
+emit.lm2	327	immutable\Emit\emit_to_int\sized	heap allocate (C heap, not LMX)	slots :@uint (cast: (@uint) Memory\count_size\allocate(room sizeof(uint)))	free at line 329
+emit.lm2	329	immutable\Emit\emit_to_int\sized	heap free	Memory\address\free(met)	
+emit.lm2	330	immutable\Emit\emit_to_int\sized	heap free	Memory\address\free(made)	
+emit.lm2	331	immutable\Emit\emit_to_int\sized	heap free	Memory\address\free(names)	
+emit.lm2	332	immutable\Emit\emit_to_int\sized	heap free	Memory\address\free(base)	
+emit.lm2	333	immutable\Emit\emit_to_int\sized	heap free	Memory\address\free(word)	
+emit.lm2	334	immutable\Emit\emit_to_int\sized	heap free	Memory\address\free(slots)	
+emit.lm2	350	immutable\Emit\emit_to_int\rehashed	heap allocate (C heap, not LMX)	made :@uint (cast: (@uint) Memory\count_size\allocate(room sizeof(uint)))	free at line 362
+emit.lm2	362	immutable\Emit\emit_to_int\rehashed	heap free	Memory\address\free(emit\slots)	
+emit.lm2	369	immutable\Emit\emit_to_int\widened	heap allocate (C heap, not LMX)	met :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))	free at line 362
+emit.lm2	370	immutable\Emit\emit_to_int\widened	heap allocate (C heap, not LMX)	made :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))	free at line 362
+emit.lm2	371	immutable\Emit\emit_to_int\widened	heap allocate (C heap, not LMX)	names :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))	free at line 362
+emit.lm2	372	immutable\Emit\emit_to_int\widened	heap allocate (C heap, not LMX)	base :@uint (cast: (@uint) Memory\count_size\allocate(wider sizeof(uint)))	free at line 362
+emit.lm2	373	immutable\Emit\emit_to_int\widened	heap allocate (C heap, not LMX)	word :@uint (cast: (@uint) Memory\count_size\allocate(wider sizeof(uint)))	free at line 382
+emit.lm2	382	immutable\Emit\emit_to_int\widened	heap free	Memory\address\free(emit\met)	
+emit.lm2	383	immutable\Emit\emit_to_int\widened	heap free	Memory\address\free(emit\made)	
+emit.lm2	384	immutable\Emit\emit_to_int\widened	heap free	Memory\address\free(emit\names)	
+emit.lm2	385	immutable\Emit\emit_to_int\widened	heap free	Memory\address\free(emit\base)	
+emit.lm2	386	immutable\Emit\emit_to_int\widened	heap free	Memory\address\free(emit\word)	
+emit.lm2	397	immutable\Emit\emit_to_int\deepened	heap allocate (C heap, not LMX)	opened :@@ (cast: (@@) Memory\count_size\allocate(more sizeof(@)))	free at line 406
+emit.lm2	398	immutable\Emit\emit_to_int\deepened	heap allocate (C heap, not LMX)	nexts :@size_t (cast: (@size_t) Memory\count_size\allocate(more sizeof(size_t)))	free at line 406
+emit.lm2	399	immutable\Emit\emit_to_int\deepened	heap allocate (C heap, not LMX)	bases :@size_t (cast: (@size_t) Memory\count_size\allocate(more sizeof(size_t)))	free at line 406
+emit.lm2	406	immutable\Emit\emit_to_int\deepened	heap free	Memory\address\free(emit\open)	
+emit.lm2	407	immutable\Emit\emit_to_int\deepened	heap free	Memory\address\free(emit\next)	
+emit.lm2	408	immutable\Emit\emit_to_int\deepened	heap free	Memory\address\free(emit\opened_base)	
+emit.lm2	460	immutable\Emit\emit_to_int\listed	heap free	Memory\address\free(aimed)	
+emit.lm2	503	immutable\Emit\emit_to_int\spelled	heap allocate (C heap, not LMX)	texts :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))	free at line 510
+emit.lm2	504	immutable\Emit\emit_to_int\spelled	heap allocate (C heap, not LMX)	atoms :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))	free at line 510
+emit.lm2	510	immutable\Emit\emit_to_int\spelled	heap free	Memory\address\free(emit\texts)	
+emit.lm2	511	immutable\Emit\emit_to_int\spelled	heap free	Memory\address\free(emit\atoms)	
+emit.lm2	639	immutable\Emit\emit_to_int\appended	arena raw bytes (other arena)	cells :@@ (cast: (@@) Arena\arena_count_alignment\allocate(to (old + more) * sizeof(@) sys.alignof(@)))	
+emit.lm2	679	immutable\Emit\emit_to_int\aimed	heap free	Memory\address\free(pairs)	
+emit.lm2	682	immutable\Emit\emit_to_int\aimed	heap free	Memory\address\free(pairs)	
+emit.lm2	694	immutable\Emit\emit_to_int\waited	arena raw bytes (other arena)	made := (cast: (@@) Arena\arena_count_alignment\allocate(Emit\arena_to_ref_KernelArena\waiting(to) 4U * sizeof(@) sys.alignof(@)))	
+emit.lm2	717	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\met)	
+emit.lm2	718	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\made)	
+emit.lm2	719	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\names)	
+emit.lm2	720	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\base)	
+emit.lm2	721	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\word)	
+emit.lm2	722	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\slots)	
+emit.lm2	723	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\kids)	
+emit.lm2	724	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\texts)	
+emit.lm2	725	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\atoms)	
+emit.lm2	726	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\open)	
+emit.lm2	727	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\next)	
+emit.lm2	728	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\opened_base)	
+emit.lm2	730	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\spellings\met)	
+emit.lm2	731	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\spellings\table)	
+emit.lm2	732	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit\spellings)	
+emit.lm2	733	immutable\Emit\emit_to_int\released	heap free	Memory\address\free(emit)	
+emit.lm2	743	immutable\Emit\emit_more_to_int\lengthened	heap allocate (C heap, not LMX)	kids :@uint (cast: (@uint) Memory\count_size\allocate(wider sizeof(uint)))	free at line 748
+emit.lm2	748	immutable\Emit\emit_more_to_int\lengthened	heap free	Memory\address\free(emit\kids)	
+l1_graph.lm2	24	immutable\L1Graph\operation_list\open	heap free	Memory\address\free(signs)	
+l1_graph.lm2	32	immutable\L1Graph\operation_release\release	heap free	Memory\address\free(list\signs)	
+l1_graph.lm2	322	immutable\L1Graph\pointer_head\of	heap allocate (C heap, not LMX)	marked :@char (cast: (@char) Memory\count_size\allocate(levels 1U))	free at line 330
+l1_graph.lm2	330	immutable\L1Graph\pointer_head\of	heap free	Memory\address\free(marked)	

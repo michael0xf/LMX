@@ -132,7 +132,8 @@ def batches(ids, out):
     for i in ids:
         n = (out / f'T{i:03}.exe').stat().st_size
         require(n < BATCH_LIMIT, f'Client T{i:03} exceeds disk budget')
-        if size + n > BATCH_LIMIT:
+        # Give the two offline TLS handshakes a fresh VM timeout budget.
+        if batch and (size + n > BATCH_LIMIT or EXPECTED[i - 1] == 'libssl.a'):
             yield batch
             batch, size = [], 0
         batch.append(i)

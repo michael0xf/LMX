@@ -6,8 +6,14 @@
       "targets": [
         "android-arm64",
         "android-x86_64",
-        "linux-riscv64-musl",
         "windows-x64"
+      ]
+    },
+    {
+      "run": 53335988510,
+      "commit": "157c44c2bde280132c1346ace7f5be4450cff272",
+      "targets": [
+        "linux-riscv64-musl"
       ]
     }
   ],

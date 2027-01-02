@@ -101,4 +101,31 @@ later, so a refused text would leave spellings with the owner. The builder's are
 in place of `Emit`'s copy. For that the temporary records must lie apart from the final ones: the next slice, over helper's count by maker (records made / taken by `Emit`).
 haiku's text with a collection between the two texts (`haiku/builder-continue/`) passes on the base and on slice 1.
 
+## The join: opus's three questions (2 January; fable_pc reads this before any code)
+
+The form: the Reader and the builder make the FINAL records in the builder's arena (the donor) and the TEMPORARY ones in a second arena of the job, released whole; on success the
+donor's chunks are linked to the owner, no record copied; on refusal both go. This is the letter's join (`ownership.lm2`, `arena\splice`), which already joins the names, the
+native rows, the reserves and the marks. The cells' `parent` goes from the shadow to the root (`sys.changeParent`, as `direct` did).
+
+**1. Names** («Имена переиспользуются, не размножать одинаковые!»). The donor is opened with the owner's two tables behind it (`Names\arena_next_to_int\fronted`, as today): a
+spelling the owner has is FOUND there and nothing is written; only a new one is made in the donor. At the join the donor's new strings go into the owner's one table
+(`Names\arena_donor_to_int\joined`) and its address-to-name rows into the owner's. Temporaries bind their names in their own arena's table, so no row of theirs is joined.
+Judge: after a hundred appended texts, 0 spellings with equal text.
+
+**2. Small texts.** An arena's chunk size is 4 096 here (`stub.lm2`), the builder takes the owner's, and a chunk under 64 KiB is `malloc`'s and cannot be cut afterwards
+(`Arena\arena\trim` works on the system's pages alone). So a donor joined as it is today would cost a one-line text 4 096 bytes of chunk for about 12 bytes of records (the
+text's cost today: 6 084 B, of which 6 072 is the root's list made again, which the join does not change). Proposed, by SIZE and for every text alike: the donor's first chunk is
+sized by the text before the Reader starts — `max(256, 4 × bytes)`, the bound agreed with speed; from 64 KiB it is the system's pages, reserved as today and its tail given back
+by `trim`. One line: 256 B of chunk and its head and page-index entry, beside the 6 072. Open: 256 and 4 are to be measured (records' bytes by source byte, helper's counts); a
+text that outgrows its first chunk takes a second of the usual size. The other form, not proposed: final records straight into the owner's tail chunk with a mark to go back to on
+refusal (decision D's checkpoint). It costs nothing by a text, but the places of a text's records then depend on what stood before it (question 3).
+
+**3. Places.** The kernel at start does not change: read into its reserved sealed chunk, by the same method for the tool and the product (`splice.lm2`,
+`arena_text_split_bound_refusal_to_ref_lmx`), no donor. An appended text gets chunks of its own, so a record's offset is a function of that text alone (the first chunk's size is
+too). For the program the two sides must cut at the same places: the product reads its program as ONE text (`stub.lm2` 360–363), the tool appends what it was given (`tool.lm2`,
+several appends). fifth's check compares the kernel's places only today (plan 72, «в»); where the program's places are to be known to native code, either the tool appends the
+program as one text too, or the chunk boundaries are written beside the graph's text. This is fifth's and fable_pc's to say.
+
+**The collector** takes a joined chunk as any of the owner's.
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

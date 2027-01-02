@@ -80,7 +80,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && !startsWith(matrix.target,'windows-')
         with:
-          name: proof-${{ matrix.target }}
+          name: ${{ job.status == 'success' && 'proof' || format('partial-{0}', github.run_attempt) }}-${{ matrix.target }}
           if-no-files-found: error
           path: ${{ runner.temp }}/evidence/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -120,7 +120,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: proof-${{ matrix.target }}
+          name: ${{ job.status == 'success' && 'proof' || format('partial-{0}', github.run_attempt) }}-${{ matrix.target }}
           if-no-files-found: error
           path: ${{ runner.temp }}/evidence/
   delivery:
@@ -145,7 +145,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: proof-delivery
+          name: ${{ job.status == 'success' && 'proof' || format('partial-{0}', github.run_attempt) }}-delivery
           if-no-files-found: error
           path: ${{ runner.temp }}/delivery.json
   report:
@@ -166,6 +166,8 @@ jobs:
             html/downloads
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
+          # A failed attempt can leave only inventory.json. Keep those
+          # diagnostics under partial-* so a retry cannot pick them up.
           pattern: proof-*
           path: proof
           merge-multiple: true
@@ -183,7 +185,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: library-matrix-${{ env.STAGE }}
+          name: ${{ job.status == 'success' && 'library-matrix' || format('incomplete-matrix-{0}', github.run_attempt) }}-${{ env.STAGE }}
           if-no-files-found: error
           path: |
             results/

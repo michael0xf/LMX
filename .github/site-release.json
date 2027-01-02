@@ -1,1 +1,10 @@
-{"version": "233-r34", "sdk": "233-abi1-r34", "wasm": "233-r35", "freedos": "233-r36"}
+{
+  "version": "233-r38",
+  "sdk": "233-abi1-r38",
+  "wasm": "233-r35",
+  "freedos": "233-r36",
+  "nt4": "233-r34",
+  "add": [
+    "linux-arm64-gnu"
+  ]
+}

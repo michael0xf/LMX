@@ -79,4 +79,8 @@ memory that is no LMX record (S4) and the places where a text is refused. Code f
 APPEND #2 44, at APPEND end 14; translating the 7-line program 43, 44, 43, 44. No growth by a line of text. (The table `unreached-234-20270102.md` first gave 101 and 174: the sums over
 the reports.) The judge's build ends the translation with a segmentation fault after its REST line; the same C unpatched, by TinyCC -g, exits 0: the fault is the judge's.
 
+**Who makes the 43 at start (helper, gn234, the method above `Records\arena_description_parent_count\create`):** 37 the interning of a TYPE row (`Types\arena_family_…\intern`),
+4 `Graph\arena_parent_count\create`, 1 `RuntimeRecords`, 1 the canonical TYPE of `Message\canonical_chunk_size\open`. Not yet told whether the judge misses the road to them or they
+are garbage: helper adds «who holds this address» to the judge (a reached record, a table, only unreached records, nobody).
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

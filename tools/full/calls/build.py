@@ -97,7 +97,9 @@ def build(args, image, cases):
     elif mac:
         options += ['-Wl,-rpath,@executable_path']
     else:
-        options += ['-Wl,-rpath,$ORIGIN', '-Wl,-rpath-link,..']
+        options += ['-Wl,-rpath,$ORIGIN']
+        if args.target not in ('linux-riscv64-musl', 'android-arm64', 'android-x86_64'):
+            options += ['-Wl,-rpath-link,..']
         if android:
             options += ['-Wl,--allow-shlib-undefined']
     files = [f'{i}.o' for i in range(len(cases))]

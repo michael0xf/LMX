@@ -1,0 +1,32 @@
+Shared:
+    value :int 4
+Model:
+    n :int 7
+    label :@char "ab"
+    xs :[3]int [1 2 3]
+    Inner:
+        k :int 2
+        Deep:
+            d :int 3
+    ptr :@int 0
+    up:
+        return: int
+        run:
+            n := n + Shared\value + Inner\k + Inner\Deep\d
+            return: n
+    late :int 9
+Probe:
+    return: int
+    run:
+        m :@Model (merge(@Model ()))
+        p :int m\up\run()
+        ys :[3]Model
+        a :@Model @ys[0]
+        b :@Model @ys[1]
+        c :@Model @ys[2]
+        q :int a\up\run()
+        r :int b\up\run()
+        s :int c\up\run()
+        t :int Model\up\run()
+        return: 0
+end: Probe

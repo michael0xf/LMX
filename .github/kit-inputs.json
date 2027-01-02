@@ -149,7 +149,7 @@
       "sha256": "1d3a88eb69725bb0a65d28b74da8981c8daa6902b25d789ba13c506a2025006a"
     }
   },
-  "previewVersion": "233-r34",
+  "previewVersion": "233-r35",
   "previewInput": "233-r34",
   "ports": {
     "linux-riscv64-musl-graphics": {
@@ -178,10 +178,10 @@
     }
   },
   "wasmProfile": "node-full",
-  "wasmRevision": 7,
+  "wasmRevision": 8,
   "ntFullOnly": true,
   "ntRevision": 2,
   "build": [
-    "windows-nt4-x86"
+    "wasm-wasi-node"
   ]
 }

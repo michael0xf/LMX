@@ -109,7 +109,7 @@ LMX совмещает выразительность динамических �
 
 **Встраиваемость.** В LMX предусмотрены ворота в [C99](LMX_semantics.ru.md#c-boundary) и [Python](LMX_semantics.ru.md#python-gateway). Через одни и те же ворота `py.*` можно обращаться как к внешнему, так и к встроенному интерпретатору Python.
 
-<a id="modules"></a>**Модульность.** Через [C API](read.html?doc=c-api&lang=ru) приложение может запросить у [встроенного установщика](read.html?doc=c-api&lang=ru#lmx_loader_apply) список компонентов. По вашей команде он установит или удалит любые выбранные компоненты.
+<a id="modules"></a>**Модульность.** По запросу через [C API](read.html?doc=c-api&lang=ru) [встроенный установщик](read.html?doc=c-api&lang=ru#lmx_loader_apply) покажет список компонентов и установит или удалит выбранные, позволяя перейти от [Compact](#compact) к [Full](index.html?lang=ru#downloads) и обратно.
 
 <a id="embedded"></a>
 ## LMX Embedded · адаптеры для 21 языка

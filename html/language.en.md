@@ -109,7 +109,7 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 **Embedding LMX.** LMX provides gateways to [C99](LMX_semantics.en.md#c-boundary) and [Python](LMX_semantics.en.md#python-gateway). The same `py.*` gateway works with either an external or an embedded Python interpreter.
 
-<a id="modules"></a>**Modularity.** Through the [C API](read.html?doc=c-api&lang=en), your application can ask the [built-in installer](read.html?doc=c-api&lang=en#lmx_loader_apply) for a list of components. On request, it will install or remove any components you select.
+<a id="modules"></a>**Modularity.** Through the [C API](read.html?doc=c-api&lang=en), the [built-in installer](read.html?doc=c-api&lang=en#lmx_loader_apply) can list components and install or remove the ones you choose, letting you switch from [Compact](#compact) to [Full](index.html?lang=en#downloads) and back.
 
 <a id="embedded"></a>
 ## LMX Embedded · adapters for 21 languages

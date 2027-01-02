@@ -283,7 +283,7 @@ def miniaudio(work):
                      "-I", VENDOR / "miniaudio"])
 
 
-def bson(work):
+def bson_headers(work):
     root = VENDOR / "mongo_c_driver"
     common = root / "src/common/src"
     src = root / "src/libbson/src"
@@ -305,6 +305,11 @@ def bson(work):
     generate(common / "mlib/time_point.h", work / "mlib/time_point.h",
              [("static inline int\nmlib_now_clockid", "static inline clockid_t\nmlib_now_clockid", 1),
               ("#if (defined(_POSIX_C_SOURCE)", "#if defined(__wasi__) || (defined(_POSIX_C_SOURCE)", 1)])
+    return common, src
+
+
+def bson(work):
+    common, src = bson_headers(work)
     # Object IDs need unique per-process data. WASI has no fork or host
     # name, so use a stable random instance ID and independent WASI entropy.
     original = src / "bson/bson-context.c"

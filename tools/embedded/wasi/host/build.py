@@ -1,4 +1,4 @@
-"""Build the two explicit Node backends from the project's Linux object inventory.
+"""Optional developer build of the native C ABI, outside the portable release.
 
 Only the selected .a inputs are force-loaded. The dependency group supplies
 other referenced objects as needed. No Linux .a is copied into the WASI ABI.
@@ -14,7 +14,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 VENDOR = ROOT/'third_party/lmx_c99_compact/vendor'
-SCIENCE = 'hdf5 hdf5_hl lmx_matio netcdf pnetcdf'.split()
+EXCLUDED = 'hdf5 hdf5_hl lmx_matio netcdf pnetcdf'.split()
 SYSTEM = ('SDL3 apr-1 aprutil-1 lmx_bundle_gb lmx_cute_sound lmx_cute_sync '
           'lmx_extras_tinyfiledialogs lmx_extras_whereami lmx_graphics_sokol '
           'lmx_isocline lmx_kann lmx_klib_posix lmx_klib_threads lmx_media_miniaudio '
@@ -46,7 +46,8 @@ def install(abi, inputs):
     required = (ROOT/'tools/full/archives.txt').read_text().splitlines()
     if manifest['target'] != 'linux-x86_64' or set(manifest['present']) != set(required):
         raise ValueError('Incomplete Linux inventory')
-    all_inputs = [inputs/name for name in required]
+    unused = {'lib' + n + '.a' for n in EXCLUDED}
+    all_inputs = [inputs/name for name in required if name not in unused]
     linked = {}
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -60,28 +61,28 @@ def install(abi, inputs):
         obj = work/'system.o'
         run('cc','-std=gnu11','-O2','-fPIC','-I',VENDOR,'-I',VENDOR/'sdl3/include',
             '-c', HERE/'system.c','-o',obj)
-        for group, names in [('host', SYSTEM + NETWORK),('science',SCIENCE)]:
-            lib = out/('liblmx_' + group + '.so')
-            chosen = [inputs/('lib' + n + '.a') for n in names]
-            run('cc','-shared','-Wl,-z,defs,-Bsymbolic-functions,-soname,' + lib.name,
-                '-Wl,--whole-archive',*chosen,'-Wl,--no-whole-archive',*([obj] if group=='host' else []),
-                '-Wl,--start-group',*all_inputs,'-Wl,--end-group',
-                '-lm','-ldl','-lcrypt','-lpthread','-l:libuuid.so.1','-l:libOpenGL.so.0',
-                *(['-l:libmpi.so.40'] if group=='science' else []),'-lresolv','-o',lib)
-            run('strip','--strip-unneeded',lib)
-            public = symbols(lib, True)
-            for path in chosen:
-                matched = symbols(path) & public
-                if not matched:
-                    raise ValueError(f'{path.name}: no exported symbol in {lib}')
-                linked[path.name] = {'image':lib.name, 'exports':len(matched), 'sourceSHA256':sha(path)}
+        names = SYSTEM + NETWORK
+        lib = out/'liblmx_host.so'
+        chosen = [inputs/('lib' + n + '.a') for n in names]
+        run('cc','-shared','-Wl,-z,defs,-Bsymbolic-functions,-soname,' + lib.name,
+            '-Wl,--whole-archive',*chosen,'-Wl,--no-whole-archive',obj,
+            '-Wl,--start-group',*all_inputs,'-Wl,--end-group',
+            '-lm','-ldl','-lcrypt','-lpthread','-l:libuuid.so.1','-l:libOpenGL.so.0',
+            '-lresolv','-o',lib)
+        run('strip','--strip-unneeded',lib)
+        public = symbols(lib, True)
+        for path in chosen:
+            matched = symbols(path) & public
+            if not matched:
+                raise ValueError(f'{path.name}: no exported symbol in {lib}')
+            linked[path.name] = {'image':lib.name, 'exports':len(matched), 'sourceSHA256':sha(path)}
     for source in HERE.glob('*.mjs'):
         shutil.copyfile(source, out/source.name)
     inventory = {'platform':'linux-x64','archives':linked,
                  'sha256':{p.relative_to(out).as_posix():sha(p) for p in sorted(out.rglob('*'))
                            if p.is_file() and p.suffix in ('.so','.node')}}
     (out/'host.json').write_text(json.dumps(inventory,indent=2,sort_keys=True)+'\n')
-    print('Node Linux bindings:',len(linked),'libraries in two images')
+    print('Node Linux bindings:',len(linked),'libraries in the optional native image')
 
 
 if __name__ == '__main__':

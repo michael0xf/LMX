@@ -1,0 +1,9 @@
+{
+  "name": "lmx-wasi-node-sftp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ssh2": "2.0.0"
+  }
+}

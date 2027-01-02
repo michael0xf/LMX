@@ -143,7 +143,7 @@ async function main(args) {
   } else if (args.length === 1 && args[0] === '--info') {
     const providers = await readFile(new URL('./providers.json',import.meta.url),'utf8').then(JSON.parse)
       .catch(error=>{ if(error.code!=='ENOENT') throw error; });
-    const coverage = providers && {wasm:providers.wasm.length, linuxHostAdditional:providers.hostOnly.length,
+    const coverage = providers && {wasm:providers.wasm.length, nodeOpenSSL:providers.node.length,
       total:providers.archives.length};
     console.log(JSON.stringify({
       coverage, sqlite: libs.sqliteVersion(), zlib: libs.zlibVersion(),

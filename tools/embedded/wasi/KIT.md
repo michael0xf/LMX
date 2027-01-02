@@ -1,28 +1,25 @@
-
 ## Вызовы системных функций из LMX
 
-В примере `programs/services` программа LMX обращается к SQLite и вычисляет
-квадраты чисел в потоках WASM. Ключ `--host` дополнительно подключает
-библиотеки Linux x86-64. Для проверки всех библиотек нужны Open MPI
-с `libmpi.so.40` и `mpirun`, а также `libOpenGL.so.0`, libuuid и libcrypt.
-В Ubuntu 24.04 установите пакеты `openmpi-bin libopenmpi3t64 libopengl0 libuuid1 libcrypt1`.
-Запускайте проверки от обычного пользователя.
+Распакуйте ZIP и запустите из его корня с Node.js 24.
 
 ```sh
 node abi/full/run.mjs programs/services
-node abi/full/run.mjs --host programs/services
 node abi/full/check-all.mjs
-node abi/full/check-all.mjs --host
 ```
 
-В `abi/full/providers.json` перечислены библиотеки обоих режимов. Часть из них
-проверяется в обоих, в общем числе каждая учтена один раз. Примеры подключения,
-ограничения и описание проверок приведены в `abi/full/README.md`.
+Пример запрашивает значение 42 у SQLite, вычисляет квадраты чисел в потоках WASM
+и сравнивает последовательный и параллельный расчёты KANN. Устанавливать Open MPI,
+системные библиотеки Linux или пакеты npm не нужно.
+
+Из 198 библиотек каталога у 196 проверены отдельные функции в WebAssembly.
+Для двух остальных используются встроенные в Node.js компоненты OpenSSL.
+В `abi/full/providers.json` перечислены модули и проверки. О подключении СУБД,
+SFTP, звука и научных форматов читайте в `abi/full/README.md`.
 
 ## System services for LMX
 
-Run the commands above with Node.js 24 from the extracted directory.
-The portable example queries SQLite and runs parallel WASM tasks.
-The optional Linux x86-64 host adds native libraries. Full tests require
-Open MPI (`mpirun` and `libmpi.so.40`), libOpenGL, libuuid and libcrypt.
-Run as an ordinary user. See `abi/full/README.md` for details.
+Run both commands above from the extracted directory with Node.js 24.
+The demo queries SQLite, squares an array in parallel and compares serial
+and parallel KANN costs. No Linux libraries, Open MPI or npm install are needed.
+The checks exercise selected functions of 196 libraries in WebAssembly and
+two OpenSSL components built into Node.js. See `abi/full/README.md` for details.

@@ -48,24 +48,20 @@ WASI Preview 1 даёт программе собственную память �
 ```sh
 node abi/full/run.mjs programs/services
 node abi/full/check-all.mjs
-node abi/full/run.mjs --host programs/services
-node abi/full/check-all.mjs --host
 ```
 
-Пример вернёт 42 из SQLite и массив `[4,9,16]` из параллельной задачи.
-С ключом `--host` он дополнительно вычислит ошибку одной и той же модели KANN
-последовательно и параллельно. Этот ключ подключает библиотеки Linux x86-64.
-Для их использования нужны glibc, libOpenGL, libcrypt и libuuid. Для научных
-форматов установите Open MPI с `libmpi.so.40` и `mpirun`. Проверки выполняйте
-от обычного пользователя. Koffi входит в поставку, запуск npm не требуется.
+Пример вернёт 42 из SQLite, массив `[4,9,16]` из параллельной задачи и две
+оценки ошибки модели KANN. Первая вычислена последовательно, вторая в потоках.
+Для всех проверок достаточно Node.js 24. Код и зависимости уже в ZIP.
 
-В файле `providers.json` каждый из 198 архивов учтён один раз в списке
-`archives`. Список `wasm` содержит 164 библиотеки с отдельными проверками в WASM.
-В `host` проверены 45 библиотек, в том числе 11 из первого списка.
-Остальные 34 перечислены в `hostOnly`. Проверки охватывают выбранные функции.
-В частности, запрос графической библиотеки о доступности диалога не проверяет
-работу всех окон. Проверка звука использует программное устройство.
-Ограничения прямых портов приведены в `ports/README.md`.
+В `providers.json` перечислены 198 библиотек каталога. Для 196 проверены
+отдельные функции в WebAssembly. SHA-256 и TLS выполняют встроенные в Node.js
+компоненты OpenSSL. В поле `modules` указано, где искать каждую проверенную
+библиотеку WASM. В `contents.json` перечислены отдельные файлы `.a`.
+Часть библиотек поставляется только внутри модулей WASM. Полнота интерфейсов C
+зависит от библиотеки. Например, tinyfiledialogs проверяет имена и цвета,
+SDL создаёт программную поверхность, а обработчик звука декодирует WAV.
+Показ окна и вывод на устройство выполняет приложение, которое запускает LMX.
 
 Чтобы пересобрать пример, установите Zig 0.17.1 и выберите пустой каталог результата.
 
@@ -86,13 +82,9 @@ node abi/full/run.mjs output
 
 ## Using the host from an LMX program
 
-Run the four commands above from the ZIP root with Node.js 24. The first pair
-uses portable WASM modules and Node workers. The second additionally requires
-Linux x86-64 with glibc, libOpenGL, libuuid and libcrypt. The science tests
-need Open MPI with libmpi.so.40 and mpirun. Run as an ordinary user.
-Koffi is bundled. No npm install is necessary. The example queries SQLite,
-squares an array in parallel and optionally compares two KANN results.
-The next three commands rebuild it using Zig 0.17.1.
+Run the example and checks from the ZIP root with Node.js 24. The first command
+queries SQLite, squares an array in parallel and compares two KANN costs.
+The last three commands rebuild the example using Zig 0.17.1.
 
 In the LMX source, include `<lmx_services.h>`. Use `c.lmx_has` to check the
 service and `c.lmx_call` to send its name and a UTF-8 argument. The call
@@ -107,15 +99,14 @@ The default CLI grants no process, database server, audio device or remote acces
 
 ```js
 import {services, runProgram} from './abi/full/run.mjs';
-import {openHost} from './abi/full/host/index.mjs';
+import {database, redis} from './abi/full/clients/index.mjs';
 
 const processes = new Map([
-  ['uppercase', {file: '/usr/bin/tr', args: ['a-z','A-Z']}]
+  ['version', {file: process.execPath, args: ['--version']}]
 ]);
-const ops = await services({host:true, processes, audio:true, science:true});
-const host = openHost();
-ops.set('redisPing', () => host.network.redis(['PING'], '127.0.0.1', 6379));
-ops.set('version', () => host.network.database('postgresql',
+const ops = await services({processes, science:true});
+ops.set('redisPing', () => redis(['PING'], '127.0.0.1', 6379));
+ops.set('version', () => database('postgresql',
   {uri:'dbname=demo connect_timeout=3'}, 'SELECT version()'));
 process.exitCode = await runProgram('programs/services', ops);
 ```
@@ -129,39 +120,47 @@ process.exitCode = await runProgram('programs/services', ops);
 | --- | --- | --- |
 | `sqlite` | `SELECT 42 AS n` | Columns and rows |
 | `parallel` | `[2,3,4]` | Squares from shared-memory WASM workers |
-| `process` | `{"name":"uppercase","stdin":"lmx"}` | Exit code, signal, stdout and stderr |
+| `process` | `{"name":"version"}` | Exit code, signal, stdout and stderr |
 | `parallelCost` | `[[1,2,3,4],[2,4,6,8]]` | Serial and threaded KANN costs |
 | `scalePCM` | `[[0,-2000,2000],0.5]` | Scaled signed 16-bit samples |
 | `playPCM` | `[[0,0,0,0],16000]` | Mono playback sample count |
 | `vector` | `["hdf5",[17,42]]` | Values read back and file bytes in Base64 |
-| `jit` | `["*",6,7]` | Integer result from native SLJIT code |
+| `jit` | `["*",6,7]` | Widened integer result from SLJIT and WASM |
 
 The translator is single-threaded. Parallel work uses Node workers and a
 shared-memory WASM kernel. See `workers/README.md` for custom kernels, child
-process limits and the fixed program registry. The device path uses miniaudio
-with PulseAudio, ALSA or JACK. Scientific formats are hdf5, mat, netcdf and
-pnetcdf. PnetCDF uses two local MPI ranks, one integer per rank. The JIT service
-supports integer addition, subtraction and multiplication on the Linux host.
+process limits and the fixed program registry. To enable playback, pass an
+`audio(samples, rate)` callback to `services`. The callback gets an Int16Array
+and a sample rate in Hz. Return the number of samples accepted by the device.
+The default checks verify the callback with an in-memory sink.
 
-For a trusted Node caller, `host.network.database(kind,options,query,limit)`
-accepts postgresql with `{uri}`, mysql with `{host,port,user,password,database,ca}`
-or mongodb with `{uri,database,collection}` and a JSON filter string. Additional
-methods include `curlGet(url,caFile)`, `redis(args,host,port)` and
-`host.sftp.read({host,port,username,identity,fingerprint,path,maxBytes})`.
-SFTP downloads a single file using an explicit IPv4 address, a pinned OpenSSH
-SHA256 fingerprint, a private key owned by the caller with a matching .pub
-file, and an absolute remote path. There is no remote shell. Keep credentials
-in the trusted host process. Register only specific requests for the guest.
-`host.bind(archive,declaration)` exposes native C entry points to trusted
-JavaScript with the Linux ABI. A wrong declaration can crash the process.
-Never pass a WASM offset as a native pointer.
+Use `services({science:true})` or import `vector` from `scientific.mjs`.
+Formats include hdf5, mat, mat73, netcdf, netcdf4, cdf5 and pnetcdf.
+PnetCDF uses two local Node workers and implements the MPI calls needed for
+reading and writing a vector of 2 to 65,536 int32 values. No MPI installation
+is required. Distributed computation across machines is outside this API.
+The JIT operation supports +, − and * on int32 operands. The SLJIT RV32
+backend emits the arithmetic instruction, which is translated to i64 WASM.
 
-`check-all.mjs` checks representative operations, not every function.
-The 164 WASM and 45 host checks overlap by 11, covering 198 distinct libraries.
-Network tests use loopback protocol fixtures. Set `LMX_WASI_TEST_TLS=1` and
-`LMX_WASI_TEST_SSH=1` to include HTTPS and OpenSSH SFTP using disposable test
-keys and servers. These require openssl, openssh-client and openssh-server.
-The audio checks use software devices.
+The portable `openHost()` wrapper in `host/index.mjs` exposes system, network,
+science and SFTP operations. Network I/O and worker-based calls are asynchronous.
+Use `await`. Native C binding by arbitrary declaration is excluded from this ZIP.
+See `clients/README.md`, `db/README.md` and `sftp/README.md` for the database and
+file transfer APIs. Grant access to fixed requests through the operation map.
+Credentials stay in the embedding application. The HTTP client in `network.mjs`
+accepts an optional CA file, checks TLS and limits responses to 1 MiB.
+
+`check-all.mjs` exercises selected operations of 196 libraries in WebAssembly
+and two Node OpenSSL components. This count does not imply a complete C API.
+For example, libevent implements buffers, URI parsing and shared locks,
+tinyfiledialogs handles names and colors, SDL draws to software surfaces,
+and the private lwIP network exercises TCP and UDP inside the reactor.
+See `ports/README.md` for individual restrictions.
+
+Additional tests with `LMX_WASI_TEST_TLS=1` and `LMX_WASI_TEST_SSH=1` use
+disposable loopback HTTPS and SFTP servers. These integration tests require
+the openssl executable and OpenSSH client and server. No external executables
+are needed for the default checks.
 
 Для проверки с настоящими PostgreSQL и Redis установите серверы и клиент
 PostgreSQL. Запустите `node abi/full/host/db-check.mjs`. Проверка создаёт

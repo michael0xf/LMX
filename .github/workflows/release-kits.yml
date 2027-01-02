@@ -40,12 +40,12 @@ jobs:
         if: matrix.platform == 'wasm-wasi-node'
         with:
           node-version: 24
-      - name: Install the WASI compiler
+      - name: Install the WASI compiler, m4 and test servers
         if: matrix.platform == 'wasm-wasi-node'
         run: |
           sudo apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20 update -qq
           sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            openmpi-bin libopengl0 libuuid1 libcrypt1 openssh-client openssh-server \
+            m4 openssh-client openssh-server \
             postgresql-16 postgresql-client-16 redis-server
           python3 -m pip install --target "$RUNNER_TEMP/compiler" --no-deps ziglang==0.17.1
           echo "ZIG=$RUNNER_TEMP/compiler/ziglang/zig" >> "$GITHUB_ENV"
@@ -78,7 +78,7 @@ jobs:
         if: matrix.platform == 'wasm-wasi-node'
         run: |
           set -euo pipefail
-          found=(dist/LMX-Preview-*-wasm-wasi-node-host-full/*.zip)
+          found=(dist/LMX-Preview-*-wasm-wasi-node-portable-full/*.zip)
           test "${#found[@]}" -eq 1
           unzip -q "${found[0]}" -d "$RUNNER_TEMP/unpacked"
           cd "$RUNNER_TEMP/unpacked"
@@ -86,7 +86,7 @@ jobs:
           node "$GITHUB_WORKSPACE/tools/embedded/wasi/check.mjs" "$PWD/abi/full"
           node abi/full/run.mjs programs/services
           node abi/full/check-all.mjs
-          LMX_WASI_TEST_SSH=1 LMX_WASI_TEST_TLS=1 UCX_VFS_ENABLE=n node abi/full/check-all.mjs --host
+          LMX_WASI_TEST_SSH=1 LMX_WASI_TEST_TLS=1 node abi/full/check-all.mjs
           LMX_TEST_PG_TCP=1 LMX_PG_BINDIR=/usr/lib/postgresql/16/bin node abi/full/host/db-check.mjs
           node "$GITHUB_WORKSPACE/tools/embedded/wasi/check-servers.mjs" "$PWD/abi/full"
           port="$GITHUB_WORKSPACE/dev/k3-work/astra-web/wasm"
@@ -172,6 +172,51 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
+  portable-smoke:
+    name: portable-smoke (${{ matrix.os }})
+    needs: [inputs, bundle]
+    if: contains(fromJSON(needs.inputs.outputs.platforms), 'wasm-wasi-node')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            arch: x64
+          - os: macos-15
+            arch: arm64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          architecture: ${{ matrix.arch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: LMX-Preview-*-wasm-wasi-node-portable-full
+          path: input
+      - name: Verify and run the unmodified portable ZIP without a checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(node -p 'process.arch')" = "${{ matrix.arch }}"
+          python - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          from zipfile import ZipFile
+          package, = Path("input").rglob("LMX-Preview-*-wasm-wasi-node-portable-full.zip")
+          digest = sha256(package.read_bytes()).hexdigest()
+          if (package.parent / "SHA256SUMS").read_text().splitlines() != [f"{digest}  {package.name}"]:
+              raise SystemExit("WASI kit checksum mismatch")
+          print(package.name, digest)
+          with ZipFile(package) as archive:
+              archive.extractall("unpacked")
+          PY
+          cd unpacked
+          node abi/full/check-all.mjs
   windows:
     needs: [inputs, bundle]
     if: "!cancelled() && contains(needs.inputs.outputs.platforms, 'windows-x64')"

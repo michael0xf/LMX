@@ -72,19 +72,42 @@ def check_elf(profile, root):
     print(f'{root.name}: checked {len(imports)} ELF names, no host imports')
 
 
+def check_portable_file(name, magic):
+    # Pure JS host adapters (including the Commander X11 client) are allowed.
+    # Reject loadable native files and ELF images even without an extension.
+    path = name.lower().replace('\\', '/')
+    require(magic != b'\x7fELF' and not re.search(r'\.(?:so(?:\.[^/]*)?|exe|dll|dylib|node)$', path)
+            and not re.search(r'(?:^|/)(?:koffi|mpirun|libmpi)(?:[./_-]|$)', path),
+            f'{name}: native dependency in WASI payload')
+
+
 def check_wasi(root):
     # Ask Node to inspect the imports, without instantiating the guest.
     script = """const fs = require('node:fs');
         const mod = new WebAssembly.Module(fs.readFileSync(process.argv[1]));
         console.log(JSON.stringify(WebAssembly.Module.imports(mod)));"""
-    modules = [p for p in files(root) if p.suffix == '.wasm']
+    modules = []
+    for path in files(root):
+        with path.open('rb') as stream:
+            check_portable_file(path.relative_to(root).as_posix(), stream.read(4))
+        if path.suffix == '.wasm':
+            modules.append(path)
     require(root / 'lmx.wasm' in modules, 'missing lmx.wasm')
     for path in modules:
         rows = json.loads(subprocess.check_output(['node', '-e', script, path]))
         relative = path.relative_to(root).as_posix()
-        if relative == 'abi/full/workers/batch.wasm':
-            require(rows == [dict(module='env', name='memory', kind='memory')], 'worker imports')
+        if relative in {'abi/full/workers/batch.wasm', 'abi/full/threads/pool.wasm', 'abi/full/event/event.wasm'}:
+            require(rows == [dict(module='env', name='memory', kind='memory')], f'{relative}: worker imports')
             print(f'{relative}: shared memory only')
+            continue
+        if relative == 'abi/full/mpi/pnetcdf.wasm':
+            for name in ('exchange', 'unsupported'):
+                bridge = dict(module='lmx_mpi', name=name, kind='function')
+                require(rows.count(bridge) == 1, f'{relative}: MPI import {name}')
+                rows.remove(bridge)
+            require(rows and all(item['module'] == 'wasi_snapshot_preview1' and item['kind'] == 'function'
+                                 for item in rows), f'{relative}: unexpected MPI dependencies')
+            print(f'{relative}: WASI and local MPI only')
             continue
         if relative == 'programs/services/lmx.wasm':
             bridge = dict(module='lmx', name='call', kind='function')

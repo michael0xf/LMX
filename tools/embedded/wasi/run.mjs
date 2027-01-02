@@ -2,11 +2,17 @@ import {Worker} from 'node:worker_threads';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {openLibraries} from './libraries.mjs';
+import {system} from './system/index.mjs';
+import {endpoint,parseIP,sha256} from './network.mjs';
+import {vector} from './scientific.mjs';
 import {parallel,runProcess} from './workers/index.mjs';
 
-export async function services({host=false, processes=new Map(), audio=false, science=false}={}) {
+export async function services({processes=new Map(), audio=false, science=false}={}) {
   const libs=await openLibraries();
+  const sys=system(libs);
   const operations=new Map([
+    ['parseIP',parseIP],['endpoint',endpoint],['sha256',sha256],
+    ['hex',s=>Buffer.from(s).toString('hex')],
     ['sqlite',sql=>libs.sql(sql)],
     ['crc32',text=>libs.crc32(Buffer.from(text))],
     ['xml',text=>libs.validXML(text)],
@@ -14,22 +20,25 @@ export async function services({host=false, processes=new Map(), audio=false, sc
     ['parallel',s=>parallel(JSON.parse(s))]
   ]);
   if (processes.size) operations.set('process',s=>runProcess(processes,JSON.parse(s)));
-  if (!host && (audio || science)) throw Error('Audio and science services require host:true');
-  if (host) {
-    const {openHost}=await import('./host/index.mjs');
-    const h=openHost();
-    const sys=h.system, net=h.network;
-    for (const name of ['basename','nextChar','base64']) operations.set(name,sys[name]);
-    for (const name of ['parseIP','endpoint','encodeURL','sha256','hex','bsonJSON']) operations.set(name,net[name]);
-    for (const name of ['surface','squares','atomicAdd','square','jit']) operations.set(name,s=>sys[name](JSON.parse(s)));
-    operations.set('parallelCost',s=>sys.batchCost(JSON.parse(s)));
-    operations.set('scalePCM',s=>sys.scalePCM(...JSON.parse(s)));
-    if (audio) operations.set('playPCM',s=>sys.playPCM(...JSON.parse(s)));
-    if (science) operations.set('vector',s=>{
-      const result=h.science.vector(...JSON.parse(s));
-      return {values:result.values,base64:result.bytes.toString('base64')};
+  for (const name of ['basename','nextChar','base64','encodeURL','bsonJSON','validName','color'])
+    operations.set(name,sys[name]);
+  for (const name of ['surface','squares','atomicAdd','square','jit'])
+    operations.set(name,s=>sys[name](JSON.parse(s)));
+  operations.set('parallelCost',s=>sys.batchCost(JSON.parse(s)));
+  operations.set('scalePCM',s=>sys.scalePCM(...JSON.parse(s)));
+  if (audio) {
+    if (typeof audio!=='function') throw TypeError('Supply an audio(samples, rate) callback for your device');
+    operations.set('playPCM',s=>{
+      const [samples,rate]=JSON.parse(s);
+      if(!Number.isInteger(rate)||rate<8000||rate>192000||!Array.isArray(samples)||samples.length>65536||
+         samples.some(x=>x!==(x<<16>>16)))throw TypeError('Invalid PCM block');
+      return audio(Int16Array.from(samples),rate);
     });
   }
+  if (science) operations.set('vector',s=>{
+    const result=vector(...JSON.parse(s));
+    return {values:result.values,base64:result.bytes.toString('base64')};
+  });
   return operations;
 }
 
@@ -67,9 +76,8 @@ export function runProgram(directory,operations,args=[]) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args=process.argv.slice(2);
-  const host=args[0]==='--host';
-  if (host) args.shift();
+  if (args[0]==='--host') args.shift(); // Legacy CLI spelling.
   const directory=args.shift();
   if (!directory) throw Error('node abi/full/run.mjs [--host] PROGRAM_DIRECTORY [ARGS...]');
-  process.exitCode=await runProgram(directory,await services({host}),args);
+  process.exitCode=await runProgram(directory,await services(),args);
 }

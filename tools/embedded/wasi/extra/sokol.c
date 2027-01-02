@@ -1,0 +1,11 @@
+#define SOKOL_TIME_IMPL
+#include "sokol_time.h"
+#define SOKOL_ARGS_IMPL
+#include "sokol_args.h"
+#include "sokol_gfx.h"
+#define SOKOL_SHAPE_IMPL
+#include "sokol_shape.h"
+#define SOKOL_COLOR_IMPL
+#include "sokol_color.h"
+#define SOKOL_LETTERBOX_IMPL
+#include "sokol_letterbox.h"

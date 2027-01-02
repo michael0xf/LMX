@@ -7,8 +7,19 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 
-const {openHost} = await import(pathToFileURL(resolve(process.argv[2],'host/index.mjs')));
-const db=openHost().network.database;
+const mode = process.argv[3] ?? '--portable';
+if (!['--portable','--native','--both'].includes(mode)) throw Error('Expected --portable, --native or --both');
+const providers = [];
+if (mode !== '--native') {
+  const clients = await import(pathToFileURL(resolve(process.argv[2], 'clients/index.mjs')));
+  providers.push(['portable', clients.database]);
+}
+if (mode !== '--portable') {
+  const {openHost} = await import(pathToFileURL(resolve(process.argv[2], 'host/index.mjs')));
+  const host = openHost();
+  if (typeof host.bind !== 'function') throw Error('Build the optional native provider before testing it');
+  providers.push(['native', host.network.database]);
+}
 function docker(args, env={}, timeout=20000) {
   return execFileSync('docker',args,{encoding:'utf8',timeout,env:{...process.env,...env},
     stdio:['ignore','pipe','pipe']}).trim();
@@ -28,27 +39,29 @@ async function server(image,port,env,initialize,query) {
         await delay(1000);
       }
     }
-    query(Number(endpoint.split(':')[1]));
-    console.log(image,'integration passed');
+    for (const [name, db] of providers) {
+      await query(Number(endpoint.split(':')[1]), db);
+      console.log(image, name, 'integration passed');
+    }
   } finally {
     docker(['rm','-f',id]);
   }
 }
 await server('mongo:7.0',27017,{},['mongosh','--quiet','--eval',
-  'db.getSiblingDB("lmx_test").items.insertOne({_id:1,answer:NumberInt(42),msg:"Привет"})'],port=>{
+  'db.getSiblingDB("lmx_test").items.insertOne({_id:1,answer:NumberInt(42),msg:"Привет"})'],async (port, db)=>{
   const options={uri:'mongodb://127.0.0.1:'+port+'/?directConnection=true&serverSelectionTimeoutMS=5000',
     database:'lmx_test',collection:'items'};
-  const result=db('mongodb',options,'{"msg":"Привет"}');
+  const result=await db('mongodb',options,'{"msg":"Привет"}');
   assert.equal(result.rows.length,1);
   assert.equal(JSON.parse(result.rows[0][0]).answer.$numberInt,'42');
-  assert.equal(db('mongodb',options,'{"answer":0}').rows.length,0);
+  assert.equal((await db('mongodb',options,'{"answer":0}')).rows.length,0);
 });
 const password=randomBytes(24).toString('hex');
 await server('mariadb:11.8',3306,{MARIADB_USER:'lmx',MARIADB_PASSWORD:password,
   MARIADB_DATABASE:'lmx_test',MARIADB_ROOT_PASSWORD:randomBytes(24).toString('hex')},
-  ['healthcheck.sh','--connect','--innodb_initialized'],port=>{
+  ['healthcheck.sh','--connect','--innodb_initialized'],async (port, db)=>{
     const options={host:'127.0.0.1',port,database:'lmx_test',user:'lmx',password};
-    assert.deepEqual(db('mysql',options,"SELECT 6*7 AS answer, 'Привет' AS msg, NULL AS absent").rows,
+    assert.deepEqual((await db('mysql',options,"SELECT 6*7 AS answer, 'Привет' AS msg, NULL AS absent")).rows,
       [['42','Привет',null]]);
-    assert.deepEqual(db('mysql',options,'SELECT 1 AS n UNION ALL SELECT 2',1).rows,[['1']]);
+    assert.deepEqual((await db('mysql',options,'SELECT 1 AS n UNION ALL SELECT 2',1)).rows,[['1']]);
 });

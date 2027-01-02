@@ -1,0 +1,11 @@
+{
+  "name": "lmx-wasi-node-clients",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {"node": ">=24"},
+  "dependencies": {
+    "mongodb": "8.0.0",
+    "mysql2": "3.27.0",
+    "pg": "8.23.1"
+  }
+}

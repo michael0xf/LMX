@@ -17,6 +17,7 @@ from kit_launcher import launcher
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/embedded"))
 import publish as previews
+from check_runtime import check_portable_file
 
 
 def require(ok, label):
@@ -25,7 +26,8 @@ def require(ok, label):
 
 
 def select(name):
-    if name.endswith(("-wasm-wasi-node-full.zip", "-wasm-wasi-node-host-full.zip")):
+    if name.endswith(("-wasm-wasi-node-full.zip", "-wasm-wasi-node-host-full.zip",
+                      "-wasm-wasi-node-portable-full.zip")):
         return "wasm-wasi-node"
     for platform in ("windows-nt4-x86", "freedos-x86"):
         if name.endswith("-" + platform + ".zip"):
@@ -53,7 +55,7 @@ def acquire(target, request, work):
         inputs.append(path)
     for port, pin in request.get("ports", {}).items():
         require(port in previews.PORTS, port)
-        suffix = "-host-full" if port == "wasm-wasi-node" else ""
+        suffix = "-portable-full" if port == "wasm-wasi-node" else ""
         name = "LMX-Preview-" + request["previewVersion"] + "-" + port + suffix + ".zip"
         if select(name) != target:
             continue
@@ -109,8 +111,7 @@ def package(target, src, compact, work, out):
     wasi = target == "wasm-wasi-node"
     if wasi:
         objects = full_libraries.deliver(tree, target)
-        linux = full_libraries.deliver(work / "host-input", "linux-x86_64")
-        subprocess.run([sys.executable, "-B", "tools/embedded/wasi/package.py", objects, linux, src], check=True)
+        subprocess.run([sys.executable, "-B", "tools/embedded/wasi/package.py", objects, src], check=True)
     replacements = launcher(src)
     expected = {}
     with ZipFile(src) as old, ZipFile(dest, "x") as new:
@@ -124,7 +125,7 @@ def package(target, src, compact, work, out):
             require(name not in expected and not name.startswith("/") and ".." not in name.split("/"), name)
             if not sdk and name.startswith(abi):
                 # Foreign-language SDK examples are published in Embedded.
-                # Discard any old WASI payload. The optional host lives under abi/full/host.
+                # Replace the complete WASI payload, including any old native providers.
                 rel = name[len(abi):]
                 if wasi or sdk_source(rel) or rel == "ABI.md":
                     continue
@@ -172,9 +173,11 @@ def package(target, src, compact, work, out):
                 require(new.getinfo("LMX-Tool/" + leaf).file_size > 0, leaf)
             for leaf in ("libraries.wasm", "libraries.mjs", "contents.json", "reactor.json",
                          "providers.json", "guest.mjs", "run.mjs", "check-all.mjs", "workers/batch.wasm",
-                         "host/host.json", "host/liblmx_host.so", "host/liblmx_science.so"):
+                         "event/event.wasm", "threads/pool.wasm", "mpi/pnetcdf.wasm",
+                         "system/text.wasm", "system/media.wasm", "system/jit.wasm",
+                         "science/science.wasm", "db/db.wasm", "clients/index.mjs",
+                         "sftp/index.mjs", "host/db-check.mjs"):
                 require(new.getinfo("abi/full/" + leaf).file_size > 0, leaf)
-            require("abi/liblmx.so" not in expected, "Linux host ABI in WASI kit")
         elif not sdk:
             suffix = ".exe" if target == "windows-x64" else ""
             require(root + "LMX-Tool/lmx" + suffix in expected, dest.name)
@@ -202,7 +205,10 @@ def package(target, src, compact, work, out):
                         print(dest.name, name, len(graph), "bytes from", entry)
     with ZipFile(dest) as archive:
         for item in archive.infolist():
-            require((sha256(archive.read(item)).digest(), item.external_attr) == expected.pop(item.filename), item.filename)
+            data = archive.read(item)
+            if wasi:
+                check_portable_file(item.filename, data[:4])
+            require((sha256(data).digest(), item.external_attr) == expected.pop(item.filename), item.filename)
         require(not expected, expected.keys())
         export = runpy.run_path(str(ROOT / "tools/platforms/lmx-sources.py"))
         export["verify_src"](archive, root + "core/")
@@ -325,7 +331,8 @@ def main():
         legacy(inputs, work, target)
         return outputs(inputs)
     if target == "wasm-wasi-node":
-        require(request["wasmProfile"] == "node-linux-host" and request["wasmRevision"] >= 1, "Expected WASI Full profile")
+        require(request["wasmProfile"] == "node-portable" and request["wasmRevision"] >= 4,
+                "Expected portable WASI Full profile")
         src, = inputs
         subprocess.run([sys.executable, "-B", "tools/platforms/source-kit.py",
                         work / "full/core", "--full"], check=True)

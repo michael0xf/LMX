@@ -16,7 +16,7 @@ export function openHost() {
     throw Error('The optional host provider needs Linux x86-64. Portable WASI is available without --host.');
   const here = new URL('./',import.meta.url);
   const info = JSON.parse(readFileSync(new URL('host.json',here),'utf8'));
-  for (const path of ['node_modules/koffi/build/koffi/linux_x64/koffi.node','liblmx_host.so','liblmx_science.so']) {
+  for (const path of ['node_modules/koffi/build/koffi/linux_x64/koffi.node','liblmx_host.so']) {
     const bytes=readFileSync(new URL(path,here));
     if (createHash('sha256').update(bytes).digest('hex')!==info.sha256[path]) throw Error('Changed file: '+path);
   }
@@ -29,8 +29,7 @@ export function openHost() {
   const lib=image('liblmx_host.so');
   loaded=Object.freeze({
     system:system(lib), network:network(koffi,lib), sftp:sftp(koffi,lib),
-    // The scientific image is the only part that needs Open MPI.
-    get science() { return science(image('liblmx_science.so')); },
+    science,
     bind(archive, declaration) {
       if (!Object.hasOwn(info.archives,archive)) throw Error('Unknown host archive '+archive);
       return image(info.archives[archive].image).func(declaration);

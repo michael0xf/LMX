@@ -1,0 +1,68 @@
+name: Linux ARM64 release kits
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/arm-kits.yml', 'tools/full/delivery/arm64.sh']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 150
+    env:
+      LMX_VERSION: 233-r38
+      LMX_SDK: 233-abi1-r38
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare native dependencies
+        run: |
+          bash tools/full/deps.sh
+          sudo apt-get install -y gfortran libharfbuzz-dev libwayland-dev wayland-protocols libegl-dev libgles-dev libopengl0
+      - name: Verify the pinned ARM64 producer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PYTHONPATH=tools/platforms python3 -B - <<'PY'
+          from pathlib import Path
+          import os, full_libraries
+          full_libraries.deliver(Path(os.environ['RUNNER_TEMP'])/'code', 'linux-arm64')
+          PY
+      - name: Build and run Full, Compact and Embedded
+        run: |
+          bash tools/full/delivery/arm64.sh "$RUNNER_TEMP/code/abi/full" "$RUNNER_TEMP/dist"
+          zip=("$RUNNER_TEMP"/dist/LMX-[0-9]*/*.zip)
+          python3 -B tools/full/calls/check.py "${zip[0]}" "$RUNNER_TEMP/test" --target linux-arm64
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: LMX-${{ env.LMX_VERSION }}-linux-arm64-gnu
+          path: ${{ runner.temp }}/dist/LMX-${{ env.LMX_VERSION }}-linux-arm64-gnu/
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: LMX-Terminal-${{ env.LMX_VERSION }}-linux-arm64-gnu
+          path: ${{ runner.temp }}/dist/LMX-Terminal-${{ env.LMX_VERSION }}-linux-arm64-gnu/
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: LMX-Compact-${{ env.LMX_VERSION }}-linux-arm64-gnu
+          path: ${{ runner.temp }}/dist/LMX-Compact-${{ env.LMX_VERSION }}-linux-arm64-gnu/
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: LMX-Compact-Terminal-${{ env.LMX_VERSION }}-linux-arm64-gnu
+          path: ${{ runner.temp }}/dist/LMX-Compact-Terminal-${{ env.LMX_VERSION }}-linux-arm64-gnu/
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: LMX-Embedded-${{ env.LMX_SDK }}-linux-arm64-gnu
+          path: ${{ runner.temp }}/dist/LMX-Embedded-${{ env.LMX_SDK }}-linux-arm64-gnu/
+          if-no-files-found: error
+          compression-level: 0

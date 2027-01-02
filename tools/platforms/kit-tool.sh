@@ -13,7 +13,7 @@ if [[ -e $output ]]; then
     [[ -d $output && -z $(ls -A "$output") ]] || fail "Output is not empty: $output"
 fi
 case "$target:$(uname -sm)" in
-    linux-x86_64:Linux\ x86_64|windows-x64:Linux\ x86_64|linux-riscv64:Linux\ x86_64|android-arm64:Linux\ x86_64|android-x86_64:Linux\ x86_64)
+    linux-arm64:Linux\ aarch64|linux-x86_64:Linux\ x86_64|windows-x64:Linux\ x86_64|linux-riscv64:Linux\ x86_64|android-arm64:Linux\ x86_64|android-x86_64:Linux\ x86_64)
         ulimit -s 65536 ;;
     macos-arm64:Darwin\ arm64|macos-x86_64:Darwin\ x86_64) ;;
     *) fail "Unsupported target $target on $(uname -sm)" ;;
@@ -101,6 +101,8 @@ fi
 export TARGET=linux TOOL_TARGET=$target
 suffix=
 case "$target" in
+    linux-arm64)
+        export TOOL_CC=gcc ;;
     linux-x86_64)
         export TOOL_CC=${MUSL_CC:-musl-gcc}
         cp "$port/musl-COPYRIGHT.txt" "$dest/licenses/musl.txt" ;;
@@ -164,6 +166,8 @@ cat > "$work/target-cc" <<'CC'
 set -eu
 set -- -I"$LMX_KIT_INCLUDE" "$@"
 case "$TOOL_TARGET" in
+    linux-arm64)
+        exec "$TOOL_CC" -Os -s "$@" ;;
     linux-x86_64)
         flags=()
         for arg; do [[ $arg == -latomic ]] || flags+=("$arg"); done
@@ -186,6 +190,9 @@ test -s "$dest/rebuild.lmx"
 for exe in "$dest/lmx$suffix" "$dest/check$suffix" "$dest/rebuild$suffix"; do
     [[ -x $exe && -s $exe ]]
     case "$target" in
+        linux-arm64)
+            readelf -h "$exe" | grep -F AArch64
+            readelf -lW "$exe" | grep -F '/lib/ld-linux-aarch64.so.1' ;;
         linux-*)
             readelf -lWd "$exe" > "$work/elf"
             if grep -Eq 'INTERP|NEEDED' "$work/elf"; then fail "Expected static musl: $exe"; fi
@@ -210,7 +217,7 @@ for exe in "$dest/lmx$suffix" "$dest/check$suffix" "$dest/rebuild$suffix"; do
 done
 
 case "$target" in
-    linux-x86_64|macos-*)
+    linux-arm64|linux-x86_64|macos-*)
         "$dest/lmx" about | cmp LICENSE -
         (cd "$work" && PATH='' "$dest/check") ;;
     linux-riscv64)

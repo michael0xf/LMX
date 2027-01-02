@@ -6,6 +6,9 @@ import subprocess
 import sys
 
 def producer(workflow, name):
+    if workflow == 'arm-kits' and re.fullmatch(
+            r'LMX-(?:(?:Compact-)?(?:Terminal-)?\d+-r\d+|Embedded-\d+-abi1-r\d+)-linux-arm64-gnu\.zip', name):
+        return ['assemble']
     if workflow == 'release-kits':
         if re.fullmatch(r'LMX-Preview-\d+-r\d+-wasm-wasi-node-(?:portable-full|full198)\.zip', name):
             return ['bundle (wasm-wasi-node)', 'portable-smoke (windows-2025)', 'portable-smoke (macos-15)']

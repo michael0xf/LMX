@@ -10,7 +10,14 @@ base=$(mktemp -d)
 trap 'rm -rf "$base"' EXIT
 case $target in
   windows) export TARGET=win CC=x86_64-w64-mingw32-gcc-posix; os=windows-x64; dll=lmx.dll ;;
-  linux) export TARGET=linux CC=gcc; os=linux-x86_64; dll=liblmx.so ;;
+  linux)
+    export TARGET=linux CC=gcc
+    case $(uname -m) in
+      x86_64) os=linux-x86_64 ;;
+      aarch64) os=linux-arm64-gnu ;;
+      *) echo 'Unsupported native Linux architecture' >&2; exit 2 ;;
+    esac
+    dll=liblmx.so ;;
   mac) export TARGET=mac CC="${HOSTCC:?}"; os=macos-$(uname -m); dll=liblmx.dylib ;;
   *) exit 2 ;;
 esac

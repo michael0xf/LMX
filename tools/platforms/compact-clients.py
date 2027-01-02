@@ -28,7 +28,7 @@ def check(value, label):
 
 
 def package(path, version, out):
-    match = re.fullmatch(r'LMX-Embedded-\d+-abi1-r\d+-(linux-(?:x86_64|riscv64-musl)|macos-(?:x86_64|arm64)|windows-x64)\.zip', path.name)
+    match = re.fullmatch(r'LMX-Embedded-\d+-abi1-r\d+-(linux-(?:x86_64|arm64-gnu|riscv64-musl)|macos-(?:x86_64|arm64)|windows-x64)\.zip', path.name)
     check(match and re.fullmatch(r'\d+-r\d+', version), path)
     system = match[1]
     rv = system.endswith('musl')

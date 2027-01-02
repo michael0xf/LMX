@@ -1,0 +1,23 @@
+ProbeData:
+    x :int 1
+Model:
+    n :int 7
+    ---
+    up:
+        return: int
+        run:
+            n := n + 1
+            return: n
+Probe:
+    import: @layout
+    Go:
+        target :@Model
+        ---
+        return: int
+        call:
+            return: target\up\run()
+    return: int
+    run:
+        item :@Model (merge(@Model ()))
+        item\n := 5
+        return: Probe\Go\call(item) * 10 + item\n + Model\n

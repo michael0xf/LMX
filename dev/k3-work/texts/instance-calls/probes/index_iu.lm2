@@ -1,0 +1,20 @@
+ProbeData:
+    x :int 1
+Probe:
+    import: @layout
+    independent:
+        Model:
+            n :int 7
+            ---
+            up:
+                return: int
+                run:
+                    n := n + 1
+                    return: n
+    return: int
+    run:
+        xs :[3]Model
+        xs[2]\n := 20
+        i :size_t 1U + 1U
+        r :int xs[i]\up\run()
+        return: r * 2 + xs[2]\n + xs[0]\n

@@ -1,0 +1,17 @@
+ProbeData:
+    x :int 1
+Model:
+    n :int 7
+    ---
+    return: int
+    bump:
+        n := n + 1
+        return: n
+Probe:
+    import: @layout
+    return: int
+    run:
+        item :@Model (merge(@Model ()))
+        item\n := 5
+        r :int item\bump()
+        return: r * 10 + item\n + Model\n

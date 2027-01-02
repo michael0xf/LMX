@@ -1,0 +1,19 @@
+ProbeData:
+    x :int 1
+Model:
+    n :int 7
+    ---
+    up:
+        return: int
+        run:
+            n := n + 1
+            return: n
+Probe:
+    import: @layout
+    return: int
+    run:
+        a :@Model (merge(@Model ()))
+        a\n := 5
+        fn :@Calls\Host @(a\up\run)
+        r :int fn(@ProbeData)
+        return: r * 10 + a\n + Model\n

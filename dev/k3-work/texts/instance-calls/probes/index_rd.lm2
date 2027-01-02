@@ -1,0 +1,18 @@
+ProbeData:
+    x :int 1
+Model:
+    n :int 7
+    ---
+    return: int
+    bump:
+        n := n + 1
+        return: n
+Probe:
+    import: @layout
+    return: int
+    run:
+        xs :[3]Model
+        xs[2]\n := 20
+        i :size_t 1U + 1U
+        r :int xs[i]\bump()
+        return: r * 2 + xs[2]\n + xs[0]\n

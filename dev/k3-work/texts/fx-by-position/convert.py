@@ -4,7 +4,7 @@ import re,subprocess,sys,collections
 R=sys.argv[1].rstrip('/')+'/'; write='write' in sys.argv[2:]
 ORDER={'signature':'subject','normalizeType':'token','signatureData':'inputs result labels','raise':'name payload','fieldNames':'source','renameFields':'target indices labels','acceptsRequirement':'candidate requirement consumer',
  'frameSlot':'frame index demand','arrayInfo':'source','arrayRead':'source index','arrayAdmit':'target value','arrayWrite':'target index value'}
-fs=subprocess.run(['git','-C',R,'grep','-lE',r'FxKernel\\','--','docs/spec','tests/doc_examples','tests/spec_revision_examples'],capture_output=True,text=True).stdout.split('\n')
+fs=sorted(f for f in subprocess.run(['grep','-rlE',r'FxKernel\\','docs/spec','tests/doc_examples','tests/spec_revision_examples'],capture_output=True,text=True,cwd=R).stdout.split('\n'))
 n=collections.Counter(); odd=[]; out={}
 for f in fs:
     if not f or '/retired/' in f or '/history/' in f or not f.endswith(('.md','.lmx','.lm2','.lm3')): continue

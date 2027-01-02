@@ -1,0 +1,25 @@
+row	exit	words	where
+gr_asg_form_refused_letter	0	a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter	run.err
+gr_decl_26_refused_letter	0	a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter	run.err
+gr_decl_32_refused_letter	0	a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter	run.err
+gr_decl_count_refused_letter	126	a call of a post was not made: the Array does not take that shape: its written extents and the source's differ	run.out
+gr_decl_form12_refused_letter	0	a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter	run.err
+gr_decl_form_refused_letter	0	a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter	run.err
+gr_decl_open_refused_letter	126	a call of a post was not made: the Array does not take that shape: its written extents and the source's differ	run.out
+gr_decl_six_back_refused_letter	0	a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter	run.err
+gr_decl_six_refused_letter	0	a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter	run.err
+gr_in_form_refused_letter	126	a call of a post was not made: a [2][3][2]int Array is given to [3][4]int	run.out
+gr_list_count_refused_letter	126	a call of a post was not made: the Array does not take that shape: its written extents and the source's differ	run.out
+gr_open_form_refused_letter	126	a call of a post was not made: the Array does not take that shape: its written extents and the source's differ	run.out
+gr_res_form_refused_letter	0	a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter	run.err
+ll_ar_letter_p3	126	a call of a post was not made: the Array does not take that shape: its written extents and the source's differ	run.out
+ll_ar_letter_p4	126	a call of a post was not made: the Array does not take that shape: its written extents and the source's differ	run.out
+ll_int_row_bare_letter	126	a call of a post was not made: one index of an Array is one element, and a written list is not one element: a row of a matrix is written `x[i][:] := [...]`	run.out
+ll_ptr_row_bare_letter	126	a call of a post was not made: a value that is no number is not interpreted yet	run.out
+pp_pp_refusal_letter	126	a call of a post was not made: an index of an Array whose inner extent is open is not interpreted yet	run.out
+rs_count_abort_letter	126	a call of a post was not made: the Array does not take that shape: its written extents and the source's differ	run.out
+rs_outside_abort_letter	0	a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter	run.err
+sc_copy_no_source_l	126	a call of a post was not made: copy takes one source	run.out
+sc_copy_two_sources_l	126	a call of a post was not made: copy takes one source	run.out
+sc_merge_no_source_l	126	a call of a post was not made: merge takes at least two sources	run.out
+sc_merge_one_source_l	126	a call of a post was not made: merge takes at least two sources	run.out

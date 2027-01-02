@@ -1,0 +1,24 @@
+# imm_M1_addr_number.lm2 (mac-haiku, 2 January 2027; mac-sonnet's road 1: @n of a local number under immutable). Expected: refused with the words
+# "the address of an immutable number is not written yet (LMX_semantics 9.3.2)" (mac-sonnet's citation; the heading 'immutable: an immutable value' is at line 1496, section 10).
+Probe:
+    return: int
+    run:
+        immutable: n :int 5
+        p :@int @n
+        return: p@
+end: Probe
+
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriveresult := value
+    ---
+    return: int
+    start:
+        BookDriver	urns += 1
+        if: BookDriver	urns = 1
+            me :@ Thread.ref_lmx

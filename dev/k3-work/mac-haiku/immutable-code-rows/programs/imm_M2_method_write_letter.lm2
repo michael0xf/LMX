@@ -1,0 +1,29 @@
+# imm_M2_method_write.lm2 (mac-haiku, 2 January 2027; mac-sonnet's road 2: a method returns the address of its own array under immutable, the caller writes through it).
+# Expected: refused with the words "the place is immutable: nothing writes it".
+Holder:
+    return: @[]int
+    of:
+        immutable: a :[]int [1 2 3]
+        return: @a
+Probe:
+    return: int
+    run:
+        p :@[]int Holder\of()
+        p[0] := 9
+        return: 0
+end: Probe
+
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriveresult := value
+    ---
+    return: int
+    start:
+        BookDriver	urns += 1
+        if: BookDriver	urns = 1
+            me :@ Thread.ref_lmx

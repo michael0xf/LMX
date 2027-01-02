@@ -1,0 +1,27 @@
+name	expectation	answer	refusal words	verdict	basis
+ca_outer_later	41	exit 41 (as expected)		верна	PASS in the run: PASS
+ca_open_array	62	exit 62 (as expected)		верна	PASS in the run: PASS
+ca_grown_changed	76	exit 76 (as expected)		верна	PASS in the run: PASS
+ca_many	67	exit 67 (as expected)		верна	PASS in the run: PASS
+ca_two_sources	43	exit 43 (as expected)		верна	PASS in the run: PASS
+ca_reference_shared	94	exit 94 (as expected)		верна	PASS in the run: PASS
+ca_instance_replaced	refused:15 a copy into an element of an Array of Structures held by value	exit refused:15 a copy into an element of an Array of Structures held by value (as expected)		верна	PASS in the run: PASS
+ca_broken_branch	refused:11 a branch under `immutable:` refers to what is not immutable	exit refused:11 a branch under `immutable:` refers to what is not immutable (as expected)		верна	PASS in the run: PASS
+ca_turns	60	exit 0, no words		расходится, ядро неверно	предварительно: expected 60 (sixty turns; bad*100 + turns = 60); exit 0 with no words; siblings ca_outer_later, ca_open_array, ca_grown_changed PASS; cause not found
+group_in_branch_letter	23	exit 0, no words: the thread stopped at execution		расходится, ядро неверно	letter road: expected 23 (the branch not taken computes nothing); the header: the interpreter gives 23
+group_in_cycle_letter	43	exit 0, no words: the thread stopped at execution		расходится, ядро неверно	letter road: expected 43 (the condition is computed at every turn: n = 3, return n + 40); the header: the interpreter gives 43
+array_in_branch	refused:15 an Array actual that is no named Array	exit refused:15 an Array actual that is no named Array (as expected)		верна	PASS in the run: PASS
+array_in_branch_letter	23	exit 0, no words: the thread stopped at execution		расходится, ядро неверно	letter road: the header and the table expect 23 (a branch not taken computes nothing; Log\n stays 0)
+instance_nested	abort	exit 3: the program returned xs[1]\flat = 3, no abort		расходится, ядро неверно	table expects abort (note: stops by words; 233 makes no hidden copy); the Array without a source does not stop
+instance_grown_nested	abort	exit 3: the program returned xs[1]\flat = 3, no abort		расходится, ядро неверно	table expects abort (acceptance: SIGABRT, exit 134); after sys.resize the Array has no stop by words
+instance_flat_methods	118	exit 118 (as expected)		верна	PASS in the run: PASS
+instance_given	133	exit 133 (as expected)		верна	PASS in the run: PASS
+lexical_step_outward	4	exit 4 (as expected)		верна	PASS in the run: PASS
+lexical_step_nearest	7	exit 7 (as expected)		верна	PASS in the run: PASS
+lexical_step_store	99	exit 99 (as expected)		верна	PASS in the run: PASS
+lexical_step_absent	refused:15 A step names no Structure, no declared place	exit refused:15 A step names no Structure, no declared place (as expected)		верна	PASS in the run: PASS
+lexical_step_frame	41	exit 41 (as expected)		верна	PASS in the run: PASS
+instance_assign	108	exit 108 (as expected)		верна	PASS in the run: PASS
+instance_method_between	196	exit 196 (as expected)		верна	PASS in the run: PASS
+instance_swap	86	exit 86 (as expected)		верна	PASS in the run: PASS
+instance_arrays_swap	82	refused by the tool, exit 15	A group assignment whose place TYPE cannot be read is not written yet.	расходится, ядро неверно	expected 82: (xs ys) := (ys xs) over two Arrays of Structures; the kernel says the form is not written yet (a gap)

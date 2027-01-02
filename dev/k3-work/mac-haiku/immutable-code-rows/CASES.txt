@@ -26,3 +26,8 @@ imm_R5_write_target Probe\run
 imm_R5_write_target_letter -
 imm_R6_decl Probe\run
 imm_R6_decl_letter -
+imm_M1_addr_number Probe\run
+imm_M1_addr_number_letter -
+imm_M2_method_write Probe\run
+imm_M2_method_write_letter -
+imm_M3_marks_count MarksCount\run

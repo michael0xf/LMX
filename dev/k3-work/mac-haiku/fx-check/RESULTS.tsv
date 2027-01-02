@@ -1,0 +1,5 @@
+name	expectation	answer	verdict	basis
+fxk_raise	8	exit 8 (PASS)	верна	tool words234 gen/3 = 234dm + importrule; LMX_CASE_WAY=long; packages: fx; positional calls by FxKernelBody order
+fxk_frameslot	9	exit 9 (PASS)	верна	tool words234 gen/3 = 234dm + importrule; LMX_CASE_WAY=long; packages: fx; positional calls by FxKernelBody order
+fxk_accepts	11	exit 11 (PASS)	верна	tool words234 gen/3 = 234dm + importrule; LMX_CASE_WAY=long; packages: fx; positional calls by FxKernelBody order
+fxk_accepts_model	10	exit 10 (PASS)	верна	tool words234 gen/3 = 234dm + importrule; LMX_CASE_WAY=long; packages: fx; positional calls by FxKernelBody order

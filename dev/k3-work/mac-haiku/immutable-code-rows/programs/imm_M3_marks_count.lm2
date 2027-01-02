@@ -1,0 +1,30 @@
+# how many addresses the table of each modifier holds when a program starts: its own, and those of the kernel behind (sealed). Printed; exit 0. The call of the interpreter that is never reached makes the program carry the graph of the kernel
+include: "<stdio.h>"
+MarksCount:
+    import: @layout
+    sets_word_to_size_t:
+        sets :@KernelLmx
+        word :int
+        return: size_t
+        held:
+            if: sets = 0
+                return: 0U
+            table :@KernelLmx ModifierMarks\sets_word_to_ref_lmx\table(sets word)
+            if: table = 0
+                return: 0U
+            return: ((cast: (@size_t) ((cast: (@@) table\storage))[1]))@
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+        own :@KernelLmx (cast: (@KernelLmx) (roots\marked)@)
+        behind :@KernelLmx (cast: (@KernelLmx) arena\marks_behind)
+        word :int 0
+        while: word < ModifierMarks\words\all
+            c.printf("word %d own %lu behind %lu\n" word (cast: (ulong) MarksCount\sets_word_to_size_t\held(own word)) (cast: (ulong) MarksCount\sets_word_to_size_t\held(behind word)))
+            word := word + 1
+        rule :@char 0
+        value :@StaticValue 0
+        if: word = 100
+            return: Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena own behind 0 value @rule 0 0)
+        return: 0

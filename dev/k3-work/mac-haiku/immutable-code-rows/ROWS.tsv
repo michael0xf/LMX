@@ -27,3 +27,8 @@ imm_R5_write_target	imm_R5_write_target.lm2	Probe\run	1	form 5: r\tag := 1 write
 imm_R5_write_target_letter	imm_R5_write_target_letter.lm2	-	1	letter road: form 5: r\tag := 1 writes the mutable Other and is allowed; reads 1
 imm_R6_decl	imm_R6_decl.lm2	Probe\run	refused	form 6: the DECLARATION is refused with "a branch under immutable: refers to what is not immutable" (Other is mutable)
 imm_R6_decl_letter	imm_R6_decl_letter.lm2	-	refused	letter road: form 6: the DECLARATION is refused with "a branch under immutable: refers to what is not immutable" (Other is mutable)
+imm_M1_addr_number	imm_M1_addr_number.lm2	Probe\run	refused	road 1 (mac-sonnet): @n of a local number under immutable; the address of an immutable number is not written yet
+imm_M1_addr_number_letter	imm_M1_addr_number_letter.lm2	-	refused	letter road of road 1
+imm_M2_method_write	imm_M2_method_write.lm2	Probe\run	refused	road 2 (mac-sonnet): a method returns the address of its own array under immutable; the caller writes; the place is immutable: nothing writes it
+imm_M2_method_write_letter	imm_M2_method_write_letter.lm2	-	refused	letter road of road 2
+imm_M3_marks_count	imm_M3_marks_count.lm2	MarksCount\run	0	counting probe (mac-sonnet: the row disappears after the last reference and a build); its header says printed, exit 0; not a pass/fail row

@@ -8,6 +8,7 @@ on:
       - '.github/library-inputs.json'
       - 'tools/full/coverage/**'
       - 'tools/full/calls/**'
+      - 'tools/full/dos/clients/**'
       - 'tools/full/delivery/**'
       - 'lmx-dev/libraries/install/modules.v2.lmx'
 permissions:

@@ -3,7 +3,7 @@
 
 int main(void)
 {
-    unsigned char arena[65536];
+    _Alignas(8) unsigned char arena[65536];
     tlsf_t p = tlsf_create_with_pool(arena, sizeof arena);
     CHECK(p);
     unsigned char *m = tlsf_malloc(p, 128);

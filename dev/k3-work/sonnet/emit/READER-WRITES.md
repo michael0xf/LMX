@@ -144,4 +144,10 @@ used 41 709 476 bytes in 22 chunks (26 after the second append). After the progr
 bytes more for 15 058 bytes of source (6.8 by byte, tables and names in it). **A one-line append `x :int 1`: used +6 156, capacity +6 151, one chunk more** (the root's list, larger
 than a chunk, takes a chunk of its own). Records' bytes by source byte: helper is counting.
 
+**Step 1 measured (helper, 2 January, the start of the kernel, hn234).** Final records (those `Emit` takes) 342 145, 6 939 809 bytes: **0.83 final bytes by source byte**
+(source 8 369 871 bytes, 107 files). Outside the owner 2 085 928 records of 176 199 210 bytes are made: 96% of the bytes are temporary. Pure temporaries by maker (first report,
+records made, 0 taken): the Reader's closed lists 208 243, `Operations` infix lists 177 176, `state_kind_head_level` 124 654, `settle` 23 604. Mixed: `parent_count\create`
+608 468 (taken 169 974), `description\fresh` 402 412 (141 688), `Literal` records 75 099 (28 833). A join needs the final records born in the donor, so the mixed makers have to
+be split by their callers (helper: one level up, with bytes).
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

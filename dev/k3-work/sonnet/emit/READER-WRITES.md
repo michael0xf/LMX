@@ -83,4 +83,11 @@ the reports.) The judge's build ends the translation with a segmentation fault a
 4 `Graph\arena_parent_count\create`, 1 `RuntimeRecords`, 1 the canonical TYPE of `Message\canonical_chunk_size\open`. Not yet told whether the judge misses the road to them or they
 are garbage: helper adds «who holds this address» to the judge (a reached record, a table, only unreached records, nobody).
 
+**Refused texts (2 January, opus asked; read on gn234's code).** No text was found that the builder itself refuses: of 111 failure places in `builder.lm2` 88 are memory or a binding by
+their condition and 23, read, are yes/no answers; a repeated field, an unknown TYPE, a bad extent do not refuse a text (helper's probes: accepted). So the private donor FOR REFUSED
+TEXTS above falls away. On the usual road (`apart`) the Reader and the builder work in the builder's arena and only `Emit` writes the owner's, after success; three guards of `Emit`
+(an Array of records, a computed TYPE, no TYPE in the owner's arena) have no text shown to reach them; `include:` (splice) not looked at. **The other road, `direct`,** reads and builds
+straight in the owner's arena: taken by the text appended after a collection (`collection.lm2` sets `waiting_lost`, `owing` clears it). With a collection on each turn it may be the
+usual road of the tool's texts (not measured; helper). R has to say for that road: the Reader refuses before its first record, or R always builds in the builder's arena.
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

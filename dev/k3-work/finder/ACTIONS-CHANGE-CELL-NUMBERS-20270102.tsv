@@ -1,0 +1,9 @@
+action	place	changes_numbers_of_existing_cells	why
+sys.resize (array length)	html/LMX_semantics.en.md:1624; kernel arrays.lm2:1916, 1954	no	descriptor address kept, storage may move; an element reference keeps its index; raw old addresses are not updated (book). Existing indices do not change; new elements are appended
+sys.changeParent(@S, @P)	html/LMX_semantics.en.md:2403	no	writes only the Struct header (parent link); neither parent’s storage changes
+merge: later field with the same name	html/LMX_semantics.en.md:229	no	a compatible later field replaces the corresponding earlier slot (same number); a new field is appended at the end
+sequence family: insert, deleteAt, splice, replaceRange, reverse, reorder, select, omit, project, compress	html/LMX_semantics.en.md:766	undetermined here	the book names them but the sentence after the list (“These operations nee…”) was not read in full; these are operations on Arrays/sequences, and their index effect was not verified
+copy / merge into a new Structure (made instance)	html/LMX_semantics.en.md:2077	no (new instance)	a new instance is a deep copy with one map; it does not renumber the model
+builder shortens a Structure by one cell (structure\length := length-1, copy_slots)	kernel builder.lm2:3413, 3426	yes	this is the builder while text is read into the graph (a declaration removed or refused), not an action of a running program
+Array resize in kernel (appends)	kernel graph_transfer.lm2:100, 317, 326, 593, 1413 and others	no (appends)	grows the element list; existing numbers stay
+program code that assigns a field through a path (x\f := v)	html/LMX_semantics.en.md (assignment chapter)	no	assigns a value in a cell of the existing graph; the numbers stay

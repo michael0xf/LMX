@@ -1,0 +1,56 @@
+source	class	line	head	steps	text
+kernel	a known (module or ready Structure)	38	AddressTable	2	if: AddressTable\table_room\remake(table, room) != 0 (return(1))
+kernel	a known (module or ready Structure)	69	Admission	2	if: Types\arena_type_to_int\bigint_cell(arena, type) != 0 (bigint_spelling :@KernelLmx 0, if(Records\value\type_of(literal) = Types\arena_to_ref_lmx\l
+kernel	a known (module or ready Structure)	70	Admission	2	if: Types\arena_type_to_int\decimal_cell(arena, type) != 0 (spelling :@KernelLmx 0, if(Records\value\type_of(literal) != Types\arena_to_ref_lmx\litera
+kernel	a known (module or ready Structure)	73	Admission	2	if: Admission\arena_value\string(arena, literal) != 0 (if(negate != 0, (return(0))), if(pointer != 0, (return(pointer_string()))), if(type_fields\fami
+kernel	a known (module or ready Structure)	74	Admission	2	if: Admission\arena_value\number(arena, literal) = 0 (return(0))
+tests60	a known (module or ready Structure)	43	g	1	if: g\beside() != 7
+tests60	a known (module or ready Structure)	45	g	1	if: g\read(one := 0) != 7
+tests60	a known (module or ready Structure)	47	k	1	if: k\beside() != 7
+tests60	a known (module or ready Structure)	49	m	1	if: m\beside() != 7
+tests60	a known (module or ready Structure)	53	g	1	if: g\read(one := @x) != 1 || k\read(n := 3) != 37
+kernel	b1 known by TYPE: value x :T	6448	old	1	while: at < journal\count (entry :@@ journal\entries + 4U * at, if(entry[0] = 0, (old :@KernelLmx (cast((@KernelLmx), entry[1])), if(Arena\arena_stora
+kernel	b1 known by TYPE: value x :T	6448	old	1	while: at < journal\count (entry :@@ journal\entries + 4U * at, if(entry[0] = 0, (old :@KernelLmx (cast((@KernelLmx), entry[1])), if(Arena\arena_stora
+kernel	b1 known by TYPE: value x :T	6448	old	1	while: at < journal\count (entry :@@ journal\entries + 4U * at, if(entry[0] = 0, (old :@KernelLmx (cast((@KernelLmx), entry[1])), if(Arena\arena_stora
+kernel	b1 known by TYPE: value x :T	6616	size_t	1	deadline_now_to_int: size_t(deadline, now) return(int) passed(return(now - deadline < size_t\half()))
+kernel	b1 known by TYPE: value x :T	8372	named	1	if: Numbers\arena_record_to_int\exact(arena, record, @below, @coefficient, @tens) != 0 (named :@KernelLmx Graph\arena_parent_count\create(arena, block
+kernel	b2 known by TYPE: pointer x :@@T	2385	from	1	if: arena != 0 && record != 0 && Arena\arena_address\held_record(arena, (cast((@byte), record))) != 0 (from :@KernelLmx Records\value\type_of((cast((@
+kernel	b2 known by TYPE: pointer x :@@T	7077	head	1	while: at < run\head_count (head :@InterpreterHead run\heads + at, if(state_value_ref_to_int\push(state, head\method) != 0, (return(1))), at := at + 1
+kernel	b2 known by TYPE: pointer x :@@T	9379	method	1	cells :@@ (cast((@@), method\storage))
+kernel	b2 known by TYPE: pointer x :@@T	9793	pair	1	if: Exchange\handles_text_count_to_int\named(handles, name, count) != 0 (if(donor = 0, (return(Exchange\served\done))), pair :@KernelLmx Graph\arena_p
+kernel	b2 known by TYPE: pointer x :@@T	9793	pair	1	if: Exchange\handles_text_count_to_int\named(handles, name, count) != 0 (if(donor = 0, (return(Exchange\served\done))), pair :@KernelLmx Graph\arena_p
+kernel	b2 known by TYPE: pointer x :@T	15	table	1	met :@@ table\met
+kernel	b2 known by TYPE: pointer x :@T	17	table	1	while: i < table\met_count (at :size_t (((cast((size_t), met[i])) >> 3U) * 2654435761U) & (room - 1U), while(made[at] != 0U, (at := at + 1U, if(at = r
+kernel	b2 known by TYPE: pointer x :@T	18	table	1	Memory\address\free(table\table)
+kernel	b2 known by TYPE: pointer x :@T	19	table	1	table\table := made
+kernel	b2 known by TYPE: pointer x :@T	20	table	1	table\table_room := room
+tests60	b2 known by TYPE: pointer x :@T	26	lexical	1	if: keep\given((cast: (@) @(lexical\bump))) != 0
+tests60	b2 known by TYPE: pointer x :@T	28	lexical	1	if: keep\given(@(lexical\bump)) != 0
+tests60	b2 known by TYPE: pointer x :@T	10	arena	1	if: arena = 0 || arena\program_graph = 0
+tests60	b2 known by TYPE: pointer x :@T	12	arena	1	fresh :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+tests60	b2 known by TYPE: pointer x :@T	20	arena	1	chunk := arena\first
+kernel	c forward (declared below, or inside the Structure being declared)	13	Memory	2	made :@size_t (cast((@size_t), Memory\count_size\allocate(room, sizeof(size_t))))
+kernel	c forward (declared below, or inside the Structure being declared)	18	Memory	2	Memory\address\free(table\table)
+kernel	c forward (declared below, or inside the Structure being declared)	40	Memory	2	if: table\met_count = table\met_room (wider :size_t 2U * table\met_room + 1024U, grown :@@ (cast((@@), Memory\count_size\allocate(wider, sizeof(@)))),
+kernel	c forward (declared below, or inside the Structure being declared)	40	Memory	2	if: table\met_count = table\met_room (wider :size_t 2U * table\met_room + 1024U, grown :@@ (cast((@@), Memory\count_size\allocate(wider, sizeof(@)))),
+kernel	c forward (declared below, or inside the Structure being declared)	40	Memory	2	if: table\met_count = table\met_room (wider :size_t 2U * table\met_room + 1024U, grown :@@ (cast((@@), Memory\count_size\allocate(wider, sizeof(@)))),
+kernel	d only at run (untyped pointer or formal)	190	walk	1	walk\arena := arena
+kernel	d only at run (untyped pointer or formal)	191	walk	1	walk\element := Arrays\arena_description\dense(arena, type)
+kernel	d only at run (untyped pointer or formal)	192	walk	1	walk\made := made
+kernel	d only at run (untyped pointer or formal)	193	walk	1	walk\rank := length(shape)
+kernel	d only at run (untyped pointer or formal)	194	walk	1	walk\room := 8U
+tests60	d only at run (untyped pointer or formal)	24	chunk	1	hint_e :@byte (chunk\bytes + chunk\capacity)
+tests60	d only at run (untyped pointer or formal)	24	chunk	1	hint_e :@byte (chunk\bytes + chunk\capacity)
+tests60	d only at run (untyped pointer or formal)	29	chunk	1	chunk := chunk\next
+tests60	d only at run (untyped pointer or formal)	56	chunk	1	hint_s :@byte (chunk\bytes - 16384)
+tests60	d only at run (untyped pointer or formal)	59	chunk	1	Adjacent\hit := chunk\bytes
+kernel	x not parsed (head declared nowhere in the text)	69	bigint_spelling	1	if: Types\arena_type_to_int\bigint_cell(arena, type) != 0 (bigint_spelling :@KernelLmx 0, if(Records\value\type_of(literal) = Types\arena_to_ref_lmx\l
+kernel	x not parsed (head declared nowhere in the text)	224	next_row	1	if: Admission\arena_value_name\row(walk\arena, item, name) != 0 (row\next := row\next + 1U, inner :@KernelLmx (cast((@KernelLmx), item)), if(Admission
+kernel	x not parsed (head declared nowhere in the text)	224	next_row	1	if: Admission\arena_value_name\row(walk\arena, item, name) != 0 (row\next := row\next + 1U, inner :@KernelLmx (cast((@KernelLmx), item)), if(Admission
+kernel	x not parsed (head declared nowhere in the text)	224	next_row	1	if: Admission\arena_value_name\row(walk\arena, item, name) != 0 (row\next := row\next + 1U, inner :@KernelLmx (cast((@KernelLmx), item)), if(Admission
+kernel	x not parsed (head declared nowhere in the text)	1614	located	1	if: found >= 0 (located :@InstancePart (plan\parts + (cast((size_t), found))), fix\target := located\offset, plan\links += 1U, return(0))
+tests60	x not parsed (head declared nowhere in the text)	58	Platform	2	"Platform\text\line("""")"
+tests60	x not parsed (head declared nowhere in the text)	25	Calls	1	entry :@Calls\Host @(bare\plain)
+tests60	x not parsed (head declared nowhere in the text)	9	Thread	2	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+tests60	x not parsed (head declared nowhere in the text)	9	Thread	2	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+tests60	x not parsed (head declared nowhere in the text)	12	Message	2	fresh :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)

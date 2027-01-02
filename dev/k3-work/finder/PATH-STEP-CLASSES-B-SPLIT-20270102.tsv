@@ -1,0 +1,9 @@
+class	kernel_steps	kernel_percent_of_all_steps	tests60_steps	tests60_percent_of_all_steps	kernel_paths	tests60_paths
+a known (module or ready Structure)	63209	54.2	361	45.0	32640	296
+b1 known by TYPE: value x :T	987	0.8	0	0.0	971	0
+b2 known by TYPE: pointer x :@@T	139	0.1	0	0.0	139	0
+b2 known by TYPE: pointer x :@T	30433	26.1	84	10.5	29132	68
+c forward (declared below, or inside the Structure being declared)	21146	18.1	0	0.0	10726	0
+d only at run (untyped pointer or formal)	364	0.3	84	10.5	360	38
+x not parsed (head declared nowhere in the text)	443	0.4	274	34.1	412	150
+TOTAL	116721	100	803	100		

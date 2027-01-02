@@ -1,4 +1,4 @@
-# base2_run.lm2 (haiku, 2 January 2027; speed's base question, case 2, letter road (interpreted)): xs is [3]Model, each element with its own n (10, 20, 30; Model's n is 7).
+# base2_letter.lm2 (haiku, 2 January 2027; speed's base question, case 2, letter road (interpreted)): xs is [3]Model, each element with its own n (10, 20, 30; Model's n is 7).
 # i is computed (1 + 1 = 2); the call xs[i]\bump() reads and changes element 2 only. Book answer: the result is 31, xs[2]'s n is 31, xs[0] and xs[1] keep 10 and 20,
 # Model's n stays 7. Return 0 where so; else 2 (the result), 3 (xs[2]), 4 (xs[0] or xs[1] changed), 5 (Model's n changed).
 Probe:

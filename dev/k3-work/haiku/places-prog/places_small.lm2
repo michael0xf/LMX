@@ -1,0 +1,12 @@
+# places_small.lm2 (haiku, 2 January 2027; fifth's places probe (a)): one Structure with its own data and a method, one call of that method from the root entry;
+# the entry returns 0 where the call gives 6 (n + n with n = 3).
+PlacesSmall:
+    import: @layout
+    Counter:
+        n :int 3
+        return: int
+        twice:
+            return: n + n
+    return: int
+    run:
+        return: Counter\twice() - 6

@@ -1,8 +1,8 @@
-base1a_run	base1a_run.lm2	Probe\run	0	speed case 1a: merged instance, compiled road
+base1a_run	base1a_run.lm2	Probe\run	0	speed case 1a: merged instance, compiled road (book answer 0, checked by mac-opus)
 base1a_letter	base1a_letter.lm2	BookDriver\start	0	speed case 1a: merged instance, letter road
-base1b_run	base1b_run.lm2	Probe\run	0	speed case 1b: declared instance in Holder, compiled road
-base1b_letter	base1b_letter.lm2	BookDriver\start	0	speed case 1b: declared instance in Holder, letter road
-base2_run	base2_run.lm2	Probe\run	0	speed case 2: xs[i] with i computed, compiled road
+base1b_run	base1b_run.lm2	Probe\run	refused:11 a Structure declares no variables of its own TYPE	speed case 1b: single own :Model is not a declaration of the language (docs/DECISIONS.md:899; html/LMX_grammar.en.md:136); compiled road must refuse
+base1b_letter	base1b_letter.lm2	BookDriver\start	126	speed case 1b, letter road: must refuse with 126 and the same words; the interpreter accepts now (its debt)
+base2_run	base2_run.lm2	Probe\run	0	speed case 2: xs[i] with i computed, compiled road (book answer 0, checked by mac-opus)
 base2_letter	base2_letter.lm2	BookDriver\start	0	speed case 2: xs[i] with i computed, letter road
-base3_run	base3_run.lm2	Probe\run	0	speed case 3: pointer @(a\bump) then @(Model\bump), compiled road
+base3_run	base3_run.lm2	Probe\run	0	speed case 3: pointer @(a\bump) then @(Model\bump), compiled road (book answer 0, checked by mac-opus)
 base3_letter	base3_letter.lm2	BookDriver\start	0	speed case 3: pointer @(a\bump) then @(Model\bump), letter road

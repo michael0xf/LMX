@@ -1,0 +1,68 @@
+# judge_grow.lm2 (haiku, 2 January 2027; fable_pc's judge, by the pattern of lmx-dev/kernel-3/tests/builder_continue.lm2). A root made of one line, then 1000 times
+# continued with one line `nK :int K` (the names differ). Printed before and after: the sums of used and capacity over the chunks of arena\first and of arena\eternal_first,
+# and the number of chunks; printed once: the time of the 1000 continuations in the units of Clock\size_t\now (kernel/clock.lm2).
+# Return 0 where all 1000 continuations are accepted; else 1 to 5 (the step that failed).
+JudgeGrow:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        root :@KernelLmx JudgeGrow\arena_source\built(arena "n0 :int 0\n")
+        if: root = 0
+            return: 2
+        buf :@char (cast: (@char) Memory\count_size\allocate(256U 1U))
+        if: buf = 0
+            return: 3
+        if: JudgeGrow\arena_report\show(arena "before") != 0
+            return: 5
+        started :size_t Clock\size_t\now()
+        k :size_t 1U
+        while: k < 1001U
+            c.snprintf(buf 256U "n%zu :int %zu\n" k k)
+            count :size_t Memory\text\measure(buf)
+            refusal :@P0Document 0
+            settled :size_t 0U
+            if: Builder\arena_root_bytes_count_refusal\continued(arena root buf count @refusal @settled) != 0
+                return: 4
+            k := k + 1U
+        finished :size_t Clock\size_t\now()
+        if: JudgeGrow\arena_report\show(arena "after") != 0
+            return: 5
+        c.printf("continued 1000 times in %zu clock units\n" finished - started)
+        Arena\arena\release(arena)
+        return: 0
+    arena_source:
+        arena :@KernelArena
+        source :@char
+        return: @KernelLmx
+        built:
+            document :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
+            if: document = 0 || document\code != 0
+                return: 0
+            if: Builder\arena_root\graph(arena document\root) != 0
+                return: 0
+            return: document\root
+    arena_report:
+        arena :@KernelArena
+        label :@char
+        return: int
+        show:
+            used :size_t 0U
+            cap :size_t 0U
+            chunks :size_t 0U
+            chunk :@KernelChunk arena\first
+            while: chunk != 0
+                used += chunk\used
+                cap += chunk\capacity
+                chunks += 1U
+                chunk := chunk\next
+            chunk := arena\eternal_first
+            while: chunk != 0
+                used += chunk\used
+                cap += chunk\capacity
+                chunks += 1U
+                chunk := chunk\next
+            c.printf("%s used %zu capacity %zu chunks %zu\n" label used cap chunks)
+            return: 0

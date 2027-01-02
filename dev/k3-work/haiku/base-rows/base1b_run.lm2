@@ -1,6 +1,8 @@
 # base1b_run.lm2 (haiku, 2 January 2027; speed's base question, case 1b: a declared instance a :Model (a field of the frame Holder), compiled road). Model's method
 # bump reads and changes the n of the instance it is called on. Holder declares own :Model (not merged); its call sets own's n to 5 (Model's n is 7) and calls
-# own's bump from its own method (another Structure). Book answer: the result is 6 and Model's n stays 7. Return 0 where so; else 2 (the result), 4 (Model's n changed).
+# own's bump from its own method (another Structure). Expected, by the book (docs/DECISIONS.md:899; html/LMX_grammar.en.md:136): `own :Model` is a single declaration that the
+# language does not have, since a Structure declares no variables of its own type (pointers and lmx serve for them). The compiled road refuses it: exit 11, 'a Structure declares
+# no variables of its own TYPE'. The return codes of the body do not apply to this case.
 Probe:
     import: @layout
     independent:

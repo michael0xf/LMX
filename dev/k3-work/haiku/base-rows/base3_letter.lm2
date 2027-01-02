@@ -1,4 +1,4 @@
-# base3_run.lm2 (haiku, 2 January 2027; speed's base question, case 3, letter road (interpreted)): a pointer of a signature (Calls\Host, as in address_handed.lm2:25) is set
+# base3_letter.lm2 (haiku, 2 January 2027; speed's base question, case 3, letter road (interpreted)): a pointer of a signature (Calls\Host, as in address_handed.lm2:25) is set
 # to @(a\bump) with a a merged instance (n set to 5; Model's n is 7), called; then the same pointer type is set to @(Model\bump) and called. Book answer: the first
 # call uses a's base (result 6, a's n 6, Model's n 7); the second uses Model's base (result 8, Model's n 8, a's n stays 6). Return 0 where so; else 2..7 (the step).
 ProbeData:

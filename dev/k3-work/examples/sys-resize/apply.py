@@ -18,10 +18,10 @@ def swap(old, new):
     t = t.replace(old, new)
 
 
-# the TYPE of an input as its declaration's record holds it, `@` and all: `input_type` reads it by the head word, which for `operand :@KernelLmx` is `KernelLmx`
-swap(r'''            input_array:
+# an input written `@KernelLmx` or `lmx` takes a node; its TYPE cannot be asked (`typed` knows no `@KernelLmx`), its written word can
+swap(r'''            pointer_input:
                 arena :@KernelArena state\arena
-''', r'''            input_written:
+''', r'''            node_input:
                 arena :@KernelArena state\arena
                 cells :@@ (cast: (@@) group\storage)
                 seen :size_t 0U
@@ -30,25 +30,35 @@ swap(r'''            input_array:
                     if: Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\declaration
                         if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena cells + at)) = 0
                             if: seen = position
-                                of_record :@KernelLmx Records\value\type_of((cast: (@byte) (cells + at)@))
-                                if: of_record = 0
+                                declared :@KernelLmx 0
+                                head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cells + at @declared)
+                                if: head = 0
                                     return: 0
-                                written_as :@KernelTypeFields (cast: (@KernelTypeFields) of_record\storage)
-                                if: written_as\family = Types\arena_to_ref_lmx\absent_size(arena)
-                                    return: (cast: (@KernelLmx) (written_as\target)@)
-                                return: of_record
+                                return: (cast: (int) (Printer\arena_name_word\equals(arena head "@KernelLmx") != 0 || Printer\arena_name_word\equals(arena head "lmx") != 0))
                             seen := seen + 1U
                         ---
                     at := at + 1U
                 return: 0
-            input_array:
+            pointer_input:
                 arena :@KernelArena state\arena
+''')
+
+# the input is declared `@KernelLmx` and takes the address handed without a TYPE of its own (an Array by its node, a written group)
+swap(r'''                if: type = 0
+                    return: 0
+                if: value\type = Types\arena_to_ref_lmx\expression_size(arena)
+''', r'''                if: type = 0
+                    return: 0
+                if: value\type = Types\arena_to_ref_lmx\pointer(arena) && Interpreter\state_type_to_int\header(state type) != 0
+                    node_at :uintptr_t (cast: (uintptr_t) value\magnitude)
+                    return: Records\arena_description_source\write(arena type @node_at)
+                if: value\type = Types\arena_to_ref_lmx\expression_size(arena)
 ''')
 
 swap(r'''                            if: flow = Interpreter\flows\next
                                 # a written group given to an input is data:''', r'''                            # an input that takes a node is given an Array, named or reached by a path, as the address of its node
                             as_node :int 0
-                            if: flow = Interpreter\flows\next && Interpreter\state_type_to_int\header(state Interpreter\state_group_position_to_ref_lmx\input_written(state callee\parent target)) != 0
+                            if: flow = Interpreter\flows\next && Interpreter\state_group_position_to_int\node_input(state callee\parent target) != 0
                                 if: passed = 0
                                     passed := Interpreter\state_slot_to_ref_byte\array_reached(state valued)
                                 if: passed != 0 && Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of(passed)) != 0
@@ -58,16 +68,17 @@ swap(r'''                            if: flow = Interpreter\flows\next
 
 swap(r'''                                if: passed != 0
                                     Interpreter\state_value_object_to_int\handed(state state\answer passed)
-''', r'''                                if: passed != 0 && as_node != 0
-                                    node_address :@StaticValue state\answer
-                                    node_address\state := Static\states\known
-                                    node_address\negative := 0
-                                    node_address\floating := 0
-                                    node_address\exponent := 0
-                                    node_address\type := Types\arena_to_ref_lmx\pointer(arena)
-                                    node_address\magnitude := (cast: (ulonglong) (cast: (uintptr_t) passed))
-                                if: passed != 0 && as_node = 0
-                                    Interpreter\state_value_object_to_int\handed(state state\answer passed)
+''', r'''                                if: passed != 0
+                                    if: as_node != 0
+                                        node_address :@StaticValue state\answer
+                                        node_address\state := Static\states\known
+                                        node_address\negative := 0
+                                        node_address\floating := 0
+                                        node_address\exponent := 0
+                                        node_address\type := Types\arena_to_ref_lmx\pointer(arena)
+                                        node_address\magnitude := (cast: (ulonglong) (cast: (uintptr_t) passed))
+                                    else:
+                                        Interpreter\state_value_object_to_int\handed(state state\answer passed)
 ''')
 
 if crlf:

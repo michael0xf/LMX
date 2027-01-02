@@ -27,7 +27,8 @@ swap(r'''                state\received_count := kept_received
                     if: operand_at < inputs && present[operand_at] != 0
                         operand_given :@StaticValue state\values + from + operand_at
                         operand_node :@KernelLmx (cast: (@KernelLmx) (cast: (uintptr_t) operand_given\magnitude))
-                        if: operand_node != 0 && ModifierMarks\arena_word_node_to_int\under(arena ModifierMarks\words\immutable_word operand_node) != 0
+                        # asked in the arena of the Thread, the one the method is given as `arena`
+                        if: operand_node != 0 && ModifierMarks\arena_word_node_to_int\under(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) ModifierMarks\words\immutable_word operand_node) != 0
                             flow := Interpreter\state_rule_to_int\refuse(state "the place is immutable: nothing writes it (LMX_semantics 9.3.2)")
                 if: flow = Interpreter\flows\next
                     if: holds_code != 0

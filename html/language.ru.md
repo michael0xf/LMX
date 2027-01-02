@@ -109,56 +109,67 @@ LMX совмещает выразительность динамических �
 
 **Встраиваемость.** В LMX предусмотрены ворота в [C99](LMX_semantics.ru.md#c-boundary) и [Python](LMX_semantics.ru.md#python-gateway). Через одни и те же ворота `py.*` можно обращаться как к внешнему, так и к встроенному интерпретатору Python.
 
-**Модульность через C API.** Встраиваемое ядро LMX можно подключить к приложению на любом языке с поддержкой C ABI. При необходимости встроенный установщик развернёт полную рабочую среду.
+<a id="modules"></a>**Модульность.** Из Python, в свою очередь, можно вызвать LMX. У ядра LMX есть [C API](read.html?doc=c-api&lang=ru) — программный интерфейс, доступный из любого языка, на котором можно вызывать функции Си. Через этот интерфейс ваша программа может обратиться к [встроенному установщику](read.html?doc=c-api&lang=ru#lmx_loader_apply). Он покажет список доступных компонентов и отметит уже установленные. По вашей команде он установит или удалит любые выбранные компоненты — по одному или сразу несколько.
 
+## Что нужно для одной наклейки
 
-Ядро создаёт начальный граф. Его продолжение задают файлы LMX. В них же находятся встроенные проверки `test`. Сохраняйте эти файлы вместе с двоичным кодом. В Compact есть начальный набор модулей и загрузчик. В Full дополнительно входят LMX Commander, приложения и библиотеки для выбранной платформы. LMX Commander служит оболочкой языка.
+В приёмной сортируют почту. Программа на Python читает из [электронной таблицы](operators/document-sheet.ru.md) номера и названия отделов и печатает наклейки для конвертов. Человеку достаточно прочитать название. А как сортировочная машина узнает, куда отправить конверт?
 
-В Full и Compact для Linux, Windows x64 и macOS папка `core/src/` содержит все исходники ядра, рецепты сборки и тесты. Переводчик находится в `LMX-Tool/`. В Full собранные для целевой платформы библиотеки Си находятся в `abi/full/`. Заголовки и примеры для других языков можно взять в [SDK](read.html?doc=language&lang=ru#compact-sdk) или [репозитории](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Устанавливайте компилятор Си и Python по отдельности через загрузчик.
+Напечатаем рядом с названием номер отдела в виде [штрихкода](reading/barcodes.ru.md#reading-content). Читать ведомость и печатать наклейки наша программа уже умеет. От LMX ей нужна всего одна операция — [превратить номер в рисунок](operators/image-barcode.ru.md#purpose-encoding).
 
-В обоих APK файлы LMX находятся в `assets/core/`. В папке `assets/core/src/` лежат исходники ядра, рецепты сборки и тесты. Чтобы сохранить их вместе с переводчиком и графами, удерживайте значок приложения и выберите «Исходники». В Commander экспортируется рабочий граф. При обновлении APK пользовательские изменения сохраняются.
+Выберем в [каталоге](read.html?doc=c-api&lang=ru#catalog) модуль LMX для работы со штрихкодами. Рисунок строит библиотека Си `libdmtx`. Отдельно выбирать её не придётся. В каталоге у каждого модуля перечислены его **зависимости** — библиотеки и другие модули, без которых он не сможет работать.
+
+[Установщик](read.html?doc=c-api&lang=ru#network) проверит, что уже есть на компьютере, и покажет объём загрузки. Одной команды достаточно, чтобы он скачал, проверил и установил модуль вместе со всеми недостающими зависимостями. Теперь можно отключиться от сети и печатать хоть весь тираж. Сам по себе [вызов функции](read.html?doc=c-api&lang=ru#methods) ничего не скачивает.
+
+А если завтра вместо ведомости нам дадут доступ к [базе данных MySQL](operators/db-mysql.ru.md)? Добавим модуль MySQL и изменим ту часть программы, которая читает список отделов. Печать наклеек останется прежней.
+
+Если снова перейдём на ведомости, модуль MySQL можно будет удалить. Вместе с ним установщик уберёт библиотеки, которые добавил только ради этого модуля. Он сохранит всё, что вы установили сами или чем пользуются другие модули.
+
+## От Compact до Full и обратно
+
+Для нашей задачи удобно начать с [Compact](#compact) и добавить к нему модуль штрихкодов. Сам Compact содержит ядро LMX, [адаптеры](#embedded) для связи с другими языками и загрузчик с библиотекой `libcurl`, которая получает файлы по сети.
+
+Если установить все модули и приложения, получится в точности [Full](index.html?lang=ru#downloads) того же выпуска. В него входит и [LMX Commander](commander.ru.md) — оболочка, в которой можно работать с файлами, писать и запускать программы.
+
+Можно начать и с Full. Удаляя по одному все дополнительные компоненты, вы вернётесь к тому же набору файлов, который получили бы при распаковке Compact. Ваши программы, документы и настройки при этом сохранятся.
+
+Почему одну библиотеку можно установить отдельно от остальных? Каждая из [198 библиотек Си](read.html?doc=c-api&lang=ru#catalog) в Full собрана в отдельный файл. Программа подключает нужные ей библиотеки во время работы. Такие библиотеки называются **динамическими**. Чтобы напечатать первую наклейку со штрихкодом, не придётся ни устанавливать компилятор Си, ни пересобирать программу.
+
+Если вы собираете свою программу и хотите включить код библиотеки в исполняемый файл, вам понадобится её **статическая копия**. После [установки компилятора](verify-downloads.ru.md#installer) в загрузчике можно выбрать, для каких из установленных библиотек скачать такие копии.
 
 <a id="embedded"></a>
 ## LMX Embedded · адаптеры для 21 языка
 
-[Скачать Compact для встраивания](#compact) · [Проверить архив](verify-downloads.ru.md#abi1) · [API библиотеки](read.html?doc=c-api&lang=ru)
+Вернёмся к наклейкам. Программа написана на Python, а функция, которой она передаёт номер отдела, объявлена на Си. Как условиться о том, в каком виде передать число и где искать результат?
 
-В распакованном SDK откройте папку с `lmx.h`. Файл `bindings/files.txt` перечисляет исходники в `bindings/`. Пакет Python лежит в `lmx/` или `python/lmx/`. Подберите компилятор или среду исполнения под архитектуру библиотеки. Ниже указаны требования для запуска адаптеров. Результаты проверок приведены отдельно.
+На уровне машинного кода такое соглашение называется [ABI](read.html?doc=c-api&lang=ru#availability). Соблюсти его помогает **адаптер**. Он переводит значения из представления, привычного для вашего языка, в то, которое ожидает библиотека, и обратно.
 
-| Платформа | Адаптеры и условия запуска |
-| --- | --- |
-| Linux x86-64, Windows x64, macOS arm64 и Intel | В SDK есть адаптеры для 21 языка, включая Free Pascal (`pascal/lmx.pas`) и Fortran 2008 (`fortran/lmx.f90`). Подключите `liblmx.so` для glibc, `lmx.dll` или `liblmx.dylib` соответственно. |
-| Android 11+ | В SDK есть исходники адаптеров для 21 языка. В SDK выберите библиотеку из `jniLibs/` для своей архитектуры. Для Java и Kotlin нужна JNA под Android. |
-| Linux RISC-V 64 с musl | В SDK есть исходники адаптеров для 21 языка, включая Fortran. Соберите клиент для RV64GC с ABI LP64D. Для JVM нужна JNA под musl. |
-| MIR · Preview | Библиотека `abi/liblmx.so` предназначена для хоста Linux x86-64 с glibc. |
-| Windows NT x86 · Full | В обоих ZIP в папке `LMX/abi/full/` есть 198 статических библиотек и общая `lmx_full.dll`. Для связи с DLL служит `liblmx_full.dll.a`. Примеры сборки находятся в `README.md` в той же папке. |
-| WASI · Node.js 24 | В общем ZIP для окна и терминала есть Commander, переводчик `LMX-Tool`, всё дерево `core/src` и 198 библиотек для статической и динамической линковки. Запустите панели командой `node commander.mjs`. Для проверки перевода ядра выполните `node LMX-Tool/lmx.mjs --check`. Для [проверки всех 198 библиотек](commander-download.ru.md#wasm) достаточно Node.js 24. Выполните `node abi/full/check-all.mjs`. |
+Сравните два коротких примера на [Си](c-api/example.c) и на [Python](c-api/example.py). Оба обращаются к одной и той же библиотеке LMX, читают документ со счётчиком, увеличивают счётчик на единицу и записывают результат.
 
-В нативных SDK JavaScript и TypeScript используют Node.js с Koffi, Java и Kotlin — JVM с JNA, C#, Visual Basic и PowerShell — .NET 8. Для Dart нужен нативный FFI, для Go — cgo. Для проверки Compact запустите пример счётчика на [C](c-api/example.c) или [Python](c-api/example.py). [Примеры для Compact](https://github.com/michael0xf/LMX/tree/main/tools/embedded/test-compact/clients) показывают, как изменить поле документа и проверить код `LMX_UNAVAILABLE` при вызове `tools/list` без обработчика приложения. Для получения списка методов через `lmx_message` нужен обработчик приложения.
+Для встраивания LMX выберите [комплект разработчика (SDK)](#compact-sdk) для той системы и того процессора, на которых будет работать ваша программа. В комплект входят библиотека LMX, описание её функций в файле [`lmx.h`](c-api/lmx.h), адаптеры и [примеры их использования](#adapters).
 
-В репозитории есть исходники адаптеров для 21 языка. Пять адаптеров проверены в NT 4.0 SP6a, 19 — в 32-разрядных процессах Windows 11. Для Free Pascal на NT 4.0 нужна совместимая RTL, см. `pascal/README.md`.
+### Где проверяли адаптеры
 
-В Windows NT x86 и FreeDOS команда `REBUILD` собирает ядро из `SRC/kernel/`. В Full и Compact архив `SOURCE.ZIP` содержит всю папку `src/` с исходными именами файлов, рецептами сборки и тестами.
-
-**Установка по требованию в Full и Compact 233-r34.** На FreeDOS распакуйте ZIP в корень диска, например в `C:\LMX`. Из папки `LMX` запустите `GET GCC` для установки компилятора или `GET PYTHON` для установки Python. Пакеты загружаются отдельно. Загрузчик проверяет [подписанный каталог](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) и SHA-256 архива. На NT 4.0 он устанавливает MinGW GCC 4.7.2 и CPython 2.4.4, на FreeDOS — DJGPP GCC 9.3.0 и MicroPython 1.24.1. Команда `PYTEST` проверяет работу адаптера на документе LMX. Для ВМ без сети используйте [локальную папку с пакетами](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md).
-
-В обеих сборках после установки GCC запустите `REBUILD` из `LMX`. В Windows NT достаточно одного запуска. В FreeDOS перезагрузитесь, вернитесь в `LMX` и повторите `REBUILD`. После второй перезагрузки вернитесь в `LMX` и выполните `GCCENV` перед запуском `OUT\LMX`. Пересобранное ядро и его граф находятся в `OUT/`.
-
-В Compact для NT 4.0 используйте `python24/` с CPython 2.4.4 x86. В FreeDOS для MicroPython 1.24.1 предназначен `ABI/MPY/`. Оба адаптера читают и изменяют целые поля документа. Интерпретаторы устанавливаются отдельно.
+В [репозитории](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api) есть исходные тексты всех адаптеров. В таблице указано, на каких системах запускали примеры для каждого языка. Отдельно отмечены случаи, когда проверили только сборку программы с библиотекой.
 
 <a id="adapter-tests"></a>
-- **Linux x86-64** · проверено адаптеров — 21 · библиотека и клиенты для glibc
-- **Windows x64** · запущены все, кроме Swift, Free Pascal, Fortran
-- **macOS arm64** · запущены все, кроме Free Pascal, Fortran
-- **macOS Intel** · запущены все, кроме Free Pascal, Fortran
-- **Android 11+ arm64 / Android 11+ x86-64** · проверена линковка C, C++ · APK в эмуляторе Android x86-64, клиенты arm64 и x86-64 в QEMU
-- **FreeDOS x86** · C, C++, MicroPython 1.24.1
-- **Linux RISC-V 64 musl** · проверен C · в QEMU
-- **Windows NT x86 · NT 4.0 SP6a** · C, C++, CPython 2.4.4, Free Pascal, Fortran
-- **Windows 11 · WOW64 (x86)** · C, C++, Python, C#, JavaScript, TypeScript, Java, PowerShell, Go, PHP, Rust, Kotlin, LuaJIT, Ruby, VB.NET, Zig, Julia, Free Pascal, Fortran
+
+| Система и процессор | Проверенные языки |
+| --- | --- |
+| Linux x86-64 | Все 21 · библиотека и клиенты для glibc |
+| Linux RISC-V 64 musl | C · проверка в эмуляторе QEMU |
+| Windows x64 | 18 из 21 · все, кроме Swift, Free Pascal, Fortran |
+| Windows NT 4.0 SP6a · x86 | C, C++, CPython 2.4.4, Free Pascal, Fortran |
+| Windows 11 · 32-разрядная программа | 19 из 21 · все, кроме Swift, Dart |
+| macOS arm64 | 19 из 21 · все, кроме Free Pascal, Fortran |
+| macOS Intel | 19 из 21 · все, кроме Free Pascal, Fortran |
+| Android 11+ arm64 / Android 11+ x86-64 | Только сборка с библиотекой · C, C++ · приложение запускали в эмуляторе Android x86-64, клиенты для обоих процессоров — в эмуляторе QEMU |
+| FreeDOS x86 | C, C++, MicroPython 1.24.1 |
 
 <a id="adapters"></a>
 ### Как подключить LMX к своему приложению
+
+Выберите язык, на котором написана ваша программа. Рядом с названием вы найдёте исходный текст адаптера, инструкцию по подключению и пример вызова.
 
 - **C** · [lmx.h](c-api/lmx.h) · [Подключение](read.html?doc=c-api&lang=ru#availability) · [Пример](c-api/message.c)
 - **C++** · [lmx.hpp](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/lmx.hpp) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/check.cpp)
@@ -182,39 +193,49 @@ LMX совмещает выразительность динамических �
 - **Free Pascal** · [lmx.pas](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/lmx.pas) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/checkpas.pas)
 - **Fortran** · [lmx.f90](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/lmx.f90) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/example.f90)
 
-<a id="compact"></a>**Компактные сборки** · [Адаптеры и результаты проверок](#embedded) · [SHA-256](verify-downloads.ru.md#commander)
+<a id="compact"></a>
+## Какую сборку скачать
 
-Compact — библиотека языка LMX с ABI 1 и загрузчиком модулей. Графический и терминальный клиенты используют одну и ту же библиотеку. В Windows NT x86 это `lmx.dll`, в FreeDOS — `LIBLMX.A`. Для встраивания в свою программу выберите комплект SDK с заголовками, адаптерами и примерами.
+Чтобы выбрать компоненты самостоятельно, скачайте Compact [с окном](#compact-window) или [для терминала](#compact-terminal). В обоих случаях вы получите одну и ту же библиотеку LMX. Для подключения к своей программе выберите [SDK](#compact-sdk), а для работы в готовой среде с Commander — [Full](index.html?lang=ru#downloads).
+
+Найдите в выбранной группе свою систему и процессор. У каждой сборки указаны размер загрузки и объём файлов после распаковки. Перед скачиванием можно посмотреть [результаты проверок](#adapter-tests), а после — [сверить контрольную сумму SHA-256](verify-downloads.ru.md#commander), чтобы убедиться, что архив получен целиком и без ошибок.
+
+<a id="compact-files"></a>
 
 - <a id="compact-window"></a>**Графические сборки**
     - [233-r34 · Linux x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-linux-x86_64.zip) (11,25 МБ для скачивания, 46,00 МБ после распаковки)
+    - [233-r34 · Linux RISC-V 64 musl · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-linux-riscv64-musl.zip) (11,77 МБ для скачивания, 45,61 МБ после распаковки)
     - [233-r34 · Windows x64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-windows-x64.zip) (11,15 МБ для скачивания, 46,16 МБ после распаковки)
+    - [233-r34 · Windows NT x86 · графика GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-windows-nt4-x86.zip) (11,71 МБ для скачивания, 40,88 МБ после распаковки)
     - [233-r34 · macOS arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-macos-arm64.zip) (11,52 МБ для скачивания, 47,55 МБ после распаковки)
     - [233-r34 · macOS Intel · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-macos-x86_64.zip) (11,46 МБ для скачивания, 47,40 МБ после распаковки)
     - [233-r34 · Android 11+ arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-android.apk) (19,92 МБ для скачивания, 78,67 МБ после распаковки)
     - [233-r34 · Android 11+ x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-android.apk) (19,92 МБ для скачивания, 78,67 МБ после распаковки)
-    - [233-r34 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-freedos-x86.zip) (15,46 МБ для скачивания, 52,09 МБ после распаковки) · LIBLMX.A · ABI 1
-    - [233-r34 · Linux RISC-V 64 musl · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-linux-riscv64-musl.zip) (11,77 МБ для скачивания, 45,61 МБ после распаковки)
-    - [233-r34 · Windows NT x86 · графика GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-windows-nt4-x86.zip) (11,71 МБ для скачивания, 40,88 МБ после распаковки) · lmx.dll · ABI 1 · XP SP3 и Windows 7 SP1 в ВМ не проверены
+    - [233-r34 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-freedos-x86.zip) (15,46 МБ для скачивания, 52,09 МБ после распаковки)
 - <a id="compact-terminal"></a>**Терминальные сборки**
     - [233-r34 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-linux-x86_64.zip) (11,25 МБ для скачивания, 46,00 МБ после распаковки)
+    - [233-r34 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-linux-riscv64-musl.zip) (11,77 МБ для скачивания, 45,61 МБ после распаковки)
     - [233-r34 · Windows x64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-windows-x64.zip) (11,14 МБ для скачивания, 46,14 МБ после распаковки)
+    - [233-r34 · Windows NT x86 · терминал Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-windows-nt4-x86.zip) (11,71 МБ для скачивания, 40,87 МБ после распаковки)
     - [233-r34 · macOS arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-macos-arm64.zip) (11,52 МБ для скачивания, 47,55 МБ после распаковки)
     - [233-r34 · macOS Intel · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-macos-x86_64.zip) (11,46 МБ для скачивания, 47,40 МБ после распаковки)
     - [233-r34 · Android 11+ arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-android-arm64.zip) (11,49 МБ для скачивания, 47,02 МБ после распаковки) · нужна оболочка
     - [233-r34 · Android 11+ x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-android-x86_64.zip) (11,62 МБ для скачивания, 46,79 МБ после распаковки) · нужна оболочка
-    - [233-r34 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-freedos-x86.zip) (15,45 МБ для скачивания, 52,09 МБ после распаковки) · LIBLMX.A · ABI 1
-    - [233-r34 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-linux-riscv64-musl.zip) (11,77 МБ для скачивания, 45,61 МБ после распаковки)
-    - [233-r34 · Windows NT x86 · терминал Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-windows-nt4-x86.zip) (11,71 МБ для скачивания, 40,87 МБ после распаковки) · lmx.dll · ABI 1 · XP SP3 и Windows 7 SP1 в ВМ не проверены
+    - [233-r34 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-freedos-x86.zip) (15,45 МБ для скачивания, 52,09 МБ после распаковки)
 
 <a id="compact-sdk"></a>**SDK для встраивания**
 
 - [233-abi1-r34 · Linux x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-linux-x86_64.zip) (7,96 МБ для скачивания, 34,19 МБ после распаковки)
+- [233-abi1-r34 · Linux RISC-V 64 musl](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-linux-riscv64-musl.zip) (7,77 МБ для скачивания, 33,37 МБ после распаковки)
 - [233-abi1-r34 · Windows x64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-windows-x64.zip) (8,00 МБ для скачивания, 34,73 МБ после распаковки)
 - [233-abi1-r34 · macOS arm64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-macos-arm64.zip) (8,06 МБ для скачивания, 34,70 МБ после распаковки)
 - [233-abi1-r34 · macOS Intel](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-macos-x86_64.zip) (8,01 МБ для скачивания, 34,61 МБ после распаковки)
 - [233-abi1-r34 · Android 11+ arm64 / Android 11+ x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-android.zip) (32,09 МБ для скачивания, 72,58 МБ после распаковки)
-- [233-abi1-r34 · Linux RISC-V 64 musl](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-linux-riscv64-musl.zip) (7,77 МБ для скачивания, 33,37 МБ после распаковки)
+
+<a id="choice"></a>
+## Кто допишет программу
+
+Вернёмся в приёмную. Отдел занял целый этаж. Кто добавит на наклейку номер комнаты? Может быть, тот, кто каждый день разбирает почту. На том же компьютере он сможет [установить Commander](verify-downloads.ru.md#commander-modules), открыть исходный текст программы, внести поправку и напечатать пробный лист. Оставить ли на этом компьютере средства разработки, он решит сам.
 
 <a id="access"></a>В промышленности до сих пор обслуживают оборудование под управлением Windows 3.11. У миллионов студентов сто долларов в кармане бывают примерно так же часто, как день рождения. Все эти люди должны иметь возможность писать и дорабатывать программы без дорогих подписок и новейшего железа, подстраховывая свой мир от случайного разрушения передовых технологий.
 

@@ -1,0 +1,23 @@
+Using built-in specs.
+COLLECT_GCC=C:\GCCTEST\first\data\modules\gcc@4.7.2-2\bin\gcc.exe
+COLLECT_LTO_WRAPPER=c:/gcctest/first/data/modules/gcc@4.7.2-2/bin/../libexec/gcc/mingw32/4.7.2/lto-wrapper.exe
+Target: mingw32
+Configured with: ../gcc-4.7.2/configure --enable-languages=c,c++,ada,fortran,objc,obj-c++ --disable-sjlj-exceptions --with-dwarf2 --enable-shared --enable-libgomp --disable-win32-registry --enable-libstdcxx-debug --disable-build-poststage1-with-cxx --enable-version-specific-runtime-libs --build=mingw32 --prefix=/mingw
+Thread model: win32
+gcc version 4.7.2 (GCC)
+C executable OK
+DLL client OK
+SQLite OK
+winpthreads and 64-bit atomic increments OK
+        1 file(s) copied.
+        1 file(s) copied.
+Checking bindings
+Checking SQLite
+Checking LZ4 and Zstd
+Checking miniz
+Checking Klib
+Checking OpenSSL
+Checking TLS context
+Failed: ssl
+GCC kit test failed
+The syntax of the command is incorrect.

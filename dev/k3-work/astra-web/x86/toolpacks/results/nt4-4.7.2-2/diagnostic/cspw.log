@@ -1,0 +1,6 @@
+        1 file(s) copied.
+NULL container. Default = PROV_RSA_FULL. All tests use CRYPT_VERIFYCONTEXT.
+Default + CRYPT_SILENT: CryptAcquireContextW = 0, error = 0x80090009
+Default: CryptAcquireContextW = 1, error = 0x00000000
+Default: CryptGenRandom = 1, error = 0x00000000
+Intel + CRYPT_SILENT: CryptAcquireContextW = 0, error = 0x80090019 (NTE_KEYSET_NOT_DEF)

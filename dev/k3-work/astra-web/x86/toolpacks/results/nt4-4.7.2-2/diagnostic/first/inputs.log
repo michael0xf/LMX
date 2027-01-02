@@ -1,0 +1,10 @@
+full: 252 files, all SHA-256 match. Extra files: []
+gcc@4.7.2-2: 710 files, all SHA-256 match. Extra files: ['.lmx-installed']
+lmx.exe: matches stand/compact/lmx.exe, SHA256 f0d882c51c7d3c228cf743bec2f33773c9d4213ad65017115922978127b3da41
+lmx.dll: matches media/compat/lmx.dll, SHA256 6b4bc58ffb1e452d38791a9fa8d2a050584acc639fd7d3330b4a0e62b4790cad
+modules.v2.lmx: matches stand/mirror/modules.lmx, SHA256 ce9587091dac43fd5939725fe0e0774af096c26b2d9263e51d59aa12735dc160
+probe.c: matches stand/probe.c, SHA256 b1d3f963de22b67f18266105631fef032c8136e463cb988039decf5a4d40eeed
+static.rsp: all 198 archives match tools/full/archives.txt
+full.rsp: all 198 archives match tools/full/archives.txt
+PASS
+.lmx-installed: matches gcc472n2.zip SHA-256

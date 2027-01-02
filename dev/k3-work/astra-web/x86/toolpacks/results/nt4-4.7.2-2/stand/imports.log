@@ -1,0 +1,9 @@
+stand/compact/lmx.exe: PE32 i386 NT4, 48 imports, 0 exports, SHA256 f0d882c51c7d3c228cf743bec2f33773c9d4213ad65017115922978127b3da41
+stand/compact/lmx.dll: PE32 i386 NT4, 235 imports, 36 exports, SHA256 4a44ff46c5b67b2dd4c14c1d7f38eff7195f33a77014649a970be072d6f478b8
+advapi32.dll: 3/3 system imports resolved, SHA256 24f85ef9aa77df50b1409e6fb271aa6fe09bea87c98a719e54a8ae9d5848565c
+kernel32.dll: 97/97 system imports resolved, SHA256 89739b63dfcf2e12d9750b82758df4598a5877dbfd6aa5272a4939ce01ee14a4
+msvcrt.dll: 108/110 system imports resolved, SHA256 10b7483ac554b79c81c1039332a846bbd3e2ecac742b4de41e1dee56db900ffc
+MISSING msvcrt.dll _strtoi64
+MISSING msvcrt.dll _strtoui64
+ws2_32.dll: 35/35 system imports resolved, SHA256 276c8ed43d1cd8f4d92b6496718a4557737a9e2d213bad2fd3e61fff2abc6ca1
+FAIL 243 of 245 unique named system imports resolved

@@ -1,0 +1,6 @@
+        1 file(s) copied.
+PROV_RSA_FULL, CRYPT_VERIFYCONTEXT, NULL container
+Default: CryptAcquireContextA = 1, error = 0x00000000
+Default: CryptGenRandom = 1, error = 0x00000000
+Microsoft Base: CryptAcquireContextA = 1, error = 0x00000000
+Microsoft Base: CryptGenRandom = 1, error = 0x00000000

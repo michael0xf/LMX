@@ -1,0 +1,15 @@
+PASS byte equality: demo.exe
+PASS byte equality: demo.dll
+PASS byte equality: client.exe
+PASS byte equality: sqlite.exe
+PASS byte equality: threads.exe
+PASS byte equality: static.exe
+PASS byte equality: full.exe
+lmx_full.dll: subtract ImageBase at all HIGHLOW targets, clear ImageBase and PE CheckSum
+first: ImageBase 0x63b80000, CheckSum 0x01e1e933, HIGHLOW entries 416647
+second: ImageBase 0x6ff00000, CheckSum 0x01e188b6, HIGHLOW entries 416647
+PASS byte equality after in-memory normalization: lmx_full.dll
+full.a: ignore only the 12-byte date field of each ar header
+first: 57261 ar headers
+second: 57261 ar headers
+PASS byte equality after in-memory normalization: full.a

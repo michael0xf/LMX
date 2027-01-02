@@ -1,0 +1,7 @@
+post/c/gcctest/first/lmx.exe: PE32 i386 NT4, 48 imports, 0 exports, SHA256 f0d882c51c7d3c228cf743bec2f33773c9d4213ad65017115922978127b3da41
+post/c/gcctest/first/lmx.dll: PE32 i386 NT4, 236 imports, 36 exports, SHA256 6b4bc58ffb1e452d38791a9fa8d2a050584acc639fd7d3330b4a0e62b4790cad
+advapi32.dll: 3/3 system imports resolved, SHA256 24f85ef9aa77df50b1409e6fb271aa6fe09bea87c98a719e54a8ae9d5848565c
+kernel32.dll: 99/99 system imports resolved, SHA256 89739b63dfcf2e12d9750b82758df4598a5877dbfd6aa5272a4939ce01ee14a4
+msvcrt.dll: 109/109 system imports resolved, SHA256 10b7483ac554b79c81c1039332a846bbd3e2ecac742b4de41e1dee56db900ffc
+ws2_32.dll: 35/35 system imports resolved, SHA256 276c8ed43d1cd8f4d92b6496718a4557737a9e2d213bad2fd3e61fff2abc6ca1
+PASS 246 of 246 unique named system imports resolved

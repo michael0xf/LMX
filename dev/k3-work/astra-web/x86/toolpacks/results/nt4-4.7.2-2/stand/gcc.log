@@ -1,0 +1,25 @@
+gcc/bin/as.exe: PE32 i386 NT4, 116 imports, 0 exports, SHA256 12d332278968e974fb05c6fd134656a12232ca01e1b27be0b459fbdfaff8b6e9
+gcc/bin/cc.exe: PE32 i386 NT4, 41 imports, 0 exports, SHA256 3124aef0898ce5c6c705d7a71bdee0d5d330b2f13f128b773191e39de1d9e24a
+gcc/bin/cpp.exe: PE32 i386 NT4, 144 imports, 0 exports, SHA256 0eea46aa2af80a3950aa0b59deef243473e1407614e9cbec9178d6a5d67f3cc2
+gcc/bin/gcc.exe: PE32 i386 NT4, 144 imports, 0 exports, SHA256 e5e1843210f7125e017939975a4120952f69113b365664c376ce2acf99febade
+gcc/bin/gcov.exe: PE32 i386 NT4, 126 imports, 0 exports, SHA256 7681d5eeb59420e63930b7be0498b033188701fc556f9c4c5951eb8698cc93a9
+gcc/bin/ld.exe: PE32 i386 NT4, 121 imports, 0 exports, SHA256 33328c97b1e7b24314d46bccb39369e40eba9e8bca92114de948e1c387700bad
+gcc/bin/libgcc_s_dw2-1.dll: PE32 i386 NT4, 34 imports, 121 exports, SHA256 d4503a5ea8b893b712b567fd2cff87570c953d07950f18864ada573283b83740
+gcc/bin/libgmp-10.dll: PE32 i386 NT4, 49 imports, 530 exports, SHA256 3921cc2355d8f6119b3e3e755319ff67b54084dfc41263f3b021b5312d04f294
+gcc/bin/libmpc-2.dll: PE32 i386 NT4, 128 imports, 95 exports, SHA256 3e12a138aab87f503db1a7dfff7034e6c975726461e587f4096213a1d67edf7f
+gcc/bin/libmpfr-1.dll: PE32 i386 NT4, 97 imports, 339 exports, SHA256 918f10a6e6b809f106e3a7a9c344e1f43b523fc607a125cd7e4069e822c9719c
+gcc/bin/mingw32-cc.exe: PE32 i386 NT4, 41 imports, 0 exports, SHA256 57736d0eb97d0c6f6675f536ac1a3ef22b71cafd60842c957b6a08a76933cf41
+gcc/bin/mingw32-gcc-4.7.2.exe: PE32 i386 NT4, 41 imports, 0 exports, SHA256 57736d0eb97d0c6f6675f536ac1a3ef22b71cafd60842c957b6a08a76933cf41
+gcc/bin/mingw32-gcc.exe: PE32 i386 NT4, 41 imports, 0 exports, SHA256 57736d0eb97d0c6f6675f536ac1a3ef22b71cafd60842c957b6a08a76933cf41
+gcc/bin/zlib1.dll: PE32 i386 NT4, 48 imports, 78 exports, SHA256 c19872d6a4d85f2d38ee4b7751a83e4b129d8321d0d75732a48a024501377e2f
+gcc/libexec/gcc/mingw32/4.7.2/cc1.exe: PE32 i386 NT4, 247 imports, 0 exports, SHA256 6c7fe1c79db0a866a5417989b36d9e9b173b1b2d7b4ac66016ab1486de697966
+gcc/libexec/gcc/mingw32/4.7.2/collect2.exe: PE32 i386 NT4, 145 imports, 0 exports, SHA256 e158af0067eb1a0f4f1141d46c1c7a4d9e95c12e77d4fad59e0dd82bae76b2b6
+gcc/libexec/gcc/mingw32/4.7.2/install-tools/fixincl.exe: PE32 i386 NT4, 73 imports, 0 exports, SHA256 2a6af06c5646a2c9e390473218dd7f697dff71483da9e0dacba06b13af84e6b2
+gcc/libexec/gcc/mingw32/4.7.2/liblto_plugin-0.dll: PE32 i386 NT4, 81 imports, 85 exports, SHA256 e0bff043e7ddffda3626701933ee358bfacf1a76e8bcb425c1c79c7731fa41ea
+gcc/libexec/gcc/mingw32/4.7.2/lto-wrapper.exe: PE32 i386 NT4, 141 imports, 0 exports, SHA256 f6f5d839ad69d6e8127d86bb1a1aeb0087907d82cd227f73d6dc9fdbab9f69c6
+gcc/libexec/gcc/mingw32/4.7.2/lto1.exe: PE32 i386 NT4, 246 imports, 0 exports, SHA256 eece411b5a6a91f6972f1e545ac8a8fe797891ef32785cb47e9de74a23db7e98
+advapi32.dll: 3/3 system imports resolved, SHA256 24f85ef9aa77df50b1409e6fb271aa6fe09bea87c98a719e54a8ae9d5848565c
+kernel32.dll: 60/60 system imports resolved, SHA256 89739b63dfcf2e12d9750b82758df4598a5877dbfd6aa5272a4939ce01ee14a4
+msvcrt.dll: 155/155 system imports resolved, SHA256 10b7483ac554b79c81c1039332a846bbd3e2ecac742b4de41e1dee56db900ffc
+user32.dll: 1/1 system imports resolved, SHA256 6466cc2aaf88e120431851a87b9ae683700a190141f41ea48b3c0336857bc57e
+PASS 219 of 219 unique named system imports resolved

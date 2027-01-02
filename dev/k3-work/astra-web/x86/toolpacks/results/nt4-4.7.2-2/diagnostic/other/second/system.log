@@ -1,0 +1,24 @@
+post/c/gcctest/other/second/out/demo.exe: PE32 i386 NT4, 40 imports, 0 exports, SHA256 168cc880f7950dc89dc45f20d36c9d5ed6d38247f103d0525461360c018c660b
+post/c/gcctest/other/second/out/demo.dll: PE32 i386 NT4, 26 imports, 1 exports, SHA256 7434729148839621d9eb381269dd6029def82ff57dd67b320ecdb36f17997051
+post/c/gcctest/other/second/out/client.exe: PE32 i386 NT4, 38 imports, 0 exports, SHA256 453ccdb57af8ec60fd166f1723f6f6182093751927ade7d1733b2d4a781de338
+post/c/gcctest/other/second/out/sqlite.exe: PE32 i386 NT4, 98 imports, 0 exports, SHA256 de52d263a1ae626e6bee4f708cdf9d9477e44e7f0128c64ef8457a926b3636ed
+post/c/gcctest/other/second/out/threads.exe: PE32 i386 NT4, 84 imports, 0 exports, SHA256 56fd85460f4c60a8e4797c8bdcfeae9e4bd4b69e706d5bb9693058e62512b333
+post/c/gcctest/other/second/out/static.exe: PE32 i386 NT4, 361 imports, 0 exports, SHA256 675e70f7d65aeb90e22a80a0428d1e18bc37109bc526e6f4e2508225b9ccc4c1
+post/c/gcctest/other/second/out/lmx_full.dll: PE32 i386 NT4, 718 imports, 57258 exports, SHA256 c05a4cba923b1d558025ac7a3bca9c3e43430625bfeddcc1c0a3c7c16e82e5ad
+post/c/gcctest/other/second/out/full.exe: PE32 i386 NT4, 72 imports, 0 exports, SHA256 ce76d0b3a39227ddaabb7672caea5be9539f3470fd5605fb3c248e0893d59957
+post/c/gcctest/other/second/probe.exe: PE32 i386 NT4, 62 imports, 0 exports, SHA256 1979f6826848daa55d1f024245c4bfa5d62057b8d8f17145de88b573365888c2
+advapi32.dll: 40/40 system imports resolved, SHA256 24f85ef9aa77df50b1409e6fb271aa6fe09bea87c98a719e54a8ae9d5848565c
+comdlg32.dll: 3/3 system imports resolved, SHA256 d0853260d11b5c1d10bd51f773497f39e605c9b7f9088c7ce77f30d87af2c9d2
+gdi32.dll: 24/24 system imports resolved, SHA256 efe7a071263375bffee7bdeaa9d38edcf393a954575fa5dd91df7b0e1314925f
+imm32.dll: 11/11 system imports resolved, SHA256 1d98c658b131569bf1cfce637f7412a47d9b29864d31df5e671981d2235be4e8
+kernel32.dll: 221/221 system imports resolved, SHA256 89739b63dfcf2e12d9750b82758df4598a5877dbfd6aa5272a4939ce01ee14a4
+msvcrt.dll: 218/218 system imports resolved, SHA256 10b7483ac554b79c81c1039332a846bbd3e2ecac742b4de41e1dee56db900ffc
+ole32.dll: 11/11 system imports resolved, SHA256 68e0a106ab42a90e25eeebb568eac0521d4e2ffbe44f3ac75a070f7a3681f3a0
+oleaut32.dll: 1/1 system imports resolved, SHA256 b34a300b2dd2b8a2946a451549202e8f9705aa38c19a4e2d73ab684cd93736c0
+rpcrt4.dll: 1/1 system imports resolved, SHA256 41e0a7fc32115798e07f0a51f85a535f2477bee8ae7425278be7594672b0c4ef
+shell32.dll: 9/9 system imports resolved, SHA256 540793e73845b00f9b3100f6f14936baf924b3d545578165b25b3f7f88781d8b
+user32.dll: 138/138 system imports resolved, SHA256 6466cc2aaf88e120431851a87b9ae683700a190141f41ea48b3c0336857bc57e
+version.dll: 3/3 system imports resolved, SHA256 62965086419485d69cab7b2568411dc2f402e23960320ea3cb8c6e4413873846
+winmm.dll: 3/3 system imports resolved, SHA256 1e8272362a43d668fd4a502d4b5397db0d1980c2b316201186b8bc1e7a451121
+ws2_32.dll: 48/48 system imports resolved, SHA256 276c8ed43d1cd8f4d92b6496718a4557737a9e2d213bad2fd3e61fff2abc6ca1
+PASS 731 of 731 unique named system imports resolved

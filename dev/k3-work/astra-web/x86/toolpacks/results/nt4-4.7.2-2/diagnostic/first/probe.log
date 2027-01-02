@@ -1,0 +1,14 @@
+Windows 4.0 build 1381 Service Pack 6, architecture 0
+NT 4.0 SP6a x86 Q246009 Installed=1
+Signed catalogue matches E:\mirror\modules.lmx (708 bytes)
+Compiler 4.7.2, installed at C:\GCCTEST\first\data\modules\gcc@4.7.2-2
+cc1.exe -> c:/gcctest/first/data/modules/gcc@4.7.2-2/bin/../libexec/gcc/mingw32/4.7.2/cc1.exe
+collect2.exe -> c:/gcctest/first/data/modules/gcc@4.7.2-2/bin/../libexec/gcc/mingw32/4.7.2/collect2.exe
+as.exe -> as
+ld.exe -> ld
+crt2.o -> c:/gcctest/first/data/modules/gcc@4.7.2-2/bin/../lib/gcc/mingw32/4.7.2/../../../crt2.o
+dllcrt2.o -> c:/gcctest/first/data/modules/gcc@4.7.2-2/bin/../lib/gcc/mingw32/4.7.2/../../../dllcrt2.o
+libgcc.a -> c:/gcctest/first/data/modules/gcc@4.7.2-2/bin/../lib/gcc/mingw32/4.7.2/libgcc.a
+libwinpthread.a -> c:/gcctest/first/data/modules/gcc@4.7.2-2/bin/../lib/gcc/mingw32/4.7.2/../../../libwinpthread.a
+libatomic.a -> c:/gcctest/first/data/modules/gcc@4.7.2-2/bin/../lib/gcc/mingw32/4.7.2/../../../libatomic.a
+PASS NT4 SP6a, catalogue, compiler and library paths

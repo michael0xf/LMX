@@ -1,0 +1,6 @@
+List 2027-01-02 / 2 from E:\mirror, target windows-i686
+Install gcc 4.7.2-2 (windows-i686), 23369950 bytes, GPL-3.0-or-later + notices
+Destination C:\GCCTEST\other\second/data/modules/gcc@4.7.2-2
+Folder E:\mirror/tools/gcc472n2.zip
+Verified E:\mirror/tools/gcc472n2.zip
+Installed gcc 4.7.2-2 at C:\GCCTEST\other\second/data/modules/gcc@4.7.2-2/bin/gcc.exe

@@ -1,0 +1,7 @@
+Windows NT 4.0, transcription of the modal dialog during lmx.exe check
+C:\GCCTEST\first and C:\GCCRETRY\first
+
+lmx.exe - Entry Point Not Found
+
+The procedure entry point _strtoui64 could not be located in the
+dynamic link library msvcrt.dll.

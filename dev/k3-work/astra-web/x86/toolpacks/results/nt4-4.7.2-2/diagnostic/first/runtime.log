@@ -1,0 +1,52 @@
+Running original client full.exe
+Checking bindings
+Resolved all 57258 named DLL exports
+Checking SQLite
+Checking LZ4 and Zstd
+Checking miniz
+Checking Klib
+Checking OpenSSL
+Checking TLS context
+Failed: ssl
+full.exe returned nonzero
+Running original static.exe again
+Checking bindings
+Checking SQLite
+Checking LZ4 and Zstd
+Checking miniz
+Checking Klib
+Checking OpenSSL
+Checking TLS context
+Failed: ssl
+static.exe returned nonzero
+        1 file(s) copied.
+Diagnostic static
+OpenSSL_version_num=305000a0
+TLS_client_method=OK SSL_CTX_new=NULL GetLastError=2148073497
+OpenSSL 1c8000ba error:1C8000BA:Provider routines::entropy source strength too weak
+OpenSSL 1c8000bd error:1C8000BD:Provider routines::error retrieving entropy
+OpenSSL 1200006c error:1200006C:random number generator::error instantiating drbg
+OpenSSL 1c8000ba error:1C8000BA:Provider routines::entropy source strength too weak
+OpenSSL 1c8000bd error:1C8000BD:Provider routines::error retrieving entropy
+OpenSSL 1200006c error:1200006C:random number generator::error instantiating drbg
+OpenSSL 0a080024 error:0A080024:SSL routines::reason(36)
+version=OpenSSL 3.5.10 1 Dec 2026
+RAND_status=0
+OpenSSL 1c8000ba error:1C8000BA:Provider routines::entropy source strength too weak
+OpenSSL 1c8000bd error:1C8000BD:Provider routines::error retrieving entropy
+OpenSSL 1200006c error:1200006C:random number generator::error instantiating drbg
+Diagnostic DLL
+OpenSSL_version_num=305000a0
+TLS_client_method=OK SSL_CTX_new=NULL GetLastError=2148073497
+OpenSSL 1c8000ba error:1C8000BA:Provider routines::entropy source strength too weak
+OpenSSL 1c8000bd error:1C8000BD:Provider routines::error retrieving entropy
+OpenSSL 1200006c error:1200006C:random number generator::error instantiating drbg
+OpenSSL 1c8000ba error:1C8000BA:Provider routines::entropy source strength too weak
+OpenSSL 1c8000bd error:1C8000BD:Provider routines::error retrieving entropy
+OpenSSL 1200006c error:1200006C:random number generator::error instantiating drbg
+OpenSSL 0a080024 error:0A080024:SSL routines::reason(36)
+version=OpenSSL 3.5.10 1 Dec 2026
+RAND_status=0
+OpenSSL 1c8000ba error:1C8000BA:Provider routines::entropy source strength too weak
+OpenSSL 1c8000bd error:1C8000BD:Provider routines::error retrieving entropy
+OpenSSL 1200006c error:1200006C:random number generator::error instantiating drbg

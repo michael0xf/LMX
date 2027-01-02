@@ -1,0 +1,5 @@
+Testing c:\gcctest\first
+FAIL compact c:\gcctest\first
+The syntax of the command is incorrect.
+Usage: run.cmd COMPACT FULLDIR MIRROR NEW_WORK [VERSION]
+The syntax of the command is incorrect.

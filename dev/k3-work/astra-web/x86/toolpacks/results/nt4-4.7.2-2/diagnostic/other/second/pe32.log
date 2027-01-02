@@ -1,0 +1,31 @@
+as.exe: PE32 NT4, 116 imports, 0 exports
+cc.exe: PE32 NT4, 41 imports, 0 exports
+cpp.exe: PE32 NT4, 144 imports, 0 exports
+gcc.exe: PE32 NT4, 144 imports, 0 exports
+gcov.exe: PE32 NT4, 126 imports, 0 exports
+ld.exe: PE32 NT4, 121 imports, 0 exports
+libgcc_s_dw2-1.dll: PE32 NT4, 34 imports, 121 exports
+libgmp-10.dll: PE32 NT4, 49 imports, 530 exports
+libmpc-2.dll: PE32 NT4, 128 imports, 95 exports
+libmpfr-1.dll: PE32 NT4, 97 imports, 339 exports
+mingw32-cc.exe: PE32 NT4, 41 imports, 0 exports
+mingw32-gcc-4.7.2.exe: PE32 NT4, 41 imports, 0 exports
+mingw32-gcc.exe: PE32 NT4, 41 imports, 0 exports
+zlib1.dll: PE32 NT4, 48 imports, 78 exports
+cc1.exe: PE32 NT4, 247 imports, 0 exports
+collect2.exe: PE32 NT4, 145 imports, 0 exports
+fixincl.exe: PE32 NT4, 73 imports, 0 exports
+liblto_plugin-0.dll: PE32 NT4, 81 imports, 85 exports
+lto-wrapper.exe: PE32 NT4, 141 imports, 0 exports
+lto1.exe: PE32 NT4, 246 imports, 0 exports
+GCC: 20 images, 6 packaged DLLs, all imports resolved
+demo.exe: PE32 NT4, 40 imports, 0 exports
+demo.dll: PE32 NT4, 26 imports, 1 exports
+client.exe: PE32 NT4, 38 imports, 0 exports
+sqlite.exe: PE32 NT4, 98 imports, 0 exports
+threads.exe: PE32 NT4, 84 imports, 0 exports
+lmx_full.dll: PE32 NT4, 718 imports, 57258 exports
+Full: 57258 named exports match r34, no new system imports
+full.exe: PE32 NT4, 72 imports, 0 exports
+static.exe: PE32 NT4, 361 imports, 0 exports
+NT4_DLLS: verified 758 named system imports against guest exports

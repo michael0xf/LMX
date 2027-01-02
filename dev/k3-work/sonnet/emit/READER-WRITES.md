@@ -66,4 +66,10 @@ list is remade either way, unless the root's list gets room to grow (not part of
 does not begin while R runs. Steps 2 to 5 on the released 234. After each step, against one base: generations equal, the graph printed byte for byte as the step before, start, peak,
 rest.
 
+**After the break (2 January 2027; the break was the weekly limit).** The history was rewritten: old hashes are void, 233 is `034847e3d`. 234 is not out, its tree is built anew
+(`/tmp/k3-tree-opus-gn234`). On the earlier 234 (before the break, helper, `judge-copy/TABLE-unreached.md`): 43 records reached by nothing at the start, 45 after a program's text,
+24 dead name rows after it; the translator's dead name rows are 0 there (T2 in). The list of those records by the place that makes them was queued and its outputs went with `/tmp`:
+helper makes it again on gn234's tool, with step 1's counts (they moved from haiku to helper, opus). haiku writes the programs with a refused text (step 3's judge); finder lists the
+memory that is no LMX record (S4) and the places where a text is refused. Code from step 2 on only over the released 234; `builder.lm2` is mine then.
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

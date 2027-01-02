@@ -1,0 +1,367 @@
+list	interpreter: searches by name while the path runs (Names\arena_slot\lookup, arena_level_name_*, lexical/only)
+kind	file	line	method	text
+2-interp-search-by-name	interpreter.lm2	119	immutable\Interpreter\frame_name_to_ref_ref\place	if: level != 0 && level >= deepest && Names\arena_slot\lookup(arena slots + at) = name
+2-interp-search-by-name	interpreter.lm2	137	immutable\Interpreter\frame_slot_name_to_ref_ref\declared	if: frame\declarers[at] = (cast: (@) slot) && Names\arena_slot\lookup(arena slots + at) = name
+2-interp-search-by-name	interpreter.lm2	284	immutable\Interpreter\state_position_to_int\from_caller	name :@KernelLmx Names\arena_slot\lookup(arena slots + position)
+2-interp-search-by-name	interpreter.lm2	387	immutable\Interpreter\arena_holder_name_to_ref_ref\contexted	if: (field = Printer\field\record || field = Printer\field\declaration || field = Printer\field\atom) && Names\arena_slot\lookup(arena cells + at) = n
+2-interp-search-by-name	interpreter.lm2	397	immutable\Interpreter\arena_level_name_to_ref_ref	arena_level_name_to_ref_ref:
+2-interp-search-by-name	interpreter.lm2	408	immutable\Interpreter\arena_level_name_to_ref_ref\lined	found :@@ Interpreter\arena_level_name_to_ref_ref\line(arena (cast: (@KernelLmx) cells[at]) name)
+2-interp-search-by-name	interpreter.lm2	419	immutable\Interpreter\arena_level_name_to_ref_ref\line	word :@KernelLmx Names\arena_slot\lookup(arena lines + at)
+2-interp-search-by-name	interpreter.lm2	422	immutable\Interpreter\arena_level_name_to_ref_ref\line	if: length(sides) = 2U && Names\arena_slot\lookup(arena (cast: (@@) sides\storage)) = name
+2-interp-search-by-name	interpreter.lm2	427	immutable\Interpreter\arena_level_name_to_ref_ref\line\else	under :@@ Interpreter\arena_level_name_to_ref_ref\line(arena sides name)
+2-interp-search-by-name	interpreter.lm2	441	immutable\Interpreter\arena_slot_to_int_context\block	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	447	immutable\Interpreter\arena_slot_to_int_context\typed	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	492	immutable\Interpreter\state_name_to_ref_ref\visible	if: (of\joined & ((cast: (ulonglong) 1) << of_at)) != 0ULL && of\level[of_at] != 0 && Names\arena_slot\lookup(state\arena of_slots + of_at) = name
+2-interp-search-by-name	interpreter.lm2	527	immutable\Interpreter\state_name_to_ref_ref\member_above	cut_name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) here))
+2-interp-search-by-name	interpreter.lm2	533	immutable\Interpreter\state_name_to_ref_ref\member_above	head_name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+2-interp-search-by-name	interpreter.lm2	539	immutable\Interpreter\state_name_to_ref_ref\member_above	if: Printer\arena_place\field(arena pair_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena pair_cell) 
+2-interp-search-by-name	interpreter.lm2	541	immutable\Interpreter\state_name_to_ref_ref\member_above	if: length(pair) = 2U && Names\arena_slot\lookup(arena (cast: (@@) pair\storage)) = name
+2-interp-search-by-name	interpreter.lm2	553	immutable\Interpreter\state_name_to_ref_ref\declared_in_graph	cut_name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) here))
+2-interp-search-by-name	interpreter.lm2	559	immutable\Interpreter\state_name_to_ref_ref\declared_in_graph	if: Printer\arena_place\field(arena cells + at) = Printer\field\record && Names\arena_slot\lookup(arena cells + at) = name
+2-interp-search-by-name	interpreter.lm2	562	immutable\Interpreter\state_name_to_ref_ref\declared_in_graph	lined_here :@@ Interpreter\arena_level_name_to_ref_ref\lined(arena here name)
+2-interp-search-by-name	interpreter.lm2	573	immutable\Interpreter\state_name_to_ref_ref\written_above	cut_name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) here))
+2-interp-search-by-name	interpreter.lm2	579	immutable\Interpreter\state_name_to_ref_ref\written_above	if: Names\arena_slot\lookup(arena cells + at) = name && Printer\arena_place\field(arena cells + at) = Printer\field\declaration
+2-interp-search-by-name	interpreter.lm2	631	immutable\Interpreter\state_name_asked_met_to_int\near	word :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+2-interp-search-by-name	interpreter.lm2	683	immutable\Interpreter\state_name_asked_met_to_int\joined	word_of :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) given_by))
+2-interp-search-by-name	interpreter.lm2	730	immutable\Interpreter\state_name_index_to_ref_ref\occurrence	if: level = standing && Names\arena_slot\lookup(state\arena slots + i) = name
+2-interp-search-by-name	interpreter.lm2	766	immutable\Interpreter\state_name_to_int\selected	if: level = standing && Names\arena_slot\lookup(state\arena slots + earlier) = name
+2-interp-search-by-name	interpreter.lm2	801	immutable\Interpreter\state_group_to_ref_InterpreterFrame\owning	own_name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) group))
+2-interp-search-by-name	interpreter.lm2	808	immutable\Interpreter\state_group_to_ref_InterpreterFrame\owning	cut_name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) above))
+2-interp-search-by-name	interpreter.lm2	825	immutable\Interpreter\structure_name_to_ref_lmx\field	if: Names\arena_slot\lookup(arena cells + at) = name && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+2-interp-search-by-name	interpreter.lm2	847	immutable\Interpreter\structure_name_to_size_t\times	if: Names\arena_slot\lookup(arena cells + at) = name && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+2-interp-search-by-name	interpreter.lm2	877	immutable\Interpreter\state_base_name_to_ref_lmx\pointed	if: Names\arena_slot\lookup(arena cells + at) = name
+2-interp-search-by-name	interpreter.lm2	951	immutable\Interpreter\state_base_step_several_to_int\several	return: Interpreter\state_base_method_name_to_int\several(state base Names\arena_slot\lookup(arena step))
+2-interp-search-by-name	interpreter.lm2	963	immutable\Interpreter\state_base_step_to_ref_ref\occurrence	named :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) holder\storage) + 1U)
+2-interp-search-by-name	interpreter.lm2	983	immutable\Interpreter\state_base_step_to_ref_lmx\reached	step_name :@KernelLmx Names\arena_slot\lookup(arena step)
+2-interp-search-by-name	interpreter.lm2	996	immutable\Interpreter\state_base_step_to_ref_lmx\reached	if: Names\arena_slot\lookup(arena named_cells + named_at) = step_name && Printer\arena_place\field(arena named_cells + named_at) = Printer\field\decla
+2-interp-search-by-name	interpreter.lm2	1036	immutable\Interpreter\state_base_step_to_ref_lmx\reached	name :@KernelLmx Names\arena_slot\lookup(arena asked)
+2-interp-search-by-name	interpreter.lm2	1062	immutable\Interpreter\state_slot_word_to_ref_ref\operand	label :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	1192	immutable\Interpreter\state_type_to_ref_lmx_record\registered	above :@KernelLmx Names\arena_address\lookup(arena (cast: (@) owner\parent))
+2-interp-search-by-name	interpreter.lm2	1195	immutable\Interpreter\state_type_to_ref_lmx_record\registered	word :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) owner\storage))
+2-interp-search-by-name	interpreter.lm2	1225	immutable\Interpreter\state_holder_place_type_itself_to_int\walked	word :@KernelLmx Names\arena_slot\lookup(arena steps + i)
+2-interp-search-by-name	interpreter.lm2	1303	immutable\Interpreter\state_slot_root_callee_inputs_to_int\registered	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	1310	immutable\Interpreter\state_slot_root_callee_inputs_to_int\registered	target :size_t Interpreter\state_group_label_number_to_size_t\position(state named_in Names\arena_slot\lookup(arena cells) 0U)
+2-interp-search-by-name	interpreter.lm2	1352	immutable\Interpreter\state_actuals_to_int\positional	word :@KernelLmx Names\arena_slot\lookup(arena stands)
+2-interp-search-by-name	interpreter.lm2	1409	immutable\Interpreter\state_callee_actuals_labels_to_int\handed	sys_group :@KernelLmx Names\arena_address\lookup(arena (cast: (@) callee\parent))
+2-interp-search-by-name	interpreter.lm2	1414	immutable\Interpreter\state_callee_actuals_labels_to_int\handed	around_group :@KernelLmx Names\arena_address\lookup(arena (cast: (@) callee\parent\parent))
+2-interp-search-by-name	interpreter.lm2	1424	immutable\Interpreter\state_callee_actuals_labels_to_int\handed	first_word :@KernelLmx Names\arena_slot\lookup(arena member_cells + m)
+2-interp-search-by-name	interpreter.lm2	1469	immutable\Interpreter\state_callee_actuals_labels_to_int\handed	inside :@KernelLmx Names\arena_slot\lookup(arena inner)
+2-interp-search-by-name	interpreter.lm2	1479	immutable\Interpreter\state_callee_actuals_labels_to_int\handed	given :@KernelLmx Names\arena_slot\lookup(arena stands)
+2-interp-search-by-name	interpreter.lm2	1494	immutable\Interpreter\state_callee_actuals_labels_to_int\handed\else	label := Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
+2-interp-search-by-name	interpreter.lm2	1499	immutable\Interpreter\state_callee_actuals_labels_to_int\handed	label := Names\arena_slot\lookup(arena cells + at)
+2-interp-search-by-name	interpreter.lm2	1703	immutable\Interpreter\state_holder_last_to_int\called	named :@KernelLmx Names\arena_slot\lookup(arena steps + last)
+2-interp-search-by-name	interpreter.lm2	1712	immutable\Interpreter\state_holder_last_to_int\called\else	base :@KernelLmx Interpreter\state_name_to_ref_lmx\begun(state Names\arena_slot\lookup(arena steps))
+2-interp-search-by-name	interpreter.lm2	1731	immutable\Interpreter\state_holder_last_to_int\called\else	if: Printer\arena_place\field(arena members + member) = Printer\field\record && Names\arena_slot\lookup(arena members + member) = named
+2-interp-search-by-name	interpreter.lm2	1740	immutable\Interpreter\state_holder_last_to_int\called	if: (callee = 0 || callee\parent = 0) && Walk\arena_group_name_to_int\cut(state\arena state\frame\group Names\arena_slot\lookup(arena steps)) != 0
+2-interp-search-by-name	interpreter.lm2	1791	immutable\Interpreter\state_slot_to_ref_lmx_aimed\named	label :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	1801	immutable\Interpreter\state_slot_to_ref_lmx_aimed\named	name := Names\arena_slot\lookup(arena (cast: (@@) over\storage))
+2-interp-search-by-name	interpreter.lm2	2030	immutable\Interpreter\state_holder_to_int\recorded	start :@KernelLmx Names\arena_slot\lookup(arena steps)
+2-interp-search-by-name	interpreter.lm2	2066	immutable\Interpreter\state_holder_to_int\begun	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inside) ""cast"") = 0 && Interpreter\state_slot_to_int\calling(state inside) = 0"
+2-interp-search-by-name	interpreter.lm2	2088	immutable\Interpreter\state_holder_to_int\begun	bracketed :@KernelLmx Names\arena_slot\lookup(arena steps)
+2-interp-search-by-name	interpreter.lm2	2180	immutable\Interpreter\state_holder_to_int\based	start :@KernelLmx Names\arena_slot\lookup(arena first)
+2-interp-search-by-name	interpreter.lm2	2214	immutable\Interpreter\state_holder_to_int\based\else	asked_name :@KernelLmx Names\arena_slot\lookup(arena steps + 1)
+2-interp-search-by-name	interpreter.lm2	2235	immutable\Interpreter\state_holder_to_int\declared_address	start :@KernelLmx Names\arena_slot\lookup(arena steps)
+2-interp-search-by-name	interpreter.lm2	2245	immutable\Interpreter\state_holder_to_int\declared_address	last :@KernelLmx Names\arena_slot\lookup(arena steps + length(holder) - 1U)
+2-interp-search-by-name	interpreter.lm2	2250	immutable\Interpreter\state_holder_to_int\declared_address	if: Names\arena_slot\lookup(arena cells + at) = last
+2-interp-search-by-name	interpreter.lm2	2259	immutable\Interpreter\state_holder_to_int\declared_address	if: length(declared) != 3U || Printer\arena_place\field(arena parts + 2U) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_s
+2-interp-search-by-name	interpreter.lm2	2307	immutable\Interpreter\state_holder_to_int\reached	group_member := Walk\state_square_name_to_ref_lmx\member(walking_square base Names\arena_slot\lookup(arena closing) (cast: (@KernelLmx) closing@))
+2-interp-search-by-name	interpreter.lm2	2325	immutable\Interpreter\state_holder_to_int\reached\else	last :@KernelLmx Names\arena_slot\lookup(arena steps + length(holder) - 1U)
+2-interp-search-by-name	interpreter.lm2	2344	immutable\Interpreter\state_holder_to_int\reached\else	if: Printer\arena_place\field(arena cells + at) = Printer\field\record && Names\arena_slot\lookup(arena cells + at) = last
+2-interp-search-by-name	interpreter.lm2	2348	immutable\Interpreter\state_holder_to_int\reached\else\else	group_here :int (cast: (int) (Printer\arena_place\field(arena cells + at) = Printer\field\frame && Names\arena_slot\lookup(arena cells + at) = group_h
+2-interp-search-by-name	interpreter.lm2	2354	immutable\Interpreter\state_holder_to_int\reached\else\else	if: written_here != 0 && Names\arena_slot\lookup(arena cells + at) = last
+2-interp-search-by-name	interpreter.lm2	2362	immutable\Interpreter\state_holder_to_int\reached\else\else	if: Printer\arena_place\field(arena member_cells + m) = Printer\field\frame && Names\arena_slot\lookup(arena member_cells + m) != 0 && Printer\arena_n
+2-interp-search-by-name	interpreter.lm2	2364	immutable\Interpreter\state_holder_to_int\reached\else\else	if: length(pair) = 2U && Names\arena_slot\lookup(arena (cast: (@@) pair\storage)) = last && (Printer\arena_place\field(arena (cast: (@@) pair\storage)
+2-interp-search-by-name	interpreter.lm2	2372	immutable\Interpreter\state_holder_to_int\reached\else	found := Interpreter\arena_level_name_to_ref_ref\lined(arena base last)
+2-interp-search-by-name	interpreter.lm2	2374	immutable\Interpreter\state_holder_to_int\reached\else	if: length(holder) = 2U || Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena steps)) = 0
+2-interp-search-by-name	interpreter.lm2	2383	immutable\Interpreter\state_holder_to_int\reached	found := Interpreter\arena_holder_label_kind_to_ref_ref\sourced(arena base Names\arena_slot\lookup(arena steps + (length(holder) - 1U)) @given_by)
+2-interp-search-by-name	interpreter.lm2	2411	immutable\Interpreter\state_holder_to_ref_lmx\headed	word := Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	2415	immutable\Interpreter\state_holder_to_ref_lmx\headed	word := Names\arena_slot\lookup(arena (cast: (@@) parts\storage) + 1U)
+2-interp-search-by-name	interpreter.lm2	2421	immutable\Interpreter\state_holder_to_ref_lmx\headed	over :@KernelLmx Names\arena_slot\lookup(arena before)
+2-interp-search-by-name	interpreter.lm2	2494	immutable\Interpreter\state_slot_name_to_ref_ref\held	if: frame\declarers[at] = (cast: (@) slot) && Names\arena_slot\lookup(state\arena old + at) = name
+2-interp-search-by-name	interpreter.lm2	2519	immutable\Interpreter\state_slot_name_record_to_int\declare	if: frame\declarers[position] = (cast: (@) slot) && Names\arena_slot\lookup(arena old + position) = name
+2-interp-search-by-name	interpreter.lm2	2815	immutable\Interpreter\state_type_to_int\header	"return: (cast: (int) (owner != 0 && Printer\arena_name_word\equals(state\arena Names\arena_address\lookup(state\arena (cast: (@) owner)) ""KernelLmx"") "
+2-interp-search-by-name	interpreter.lm2	2916	immutable\Interpreter\state_name_to_ref_lmx\own	if: Names\arena_slot\lookup(arena cells + at) = name && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+2-interp-search-by-name	interpreter.lm2	3002	immutable\Interpreter\state_cell_to_int_const\bound	here := Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(state\arena cell))
+2-interp-search-by-name	interpreter.lm2	3021	immutable\Interpreter\state_cell_to_int_const\bound	if: Printer\arena_place\field(state\arena cells + at_cell) = Printer\field\frame && Printer\arena_name_word\equals(state\arena Names\arena_slot\lookup
+2-interp-search-by-name	interpreter.lm2	3037	immutable\Interpreter\state_cell_to_int_const\bound	headed :@KernelLmx Names\arena_slot\lookup(state\arena ups + u)
+2-interp-search-by-name	interpreter.lm2	3060	immutable\Interpreter\state_cell_to_int_const\bound	answer := Walk\state_name_to_int_const\bound(walking Names\arena_slot\lookup(state\arena cell))
+2-interp-search-by-name	interpreter.lm2	3198	immutable\Interpreter\state_word_to_ref_lmx\by_path\else	if: length(word) != 1U || Printer\arena_place\field(arena only) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup
+2-interp-search-by-name	interpreter.lm2	3210	immutable\Interpreter\state_word_to_ref_lmx\by_path\else	ats := Interpreter\word_to_size_t\raised(Names\arena_slot\lookup(arena cell))
+2-interp-search-by-name	interpreter.lm2	3214	immutable\Interpreter\state_word_to_ref_lmx\by_path\else	step :@KernelLmx Names\arena_slot\lookup(arena cell)
+2-interp-search-by-name	interpreter.lm2	3311	immutable\Interpreter\state_slot_to_ref_lmx\based_address	word :@KernelLmx Names\arena_slot\lookup(arena steps)
+2-interp-search-by-name	interpreter.lm2	3317	immutable\Interpreter\state_slot_to_ref_lmx\based_address	named :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) first\storage))
+2-interp-search-by-name	interpreter.lm2	3321	immutable\Interpreter\state_slot_to_ref_lmx\based_address	here :@KernelLmx Builder\arena_level_name_to_ref_lmx\upward(arena above_here named)
+2-interp-search-by-name	interpreter.lm2	3326	immutable\Interpreter\state_slot_to_ref_lmx\based_address	here := Builder\arena_level_name_to_ref_lmx\only(arena here Names\arena_slot\lookup(arena steps + at))
+2-interp-search-by-name	interpreter.lm2	3333	immutable\Interpreter\state_slot_to_ref_lmx\structured	single :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	3337	immutable\Interpreter\state_slot_to_ref_lmx\structured	return: Builder\arena_level_name_to_ref_lmx\upward(arena above_here single)
+2-interp-search-by-name	interpreter.lm2	3340	immutable\Interpreter\state_slot_to_ref_lmx\structured	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	3350	immutable\Interpreter\state_slot_to_ref_lmx\structured	start :@KernelLmx Names\arena_slot\lookup(arena steps)
+2-interp-search-by-name	interpreter.lm2	3356	immutable\Interpreter\state_slot_to_ref_lmx\structured	base := Builder\arena_level_name_to_ref_lmx\only(arena base Names\arena_slot\lookup(arena steps + at))
+2-interp-search-by-name	interpreter.lm2	3378	immutable\Interpreter\state_slot_to_ref_lmx\instance_at	word_at :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	3386	immutable\Interpreter\state_slot_to_ref_lmx\resulting	called_as :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	3396	immutable\Interpreter\state_slot_to_ref_lmx\resulting\else	base :@KernelLmx Interpreter\state_name_to_ref_lmx\begun(state Names\arena_slot\lookup(arena steps))
+2-interp-search-by-name	interpreter.lm2	3405	immutable\Interpreter\state_slot_to_ref_lmx\resulting\else	callee := Interpreter\state_base_name_to_ref_lmx\stepped(state base Names\arena_slot\lookup(arena steps + length(over) - 1U))
+2-interp-search-by-name	interpreter.lm2	3438	immutable\Interpreter\state_slot_to_ref_lmx\told	unreached_name :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	3471	immutable\Interpreter\state_slot_to_ref_lmx\told	word :@KernelLmx Names\arena_address\lookup(arena (cast: (@) holder))
+2-interp-search-by-name	interpreter.lm2	3474	immutable\Interpreter\state_slot_to_ref_lmx\told	assign_name :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	3536	immutable\Interpreter\state_slot_to_ref_lmx\of_element	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	3540	immutable\Interpreter\state_slot_to_ref_lmx\of_element	word := Names\arena_slot\lookup(arena under)
+2-interp-search-by-name	interpreter.lm2	3568	immutable\Interpreter\state_slot_to_ref_lmx\spelled	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	3922	immutable\Interpreter\state_type_slot_object_to_int\given	if: Printer\arena_place\field(arena slot) = Printer\field\frame && Names\arena_slot\lookup(arena slot) != 0 && Printer\arena_name_word\equals(arena Na
+2-interp-search-by-name	interpreter.lm2	3947	immutable\Interpreter\state_type_slot_object_to_int\given	if: source = 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena sl
+2-interp-search-by-name	interpreter.lm2	4012	immutable\Interpreter\state_slot_to_int_entry\value	if: Printer\arena_place\field(arena slot) != Printer\field\frame || Names\arena_slot\lookup(arena slot) = 0
+2-interp-search-by-name	interpreter.lm2	4017	immutable\Interpreter\state_slot_to_int_entry\value	sign :@KernelLmx Operations\list_name_to_ref_lmx\sign(state\list Names\arena_slot\lookup(arena slot))
+2-interp-search-by-name	interpreter.lm2	4024	immutable\Interpreter\state_slot_to_int_entry\indexed	label :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	4360	immutable\Interpreter\state_type_slot_to_int\written	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	4440	immutable\Interpreter\state_type_model_slot_to_int\listed	addressed :int (cast: (int) (Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slo
+2-interp-search-by-name	interpreter.lm2	4484	immutable\Interpreter\state_slot_type_to_int_sized\computed	of_element :@KernelLmx Builder\arena_word\base(arena Names\arena_slot\lookup(arena head_slots + 2U))
+2-interp-search-by-name	interpreter.lm2	4667	immutable\Interpreter\state_type_slot_to_int_unaddressed\unaddressed	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	4679	immutable\Interpreter\state_slot_to_int_declared_array\itself	named :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	4740	immutable\Interpreter\state_slot_to_int_call\material	label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+2-interp-search-by-name	interpreter.lm2	4744	immutable\Interpreter\state_slot_to_int_call\material	named :@KernelLmx Names\arena_slot\lookup(arena sides)
+2-interp-search-by-name	interpreter.lm2	4806	immutable\Interpreter\state_slot_to_int_slice\written	marked :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	4811	immutable\Interpreter\state_slot_to_int_slice\written	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	4819	immutable\Interpreter\state_slot_to_int_slice\written	part :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+2-interp-search-by-name	interpreter.lm2	4831	immutable\Interpreter\state_slot_to_int_slice\chained	first_word :@KernelLmx Names\arena_slot\lookup(arena cells)
+2-interp-search-by-name	interpreter.lm2	4889	immutable\Interpreter\state_slot_source_from_count_step_to_int_slice\taken	label :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	4929	immutable\Interpreter\state_slot_source_from_count_step_to_int_slice\chain	first_word :@KernelLmx Names\arena_slot\lookup(arena cells)
+2-interp-search-by-name	interpreter.lm2	5010	immutable\Interpreter\state_holder_from_to_int_marks\counted	word :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+2-interp-search-by-name	interpreter.lm2	5034	immutable\Interpreter\state_holder_from_start_stop_step_flags_to_int_bounds\taken	part :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+2-interp-search-by-name	interpreter.lm2	5094	immutable\Interpreter\state_target_value_broadcast_to_int_slice\stored	list_word :@KernelLmx Names\arena_slot\lookup(arena value)
+2-interp-search-by-name	interpreter.lm2	5322	immutable\Interpreter\state_type_value_to_longlong\bare	called :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) node))
+2-interp-search-by-name	interpreter.lm2	5638	immutable\Interpreter\state_slot_to_ref_byte\array_reached	"if: Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ""\\"") = 0"
+2-interp-search-by-name	interpreter.lm2	5651	immutable\Interpreter\state_slot_to_ref_byte\array_reached	"if: Printer\arena_place\field(arena last) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena last) ""var@"") !="
+2-interp-search-by-name	interpreter.lm2	5657	immutable\Interpreter\state_slot_to_ref_byte\array_reached	name :@KernelLmx Names\arena_slot\lookup(arena last)
+2-interp-search-by-name	interpreter.lm2	5662	immutable\Interpreter\state_slot_to_ref_byte\array_reached	if: Names\arena_slot\lookup(arena cells + at) = name && Printer\arena_place\field(arena cells + at) = Printer\field\record
+2-interp-search-by-name	interpreter.lm2	5677	immutable\Interpreter\state_slot_to_ref_byte\pointed	"if: Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ""var@"") ="
+2-interp-search-by-name	interpreter.lm2	5683	immutable\Interpreter\state_slot_to_ref_byte\pointed	named :@KernelLmx Names\arena_slot\lookup(arena operand)
+2-interp-search-by-name	interpreter.lm2	5698	immutable\Interpreter\state_slot_to_ref_byte\own	named :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	5711	immutable\Interpreter\state_slot_to_ref_byte\arrayed	named :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	5738	immutable\Interpreter\state_type_slot_to_int_placed\computed	if: Printer\arena_place\field(arena node) = Printer\field\frame && Names\arena_slot\lookup(arena node) != 0 && Printer\arena_name_word\equals(arena Na
+2-interp-search-by-name	interpreter.lm2	5898	immutable\Interpreter\state_slot_to_int\literal_list	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	5913	immutable\Interpreter\state_slot_to_int\call_list	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	5925	immutable\Interpreter\state_slot_to_int\cleanup	return: (cast: (int) (Printer\arena_place\field(state\arena slot) = Printer\field\frame && Printer\arena_name_word\equals(state\arena Names\arena_slot
+2-interp-search-by-name	interpreter.lm2	5927	immutable\Interpreter\state_slot_to_int\postcondition	return: (cast: (int) (Printer\arena_place\field(state\arena slot) = Printer\field\frame && Printer\arena_name_word\equals(state\arena Names\arena_slot
+2-interp-search-by-name	interpreter.lm2	5947	immutable\Interpreter\state_slot_to_int\subscript	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	5959	immutable\Interpreter\state_slot_to_int\subscript	word := Names\arena_slot\lookup(arena under)
+2-interp-search-by-name	interpreter.lm2	5973	immutable\Interpreter\state_slot_to_int\code_like	sign :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	6042	immutable\Interpreter\state_slot_to_int\calling	arrow_named :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	6051	immutable\Interpreter\state_slot_to_int\calling	named :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	6063	immutable\Interpreter\state_slot_to_int\behind_group	marked :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	6074	immutable\Interpreter\state_slot_to_int\behind_group	word :@KernelLmx Names\arena_slot\lookup(arena first)
+2-interp-search-by-name	interpreter.lm2	6081	immutable\Interpreter\state_slot_to_int\evaluated_address	"if: Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ""@"") = 0"
+2-interp-search-by-name	interpreter.lm2	6094	immutable\Interpreter\state_slot_to_int\evaluated_address	word :@KernelLmx Names\arena_slot\lookup(arena operand)
+2-interp-search-by-name	interpreter.lm2	6124	immutable\Interpreter\state_slot_to_int\occurred	named :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) holder\storage) + 1U)
+2-interp-search-by-name	interpreter.lm2	6523	immutable\Interpreter\state_slot_to_int\aligned	kind := Interpreter\state_word_to_ref_lmx\typed(state Names\arena_slot\lookup(arena slot))
+2-interp-search-by-name	interpreter.lm2	6584	immutable\Interpreter\state_slot_to_int\element	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	6594	immutable\Interpreter\state_slot_to_int\element	word := Names\arena_slot\lookup(arena pair)
+2-interp-search-by-name	interpreter.lm2	6610	immutable\Interpreter\state_slot_to_int\element	if: Printer\arena_place\field(arena fields + next) = Printer\field\record && Names\arena_slot\lookup(arena fields + next) = named
+2-interp-search-by-name	interpreter.lm2	6810	immutable\Interpreter\state_slot_to_int\statement	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	6845	immutable\Interpreter\state_slot_to_int\statement	if: Printer\arena_place\field(arena aimed_cell) = Printer\field\atom && Names\arena_slot\lookup(arena aimed_cell) != 0
+2-interp-search-by-name	interpreter.lm2	6846	immutable\Interpreter\state_slot_to_int\statement	state\flow_label := Names\arena_slot\lookup(arena aimed_cell)
+2-interp-search-by-name	interpreter.lm2	6858	immutable\Interpreter\state_slot_to_int\statement	named_kind :@KernelLmx Names\arena_slot\lookup(arena named_cell)
+2-interp-search-by-name	interpreter.lm2	6936	immutable\Interpreter\state_slot_to_int\statement	state\thrown := Names\arena_slot\lookup(arena failure)
+2-interp-search-by-name	interpreter.lm2	6965	immutable\Interpreter\state_slot_to_int\statement	if: cell_kind = Printer\field\frame && Interpreter\word_to_size_t\raised(Names\arena_slot\lookup(arena slot)) > 1U
+2-interp-search-by-name	interpreter.lm2	7049	immutable\Interpreter\state_slot_to_int\computed	type_word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	7068	immutable\Interpreter\state_slot_to_int\computed	if: cell_kind = Printer\field\frame || (cell_kind = Printer\field\atom && Names\arena_slot\lookup(arena slot) != 0)
+2-interp-search-by-name	interpreter.lm2	7071	immutable\Interpreter\state_slot_to_int\computed	said_word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	7096	immutable\Interpreter\state_slot_to_int\computed	placed_here := Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena asked_cell))
+2-interp-search-by-name	interpreter.lm2	7130	immutable\Interpreter\state_slot_to_int\computed	arrow_name :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	7200	immutable\Interpreter\state_slot_to_int\computed	if: what = Builder\cells\declaration && Names\arena_slot\lookup(arena slot) != 0
+2-interp-search-by-name	interpreter.lm2	7204	immutable\Interpreter\state_slot_to_int\computed	held_place :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena slot))
+2-interp-search-by-name	interpreter.lm2	7212	immutable\Interpreter\state_slot_to_int\computed	named :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	7282	immutable\Interpreter\state_slot_to_int\computed	numeral_name :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	7307	immutable\Interpreter\state_slot_to_int\computed	written_as :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	7407	immutable\Interpreter\state_slot_to_int\operated	name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) holder))
+2-interp-search-by-name	interpreter.lm2	7516	immutable\Interpreter\state_slot_to_int\called	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	7554	immutable\Interpreter\state_slot_to_int\called	if: Printer\arena_place\field(arena of_name) = Printer\field\atom && Names\arena_slot\lookup(arena of_name) != 0 && Interpreter\state_slot_to_ref_byte
+2-interp-search-by-name	interpreter.lm2	7627	immutable\Interpreter\state_slot_to_int\called	if: Printer\arena_place\field(arena measured_at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena measured_
+2-interp-search-by-name	interpreter.lm2	7671	immutable\Interpreter\state_slot_to_int\called	if: Printer\arena_place\field(arena measured_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena measure
+2-interp-search-by-name	interpreter.lm2	7693	immutable\Interpreter\state_slot_to_int\called	plain_path :int (cast: (int) (Printer\arena_place\field(arena by_path) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\
+2-interp-search-by-name	interpreter.lm2	7752	immutable\Interpreter\state_slot_to_int\called	"if: Printer\arena_place\field(arena deeper) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena deeper) ""\\"") "
+2-interp-search-by-name	interpreter.lm2	7754	immutable\Interpreter\state_slot_to_int\called	if: length(under) > 1U && state\frame != 0 && Interpreter\frame_name_to_ref_ref\place(arena state\frame Names\arena_slot\lookup(arena (cast: (@@) unde
+2-interp-search-by-name	interpreter.lm2	7757	immutable\Interpreter\state_slot_to_int\called	source :@@ Interpreter\state_name_to_ref_ref\declared_in_graph(state Names\arena_slot\lookup(arena steps))
+2-interp-search-by-name	interpreter.lm2	7759	immutable\Interpreter\state_slot_to_int\called	source := Interpreter\state_name_to_ref_ref\member_above(state Names\arena_slot\lookup(arena steps))
+2-interp-search-by-name	interpreter.lm2	7814	immutable\Interpreter\state_slot_to_int\called	start :@KernelLmx Names\arena_slot\lookup(arena steps)
+2-interp-search-by-name	interpreter.lm2	7840	immutable\Interpreter\state_slot_to_int\called	if: Interpreter\structure_name_to_size_t\times(arena base Names\arena_slot\lookup(arena steps + length(holder) - 1U)) > 1U
+2-interp-search-by-name	interpreter.lm2	7842	immutable\Interpreter\state_slot_to_int\called	callee := Interpreter\state_base_name_to_ref_lmx\stepped(state base Names\arena_slot\lookup(arena steps + length(holder) - 1U))
+2-interp-search-by-name	interpreter.lm2	7854	immutable\Interpreter\state_slot_to_int\called	field_name :@KernelLmx Names\arena_slot\lookup(arena steps + length(holder) - 1U)
+2-interp-search-by-name	interpreter.lm2	7859	immutable\Interpreter\state_slot_to_int\called	if: Names\arena_slot\lookup(arena field_cells + field_at) = field_name && Printer\arena_place\field(arena field_cells + field_at) = Printer\field\reco
+2-interp-search-by-name	interpreter.lm2	7902	immutable\Interpreter\state_slot_to_int\called\else	own_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) callee))
+2-interp-search-by-name	interpreter.lm2	7903	immutable\Interpreter\state_slot_to_int\called\else	above_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) callee\parent))
+2-interp-search-by-name	interpreter.lm2	7908	immutable\Interpreter\state_slot_to_int\called\else	if: Names\arena_slot\lookup(arena of_own + own_at) = own_name && Printer\arena_place\field(arena of_own + own_at) = Printer\field\frame
+2-interp-search-by-name	interpreter.lm2	7924	immutable\Interpreter\state_slot_to_int\called	of_at :@KernelLmx Names\arena_slot\lookup(arena at_slot)
+2-interp-search-by-name	interpreter.lm2	7931	immutable\Interpreter\state_slot_to_int\called	first_step :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) walked\storage))
+2-interp-search-by-name	interpreter.lm2	7950	immutable\Interpreter\state_slot_to_int\called	there :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena at_slot))
+2-interp-search-by-name	interpreter.lm2	8067	immutable\Interpreter\state_slot_to_int\called	said :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) holder\storage))
+2-interp-search-by-name	interpreter.lm2	8082	immutable\Interpreter\state_slot_to_int\called	sign_of :@KernelLmx Names\arena_slot\lookup(arena part_of)
+2-interp-search-by-name	interpreter.lm2	8086	immutable\Interpreter\state_slot_to_int\called	over :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) under_of\storage))
+2-interp-search-by-name	interpreter.lm2	8112	immutable\Interpreter\state_slot_to_int\typed_of	here :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena cells))
+2-interp-search-by-name	interpreter.lm2	8118	immutable\Interpreter\state_slot_to_int\typed_of	stands_at :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena cells))
+2-interp-search-by-name	interpreter.lm2	8180	immutable\Interpreter\state_slot_to_int\sized	here :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena cells))
+2-interp-search-by-name	interpreter.lm2	8223	immutable\Interpreter\state_slot_to_int\sized	record_kind := Interpreter\state_word_to_ref_lmx\typed(state Names\arena_slot\lookup(arena cells))
+2-interp-search-by-name	interpreter.lm2	8230	immutable\Interpreter\state_slot_to_int\sized	said :@KernelLmx Names\arena_slot\lookup(arena cells)
+2-interp-search-by-name	interpreter.lm2	8265	immutable\Interpreter\state_slot_to_int\calls_free	name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) holder))
+2-interp-search-by-name	interpreter.lm2	8376	immutable\Interpreter\state_slot_to_int\casted	if: kind = 0 && Printer\arena_place\field(arena typed_at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena 
+2-interp-search-by-name	interpreter.lm2	8377	immutable\Interpreter\state_slot_to_int\casted	of_c :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) ((cast: (@KernelLmx) typed_at@))\storage))
+2-interp-search-by-name	interpreter.lm2	8586	immutable\Interpreter\state_slot_to_int\declared_of\else	name := Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	8617	immutable\Interpreter\state_slot_to_int\zero_blocked	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	8644	immutable\Interpreter\state_slot_to_int\blocked	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	8714	immutable\Interpreter\state_slot_to_int\targeted	single :int Interpreter\state_name_to_int\selected(state Names\arena_slot\lookup(arena slot))
+2-interp-search-by-name	interpreter.lm2	8717	immutable\Interpreter\state_slot_to_int\targeted	found :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena slot))
+2-interp-search-by-name	interpreter.lm2	8721	immutable\Interpreter\state_slot_to_int\targeted	outer :@@ Interpreter\state_name_to_ref_ref\declared_in_graph(state Names\arena_slot\lookup(arena slot))
+2-interp-search-by-name	interpreter.lm2	8730	immutable\Interpreter\state_slot_to_int\targeted	made :int Interpreter\state_slot_name_record_to_int\declare(state outer Names\arena_slot\lookup(arena slot) own)
+2-interp-search-by-name	interpreter.lm2	8735	immutable\Interpreter\state_slot_to_int\targeted	found := Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena slot))
+2-interp-search-by-name	interpreter.lm2	8737	immutable\Interpreter\state_slot_to_int\targeted	found := Interpreter\state_name_to_ref_ref\written_above(state Names\arena_slot\lookup(arena slot))
+2-interp-search-by-name	interpreter.lm2	8740	immutable\Interpreter\state_slot_to_int\targeted	"if: found = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ""success"") != 0"
+2-interp-search-by-name	interpreter.lm2	8749	immutable\Interpreter\state_slot_to_int\targeted	allowed :int Interpreter\state_name_to_int\written_here(state Names\arena_slot\lookup(arena slot))
+2-interp-search-by-name	interpreter.lm2	8757	immutable\Interpreter\state_slot_to_int\targeted	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ""\\"") != 0"
+2-interp-search-by-name	interpreter.lm2	8761	immutable\Interpreter\state_slot_to_int\targeted	"if: Printer\arena_place\field(arena deeper) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena deeper) ""\\"") "
+2-interp-search-by-name	interpreter.lm2	8763	immutable\Interpreter\state_slot_to_int\targeted	if: length(under) > 1U && state\frame != 0 && Interpreter\frame_name_to_ref_ref\place(arena state\frame Names\arena_slot\lookup(arena (cast: (@@) unde
+2-interp-search-by-name	interpreter.lm2	8766	immutable\Interpreter\state_slot_to_int\targeted	source :@@ Interpreter\state_name_to_ref_ref\declared_in_graph(state Names\arena_slot\lookup(arena (cast: (@@) holder\storage)))
+2-interp-search-by-name	interpreter.lm2	8768	immutable\Interpreter\state_slot_to_int\targeted	source := Interpreter\state_name_to_ref_ref\member_above(state Names\arena_slot\lookup(arena (cast: (@@) holder\storage)))
+2-interp-search-by-name	interpreter.lm2	8781	immutable\Interpreter\state_slot_to_int\targeted	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ""var@"") = 0 || length(holder) != 1U"
+2-interp-search-by-name	interpreter.lm2	8861	immutable\Interpreter\state_slot_to_int\addressed	if: length(holder) = 1U && Printer\arena_place\field(arena (cast: (@@) holder\storage)) = Printer\field\frame && Printer\arena_name_word\equals(arena 
+2-interp-search-by-name	interpreter.lm2	8865	immutable\Interpreter\state_slot_to_int\addressed	single :int Interpreter\state_name_to_int\selected(state Names\arena_slot\lookup(arena (cast: (@@) holder\storage)))
+2-interp-search-by-name	interpreter.lm2	8868	immutable\Interpreter\state_slot_to_int\addressed	found :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena (cast: (@@) holder\storage)))
+2-interp-search-by-name	interpreter.lm2	8871	immutable\Interpreter\state_slot_to_int\addressed	model :@KernelLmx Interpreter\state_name_to_ref_lmx\modeled(state Names\arena_slot\lookup(arena (cast: (@@) holder\storage)))
+2-interp-search-by-name	interpreter.lm2	8872	immutable\Interpreter\state_slot_to_int\addressed	if: model = 0 && Walk\arena_group_name_to_int\cut(state\arena state\frame\group Names\arena_slot\lookup(arena (cast: (@@) holder\storage))) != 0
+2-interp-search-by-name	interpreter.lm2	8913	immutable\Interpreter\state_slot_to_int\fronted	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	8938	immutable\Interpreter\state_slot_to_int\pathed	one_name :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) path\storage))
+2-interp-search-by-name	interpreter.lm2	8981	immutable\Interpreter\state_slot_to_int\pathed	last :@KernelLmx Names\arena_slot\lookup(arena last_step)
+2-interp-search-by-name	interpreter.lm2	8997	immutable\Interpreter\state_slot_to_int\pathed\else	if: Printer\arena_place\field(arena cells + at) = Printer\field\record && Names\arena_slot\lookup(arena cells + at) = last
+2-interp-search-by-name	interpreter.lm2	9002	immutable\Interpreter\state_slot_to_int\pathed\else	found := Interpreter\arena_level_name_to_ref_ref\lined(arena base last)
+2-interp-search-by-name	interpreter.lm2	9005	immutable\Interpreter\state_slot_to_int\pathed\else	if: Interpreter\state_holder_to_ref_lmx\headed(state path) = 0 && (length(path) = 2U || Interpreter\state_name_to_ref_ref\visible(state Names\arena_sl
+2-interp-search-by-name	interpreter.lm2	9064	immutable\Interpreter\state_slot_to_int\grouped\else	"if: Printer\arena_place\field(arena right) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena right) ""\\"") !="
+2-interp-search-by-name	interpreter.lm2	9067	immutable\Interpreter\state_slot_to_int\grouped\else	called :@KernelLmx Names\arena_slot\lookup(arena answering)
+2-interp-search-by-name	interpreter.lm2	9235	immutable\Interpreter\state_slot_to_int\assigned	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	9296	immutable\Interpreter\state_slot_to_int\assigned_place	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	9308	immutable\Interpreter\state_slot_to_int\assigned_place	given_head :@KernelLmx Names\arena_slot\lookup(arena cells + 1U)
+2-interp-search-by-name	interpreter.lm2	9439	immutable\Interpreter\state_slot_to_int\assigned_place	head :@KernelLmx Names\arena_slot\lookup(arena written_cell)
+2-interp-search-by-name	interpreter.lm2	9453	immutable\Interpreter\state_slot_to_int\stepped	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	9580	immutable\Interpreter\state_slot_to_int\eached	named_item :@KernelLmx Names\arena_slot\lookup(arena element_at)
+2-interp-search-by-name	interpreter.lm2	9592	immutable\Interpreter\state_slot_to_int\eached	declared_there :@@ Interpreter\state_name_to_ref_ref\declared_in_graph(state Names\arena_slot\lookup(arena cells + 1U))
+2-interp-search-by-name	interpreter.lm2	9779	immutable\Interpreter\state_slot_to_int\supplied	held :@@ Interpreter\frame_name_to_ref_ref\place(arena state\frame Names\arena_slot\lookup(arena cells + at))
+2-interp-search-by-name	interpreter.lm2	9839	immutable\Interpreter\state_slot_to_int\answered	if: Printer\arena_place\field(state\arena said_cells) = Printer\field\atom && Types\arena_spelling\system(state\arena Names\arena_slot\lookup(state\ar
+2-interp-search-by-name	interpreter.lm2	9960	immutable\Interpreter\state_slot_to_ref_ref_link\read	"if: Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ""var@"") ="
+2-interp-search-by-name	interpreter.lm2	9968	immutable\Interpreter\state_slot_to_ref_ref_link\read	named :@KernelLmx Names\arena_slot\lookup(arena inner)
+2-interp-search-by-name	interpreter.lm2	10019	immutable\Interpreter\state_holder_depth_to_int\written	if: Printer\arena_place\field(arena cells + 2U) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + 2
+2-interp-search-by-name	interpreter.lm2	10025	immutable\Interpreter\state_holder_depth_to_int\written	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena pair) ""depth"") = 0"
+2-interp-search-by-name	interpreter.lm2	10048	immutable\Interpreter\state_array_operand_to_int\evaluated	if: object = 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena sl
+2-interp-search-by-name	interpreter.lm2	10052	immutable\Interpreter\state_array_operand_to_int\evaluated	"if: Printer\arena_place\field(arena last) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena last) ""var@"") !="
+2-interp-search-by-name	interpreter.lm2	10369	immutable\Interpreter\state_named_block_to_int\acts	"if: what = Builder\cells\operation && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells) ""\\"") = 0 && Printer\arena_name_word\e"
+2-interp-search-by-name	interpreter.lm2	10498	immutable\Interpreter\state_path_to_ref_lmx\block	if: Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena steps)) != 0
+2-interp-search-by-name	interpreter.lm2	10500	immutable\Interpreter\state_path_to_ref_lmx\block	base :@KernelLmx Interpreter\state_name_to_ref_lmx\modeled(state Names\arena_slot\lookup(arena steps))
+2-interp-search-by-name	interpreter.lm2	10501	immutable\Interpreter\state_path_to_ref_lmx\block	last :@KernelLmx Names\arena_slot\lookup(arena steps + (length(path) - 1U))
+2-interp-search-by-name	interpreter.lm2	10506	immutable\Interpreter\state_path_to_ref_lmx\block	base := Interpreter\structure_name_to_ref_lmx\field(arena base Names\arena_slot\lookup(arena steps + at))
+2-interp-search-by-name	interpreter.lm2	10767	immutable\Interpreter\state_structure_to_int\step_list	"if: Printer\arena_name_word\equals(state\arena Names\arena_slot\lookup(state\arena cells + else_at) ""else"") != 0 && Printer\arena_place\field(state\ar"
+2-interp-search-by-name	interpreter.lm2	10827	immutable\Interpreter\state_structure_to_int\step_list	until_head :@KernelLmx Names\arena_slot\lookup(state\arena cells + at - 1U)
+2-interp-search-by-name	interpreter.lm2	10832	immutable\Interpreter\state_structure_to_int\step_list	if: length(until_body) = 1U && Printer\arena_place\field(state\arena (cast: (@@) until_body\storage)) = Printer\field\frame && Names\arena_slot\lookup
+2-interp-search-by-name	interpreter.lm2	10885	immutable\Interpreter\state_structure_to_int\step_list	paren_name :@KernelLmx Names\arena_slot\lookup(state\arena paren_inner)
+2-interp-search-by-name	interpreter.lm2	10946	immutable\Interpreter\state_structure_to_int\step_list	assign_word :@KernelLmx Names\arena_slot\lookup(state\arena cells + at)
+2-interp-search-by-name	interpreter.lm2	10990	immutable\Interpreter\state_container_to_int\filled\else\else	name := Names\arena_slot\lookup(arena cell)
+2-interp-search-by-name	interpreter.lm2	11028	immutable\Interpreter\state_structure_name_to_int\twice	word :@KernelLmx Names\arena_slot\lookup(arena cells + over)
+2-interp-search-by-name	interpreter.lm2	11034	immutable\Interpreter\state_structure_name_to_int\twice	if: Printer\arena_place\field(arena bodies + in_it) = Printer\field\frame && Names\arena_slot\lookup(arena bodies + in_it) = name
+2-interp-search-by-name	interpreter.lm2	11052	immutable\Interpreter\state_structure_name_at_to_ref_lmx\handler	word :@KernelLmx Names\arena_slot\lookup(arena cells + over)
+2-interp-search-by-name	interpreter.lm2	11058	immutable\Interpreter\state_structure_name_at_to_ref_lmx\handler	if: Printer\arena_place\field(arena bodies + in_it) = Printer\field\frame && Names\arena_slot\lookup(arena bodies + in_it) = name
+2-interp-search-by-name	interpreter.lm2	11111	immutable\Interpreter\state_group_holder_label_times_to_size_t\counted\else	if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena places + over)) = 0 && Names\arena_slot\lookup(arena
+2-interp-search-by-name	interpreter.lm2	11116	immutable\Interpreter\state_group_holder_label_times_to_size_t\counted\else\else	if: body = 0 && Printer\arena_place\field(arena places + over) = Printer\field\frame && Interpreter\state_group_label_marker_to_int\is_type(state grou
+2-interp-search-by-name	interpreter.lm2	11153	immutable\Interpreter\state_group_holder_label_seen_to_int\met\else	if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena places + over)) = 0
+2-interp-search-by-name	interpreter.lm2	11154	immutable\Interpreter\state_group_holder_label_seen_to_int\met\else	if: label != 0 && Names\arena_slot\lookup(arena places + over) = label
+2-interp-search-by-name	interpreter.lm2	11162	immutable\Interpreter\state_group_holder_label_seen_to_int\met\else\else	if: body = 0 && Printer\arena_place\field(arena places + over) = Printer\field\frame && Interpreter\state_group_label_marker_to_int\is_type(state grou
+2-interp-search-by-name	interpreter.lm2	11207	immutable\Interpreter\state_block_to_ref_lmx\untyped	"if: Printer\arena_name_word\equals(state\arena Names\arena_slot\lookup(state\arena first) "":="") = 0"
+2-interp-search-by-name	interpreter.lm2	11215	immutable\Interpreter\state_block_to_ref_lmx\modified	over_it :@KernelLmx Names\arena_slot\lookup(state\arena slot)
+2-interp-search-by-name	interpreter.lm2	11225	immutable\Interpreter\state_block_to_ref_lmx\body	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	11234	immutable\Interpreter\state_block_to_ref_lmx\body	if: length(holder) = 1U && Interpreter\word_to_size_t\raised(Names\arena_slot\lookup(arena deeper)) != 0U
+2-interp-search-by-name	interpreter.lm2	11248	immutable\Interpreter\state_block_to_ref_lmx\viewing	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	11264	immutable\Interpreter\state_block_to_ref_lmx\named	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	11272	immutable\Interpreter\state_block_to_ref_lmx\named	return: Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
+2-interp-search-by-name	interpreter.lm2	11275	immutable\Interpreter\state_block_to_ref_lmx\kind	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	11287	immutable\Interpreter\state_block_to_ref_lmx\kind	under :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) holder\storage))
+2-interp-search-by-name	interpreter.lm2	11329	immutable\Interpreter\state_group_same_from_count_to_int\described	state\root_procedure := (cast: (int) (group\parent = 0 || Names\arena_address\lookup(arena (cast: (@) group)) = 0))
+2-interp-search-by-name	interpreter.lm2	11350	immutable\Interpreter\state_group_to_ref_lmx\result_came	word :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) answers\storage))
+2-interp-search-by-name	interpreter.lm2	11383	immutable\Interpreter\state_group_holder_same_from_count_present_taken_result_to_int\filled	"if: inside = Interpreter\flows\next && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) ""required"") != 0"
+2-interp-search-by-name	interpreter.lm2	11391	immutable\Interpreter\state_group_holder_same_from_count_present_taken_result_to_int\filled	marker := Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena cells + at))
+2-interp-search-by-name	interpreter.lm2	11393	immutable\Interpreter\state_group_holder_same_from_count_present_taken_result_to_int\filled	of_call :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+2-interp-search-by-name	interpreter.lm2	11419	immutable\Interpreter\state_group_holder_same_from_count_present_taken_result_to_int\filled	if: body = 0 && what != Builder\cells\declaration && Printer\arena_place\field(arena cells + at) = Printer\field\frame && Interpreter\state_group_labe
+2-interp-search-by-name	interpreter.lm2	11438	immutable\Interpreter\state_group_holder_same_from_count_present_taken_result_to_int\filled	marker_word :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+2-interp-search-by-name	interpreter.lm2	11448	immutable\Interpreter\state_group_holder_same_from_count_present_taken_result_to_int\filled	if: Names\arena_slot\lookup(arena of_group + each) = marker_word && marked != 0
+2-interp-search-by-name	interpreter.lm2	11470	immutable\Interpreter\state_group_holder_same_from_count_present_taken_result_to_int\filled	if: length(answers) = 1U && Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena (cast: (@@) answers\storage)
+2-interp-search-by-name	interpreter.lm2	11504	immutable\Interpreter\state_group_label_from_count_present_to_ref_lmx\common\else	if: Printer\arena_place\field(arena cells + over) = Printer\field\frame && Names\arena_slot\lookup(arena cells + over) = label
+2-interp-search-by-name	interpreter.lm2	11566	immutable\Interpreter\state_type_value_to_int_route\modeled	named :@KernelLmx Names\arena_slot\lookup(arena members + k)
+2-interp-search-by-name	interpreter.lm2	11676	immutable\Interpreter\state_holder_to_int_required\supplied	marked_name :@KernelLmx Names\arena_slot\lookup(arena cells + mark_at)
+2-interp-search-by-name	interpreter.lm2	11680	immutable\Interpreter\state_holder_to_int_required\supplied	if: marked_name != 0 && Names\arena_slot\lookup(arena (cast: (@@) frame\declarers[input_at])) = marked_name
+2-interp-search-by-name	interpreter.lm2	11828	immutable\Interpreter\state_slot_same_position_from_count_to_int\filled	name :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	11852	immutable\Interpreter\state_slot_same_position_from_count_to_int\filled\else	if: same = 0 && name != 0 && state\frame\caller != 0 && state\frame\group != 0 && (state\frame\group\parent = 0 || Names\arena_address\lookup(arena (c
+2-interp-search-by-name	interpreter.lm2	11894	immutable\Interpreter\state_slot_same_position_from_count_to_int\computed_source	of_word :@KernelLmx Names\arena_slot\lookup(state\arena written_type)
+2-interp-search-by-name	interpreter.lm2	11954	immutable\Interpreter\state_slot_same_position_from_count_to_int\computed_source	if: Names\arena_slot\lookup(state\arena cells_of + each) = head && marked != 0
+2-interp-search-by-name	interpreter.lm2	12037	immutable\Interpreter\state_frame_method_to_int\at_call	name :@KernelLmx Names\arena_slot\lookup(arena slots + left)
+2-interp-search-by-name	interpreter.lm2	12104	immutable\Interpreter\state_slot_name_seen_to_int\overwrites	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	12111	immutable\Interpreter\state_slot_name_seen_to_int\overwrites	if: Printer\arena_place\field(arena cells) != Printer\field\atom || Names\arena_slot\lookup(arena cells) != name
+2-interp-search-by-name	interpreter.lm2	12124	immutable\Interpreter\state_slot_name_seen_to_int\reads	if: Names\arena_slot\lookup(arena slot) = name
+2-interp-search-by-name	interpreter.lm2	12126	immutable\Interpreter\state_slot_name_seen_to_int\reads	standing :@KernelLmx Interpreter\state_name_to_ref_lmx\modeled(state Names\arena_slot\lookup(arena slot))
+2-interp-search-by-name	interpreter.lm2	12140	immutable\Interpreter\state_slot_name_seen_to_int\reads	if: Names\arena_slot\lookup(arena (cast: (@@) written\storage) + 1U) = name
+2-interp-search-by-name	interpreter.lm2	12148	immutable\Interpreter\state_slot_name_seen_to_int\reads	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter.lm2	12175	immutable\Interpreter\state_slot_name_seen_to_int\reads	base :@KernelLmx Interpreter\state_name_to_ref_lmx\modeled(state Names\arena_slot\lookup(arena cells))
+2-interp-search-by-name	interpreter.lm2	12225	immutable\Interpreter\state_group_position_to_int\typed_by_input	if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena cells + at)) = 0
+2-interp-search-by-name	interpreter.lm2	12242	immutable\Interpreter\state_group_position_to_int\pointer_input	if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena cells + at)) = 0
+2-interp-search-by-name	interpreter.lm2	12280	immutable\Interpreter\state_group_position_to_ref_lmx\input_type	if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena cells + at)) = 0
+2-interp-search-by-name	interpreter.lm2	12307	immutable\Interpreter\state_group_position_to_ref_lmx\input_array	if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena cells + at)) = 0
+2-interp-search-by-name	interpreter.lm2	12451	immutable\Interpreter\state_group_holder_position_seen_to_int\bare\else	if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena places + over)) = 0
+2-interp-search-by-name	interpreter.lm2	12457	immutable\Interpreter\state_group_holder_position_seen_to_int\bare\else	pointed_name := Names\arena_slot\lookup(arena places + over)
+2-interp-search-by-name	interpreter.lm2	12466	immutable\Interpreter\state_group_holder_position_seen_to_int\bare\else\else	if: body = 0 && Printer\arena_place\field(arena places + over) = Printer\field\frame && Interpreter\state_group_label_marker_to_int\is_type(state grou
+2-interp-search-by-name	interpreter.lm2	12469	immutable\Interpreter\state_group_holder_position_seen_to_int\bare\else\else	head :@KernelLmx Names\arena_slot\lookup(arena places + over)
+2-interp-search-by-name	interpreter.lm2	12526	immutable\Interpreter\state_group_label_marker_to_int\called_in	if: Printer\arena_place\field(arena cell) = Printer\field\frame && Names\arena_slot\lookup(arena cell) = label
+2-interp-search-by-name	interpreter.lm2	12543	immutable\Interpreter\state_group_label_marker_to_int\is_type	if: Names\arena_slot\lookup(arena cells + over) = label && Printer\arena_place\field(arena cells + over) != Printer\field\frame
+2-interp-search-by-name	interpreter.lm2	12552	immutable\Interpreter\state_group_label_marker_to_int\is_type	if: Printer\arena_place\field(arena cells + headed_at) = Printer\field\frame && Names\arena_slot\lookup(arena cells + headed_at) = label
+2-interp-search-by-name	interpreter.lm2	12568	immutable\Interpreter\state_group_label_marker_to_int\is_type\else	if: Names\arena_slot\lookup(arena cells + at) = label && cells[at] != 0
+2-interp-search-by-name	interpreter.lm2	12671	immutable\Interpreter\state_group_method_to_int\started	method_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) method))
+2-interp-search-by-name	interpreter.lm2	12884	immutable\Interpreter\arena_code_deep_named_sum_to_ulonglong\added	told := (told ^ (cast: (ulonglong) (cast: (uintptr_t) Names\arena_slot\lookup(arena cells + at)))) * 1099511628211ULL
+2-interp-search-by-name	interpreter.lm2	12910	immutable\Interpreter\arena_holder_label_kind_to_ref_ref\sourced	word :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+2-interp-search-by-name	interpreter.lm2	12927	immutable\Interpreter\arena_holder_label_kind_to_ref_ref\sourced	mark :@KernelLmx Names\arena_slot\lookup(arena given + k)
+2-interp-search-by-name	interpreter.lm2	12931	immutable\Interpreter\arena_holder_label_kind_to_ref_ref\sourced	source :@KernelLmx Builder\arena_level_name_to_ref_lmx\upward(arena holder\parent Names\arena_slot\lookup(arena (cast: (@@) written\storage)))
+2-interp-search-by-name	interpreter.lm2	12937	immutable\Interpreter\arena_holder_label_kind_to_ref_ref\sourced	if: Names\arena_slot\lookup(arena items + j) = label
+2-interp-search-by-name	interpreter.lm2	13023	immutable\Interpreter\state_group_method_head_to_int\below	cut_name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) here))
+2-interp-search-by-name	interpreter.lm2	13029	immutable\Interpreter\state_group_method_head_to_int\below	label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+2-interp-search-by-name	interpreter.lm2	13204	immutable\Interpreter\state_level_to_ref_InterpreterOuter\asked	made\names[at] := (cast: (@) Names\arena_slot\lookup(arena cells + at))
+2-interp-search-by-name	interpreter.lm2	13239	immutable\Interpreter\state_group_method_code_head_to_int\gathered	label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+2-interp-search-by-name	interpreter.lm2	13256	immutable\Interpreter\state_group_method_code_head_to_int\gathered	cut_name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) here))
+2-interp-search-by-name	interpreter.lm2	13266	immutable\Interpreter\state_group_method_code_head_to_int\gathered	record := Interpreter\arena_level_name_to_ref_ref\line(arena (cast: (@KernelLmx) held[seen]) label)
+2-interp-search-by-name	interpreter.lm2	13278	immutable\Interpreter\state_group_method_code_head_to_int\gathered	cut_name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) level))
+2-interp-search-by-name	interpreter.lm2	13289	immutable\Interpreter\state_group_method_code_head_to_int\gathered	if: mine\blocks[own_at] = 2 && Interpreter\arena_level_name_to_ref_ref\line(arena (cast: (@KernelLmx) own_cells[own_at]) label) != 0
+2-interp-search-by-name	interpreter.lm2	13327	immutable\Interpreter\arena_code_name_to_int\declared	if: (kind = Printer\field\declaration || kind = Printer\field\record) && Names\arena_slot\lookup(arena cells + at) = name
+2-interp-search-by-name	interpreter.lm2	13351	immutable\Interpreter\arena_method_to_ref\fielded	its_label :@KernelLmx Names\arena_slot\lookup(arena cells)
+2-interp-search-by-name	interpreter.lm2	13372	immutable\Interpreter\arena_method_to_ref\hidden	its_label :@KernelLmx Names\arena_slot\lookup(arena cells)
+2-interp-search-by-name	interpreter.lm2	13392	immutable\Interpreter\arena_method_to_ref\coded	its_label :@KernelLmx Names\arena_slot\lookup(arena cells)
+2-interp-search-by-name	interpreter.lm2	13429	immutable\Interpreter\state_group_method_from_count_to_int\by_row	"if: Names\arena_slot\lookup(arena held_cells) = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena held_cells) ""row"") = 0"
+2-interp-search-by-name	interpreter.lm2	13639	immutable\Interpreter\arena_place_to_ref_lmx\labelled	word :@KernelLmx Names\arena_slot\lookup(arena place)
+2-interp-search-by-name	interpreter.lm2	13785	immutable\Interpreter\arena_group_method_arguments_result_rule_to_int\run	while: asked_root\parent != 0 && Names\arena_address\lookup(arena (cast: (@) asked_root)) != 0
+2-interp-search-by-name	interpreter.lm2	13863	immutable\Interpreter\state_slot_word_to_int\zero_of	"if: Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ""\\"") = 0"
+2-interp-search-by-name	interpreter.lm2	13867	immutable\Interpreter\state_slot_word_to_int\zero_of	"if: length(path) != 2U || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps) ""sys.c"") = 0 || Printer\arena_name_word\equals(are"
+2-interp-search-by-name	interpreter.lm2	13870	immutable\Interpreter\state_slot_word_to_int\zero_of	if: Printer\arena_place\field(arena steps + 1U) != Printer\field\frame || length(asked) != 1U || Names\arena_slot\lookup(arena (cast: (@@) asked\stora
+2-interp-search-by-name	interpreter.lm2	14139	immutable\Interpreter\arena_service_letter\answer	passed :@KernelLmx Names\arena_address\lookup(ground (cast: (@) parts[1]))
+2-interp-search-by-name	interpreter.lm2	14186	immutable\Interpreter\arena_service_letter\answer	name := Names\arena_address\lookup(ground (cast: (@) parts[1]))
+2-interp-search-by-name	interpreter_post.lm2	71	immutable\InterpreterPost\state_group_slot_to_int\declares	return: Walk\state_holder_name_body_to_int\declares(walking group Names\arena_slot\lookup(arena slot) (cast: (@KernelLmx) slot@))
+2-interp-search-by-name	interpreter_post.lm2	87	immutable\InterpreterPost\arena_graph_to_int\main	name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+2-interp-search-by-name	interpreter_post.lm2	138	immutable\InterpreterPost\arena_slot_to_int\tells	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+2-interp-search-by-name	interpreter_post.lm2	260	immutable\InterpreterPost\state_limits_wait_to_int\limited	if: length(limits) != 1U || Printer\arena_place\field(arena unit_slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot
+2-interp-search-by-name	interpreter_post.lm2	268	immutable\InterpreterPost\state_limits_wait_to_int\limited	declared := Names\arena_slot\lookup(arena setting)
+2-interp-search-by-name	interpreter_post.lm2	323	immutable\InterpreterPost\state_slot_wait_asking_to_int\row	"if: Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ""\\"") = 0"
+2-interp-search-by-name	interpreter_post.lm2	335	immutable\InterpreterPost\state_slot_wait_asking_to_int\row	first := Interpreter\state_name_to_ref_lmx\modeled(state Names\arena_slot\lookup(arena steps))
+2-interp-search-by-name	interpreter_post.lm2	341	immutable\InterpreterPost\state_slot_wait_asking_to_int\row	control :int (cast: (int) (answer = 0 && count = from + 1U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps + (count - 1U))
+2-interp-search-by-name	interpreter_post.lm2	403	immutable\InterpreterPost\state_actuals_to_int_control\controlled	"if: Printer\arena_place\field(arena valued) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena valued) "":="") "
+2-interp-search-by-name	interpreter_post.lm2	406	immutable\InterpreterPost\state_actuals_to_int_control\controlled	label := Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
+2-interp-search-by-name	interpreter_post.lm2	448	immutable\InterpreterPost\state_ask_to_int\filled	if: Exchange\ask_name\step(ask Names\arena_slot\lookup(arena steps + at)) != 0
+2-interp-search-by-name	interpreter_post.lm2	458	immutable\InterpreterPost\state_ask_to_int\filled	"if: Printer\arena_place\field(arena valued) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena valued) "":="") "
+2-interp-search-by-name	interpreter_post.lm2	462	immutable\InterpreterPost\state_ask_to_int\filled	label := Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
+2-interp-search-by-name	interpreter_debug.lm2	112	immutable\InterpreterDebug\point_cell\visible	if: row\index + 1U < length(owner) && Printer\arena_place\field(arena slot + 1U) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\a
+2-interp-search-by-name	interpreter_debug.lm2	128	immutable\InterpreterDebug\point_cell\visible	name :@KernelLmx Names\arena_slot\lookup(arena cell)
+2-interp-search-by-name	interpreter_debug.lm2	498	immutable\InterpreterDebug\state_letter_to_ref_lmx\written	if: held != 0 && (frame\level = 0 || (frame\level)[at] != 0) && Names\arena_address\lookup(arena (cast: (@) held)) = name
+2-interp-search-by-name	interpreter_debug.lm2	695	immutable\InterpreterDebug\arena_letter_name_to_int\found	label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+2-interp-search-by-name	interpreter_debug.lm2	699	immutable\InterpreterDebug\arena_letter_name_to_int\found	borne :@KernelLmx Names\arena_address\lookup(arena (cells + at)@)
+2-interp-search-by-name	interpreter_debug.lm2	931	immutable\InterpreterDebug\state_frame_text_to_int_placed\placed	name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) record))
+2-interp-search-by-name	interpreter_debug.lm2	971	immutable\InterpreterDebug\state_lmx_text_to_int\path	name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) node))
+2-interp-search-by-name	interpreter_debug.lm2	1073	immutable\InterpreterDebug\state_instance_field\record	name :@KernelLmx Names\arena_address\lookup(arena cell@)
+2-interp-search-by-name	interpreter_debug.lm2	1106	immutable\InterpreterDebug\state_instance_record\fixed	if: original = 0 || Names\arena_address\lookup(arena original) != Names\arena_address\lookup(arena place)
+2-interp-search-by-name	interpreter_debug.lm2	1129	immutable\InterpreterDebug\state_instance_index_text\describe	LowerOut\text_name_to_int\add(text Names\arena_address\lookup(arena (cast: (@) place)))
+2-interp-search-by-name	interpreter_debug.lm2	1145	immutable\InterpreterDebug\state_frame_record_to_int\fixed	name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) record))

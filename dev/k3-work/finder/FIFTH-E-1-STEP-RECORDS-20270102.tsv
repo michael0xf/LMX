@@ -1,0 +1,166 @@
+list	builder: where a written step is made (record with name type/field, or a lookup of the name when building)
+kind	file	line	method	text
+1-step-record	builder.lm2	134	immutable\Builder\arena_root_from\graph	steps[0]\structure := root
+1-step-record	builder.lm2	135	immutable\Builder\arena_root_from\graph	steps[0]\next := 0U
+1-step-record	builder.lm2	136	immutable\Builder\arena_root_from\graph	steps[0]\declaring := 0
+1-step-record	builder.lm2	137	immutable\Builder\arena_root_from\graph	steps[0]\declares := 0
+1-step-record	builder.lm2	165	immutable\Builder\arena_root_from\graph	steps[count]\structure := name
+1-step-record	builder.lm2	166	immutable\Builder\arena_root_from\graph	steps[count]\next := 0U
+1-step-record	builder.lm2	167	immutable\Builder\arena_root_from\graph	steps[count]\declaring := 2 * built
+1-step-record	builder.lm2	168	immutable\Builder\arena_root_from\graph	steps[count]\declares := 0
+1-step-record	builder.lm2	184	immutable\Builder\arena_root_from\graph	steps[parent]\declares := 1
+1-step-record	builder.lm2	186	immutable\Builder\arena_root_from\graph	steps[count]\structure := (cast: (@KernelLmx) slot@)
+1-step-record	builder.lm2	187	immutable\Builder\arena_root_from\graph	steps[count]\next := 0U
+1-step-record	builder.lm2	188	immutable\Builder\arena_root_from\graph	steps[count]\declares := 0
+1-step-record	builder.lm2	190	immutable\Builder\arena_root_from\graph	steps[count]\declaring := 2
+1-step-record	builder.lm2	193	immutable\Builder\arena_root_from\graph\else	steps[count]\declaring := Builder\arena_name_to_int\coloned(arena name)
+1-step-record	builder.lm2	194	immutable\Builder\arena_root_from\graph\else	if: steps[count]\declaring != 0
+1-step-record	builder.lm2	195	immutable\Builder\arena_root_from\graph\else	steps[parent]\declares := 1
+1-step-name-in-builder	builder.lm2	81	immutable\Builder\arena_root_from\owing	said :@KernelLmx Names\arena_slot\lookup(arena root_cells + k)
+1-step-name-in-builder	builder.lm2	162	immutable\Builder\arena_root_from\graph	name :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	builder.lm2	193	immutable\Builder\arena_root_from\graph\else	steps[count]\declaring := Builder\arena_name_to_int\coloned(arena name)
+1-step-name-in-builder	builder.lm2	384	immutable\Builder\arena_structure_slot\literal	spelling :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	builder.lm2	411	immutable\Builder\arena_level_index_to_int\typed	head :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	builder.lm2	419	immutable\Builder\arena_level_index_to_int\typed\else	next_head :@KernelLmx Names\arena_slot\lookup(arena under)
+1-step-name-in-builder	builder.lm2	452	immutable\Builder\arena_level_index_to_int\typed	"if: Printer\arena_place\field(arena here) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) "":="") = 0"
+1-step-name-in-builder	builder.lm2	505	immutable\Builder\arena_structure_at_word_bare_over_slot_declared_to_int\made	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner) ""\\"") = 0"
+1-step-name-in-builder	builder.lm2	511	immutable\Builder\arena_structure_at_word_bare_over_slot_declared_to_int\made	label :@KernelLmx Names\arena_slot\lookup(arena first)
+1-step-name-in-builder	builder.lm2	520	immutable\Builder\arena_structure_at_word_bare_over_slot_declared_to_int\made	reached := Builder\arena_level_name_to_ref_lmx\only(arena reached Names\arena_slot\lookup(arena first + step))
+1-step-name-in-builder	builder.lm2	619	immutable\Builder\arena_structure_at_to_int\waits	head :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	builder.lm2	625	immutable\Builder\arena_structure_at_to_int\waits	said :@KernelLmx Names\arena_slot\lookup(arena last)
+1-step-name-in-builder	builder.lm2	653	immutable\Builder\arena_structure_at_to_int\owed	zero :@KernelLmx Names\arena_slot\lookup(arena cells + 2U)
+1-step-name-in-builder	builder.lm2	735	immutable\Builder\arena_structure_at_to_int\aimed	written :@KernelLmx Names\arena_slot\lookup(arena cells + 1U)
+1-step-name-in-builder	builder.lm2	747	immutable\Builder\arena_structure_at_to_int\aimed	if: Printer\arena_place\field(arena cells + 2U) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + 2
+1-step-name-in-builder	builder.lm2	770	immutable\Builder\arena_structure_at_to_int\folded	word :@KernelLmx Names\arena_slot\lookup(arena cells + 1U)
+1-step-name-in-builder	builder.lm2	803	immutable\Builder\arena_structure_at_to_int\blocked	head :@KernelLmx Names\arena_slot\lookup(arena block_slot)
+1-step-name-in-builder	builder.lm2	812	immutable\Builder\arena_structure_at_to_int\blocked	"if: Printer\arena_place\field(arena here) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) "":="") = 0"
+1-step-name-in-builder	builder.lm2	818	immutable\Builder\arena_structure_at_to_int\blocked	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena two + 1U) ""@"") = 0 || length((cast: (@KernelLmx) two[1])) != 1U"
+1-step-name-in-builder	builder.lm2	959	immutable\Builder\arena_level_to_int\acts	verb :@KernelLmx Names\arena_slot\lookup(arena acting + on)
+1-step-name-in-builder	builder.lm2	970	immutable\Builder\arena_level_to_int\holds_method	name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+1-step-name-in-builder	builder.lm2	976	immutable\Builder\arena_level_to_int\holds_method	if: Printer\arena_place\field(arena inner + i) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner + i) 
+1-step-name-in-builder	builder.lm2	992	immutable\Builder\arena_l2_block_returns_to_int\holds	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cell) ""L2"") = 0"
+1-step-name-in-builder	builder.lm2	998	immutable\Builder\arena_l2_block_returns_to_int\holds	if: Printer\arena_place\field(arena inner + i) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner + i) 
+1-step-name-in-builder	builder.lm2	1017	immutable\Builder\arena_level_name_to_ref_lmx\only	if: Records\value\type_of((cast: (@byte) held[seen])) = Types\arena_to_ref_lmx\structure(arena) && Names\arena_slot\lookup(arena held + seen) = name
+1-step-name-in-builder	builder.lm2	1037	immutable\Builder\arena_level_name_to_ref_lmx\signed	if: Printer\arena_place\field(arena lines + line) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena lines + 
+1-step-name-in-builder	builder.lm2	1040	immutable\Builder\arena_level_name_to_ref_lmx\signed	if: length(pair) = 2U && Printer\arena_place\field(arena sides) = Printer\field\atom && Names\arena_slot\lookup(arena sides) = name
+1-step-name-in-builder	builder.lm2	1047	immutable\Builder\arena_level_name_to_ref_lmx\signed	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena sides + 1U) ""@"") = 0"
+1-step-name-in-builder	builder.lm2	1054	immutable\Builder\arena_level_name_to_ref_lmx\signed	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena first) ""\\"") = 0"
+1-step-name-in-builder	builder.lm2	1060	immutable\Builder\arena_level_name_to_ref_lmx\signed	met :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena here line 0 1 Names\arena_slot\lookup(arena first) @told_met)
+1-step-name-in-builder	builder.lm2	1065	immutable\Builder\arena_level_name_to_ref_lmx\signed	met := Builder\arena_level_name_to_ref_lmx\only(arena met Names\arena_slot\lookup(arena first + step))
+1-step-name-in-builder	builder.lm2	1078	immutable\Builder\arena_level_name_to_ref_lmx\answers	if: Printer\arena_place\field(arena parts + part) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena parts + 
+1-step-name-in-builder	builder.lm2	1090	immutable\Builder\arena_level_name_to_ref_lmx\upward	found := Builder\arena_level_name_to_ref_lmx\only(arena here name)
+1-step-name-in-builder	builder.lm2	1114	immutable\Builder\arena_cell_name_to_int\declaring	member :@KernelLmx Names\arena_slot\lookup(arena held + at)
+1-step-name-in-builder	builder.lm2	1212	immutable\Builder\arena_os_name_to_int\supplies	label :@KernelLmx Names\arena_slot\lookup(arena cells + i)
+1-step-name-in-builder	builder.lm2	1239	immutable\Builder\arena_scope_cells_to_int\scanned	label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+1-step-name-in-builder	builder.lm2	1279	immutable\Builder\arena_root_cells_to_int\seen_by_program	if: Names\arena_slot\lookup(arena cells + at) = name && cells[at] != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\st
+1-step-name-in-builder	builder.lm2	1344	immutable\Builder\arena_import_name_to_int\brings	label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+1-step-name-in-builder	builder.lm2	1407	immutable\Builder\arena_laid_to_int\any	label :@KernelLmx Names\arena_slot\lookup(arena cells + (length(top) - 1U))
+1-step-name-in-builder	builder.lm2	1412	immutable\Builder\arena_laid_to_int\any	label := Names\arena_slot\lookup(arena cells + (arena\system_end - 1U))
+1-step-name-in-builder	builder.lm2	1471	immutable\Builder\arena_package_to_ref_lmx\reached	label :@KernelLmx Names\arena_slot\lookup(arena cells + i)
+1-step-name-in-builder	builder.lm2	1575	immutable\Builder\arena_operand_source_to_ref_lmx\resolved	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	builder.lm2	1617	immutable\Builder\arena_operand_step_to_ref_lmx\at	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	builder.lm2	1637	immutable\Builder\arena_operand_step_to_ref_lmx\at	current := Builder\arena_member_structure_to_ref_lmx\named(arena current Names\arena_slot\lookup(arena cells + k) levels)
+1-step-name-in-builder	builder.lm2	1779	immutable\Builder\arena_operand_above_to_ref_lmx\imported	label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+1-step-name-in-builder	builder.lm2	1813	immutable\Builder\arena_above_cells_to_int\scanned	label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+1-step-name-in-builder	builder.lm2	2113	immutable\Builder\arena_row_to_int\fill	label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+1-step-name-in-builder	builder.lm2	2241	immutable\Builder\arena_row_import_to_int\brought	label :@KernelLmx Names\arena_slot\lookup(arena slot_of)
+1-step-name-in-builder	builder.lm2	2261	immutable\Builder\arena_scope_places_to_int\held	label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+1-step-name-in-builder	builder.lm2	2385	immutable\Builder\arena_level_name_to_int\imported	label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+1-step-name-in-builder	builder.lm2	2412	immutable\Builder\arena_level_slot_name_to_int\exposed	if: Names\arena_slot\lookup(arena cells + at) = name && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+1-step-name-in-builder	builder.lm2	2429	immutable\Builder\arena_structure\settle	word :@KernelLmx Names\arena_slot\lookup(arena @slots[k])
+1-step-name-in-builder	builder.lm2	2452	immutable\Builder\arena_structure\settle	if: Records\value\type_of((cast: (@byte) slots[i])) != Types\arena_to_ref_lmx\structure(arena) || Builder\arena_name_to_int\coloned(arena Names\arena_
+1-step-name-in-builder	builder.lm2	2525	immutable\Builder\arena_head_status_to_ref_lmx\classify\else\else	made := Builder\arena_word\base(arena Names\arena_slot\lookup(arena @slots[i]))
+1-step-name-in-builder	builder.lm2	2538	immutable\Builder\arena_head_status_to_ref_lmx\classify	if: Printer\arena_place\field(arena @slots[i - 2U]) = Printer\field\atom && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[
+1-step-name-in-builder	builder.lm2	2592	immutable\Builder\arena_head_status_to_ref_lmx\classify	ats :size_t Builder\arena_word_to_size_t\ats(arena Names\arena_slot\lookup(arena @slots[i - 1U]))
+1-step-name-in-builder	builder.lm2	2599	immutable\Builder\arena_head_status_to_ref_lmx\classify	while: first > 0U && Admission\arena_value_name\square(arena, (cast: (@byte) slots[first - 1U]), Names\arena_slot\lookup(arena @slots[first - 1U])) !=
+1-step-name-in-builder	builder.lm2	2681	immutable\Builder\arena_slot_depth_to_ref_lmx\pointed	return: Names\arena_slot\lookup(arena at)
+1-step-name-in-builder	builder.lm2	2682	immutable\Builder\arena_slot_depth_to_ref_lmx\pointed	label :@KernelLmx Names\arena_slot\lookup(arena at)
+1-step-name-in-builder	builder.lm2	2700	immutable\Builder\arena_slot_to_size_t\type_square	name :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	builder.lm2	2952	immutable\Builder\arena_square_names\walk	name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+1-step-name-in-builder	builder.lm2	3035	immutable\Builder\arena_slots_count_type\value	written_name :@KernelLmx Names\arena_slot\lookup(arena slots)
+1-step-name-in-builder	builder.lm2	3050	immutable\Builder\arena_slots_count_type\value	written_name := Names\arena_slot\lookup(arena @slots[written])
+1-step-name-in-builder	builder.lm2	3143	immutable\Builder\arena_member_to_ref_ref\value	name@ := Names\arena_slot\lookup(arena member)
+1-step-name-in-builder	builder.lm2	3145	immutable\Builder\arena_member_to_ref_ref\value	"if: field = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena member) "":="") != 0"
+1-step-name-in-builder	builder.lm2	3150	immutable\Builder\arena_member_to_ref_ref\value	name@ := Names\arena_slot\lookup(arena (cast: (@@) operation\storage))
+1-step-name-in-builder	builder.lm2	3176	immutable\Builder\arena_slot_to_int\declaring	return: Builder\arena_name_to_int\coloned(arena Names\arena_slot\lookup(arena slot))
+1-step-name-in-builder	builder.lm2	3241	immutable\Builder\list_place_to_int\cell	name :@KernelLmx Names\arena_slot\lookup(arena place)
+1-step-name-in-builder	builder.lm2	3281	immutable\Builder\arena_name_to_int\coloned	first :@KernelLmx Names\arena_slot\lookup(arena parts)
+1-step-name-in-builder	builder.lm2	3315	immutable\Builder\arena_name_to_ref_lmx\head	if: Builder\arena_name_to_int\coloned(arena name) = 0
+1-step-name-in-builder	builder.lm2	3320	immutable\Builder\arena_name_to_ref_lmx\head	first :@KernelLmx Names\arena_slot\lookup(arena parts)
+1-step-name-in-builder	builder.lm2	3356	immutable\Builder\arena_structure_index_pair_to_ref_lmx\head	before :@KernelLmx Names\arena_slot\lookup(arena @slots[index - 1U])
+1-step-name-in-builder	builder.lm2	3360	immutable\Builder\arena_structure_index_pair_to_ref_lmx\head	return: Builder\arena_name_to_ref_lmx\head(arena Names\arena_slot\lookup(arena @slots[index]))
+1-step-name-in-builder	builder.lm2	3376	immutable\Builder\arena_place_declared_to_ref_lmx\head	name :@KernelLmx Names\arena_slot\lookup(arena place)
+1-step-name-in-builder	builder.lm2	3408	immutable\Builder\arena_place_named_declared_to_ref_lmx\head_known	colon :@KernelLmx Names\arena_slot\lookup(arena @cells[0])
+1-step-name-in-builder	builder.lm2	3417	immutable\Builder\arena_place_named_declared_to_ref_lmx\head_known	written :@KernelLmx Names\arena_slot\lookup(arena @cells[1])
+1-step-name-in-builder	builder.lm2	3555	immutable\Builder\arena_value_name_negate\literal_value	if: negate@ != 0 || Admission\arena_value_name\minus(arena, (cast: (@byte) slots[0]), Names\arena_slot\lookup(arena @slots[0])) = 0
+1-step-name-in-builder	builder.lm2	3561	immutable\Builder\arena_value_name_negate\literal_value	written_name := Names\arena_slot\lookup(arena @slots[at])
+1-step-name-in-builder	builder.lm2	3581	immutable\Builder\arena_level_constant_to_int\counted	label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+1-step-name-in-builder	builder.lm2	3651	immutable\Builder\arena_list_constant_to_int\known	name :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	builder.lm2	3676	immutable\Builder\arena_list_constant_to_int\known	first_step :@KernelLmx Names\arena_slot\lookup(arena parts)
+1-step-name-in-builder	builder.lm2	3685	immutable\Builder\arena_list_constant_to_int\known	reached := Builder\arena_level_name_to_ref_lmx\only(arena reached Names\arena_slot\lookup(arena parts + step))
+1-step-name-in-builder	builder.lm2	3687	immutable\Builder\arena_list_constant_to_int\known	last :@KernelLmx Names\arena_slot\lookup(arena parts + count - 1U)
+1-step-name-in-builder	builder.lm2	3784	immutable\Builder\arena_list_declaration_to_int\computed	word :@KernelLmx Names\arena_slot\lookup(arena inner + 1U)
+1-step-name-in-builder	builder.lm2	3812	immutable\Builder\arena_list_declaration_to_int\computed	other :@KernelLmx Names\arena_slot\lookup(arena inner + 2U)
+1-step-name-in-builder	builder.lm2	3897	immutable\Builder\arena_value_slot_to_int\arithmetic	name :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	unit.lm2	367	immutable\Unit\arena_entries_declarations_methods_errors_to_int\write	if: Printer\arena_place\field(arena lines_of + line_at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena li
+1-step-name-in-builder	unit.lm2	382	immutable\Unit\arena_entries_declarations_methods_errors_to_int\write	if: outcome = 0 && Printer\arena_place\field(arena lines_of + line_at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\
+1-step-name-in-builder	unit.lm2	387	immutable\Unit\arena_entries_declarations_methods_errors_to_int\write	if: Printer\arena_place\field(arena block_lines + block_at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(aren
+1-step-name-in-builder	unit.lm2	425	immutable\Unit\arena_entries_declarations_methods_errors_to_int\write	if: Printer\arena_place\field(arena members + at) = Printer\field\frame && Names\arena_slot\lookup(arena members + at) = decimal_word
+1-step-name-in-builder	unit.lm2	466	immutable\Unit\arena_entries_declarations_methods_errors_to_int\write	"if: Printer\arena_place\field(arena one) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) ""layout"") !="
+1-step-name-in-builder	unit.lm2	543	immutable\Unit\arena_state_root_to_out\entry	"if: Printer\arena_place\field(arena module) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena module) ""Stub"""
+1-step-name-in-builder	unit.lm2	550	immutable\Unit\arena_state_root_to_out\entry	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) ""open"") != 0"
+1-step-name-in-builder	unit.lm2	552	immutable\Unit\arena_state_root_to_out\entry	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) ""begin"") != 0"
+1-step-name-in-builder	unit.lm2	554	immutable\Unit\arena_state_root_to_out\entry	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) ""load"") != 0"
+1-step-name-in-builder	unit.lm2	556	immutable\Unit\arena_state_root_to_out\entry	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) ""landing"") != 0"
+1-step-name-in-builder	unit.lm2	558	immutable\Unit\arena_state_root_to_out\entry	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) ""another"") != 0"
+1-step-name-in-builder	unit.lm2	560	immutable\Unit\arena_state_root_to_out\entry	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) ""again"") != 0"
+1-step-name-in-builder	unit.lm2	562	immutable\Unit\arena_state_root_to_out\entry	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) ""finish"") != 0"
+1-step-name-in-builder	unit.lm2	644	immutable\Unit\arena_root_to_int\machine	"if: Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ""include"""
+1-step-name-in-builder	unit.lm2	769	immutable\Unit\arena_node_to_int_import\checked	label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+1-step-name-in-builder	unit.lm2	824	immutable\Unit\arena_slot_to_int_import\source_written	word :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	unit.lm2	849	immutable\Unit\arena_node_slot_to_int_import\nowhere	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena spot) ""@"") != 0"
+1-step-name-in-builder	unit.lm2	855	immutable\Unit\arena_node_slot_to_int_import\nowhere	word :@KernelLmx Names\arena_slot\lookup(arena spot)
+1-step-name-in-builder	unit.lm2	965	immutable\Unit\state_root_key_to_int\from	if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + cell) piece\bytes) != 0 && Printer\arena_place\field(arena cells + cell
+1-step-name-in-builder	unit.lm2	1564	immutable\Unit\arena_lmx_to_ref_lmx\stranger	name :@KernelLmx Names\arena_slot\lookup(arena slots + i)
+1-step-name-in-builder	unit.lm2	1600	immutable\Unit\arena_holder_name_to_ref_lmx\cell_of	if: Names\arena_slot\lookup(arena slots + i) = name && Printer\arena_place\field(arena slots + i) = Printer\field\frame
+1-step-name-in-builder	unit.lm2	1644	immutable\Unit\state_node_to_int\foreign_letter	named :@KernelLmx Names\arena_slot\lookup(arena cell)
+1-step-name-in-builder	unit.lm2	2157	immutable\Unit\state_holder_key_to_int\modules	name :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+1-step-name-in-builder	unit.lm2	2226	immutable\Unit\state_holder_key_to_int\groups	name :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+1-step-name-in-builder	unit.lm2	2327	immutable\Unit\state_holder_key_to_int\methods	name :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+1-step-name-in-builder	unit.lm2	2382	immutable\Unit\state_holder_to_int\has_method	name :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+1-step-name-in-builder	unit.lm2	2402	immutable\Unit\arena_block_to_ref_lmx\nulled	label :@KernelLmx Names\arena_slot\lookup(arena from + at)
+1-step-name-in-builder	unit.lm2	2414	immutable\Unit\arena_block_to_ref_lmx\nulled	if: Names\arena_slot_record\rename(arena two Names\arena_slot\lookup(arena sides)) != 0
+1-step-name-in-builder	unit.lm2	2449	immutable\Unit\state_holder_to_ref_lmx\printed	if: Printer\arena_place\field(arena slots + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + at
+1-step-name-in-builder	unit.lm2	2454	immutable\Unit\state_holder_to_ref_lmx\printed	if: Names\arena_slot_record\rename(arena held + count Names\arena_slot\lookup(arena slots + at)) != 0
+1-step-name-in-builder	unit.lm2	2464	immutable\Unit\state_holder_to_ref_lmx\printed	if: Names\arena_slot_record\rename(arena held + count Names\arena_slot\lookup(arena slots + at)) != 0
+1-step-name-in-builder	unit.lm2	2495	immutable\Unit\state_slot_to_int\member	member_name :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	unit.lm2	2506	immutable\Unit\state_slot_to_int\declared	name :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	unit.lm2	2518	immutable\Unit\state_slot_to_int\nested	name :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	unit.lm2	2535	immutable\Unit\state_slot_to_int\method	name :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	unit.lm2	2547	immutable\Unit\state_slot_to_int\method	"if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) ""if else while until return break continue os "
+1-step-name-in-builder	unit.lm2	2835	immutable\Unit\state_list_key_at_to_int\cell	name :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	unit.lm2	2882	immutable\Unit\state_slot_key_to_int\value	name :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	unit.lm2	2893	immutable\Unit\state_slot_key_to_int\declaring	while: Printer\arena_place\field(arena above) = Printer\field\frame && Names\arena_slot\lookup(arena above) = state\ops\address && length(block) = 1U 
+1-step-name-in-builder	unit.lm2	2899	immutable\Unit\state_slot_key_to_int\declaring	head :@KernelLmx Names\arena_slot\lookup(arena above)
+1-step-name-in-builder	unit.lm2	2912	immutable\Unit\state_slot_key_to_int\declared	while: Printer\arena_place\field(arena above) = Printer\field\frame && Names\arena_slot\lookup(arena above) = state\ops\address && length(block) = 1U 
+1-step-name-in-builder	unit.lm2	3090	immutable\Unit\state_slot_key_to_int\block	final_word := Names\arena_slot\lookup(arena (cast: (@@) ended\storage) + (length(ended) - 1U))
+1-step-name-in-builder	unit.lm2	3210	immutable\Unit\state_text_size_to_int\method_module	head :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+1-step-name-in-builder	unit_declarations.lm2	21	immutable\UnitDeclarations\arena_record_out_to_int\scalar	label :@KernelLmx Names\arena_slot\lookup(arena fields + at)
+1-step-name-in-builder	unit_declarations.lm2	68	immutable\UnitDeclarations\arena_holder_out_to_int\records	"if: Names\arena_slot\lookup(arena here) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) ""::"") != 0"
+1-step-name-in-builder	unit_declarations.lm2	77	immutable\UnitDeclarations\arena_holder_out_to_int\records	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena fields + field) ""foreign"") != 0"
+1-step-name-in-builder	unit_declarations.lm2	149	immutable\UnitDeclarations\arena_holder_out_to_int\lines	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) ""include"") = 0"
+1-step-name-in-builder	unit_declarations.lm2	175	immutable\UnitDeclarations\arena_holder_out_to_int\lines	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena b_cell) ""L2"") = 0"
+1-step-name-in-builder	unit_declarations.lm2	183	immutable\UnitDeclarations\arena_holder_out_to_int\lines	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena c_cell) ""include"") = 0"
+1-step-name-in-builder	unit_declarations.lm2	241	immutable\UnitDeclarations\arena_groups_count_word_to_int\branch_written	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) ""os"") = 0"
+1-step-name-in-builder	unit_declarations.lm2	247	immutable\UnitDeclarations\arena_groups_count_word_to_int\branch_written	if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena kept + branch) word) != 0
+1-step-name-in-builder	unit_declarations.lm2	266	immutable\UnitDeclarations\arena_groups_count_word_out_to_int\branch_lines	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) ""os"") = 0"
+1-step-name-in-builder	unit_declarations.lm2	275	immutable\UnitDeclarations\arena_groups_count_word_out_to_int\branch_lines	name :@KernelLmx Names\arena_slot\lookup(arena kept + branch)
+1-step-name-in-builder	unit_declarations.lm2	326	immutable\UnitDeclarations\arena_groups_count_text_to_int\spelled	called :@KernelLmx Names\arena_slot\lookup(arena records + at)
+1-step-name-in-builder	unit_declarations.lm2	378	immutable\UnitDeclarations\arena_slot_to_int_layout\records	name :@KernelLmx Names\arena_slot\lookup(arena slot)
+1-step-name-in-builder	unit_declarations.lm2	456	immutable\UnitDeclarations\arena_module_groups_count_target_out_to_int\registries	name :@KernelLmx Names\arena_slot\lookup(arena here)
+1-step-name-in-builder	unit_declarations.lm2	514	immutable\UnitDeclarations\arena_groups_count_to_int\targets_known	"if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) ""os"") = 0"
+1-step-name-in-builder	unit_declarations.lm2	520	immutable\UnitDeclarations\arena_groups_count_to_int\targets_known	name :@KernelLmx Names\arena_slot\lookup(arena kept + branch)
+1-step-name-in-builder	unit_declarations.lm2	541	immutable\UnitDeclarations\arena_groups_count_to_ref_lmx\mixed	name :@KernelLmx Names\arena_slot\lookup(arena here)
+1-step-name-in-builder	unit_declarations.lm2	577	immutable\UnitDeclarations\arena_slot_to_int\is_data	if: kind != Printer\field\group || Names\arena_slot\lookup(arena cell) != 0
+1-step-name-in-builder	unit_declarations.lm2	595	immutable\UnitDeclarations\arena_slot_to_int\is_prototype_line	name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+1-step-name-in-builder	unit_declarations.lm2	613	immutable\UnitDeclarations\arena_slot_to_int\is_method	name :@KernelLmx Names\arena_slot\lookup(arena cells + at)

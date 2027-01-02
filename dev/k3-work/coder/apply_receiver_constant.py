@@ -28,6 +28,16 @@ edit("builder.lm2", r'''                if: Records\value\type_of(tail) = Types\
                     held :@@ (cast: (@@) tail)
 ''')
 
+# a number that stands as a record of its own TYPE is made a record of the declared TYPE here: the same question before it is
+edit("builder.lm2", r'''                numeric :@KernelLmx Types\item_to_ref_lmx\numeric(type)
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: numeric = Types\arena_to_ref_lmx\floating_class(arena) || (''', r'''                written_in :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena value)
+                if: written_in != 0 && written_in != type && Builder\arena_from_to_to_int\received(arena written_in type) != 0
+                    return: 0
+                numeric :@KernelLmx Types\item_to_ref_lmx\numeric(type)
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: numeric = Types\arena_to_ref_lmx\floating_class(arena) || (''')
+
 # the walk: such a declaration is computed, as one that holds a name or an expression
 edit("walk.lm2", r'''                    if: field = Printer\field\atom || field = Printer\field\frame || field = Printer\field\group
                         return: 1

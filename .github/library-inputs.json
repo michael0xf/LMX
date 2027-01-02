@@ -18,13 +18,6 @@
       ]
     },
     {
-      "run": 53136706824,
-      "commit": "090ec112ac77e8cf41d7b36d6372cecdff76d980",
-      "targets": [
-        "linux-riscv64-musl"
-      ]
-    },
-    {
       "run": 53138507880,
       "commit": "c05658c64498cd4272eca48ecbbd3c72c0b2218d",
       "targets": [
@@ -35,9 +28,7 @@
       "run": 53140196143,
       "commit": "5734b13773c0c3c83b5f5aa5a863ca0d9c2dc52c",
       "targets": [
-        "windows-nt4-x86",
-        "android-arm64",
-        "android-x86_64"
+        "windows-nt4-x86"
       ]
     },
     {
@@ -45,6 +36,21 @@
       "commit": "182638efd4c7ae54e260fa9a8faa277669fc13fb",
       "targets": [
         "freedos-x86"
+      ]
+    },
+    {
+      "run": 53333839126,
+      "commit": "d17edcca46b73b21a5600ac80cc81efb0eddf967",
+      "targets": [
+        "android-arm64",
+        "android-x86_64"
+      ]
+    },
+    {
+      "run": 53335988510,
+      "commit": "157c44c2bde280132c1346ace7f5be4450cff272",
+      "targets": [
+        "linux-riscv64-musl"
       ]
     }
   ]

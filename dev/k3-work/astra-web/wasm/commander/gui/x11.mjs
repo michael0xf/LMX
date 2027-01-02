@@ -7,11 +7,11 @@ function words(...values) {
     values.forEach((v, i) => b.writeUInt32LE(v >>> 0, i * 4));
     return b;
 }
-export async function connect(send) {
+export async function connect(send, {selectionOnly = false} = {}) {
     const display = await new Promise((resolve, reject) =>
         x11.createClient((error, d) => error ? reject(error) : resolve(d)));
     const X = display.client, root = display.screen[0], mask = x11.eventMask;
-    if (root.root_depth !== 24 || display.image_byte_order !== 0 || display.format[24]?.bits_per_pixel !== 32) {
+    if (!selectionOnly && (root.root_depth !== 24 || display.image_byte_order !== 0 || display.format[24]?.bits_per_pixel !== 32)) {
         X.terminate();
         throw Error('X11 requires little-endian depth 24 BGRX. Try LMX_WASI_WINDOW=tk');
     }
@@ -27,7 +27,7 @@ export async function connect(send) {
     const keyboard = async () => {
         codes = await request('GetKeyboardMapping', display.min_keycode, display.max_keycode - display.min_keycode + 1);
     };
-    await keyboard();
+    if (!selectionOnly) await keyboard();
     function key(e) {
         const row = codes[e.keycode - display.min_keycode];
         if (!row) return;
@@ -129,9 +129,25 @@ export async function connect(send) {
             }
             break;
         case 33: if (e.message_type === protocols && e.data[0] === wmClose) send([12]); break;
-        case 34: keyboard(); break;
+        case 34: if (!selectionOnly) keyboard(); break;
         }
     });
+
+    const selectionHost = {
+        async copy(image, data) {
+            X.SetSelectionOwner(w, clipboard, 0);
+            if (await request('GetSelectionOwner', clipboard) !== w) return false;
+            clip = {type: image ? png : utf8, data: Buffer.from(data)};
+            return true;
+        },
+        paste,
+        close() { X.terminate(); }
+    };
+    if (selectionOnly) {
+        // Own CLIPBOARD without showing a second window or drawing any pixels.
+        X.CreateWindow(w, root.root, 0, 0, 1, 1, 0, 0, 1, 0, {eventMask: mask.PropertyChange});
+        return selectionHost;
+    }
 
     // The bundled x11 client has no wrappers for OpenFont/CreateGlyphCursor.
     // Use the standard X cursor font, keeping its requests on the same stream.
@@ -186,13 +202,6 @@ export async function connect(send) {
             await request('GetInputFocus');
             return true;
         },
-        async copy(image, data) {
-            X.SetSelectionOwner(w, clipboard, 0);
-            if (await request('GetSelectionOwner', clipboard) !== w) return false;
-            clip = {type: image ? png : utf8, data: Buffer.from(data)};
-            return true;
-        },
-        paste,
-        close() { X.terminate(); }
+        ...selectionHost
     };
 }

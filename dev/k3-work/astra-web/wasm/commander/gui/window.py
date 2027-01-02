@@ -63,6 +63,8 @@ def main():
         if method == "screen":
             return dict(width=root.winfo_screenwidth(), height=root.winfo_screenheight(),
                         scale=max(1, root.winfo_fpixels("1i") / 96))
+        if method == "legacy_x11":
+            return tk.TkVersion < 9 and root.tk.call("tk", "windowingsystem") == "x11"
         if method == "open":
             title, width, height = args
             root.title(title)

@@ -135,13 +135,6 @@ def package(target, src, compact, work, out):
                 if wasi or sdk_source(rel) or rel == "ABI.md":
                     continue
             data = replacements[name] if name in replacements else old.read(item)
-            if wasi and name == "README.md":
-                original = data.decode()
-                start = original.index("WASI работает в один поток.")
-                end = original.index("## Сборка панелей", start)
-                data = (original[:start].replace("В общем ZIP Full три исполняемых модуля. ", "")
-                        + Path("tools/embedded/wasi/KIT.md").read_text() + "\n"
-                        + original[end:].replace("wasi/build.py", "wasi/package.py")).encode()
             if not full and not sdk and name == root + "README.md":
                 cli = ("lmx" if target.startswith("android-") else "compact/lmx"
                        if target == "linux-riscv64-musl" else "lmx-cli.exe"
@@ -422,7 +415,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target")
     parser.add_argument("--full-commander", action="store_true",
-                        help="Build both shared Commander programs for wasm-wasi-node. "
+                        help="Compatibility flag. WASI always builds both Commander programs. "
                              "Set HOST_TOOL to reuse a Linux Tool, or build it from seed/linux.")
     args = parser.parse_args()
     target = args.target
@@ -441,11 +434,10 @@ def main():
         src, = inputs
         subprocess.run([sys.executable, "-B", "tools/platforms/source-kit.py",
                         work / "full/core", "--full"], check=True)
-        if args.full_commander:
-            base = package(target, src, None, work, work / "base-kit")
-            full_commander(base, work, Path("dist"))
-        else:
-            package(target, src, None, work, Path("dist"))
+        # A base kit contains the bootstrap panels. It must never be an
+        # installable output, including when invoked without CI flags.
+        base = package(target, src, None, work, work / "base-kit")
+        full_commander(base, work, Path("dist"))
         return outputs(inputs)
     compact, = [p for p in inputs if p.name.startswith("LMX-Compact-Terminal-")]
     for flavor in ("compact", "full"):

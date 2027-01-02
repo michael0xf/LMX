@@ -33,6 +33,20 @@ export async function connect(send) {
             child.stdin.write(JSON.stringify({method, args}) + '\n');
         });
     }
+    // Tk 8.6 for X11 can split a surrogate pair at an INCR chunk boundary
+    // and send the two halves as unrelated characters. Give the X11 client
+    // selection ownership on these displays. Tk still handles all rendering.
+    let clipboard;
+    async function selection() {
+        if (clipboard === undefined) {
+            clipboard = null;
+            if (await call('legacy_x11')) {
+                const x11 = await import('./x11.mjs');
+                clipboard = await x11.connect(() => {}, {selectionOnly: true});
+            }
+        }
+        return clipboard;
+    }
     return {
         screen: () => call('screen'),
         open: (...args) => call('open', ...args),
@@ -40,10 +54,13 @@ export async function connect(send) {
         cursor: id => call('cursor', id),
         capture: on => call('capture', on),
         present: (pixels, w, h) => call('present', Buffer.from(pixels).toString('base64'), w, h),
-        copy: (image, bytes) => call('copy', image, Buffer.from(bytes).toString('base64')),
-        paste: () => call('paste'),
+        async copy(image, bytes) {
+            return await selection() ? clipboard.copy(image, bytes) : call('copy', image, Buffer.from(bytes).toString('base64'));
+        },
+        async paste() { return await selection() ? clipboard.paste() : call('paste'); },
         async close() {
             closed = true;
+            clipboard?.close();
             try { if (!ended) await call('close'); }
             finally { child.stdin.end(); }
         }

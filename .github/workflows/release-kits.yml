@@ -80,13 +80,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          args=("$TARGET")
-          if [[ "$TARGET" == wasm-wasi-node ]] && jq -e '.wasmRevision >= 8' .github/kit-inputs.json >/dev/null; then
-            args+=(--full-commander)
-            echo "LMX_CHECK_COMMANDER=1" >> "$GITHUB_ENV"
+          if [[ "$TARGET" == wasm-wasi-node ]]; then
             export LMX_CHECK_COMMANDER=1
           fi
-          python3 -B tools/platforms/release-kits.py "${args[@]}"
+          python3 -B tools/platforms/release-kits.py "$TARGET"
       - name: Check all PE imports in the final NT ZIPs
         if: matrix.platform == 'windows-nt4-x86'
         run: python3 -B tools/platforms/check-desktop.py dist/LMX-*-windows-nt4-x86-full198/*.zip
@@ -113,17 +110,10 @@ jobs:
           LMX_TEST_PG_TCP=1 LMX_PG_BINDIR=/usr/lib/postgresql/16/bin node abi/full/host/db-check.mjs
           node "$GITHUB_WORKSPACE/tools/embedded/wasi/check-servers.mjs" "$PWD/abi/full"
           port="$GITHUB_WORKSPACE/dev/k3-work/astra-web/wasm"
-          if [[ "${LMX_CHECK_COMMANDER:-}" == 1 ]]; then
-            test -f terminal/lmx.wasm && test -f window/lmx.wasm
-            test ! -e programs/panels && test ! -e lmx.wasm
-            /usr/bin/python3 -B "$port/commander/parity/live.py" "$PWD"
-            LMX_PYTHON=/usr/bin/python3 xvfb-run -a timeout 45 node --no-addons "$port/commander/gui/test_clipboard.mjs" "$PWD"
-          else
-            node "$port/check-files.mjs" "$PWD"
-            node "$port/check-system.mjs" "$PWD"
-            node "$port/check.mjs" "$PWD"
-            python3 "$port/check-terminal.py" "$PWD"
-          fi
+          test -f terminal/lmx.wasm && test -f window/lmx.wasm
+          test ! -e programs/panels && test ! -e lmx.wasm
+          /usr/bin/python3 -B "$port/commander/parity/live.py" "$PWD"
+          LMX_PYTHON=/usr/bin/python3 xvfb-run -a timeout 45 node --no-addons "$port/commander/gui/test_clipboard.mjs" "$PWD"
           node LMX-Tool/lmx.mjs --check
           node LMX-Tool/rebuild.mjs
           cmp rebuilt/lmx.wasm LMX-Tool/lmx.wasm

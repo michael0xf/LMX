@@ -1,0 +1,15 @@
+# rw_c5b_t.lm2 (mac-haiku, 2 January 2027; mac-numbers order-of-refusals case b: a rule violation, then an unwritten form in the same method).
+A :int 1
+B :int 2
+C :int 3
+D :int 4
+E :int 5
+F :int 6
+Probe:
+    return: int
+    run:
+        u :[]@ [@A @B @C]
+        u[1] := [@A @B]
+        immutable: w :int 7
+        return: 0
+end: Probe

@@ -1,0 +1,8 @@
+shift_deleteAt_t	shift_deleteAt_t.lm2	Probe\run	22	translator road: deleteAt before b; 22 if b keeps its value
+shift_deleteAt_l	shift_deleteAt_l.lm2	-	22	letter road: deleteAt before b
+shift_insert_t	shift_insert_t.lm2	Probe\run	22	translator road: insert 9 before b
+shift_insert_l	shift_insert_l.lm2	-	22	letter road: insert 9 before b
+shift_splice_t	shift_splice_t.lm2	Probe\run	22	translator road: splice the cell before b
+shift_splice_l	shift_splice_l.lm2	-	22	letter road: splice the cell before b
+shift_replaceRange_t	shift_replaceRange_t.lm2	Probe\run	22	translator road: replaceRange of the cell before b by 9
+shift_replaceRange_l	shift_replaceRange_l.lm2	-	22	letter road: replaceRange of the cell before b by 9

@@ -8,7 +8,7 @@ copier-acceptance	ca_two_sources	programs/ca_two_sources.lm2	Probe\run	43	own: m
 copier-acceptance	ca_reference_shared	programs/ca_reference_shared.lm2	Probe\run	94	own: two fields of a Model that refer to one outer Structure lead to one copy of it in an instance, and to another in the next
 copier-acceptance	ca_instance_replaced	programs/ca_instance_replaced.lm2	Probe\run	refused:15 a copy into an element of an Array of Structures held by value	own: an element replaced by an address, and the others as they were; 80 when `xs[1] := @Model` is written (233)
 copier-acceptance	ca_broken_branch	programs/ca_broken_branch.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable	own: a Model that leads to a broken `independent: immutable` branch is refused before anything is made of it (9.3.2)
-copier-acceptance	ca_turns	programs/ca_turns.lm2	-	60	own: sixty turns, three hundred instances each, given back at the end of the turn: no stale name at a reused address
+copier-acceptance	ca_turns	programs/ca_turns.lm2	AcceptanceLaunch\start	60	migrated with migrate.pl from copier-acceptance (entry Count\start), AcceptanceRelay form (mac-opus, 2 January 2027); PASS on the final 234 tree (probes job, 15:43). The Count make form is kept in for-sys-resize/ca_turns_count_make.lm2.
 group-literal	group_in_branch_letter	programs/group_in_branch_letter.lm2	-	23	own: the same by a letter: the branch not taken computes nothing
 group-literal	group_in_cycle_letter	programs/group_in_cycle_letter.lm2	-	43	own: the same by a letter
 group-literal	array_in_branch	programs/array_in_branch.lm2	Probe\run	refused:15 an Array actual that is no named Array	own: an Array literal with a call in a branch not taken

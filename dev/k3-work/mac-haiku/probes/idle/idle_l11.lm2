@@ -1,0 +1,32 @@
+# the price of a boundary that finds nothing new, over a live graph of 100000 Structures: 11 of them
+Kept:
+    first :@ 0
+include: "<stdio.h>"
+IdleLarge:
+    import: @layout
+    return: int
+    run:
+        item :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+        at :int 0
+        last :@KernelLmx 0
+        while: at < 100000
+            made :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+            if: made = 0
+                return: 1
+            ((cast: (@@) made\storage))[0] := (cast: (@) last)
+            last := made
+            at := at + 1
+        Kept\first := (cast: (@) last)
+        at := 0
+        while: at < 11
+            if: Collection\arena_thread\collect(arena item) != 0
+                return: 2
+            at := at + 1
+        live :int 0
+        node :@KernelLmx (cast: (@KernelLmx) Kept\first)
+        while: node != 0
+            live := live + 1
+            node := (cast: (@KernelLmx) ((cast: (@@) node\storage))[0])
+        c.printf("live %d allocated %lu collected %lu canonical %d\n" live (cast: (ulong) arena\allocated) (cast: (ulong) arena\collected) (cast: (int) (Types\arena_to_ref_KernelArena\canonical(arena) = arena)))
+        return: 0

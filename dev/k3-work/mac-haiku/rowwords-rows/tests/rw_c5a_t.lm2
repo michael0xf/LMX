@@ -1,0 +1,35 @@
+# rw_c5a_t.lm2 (mac-haiku, 2 January 2027; mac-numbers order-of-refusals case a: two rule violations in one method).
+A :int 1
+B :int 2
+C :int 3
+D :int 4
+E :int 5
+F :int 6
+BrModel:
+    n :int 0
+    inner:
+        n :int 0
+BrA:
+    n :int 1
+    inner:
+        n :int 11
+BrB:
+    n :int 2
+    inner:
+        n :int 12
+BrC:
+    n :int 3
+    inner:
+        n :int 13
+BrD:
+    n :int 4
+    inner:
+        n :int 14
+Probe:
+    return: int
+    run:
+        u :[]@ [@A @B @C]
+        u[1] := [@A @B]
+        v :[][]@BrModel [[@BrA @BrB] [@BrC @BrD]]
+        return: v[0][1]\n
+end: Probe

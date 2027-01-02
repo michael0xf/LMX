@@ -1,0 +1,6 @@
+idle_l11 on the final 234 tree (mac-haiku, 2 January 2027), instructions retired of the whole process, three runs each:
+  eleven boundaries (the original, while at < 11): [12403923339, 12358634336, 12395766276]; median 12395766276
+  one boundary (idle_l11_one.lm2, while at < 1): [12355519418, 12394746267, 12357151998]; median 12357151998
+  difference of medians: 38614278 (about 3861428 per empty boundary); difference of means: 16968756
+  spread inside a variant: 45289003 (eleven), 39226849 (one): the difference is of the same order as the spread
+both variants print: live 100000 allocated 1205816 collected 1205817 canonical 0 (collected = allocated + 1: a turn with no new allocation)

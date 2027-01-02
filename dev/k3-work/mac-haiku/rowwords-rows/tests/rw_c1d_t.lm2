@@ -1,0 +1,14 @@
+# rw_c1d_t.lm2 (mac-haiku, 2 January 2027; mac-numbers rowwords case). Case 1d: u :[3]@ with no value, u[1] := [@A @B]: one element, a row of two: refused:11 (predicted: LMX_semantics.en.md:3060).
+A :int 1
+B :int 2
+C :int 3
+D :int 4
+E :int 5
+F :int 6
+Probe:
+    return: int
+    run:
+        u :[3]@
+        u[1] := [@A @B]
+        return: 0
+end: Probe

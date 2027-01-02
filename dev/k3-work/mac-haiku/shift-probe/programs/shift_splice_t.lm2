@@ -1,0 +1,13 @@
+# shift_splice_t.lm2 (mac-haiku, 2 January 2027; coder's shift probe, translator road): splice on the Structure Model before b; then b is read by Model\b and through p :@Model (return b-by-name * 10 + b-through-p; 22 if b keeps its value).
+Model:
+    a :int 1
+    b :int 2
+    c :int 3
+Probe:
+    return: int
+    run:
+        p :@Model
+        p := @Model
+        splice(@Model 0 1)
+        return: Model\b * 10 + p\b
+end: Probe

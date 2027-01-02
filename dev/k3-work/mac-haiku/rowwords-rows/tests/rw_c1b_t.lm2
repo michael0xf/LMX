@@ -1,0 +1,14 @@
+# rw_c1b_t.lm2 (mac-haiku, 2 January 2027; mac-numbers rowwords case). Case 1b: the same with t[1] := [1 2 3]: one index, one element, three values: refused:11 (predicted: LMX_semantics.en.md:3060).
+A :int 1
+B :int 2
+C :int 3
+D :int 4
+E :int 5
+F :int 6
+Probe:
+    return: int
+    run:
+        t :[][3]@ [[@A @B @C] [@D @E @F]]
+        t[1] := [1 2 3]
+        return: 0
+end: Probe

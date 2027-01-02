@@ -1,0 +1,14 @@
+# rw_c2b_t.lm2 (mac-haiku, 2 January 2027; mac-numbers rowwords case). Case 2b: t[1][:] := [@A @B @C] replaces row 1 by 1 2 3; 1*100 + 2*10 + 3 = 123 (computed by hand before the run).
+A :int 1
+B :int 2
+C :int 3
+D :int 4
+E :int 5
+F :int 6
+Probe:
+    return: int
+    run:
+        t :[][3]@ [[@A @B @C] [@D @E @F]]
+        t[1][:] := [@A @B @C]
+        return: t[1][0]@ * 100 + t[1][1]@ * 10 + t[1][2]@
+end: Probe

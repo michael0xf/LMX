@@ -1,0 +1,14 @@
+# rw_c1a_t.lm2 (mac-haiku, 2 January 2027; mac-numbers rowwords case). Case 1a: one index of an Array is one element (a single index is linear: LMX_semantics.en.md:3060; html/LMX_semantics.ru.md:2189), a row of three does not fit one element: refused:11, words "one index of an Array is one element" (predicted before the run).
+A :int 1
+B :int 2
+C :int 3
+D :int 4
+E :int 5
+F :int 6
+Probe:
+    return: int
+    run:
+        t :[][3]@ [[@A @B @C] [@D @E @F]]
+        t[1] := [@A @B @C]
+        return: 0
+end: Probe

@@ -8,7 +8,7 @@ ca_many	67	PASS
 ca_open_array	62	PASS		
 ca_outer_later	41	PASS		
 ca_reference_shared	94	PASS		
-ca_turns	60	FAIL exit 0, expected 60	a Thread stops: its main algorithm did not come to its end: a call of what is not one method of the program is not interpreted yet	two versions on the final 234 tree: (1) the old body with sys.resize in CopierDriver (package run, 15:27); (2) Count make form (ca-run, 15:40): the same words in both
+ca_turns	60	PASS (migrated form, AcceptanceLaunch\start)		the migrated version from migrate.pl (probes job, 15:43:44); the Count make form and the old body are kept aside
 ca_two_sources	43	PASS		
 group_in_branch_letter	23	PASS		
 group_in_cycle_letter	43	PASS		

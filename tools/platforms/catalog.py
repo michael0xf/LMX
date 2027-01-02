@@ -23,7 +23,7 @@ words = {
     'console': ('панели Win32 Console проверены в SP6a · i686', 'Win32 Console panels tested on SP6a · i686'),
     'notest': ('проверен состав архива', 'archive contents checked'),
     'gnu': ('библиотека и клиенты для glibc', 'glibc library and clients'),
-    'ndk': ('приложение запускали в эмуляторе Android x86-64, клиенты для обоих процессоров — в эмуляторе QEMU', 'APK on the Android x86-64 emulator, command-line tests on both architectures'),
+    'ndk': ('приложение запускали в эмуляторе Android x86-64, клиенты для обоих процессоров — в эмуляторе QEMU', 'app run on the Android x86-64 emulator, clients for both processors in QEMU'),
     'nt32checks': ('XP SP3 и Windows 7 SP1 в ВМ не проверены', 'XP SP3 and Windows 7 SP1 have not been tested in VMs'),
     'qemu': ('проверка в эмуляторе QEMU', 'under QEMU'),
     # The loader offers Preview ZIPs as intact files.
@@ -137,10 +137,8 @@ def size_note(lang):
             'Unpacked size is the sum of file sizes inside the ZIP or APK (1 MB = 1,000,000 bytes).')
 
 
-def compact_targets(lang):
-    # Keep processor variants together in the Russian compatibility and download lists.
-    if lang != 'ru':
-        return targets
+def compact_targets():
+    # Keep processor variants together in the compatibility and download lists.
     families = {}
     for target in targets:
         system = target['name'].split()[0]
@@ -152,7 +150,7 @@ def rows(lang, compact, fallback=False, *, interface=None):
     ru = lang == 'ru'
     def word(k):
         return words[k][0 if ru else 1]
-    ordered = compact_targets(lang) if compact else targets
+    ordered = compact_targets() if compact else targets
     for t in ordered:
         for view in views:
             if interface is not None and interface != view:
@@ -169,14 +167,11 @@ def rows(lang, compact, fallback=False, *, interface=None):
                 if 'clients' not in t:
                     continue
                 file = t['clients'][view]
-                library = {'windows-i686': 'lmx.dll', 'freedos-i386': 'LIBLMX.A'}.get(t['loader'][0])
-                if library and not ru:
-                    notes.append(library + ' · ABI 1')
             if view == 'terminal' and t.get('note') == 'ndk':
                 notes.append('нужна оболочка' if ru else 'requires a shell')
             if not compact and file.endswith('-windows-nt4-x86-full198.zip'):
                 notes.append('198 статических библиотек и общая DLL' if ru else '198 static libraries and a shared DLL')
-            if t.get('verification') and not (compact and ru and t['verification'] == 'nt32checks'):
+            if t.get('verification') and not (compact and t['verification'] == 'nt32checks'):
                 notes.append(word(t['verification']))
             if file in words:
                 row = title + ' — ' + word(file)
@@ -203,28 +198,28 @@ def download_list(lang, compact, indent=''):
 def languages(lang):
     ru = lang == 'ru'
     def row(name, result):
-        return f'| {name} | {result} |' if ru else f'- **{name}** · {result}'
+        return f'| {name} | {result} |'
 
     def tested(names, python='Python'):
         other = [x for x in adapters if x not in names]
         if not other:
-            return f'Все {len(names)}' if ru else f'all {len(names)} tested'
+            return f'Все {len(names)}' if ru else f'All {len(names)}'
         if len(other) <= 3:
-            return (f'{len(names)} из {len(adapters)} · все, кроме ' if ru else 'all tested except ') + ', '.join(other)
+            return (f'{len(names)} из {len(adapters)} · все, кроме ' if ru else f'{len(names)} of {len(adapters)} · all except ') + ', '.join(other)
         return ', '.join(python if x == 'Python' else x for x in names)
 
-    if ru:
-        yield '| Система и процессор | Проверенные языки |'
-        yield '| --- | --- |'
+    yield ('| Система и процессор | Проверенные языки |' if ru else
+           '| System and processor | Languages tested |')
+    yield '| --- | --- |'
     seen = set()
-    for t in compact_targets(lang):
+    for t in compact_targets():
         if 'clients' in t and 'sdk' not in t:
             if 'nt4' in t:
                 check(set(t['nt4']) <= set(t['tested']), t)
-                nt = 'Windows NT 4.0 SP6a · x86' if ru else t['name'] + ' · NT 4.0 SP6a'
+                nt = 'Windows NT 4.0 SP6a · x86'
                 yield row(nt, tested(t['nt4'], t.get('python', 'Python')))
-                yield row('Windows 11 · 32-разрядная программа' if ru else 'Windows 11 · WOW64 (x86)',
-                          tested(t['tested']) if ru else ', '.join(t['tested']))
+                yield row('Windows 11 · 32-разрядная программа' if ru else 'Windows 11 · 32-bit application',
+                          tested(t['tested']))
             else:
                 yield row(t['name'], tested(t['tested'], t.get('python', 'Python')))
             continue
@@ -235,10 +230,8 @@ def languages(lang):
         checked, linked = t['tested'], t.get('linked', [])
         if checked:
             note = tested(checked)
-            if not ru and len(adapters) - len(checked) > 3:
-                note = 'tested ' + note
         elif linked:
-            note = ('Только сборка с библиотекой · ' if ru else 'linked ') + ', '.join(linked)
+            note = ('Только сборка с библиотекой · ' if ru else 'Linking only · ') + ', '.join(linked)
         else:
             note = words['notest'][0 if ru else 1]
         if 'note' in t:
@@ -295,18 +288,12 @@ def render(path, text):
         link = 'Скачать LMX Compact для встраивания' if ru else 'Download LMX Compact for embedding'
         full.append(f'{number + 1}. <a id="compact"></a>[{link}](read.html?doc=language&lang={lang}#compact)')
         return text[:block.start()] + '\n'.join(full) + text[block.end():]
-    if ru:
-        # The Russian introduction and closing paragraphs belong to the author.
-        start, end = '<a id="compact-files"></a>', '<a id="choice"></a>'
-        compact = [start, '']
-    else:
-        start, end = '<a id="compact"></a>', '<a id="access"></a>'
-        compact = [start + '**Compact builds** · [Adapters and test results](#embedded) · [SHA-256](verify-downloads.en.md#commander)',
-                   '', 'Compact is the LMX language library with ABI 1 and the module loader. Both clients use the same library, `lmx.dll` on Windows NT x86 and `LIBLMX.A` on FreeDOS. To embed LMX in a program, choose the SDK with headers, adapters and examples.', '']
+    start, end = '<a id="compact-files"></a>', '<a id="choice"></a>'
+    compact = [start, '']
     compact.extend(download_list(lang, True))
     sdk_title = 'SDK для встраивания' if ru else 'SDKs for embedding'
     compact.extend(['', f'<a id="compact-sdk"></a>**{sdk_title}**', ''])
-    for file in dict.fromkeys(t['sdk'] for t in compact_targets(lang) if 'sdk' in t):
+    for file in dict.fromkeys(t['sdk'] for t in compact_targets() if 'sdk' in t):
         labels = [t['name'] for t in targets if t.get('sdk') == file]
         label = version(file) + ' · ' + ' / '.join(labels)
         compact.append(f'- [{label}]({BASE}{file})' + size_label(file, lang))
@@ -325,10 +312,7 @@ def render(path, text):
     labels = [name.split(' · ')[0].replace('Visual Basic .NET','VB.NET') for name in labels]
     check(labels==adapters, f'Check language index in {path}: {labels}')
     anchor = '<a id="adapter-tests"></a>'
-    tests = [anchor]
-    if ru:
-        tests.append('')
-    tests.extend(languages(lang))
+    tests = [anchor, '', *languages(lang)]
     return section(text, anchor, '<a id="adapters"></a>', tests + [''])
 
 if __name__ == '__main__':

@@ -109,60 +109,71 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 **Embedding LMX.** LMX provides gateways to [C99](LMX_semantics.en.md#c-boundary) and [Python](LMX_semantics.en.md#python-gateway). The same `py.*` gateway works with either an external or an embedded Python interpreter.
 
-**Modularity through the C API.** The embedded LMX kernel can be linked to applications written in any language that supports the C ABI. The built-in installer can set up the full working environment when needed.
+<a id="modules"></a>**Modularity.** You can embed the LMX kernel in an application written in any language that can call C functions. The functions that give your application access to the kernel make up the [C API](read.html?doc=c-api&lang=en). Through this interface your application can ask the [built-in installer](read.html?doc=c-api&lang=en#lmx_loader_apply) for a list of available components. It marks the ones you already have. At your request, the installer can install or remove any components you select, one at a time or in groups.
 
+## What does it take to print one label?
 
-The kernel creates the initial graph. LMX files extend it and contain inline `test` declarations. Keep them with the native code. Compact starts with the loader and an initial set of modules. Full also includes LMX Commander, applications and libraries for the target platform. LMX Commander is the language shell.
+The mailroom has a program that reads department numbers and names from a [spreadsheet](operators/document-sheet.en.md) and prints labels for envelopes. A person sorting the mail can read the department name. How will a sorting machine know where to send the envelope?
 
-Full and Compact for Linux, Windows x64 and macOS include the complete kernel sources, build recipes and tests in `core/src/`. The translator is in `LMX-Tool/`. Full includes precompiled C libraries for the target in `abi/full/`. Headers and examples for other languages are in the [SDK](read.html?doc=language&lang=en#compact-sdk) and the [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Use the loader to install a C compiler and Python independently.
+Let’s print the department number as a [barcode](reading/barcodes.en.md#reading-content) next to the name. Our program already knows how to read the spreadsheet and print labels. All we need from LMX is a way to [turn a number into an image](operators/image-barcode.en.md#purpose-encoding).
 
-Both APKs include LMX files under `assets/core/`. The kernel sources, build recipes and tests are in `assets/core/src/`. Long-press the app icon and choose **Save sources** to export them with the translator and graphs. Commander exports its working graph and preserves local edits on upgrade.
+We select the LMX barcode module in the [catalogue](read.html?doc=c-api&lang=en#catalog). The C library `libdmtx` draws the image. We can leave the choice of library to the installer because the catalogue lists each module’s **dependencies**, the libraries and other modules it needs to work.
+
+The [installer](read.html?doc=c-api&lang=en#network) checks what’s already on the computer and tells us how much it needs to download. One command downloads, verifies and installs the module along with any missing dependencies. Now we can disconnect from the network and print the whole batch. [Calling a function](read.html?doc=c-api&lang=en#methods) never triggers a download.
+
+Suppose tomorrow we get access to a [MySQL database](operators/db-mysql.en.md) instead of a spreadsheet. We add the MySQL module and change the part of the program that reads the department list. The code that prints the labels stays the same.
+
+If we go back to the spreadsheet, we can remove the MySQL module. The installer also removes the libraries it added solely for that module. It keeps anything we explicitly selected and anything another module still needs.
+
+## From Compact to Full and back
+
+For the mailroom, we can start with [Compact](#compact) and add the barcode module. Compact contains the LMX kernel, [adapters](#embedded) for other languages and a loader that uses the `libcurl` library to download files.
+
+Install every module and application and you get exactly the contents of [Full](index.html?lang=en#downloads) for the same release. That includes [LMX Commander](commander.en.md), a shell where you can manage files, write programs and run them.
+
+You can also start with Full. Remove the extra components one by one and you end up with the same files you would get by unpacking Compact. Your own programs, documents and settings stay intact.
+
+How can we install one library on its own? Each of the [198 C libraries](read.html?doc=c-api&lang=en#catalog) in Full comes in a separate file. The program loads the ones it needs at run time. These are called **dynamic libraries**. We can print our first barcode without installing a C compiler or rebuilding the program.
+
+If you’re building a program and want to include a library’s code in the executable itself, you need a **static copy** of that library. Once you’ve [installed a compiler](verify-downloads.en.md#installer), you can use the loader to download static copies of any of the libraries you’ve installed.
 
 <a id="embedded"></a>
 ## LMX Embedded · adapters for 21 languages
 
-[Download Compact for embedding](#compact) · [Verify the archive](verify-downloads.en.md#abi1) · [Library API](read.html?doc=c-api&lang=en)
+We chose a barcode module without ever asking what language the mailroom program was written in. Now let’s see how the program passes data to LMX and gets a result back.
 
-In the extracted SDK, open the folder containing `lmx.h`. The file `bindings/files.txt` lists the sources under `bindings/`. The Python package is in `lmx/` or, for Android Compact Terminal, `python/lmx/`. Choose a compiler or runtime that matches the library architecture. The table describes runtime requirements for the adapters. Test results follow separately.
+The header file [`lmx.h`](c-api/lmx.h) declares the functions that give the program access to the LMX kernel. For example, to read a document containing department names, [`lmx_read`](read.html?doc=c-api&lang=en#lmx_read) needs the address of the text in memory and its length in bytes. The Russian word for Sales, “Сбыт”, has four letters but takes eight bytes in UTF-8.
 
-| Platform | Adapters and requirements |
-| --- | --- |
-| Linux x86-64, Windows x64, macOS arm64 and Intel | The SDK contains adapters for 21 languages, including Free Pascal (`pascal/lmx.pas`) and Fortran 2008 (`fortran/lmx.f90`). Use `liblmx.so` for glibc, `lmx.dll` or `liblmx.dylib`, respectively. |
-| Android 11+ | The SDK provides adapter sources for 21 languages. Choose the library for your architecture under `jniLibs/` in the SDK. Java and Kotlin need JNA for Android. |
-| Linux RISC-V 64 with musl | The SDK provides sources for 21 languages, including Fortran. Build your client for RV64GC with the LP64D ABI. The JVM needs JNA for musl. |
-| MIR · Preview | `abi/liblmx.so` is for Linux x86-64 host programs using glibc. |
-| Windows NT x86 · Full | Both ZIPs include 198 static libraries and the shared `lmx_full.dll` in `LMX/abi/full/`. Use `liblmx_full.dll.a` for DLL imports. See `README.md` in that directory for build examples. |
-| WASI · Node.js 24 | One ZIP for the window and terminal includes Commander, the `LMX-Tool` translator, the full `core/src` tree and 198 libraries for static and dynamic linking. Run `node commander.mjs` for the panels and `node LMX-Tool/lmx.mjs --check` to verify the kernel translation. With Node.js 24, run `node abi/full/check-all.mjs` to [test all 198 libraries](commander-download.en.md#wasm). |
+The rules for passing arguments and returning results at the machine code level form the [application binary interface (ABI)](read.html?doc=c-api&lang=en#availability). Each language has its own **adapter**. You supply the text as you normally would in that language. The adapter prepares it for the C function.
 
-In the native SDKs, JavaScript and TypeScript use Node.js with Koffi, Java and Kotlin use the JVM with JNA, and C#, Visual Basic and PowerShell use .NET 8. Dart needs native FFI and Go needs cgo. Try the [C](c-api/example.c) or [Python](c-api/example.py) counter with Compact. [Standalone Compact examples](https://github.com/michael0xf/LMX/tree/main/tools/embedded/test-compact/clients) show how to update a document field and check for `LMX_UNAVAILABLE` when calling `tools/list` without an application handler. To receive a list of methods through `lmx_message`, supply an application handler.
+To embed LMX, download the [software development kit (SDK)](#compact-sdk) for the operating system and processor your program will run on. The kit includes the LMX library, `lmx.h`, the adapters and [examples](#adapters).
 
-The repository provides adapter sources for 21 languages. Five adapters were tested on NT 4.0 SP6a and 19 in 32-bit processes on Windows 11. Free Pascal on NT 4.0 requires a compatible RTL. See `pascal/README.md`.
+### Where the adapters were tested
 
-On Windows NT x86 and FreeDOS, `REBUILD` builds the kernel from `SRC/kernel/`. Both Full and Compact include the complete `src/` tree in `SOURCE.ZIP`, with the original filenames, build recipes and tests.
-
-**On-demand installation in Full and Compact 233-r34.** On FreeDOS extract the ZIP at the drive root, for example in `C:\LMX`. Run `GET GCC` or `GET PYTHON` from the `LMX` directory. The loader checks the [signed catalogue](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) and the SHA-256 digest of each separate download. NT 4.0 uses MinGW GCC 4.7.2 and CPython 2.4.4. FreeDOS uses DJGPP GCC 9.3.0 and MicroPython 1.24.1. Run `PYTEST` to check the adapter on an LMX document. In an isolated VM use a [local package folder](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md).
-
-To rebuild in either edition, install GCC and run `REBUILD` in `LMX`. On Windows NT this takes one run. On FreeDOS, reboot, return to `LMX` and run `REBUILD` again. After the second reboot, return to `LMX` and run `GCCENV` before starting `OUT\LMX`. The rebuilt kernel and graph are in `OUT/`.
-
-In NT 4.0 Compact use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/MPY/` with MicroPython 1.24.1. Both adapters read and update integer fields in LMX documents. Supply the runtimes separately.
+The [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api) contains the source code for all the adapters. The table shows which examples ran on each system. It also identifies cases where the check covered only linking the program with the library.
 
 <a id="adapter-tests"></a>
-- **Linux x86-64** · all 21 tested · glibc library and clients
-- **Windows x64** · all tested except Swift, Free Pascal, Fortran
-- **macOS arm64** · all tested except Free Pascal, Fortran
-- **macOS Intel** · all tested except Free Pascal, Fortran
-- **Android 11+ arm64 / Android 11+ x86-64** · linked C, C++ · APK on the Android x86-64 emulator, command-line tests on both architectures
-- **FreeDOS x86** · C, C++, MicroPython 1.24.1
-- **Linux RISC-V 64 musl** · tested C · under QEMU
-- **Windows NT x86 · NT 4.0 SP6a** · C, C++, CPython 2.4.4, Free Pascal, Fortran
-- **Windows 11 · WOW64 (x86)** · C, C++, Python, C#, JavaScript, TypeScript, Java, PowerShell, Go, PHP, Rust, Kotlin, LuaJIT, Ruby, VB.NET, Zig, Julia, Free Pascal, Fortran
+
+| System and processor | Languages tested |
+| --- | --- |
+| Linux x86-64 | All 21 · glibc library and clients |
+| Linux RISC-V 64 musl | C · under QEMU |
+| Windows x64 | 18 of 21 · all except Swift, Free Pascal, Fortran |
+| Windows NT 4.0 SP6a · x86 | C, C++, CPython 2.4.4, Free Pascal, Fortran |
+| Windows 11 · 32-bit application | 19 of 21 · all except Swift, Dart |
+| macOS arm64 | 19 of 21 · all except Free Pascal, Fortran |
+| macOS Intel | 19 of 21 · all except Free Pascal, Fortran |
+| Android 11+ arm64 / Android 11+ x86-64 | Linking only · C, C++ · app run on the Android x86-64 emulator, clients for both processors in QEMU |
+| FreeDOS x86 | C, C++, MicroPython 1.24.1 |
 
 <a id="adapters"></a>
 ### Using LMX in your application
 
+Find the language your program is written in. Each entry links to the adapter source code, setup instructions and a sample program.
+
 - **C** · [lmx.h](c-api/lmx.h) · [Setup](read.html?doc=c-api&lang=en#availability) · [Example](c-api/message.c)
 - **C++** · [lmx.hpp](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/lmx.hpp) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/check.cpp)
-- **Python** · [lmx package](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/lmx/_api.py) · [Setup](read.html?doc=c-api&lang=en#python-client) · [Example](read.html?doc=c-api&lang=en#messages) · [NT 4.0](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/nt/python24/README.TXT) · [FreeDOS](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/dos/mpy/README.TXT)
+- **Python** · [lmx adapter](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/lmx/_api.py) · [Setup](read.html?doc=c-api&lang=en#python-client) · [Example](read.html?doc=c-api&lang=en#messages) · [NT 4.0](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/nt/python24/README.TXT) · [FreeDOS](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/dos/mpy/README.TXT)
 - **C#** · [Context.cs](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/Lmx/Context.cs) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/CSharp/Program.cs)
 - **JavaScript · Node.js** · [index.js](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/index.js) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/test.js)
 - **TypeScript · Node.js** · [index.d.ts](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/index.d.ts) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/test.ts)
@@ -182,39 +193,49 @@ In NT 4.0 Compact use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/M
 - **Free Pascal** · [lmx.pas](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/lmx.pas) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/checkpas.pas)
 - **Fortran** · [lmx.f90](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/lmx.f90) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/example.f90)
 
-<a id="compact"></a>**Compact builds** · [Adapters and test results](#embedded) · [SHA-256](verify-downloads.en.md#commander)
+<a id="compact"></a>
+## Which build should I download?
 
-Compact is the LMX language library with ABI 1 and the module loader. Both clients use the same library, `lmx.dll` on Windows NT x86 and `LIBLMX.A` on FreeDOS. To embed LMX in a program, choose the SDK with headers, adapters and examples.
+To choose your own components, download Compact [with a window](#compact-window) or [for the terminal](#compact-terminal). Both use the same LMX library. To [embed LMX in your application](#embedded), choose the [SDK](#compact-sdk). To start with a complete working environment including Commander, choose [Full](index.html?lang=en#downloads).
+
+Find your operating system and processor in the appropriate list. Each link shows the download size and the size of the unpacked files. You can review the [test results](#adapter-tests) before downloading and [check the SHA-256 checksum](verify-downloads.en.md#commander) afterwards to make sure the file arrived intact.
+
+<a id="compact-files"></a>
 
 - <a id="compact-window"></a>**Graphical builds**
     - [233-r34 · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-linux-x86_64.zip) (11.25 MB download, 46.00 MB unpacked)
+    - [233-r34 · Linux RISC-V 64 musl · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-linux-riscv64-musl.zip) (11.77 MB download, 45.61 MB unpacked)
     - [233-r34 · Windows x64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-windows-x64.zip) (11.15 MB download, 46.16 MB unpacked)
+    - [233-r34 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-windows-nt4-x86.zip) (11.71 MB download, 40.88 MB unpacked)
     - [233-r34 · macOS arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-macos-arm64.zip) (11.52 MB download, 47.55 MB unpacked)
     - [233-r34 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-macos-x86_64.zip) (11.46 MB download, 47.40 MB unpacked)
     - [233-r34 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-android.apk) (19.92 MB download, 78.67 MB unpacked)
     - [233-r34 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-android.apk) (19.92 MB download, 78.67 MB unpacked)
-    - [233-r34 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-freedos-x86.zip) (15.46 MB download, 52.09 MB unpacked) · LIBLMX.A · ABI 1
-    - [233-r34 · Linux RISC-V 64 musl · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-linux-riscv64-musl.zip) (11.77 MB download, 45.61 MB unpacked)
-    - [233-r34 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-windows-nt4-x86.zip) (11.71 MB download, 40.88 MB unpacked) · lmx.dll · ABI 1 · XP SP3 and Windows 7 SP1 have not been tested in VMs
+    - [233-r34 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-freedos-x86.zip) (15.46 MB download, 52.09 MB unpacked)
 - <a id="compact-terminal"></a>**Terminal builds**
     - [233-r34 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-linux-x86_64.zip) (11.25 MB download, 46.00 MB unpacked)
+    - [233-r34 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-linux-riscv64-musl.zip) (11.77 MB download, 45.61 MB unpacked)
     - [233-r34 · Windows x64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-windows-x64.zip) (11.14 MB download, 46.14 MB unpacked)
+    - [233-r34 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-windows-nt4-x86.zip) (11.71 MB download, 40.87 MB unpacked)
     - [233-r34 · macOS arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-macos-arm64.zip) (11.52 MB download, 47.55 MB unpacked)
     - [233-r34 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-macos-x86_64.zip) (11.46 MB download, 47.40 MB unpacked)
     - [233-r34 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-android-arm64.zip) (11.49 MB download, 47.02 MB unpacked) · requires a shell
     - [233-r34 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-android-x86_64.zip) (11.62 MB download, 46.79 MB unpacked) · requires a shell
-    - [233-r34 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-freedos-x86.zip) (15.45 MB download, 52.09 MB unpacked) · LIBLMX.A · ABI 1
-    - [233-r34 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-linux-riscv64-musl.zip) (11.77 MB download, 45.61 MB unpacked)
-    - [233-r34 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-windows-nt4-x86.zip) (11.71 MB download, 40.87 MB unpacked) · lmx.dll · ABI 1 · XP SP3 and Windows 7 SP1 have not been tested in VMs
+    - [233-r34 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-freedos-x86.zip) (15.45 MB download, 52.09 MB unpacked)
 
 <a id="compact-sdk"></a>**SDKs for embedding**
 
 - [233-abi1-r34 · Linux x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-linux-x86_64.zip) (7.96 MB download, 34.19 MB unpacked)
+- [233-abi1-r34 · Linux RISC-V 64 musl](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-linux-riscv64-musl.zip) (7.77 MB download, 33.37 MB unpacked)
 - [233-abi1-r34 · Windows x64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-windows-x64.zip) (8.00 MB download, 34.73 MB unpacked)
 - [233-abi1-r34 · macOS arm64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-macos-arm64.zip) (8.06 MB download, 34.70 MB unpacked)
 - [233-abi1-r34 · macOS Intel](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-macos-x86_64.zip) (8.01 MB download, 34.61 MB unpacked)
 - [233-abi1-r34 · Android 11+ arm64 / Android 11+ x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-android.zip) (32.09 MB download, 72.58 MB unpacked)
-- [233-abi1-r34 · Linux RISC-V 64 musl](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-linux-riscv64-musl.zip) (7.77 MB download, 33.37 MB unpacked)
+
+<a id="choice"></a>
+## Who gets to change the program?
+
+Back in the mailroom, one department now occupies a whole floor. Who will add the room number to the label? Perhaps the person who sorts the mail every day. On that same computer they can [install Commander](verify-downloads.en.md#commander-modules), open the source code, make the change and print a test sheet. Whether to keep the development tools on that computer is up to them.
 
 <a id="access"></a>Industrial equipment running Windows 3.11 is still being serviced today. For millions of students, having a hundred dollars in their pocket is about as rare as a birthday. All these people should be able to write and improve software without expensive subscriptions or the latest hardware, safeguarding their world against the accidental breakdown of advanced technologies.
 

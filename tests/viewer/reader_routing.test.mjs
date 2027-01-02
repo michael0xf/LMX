@@ -207,17 +207,12 @@ test("both editions render a stable project list and the language page links bac
       `operators/types.${lang}.md`, "examples.html", "operators.html", "patterns.html", "LMX", "index.html"]);
     const apiLink = `href="read.html?doc=c-api&amp;lang=${lang}"`;
     assert.equal(page.split(apiLink).length - 1, 1);
-    if (lang === "ru") {
-      const paragraph = before.split('id="md-modules"')[1].split("</p>")[0];
-      assert.ok(paragraph.includes(`<a ${apiLink}>`), "C API in the modularity paragraph");
-      assert.ok(paragraph.includes('href="read.html?doc=c-api&amp;lang=ru#lmx_loader_apply"'));
-      assert.match(paragraph, /установит или удалит/);
-      for (const id of ["adapter-tests", "compact-window", "compact-terminal", "compact-sdk"]) {
-        assert.ok(page.includes(`id="md-${id}"`) && page.includes(`href="#${id}"`), id);
-      }
-    } else {
-      const embedded = page.split('id="md-embedded"')[1].split('id="md-adapters"')[0];
-      assert.ok(embedded.includes(`<a ${apiLink}>`), lang + " Embedded API link");
+    const paragraph = before.split('id="md-modules"')[1].split("</p>")[0];
+    assert.ok(paragraph.includes(`<a ${apiLink}>`), lang + " C API in the modularity paragraph");
+    assert.ok(paragraph.includes(`href="read.html?doc=c-api&amp;lang=${lang}#lmx_loader_apply"`));
+    assert.match(paragraph, lang === "ru" ? /установит или удалит/ : /install or remove/);
+    for (const id of ["adapter-tests", "compact-window", "compact-terminal", "compact-sdk"]) {
+      assert.ok(page.includes(`id="md-${id}"`) && page.includes(`href="#${id}"`), id);
     }
     assert.equal(language.at(-1).hash, "#project-documents");
     // the repository link (item 8) leads outside the site and carries no lang

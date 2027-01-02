@@ -1,0 +1,46 @@
+source	class	line	head	steps	text
+kernel	a known (module or ready Structure)	38	AddressTable	2	if: AddressTable\table_room\remake(table, room) != 0 (return(1))
+kernel	a known (module or ready Structure)	69	Admission	2	if: Types\arena_type_to_int\bigint_cell(arena, type) != 0 (bigint_spelling :@KernelLmx 0, if(Records\value\type_of(literal) = Types\arena_to_ref_lmx\l
+kernel	a known (module or ready Structure)	70	Admission	2	if: Types\arena_type_to_int\decimal_cell(arena, type) != 0 (spelling :@KernelLmx 0, if(Records\value\type_of(literal) != Types\arena_to_ref_lmx\litera
+kernel	a known (module or ready Structure)	73	Admission	2	if: Admission\arena_value\string(arena, literal) != 0 (if(negate != 0, (return(0))), if(pointer != 0, (return(pointer_string()))), if(type_fields\fami
+kernel	a known (module or ready Structure)	74	Admission	2	if: Admission\arena_value\number(arena, literal) = 0 (return(0))
+tests	a known (module or ready Structure)	43	g	1	if: g\beside() != 7
+tests	a known (module or ready Structure)	45	g	1	if: g\read(one := 0) != 7
+tests	a known (module or ready Structure)	47	k	1	if: k\beside() != 7
+tests	a known (module or ready Structure)	49	m	1	if: m\beside() != 7
+tests	a known (module or ready Structure)	53	g	1	if: g\read(one := @x) != 1 || k\read(n := 3) != 37
+kernel	b known by TYPE (formal or local with a TYPE)	15	table	1	met :@@ table\met
+kernel	b known by TYPE (formal or local with a TYPE)	17	table	1	while: i < table\met_count (at :size_t (((cast((size_t), met[i])) >> 3U) * 2654435761U) & (room - 1U), while(made[at] != 0U, (at := at + 1U, if(at = r
+kernel	b known by TYPE (formal or local with a TYPE)	18	table	1	Memory\address\free(table\table)
+kernel	b known by TYPE (formal or local with a TYPE)	19	table	1	table\table := made
+kernel	b known by TYPE (formal or local with a TYPE)	20	table	1	table\table_room := room
+tests	b known by TYPE (formal or local with a TYPE)	26	lexical	1	if: keep\given((cast: (@) @(lexical\bump))) != 0
+tests	b known by TYPE (formal or local with a TYPE)	28	lexical	1	if: keep\given(@(lexical\bump)) != 0
+tests	b known by TYPE (formal or local with a TYPE)	10	arena	1	if: arena = 0 || arena\program_graph = 0
+tests	b known by TYPE (formal or local with a TYPE)	12	arena	1	fresh :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+tests	b known by TYPE (formal or local with a TYPE)	20	arena	1	chunk := arena\first
+kernel	c forward (declared below, or inside the Structure being declared)	13	Memory	2	made :@size_t (cast((@size_t), Memory\count_size\allocate(room, sizeof(size_t))))
+kernel	c forward (declared below, or inside the Structure being declared)	18	Memory	2	Memory\address\free(table\table)
+kernel	c forward (declared below, or inside the Structure being declared)	40	Memory	2	if: table\met_count = table\met_room (wider :size_t 2U * table\met_room + 1024U, grown :@@ (cast((@@), Memory\count_size\allocate(wider, sizeof(@)))),
+kernel	c forward (declared below, or inside the Structure being declared)	40	Memory	2	if: table\met_count = table\met_room (wider :size_t 2U * table\met_room + 1024U, grown :@@ (cast((@@), Memory\count_size\allocate(wider, sizeof(@)))),
+kernel	c forward (declared below, or inside the Structure being declared)	40	Memory	2	if: table\met_count = table\met_room (wider :size_t 2U * table\met_room + 1024U, grown :@@ (cast((@@), Memory\count_size\allocate(wider, sizeof(@)))),
+kernel	d only at run (pointer or formal without TYPE)	190	walk	1	walk\arena := arena
+kernel	d only at run (pointer or formal without TYPE)	191	walk	1	walk\element := Arrays\arena_description\dense(arena, type)
+kernel	d only at run (pointer or formal without TYPE)	192	walk	1	walk\made := made
+kernel	d only at run (pointer or formal without TYPE)	193	walk	1	walk\rank := length(shape)
+kernel	d only at run (pointer or formal without TYPE)	194	walk	1	walk\room := 8U
+tests	d only at run (pointer or formal without TYPE)	24	chunk	1	hint_e :@byte (chunk\bytes + chunk\capacity)
+tests	d only at run (pointer or formal without TYPE)	24	chunk	1	hint_e :@byte (chunk\bytes + chunk\capacity)
+tests	d only at run (pointer or formal without TYPE)	29	chunk	1	chunk := chunk\next
+tests	d only at run (pointer or formal without TYPE)	56	chunk	1	hint_s :@byte (chunk\bytes - 16384)
+tests	d only at run (pointer or formal without TYPE)	59	chunk	1	Adjacent\hit := chunk\bytes
+kernel	x not parsed (head declared nowhere in the text)	69	bigint_spelling	1	if: Types\arena_type_to_int\bigint_cell(arena, type) != 0 (bigint_spelling :@KernelLmx 0, if(Records\value\type_of(literal) = Types\arena_to_ref_lmx\l
+kernel	x not parsed (head declared nowhere in the text)	224	next_row	1	if: Admission\arena_value_name\row(walk\arena, item, name) != 0 (row\next := row\next + 1U, inner :@KernelLmx (cast((@KernelLmx), item)), if(Admission
+kernel	x not parsed (head declared nowhere in the text)	224	next_row	1	if: Admission\arena_value_name\row(walk\arena, item, name) != 0 (row\next := row\next + 1U, inner :@KernelLmx (cast((@KernelLmx), item)), if(Admission
+kernel	x not parsed (head declared nowhere in the text)	224	next_row	1	if: Admission\arena_value_name\row(walk\arena, item, name) != 0 (row\next := row\next + 1U, inner :@KernelLmx (cast((@KernelLmx), item)), if(Admission
+kernel	x not parsed (head declared nowhere in the text)	1614	located	1	if: found >= 0 (located :@InstancePart (plan\parts + (cast((size_t), found))), fix\target := located\offset, plan\links += 1U, return(0))
+tests	x not parsed (head declared nowhere in the text)	58	Platform	2	"Platform\text\line("""")"
+tests	x not parsed (head declared nowhere in the text)	25	Calls	1	entry :@Calls\Host @(bare\plain)
+tests	x not parsed (head declared nowhere in the text)	9	Thread	2	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+tests	x not parsed (head declared nowhere in the text)	9	Thread	2	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+tests	x not parsed (head declared nowhere in the text)	12	Message	2	fresh :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)

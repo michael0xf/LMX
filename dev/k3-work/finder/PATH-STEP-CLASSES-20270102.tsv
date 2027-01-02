@@ -1,0 +1,7 @@
+class	kernel_steps	kernel_percent	tests_steps	tests_percent	kernel_paths	tests_paths
+a known (module or ready Structure)	63209	54.2	65	59.6	32640	48
+b known by TYPE (formal or local with a TYPE)	31420	26.9	19	17.4	30103	19
+c forward (declared below, or inside the Structure being declared)	21146	18.1	0	0.0	10726	0
+d only at run (pointer or formal without TYPE)	503	0.4	6	5.5	499	6
+x not parsed (head declared nowhere in the text)	443	0.4	19	17.4	412	10
+TOTAL steps	116721	100	109	100		

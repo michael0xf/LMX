@@ -72,6 +72,22 @@ def compile_klib(abi, work):
 #include <sys/select.h>
 extern int wt_select(int,fd_set*,fd_set*,fd_set*,struct timeval*);''')
     code = code.replace("CURLOPT_RESUME_FROM,", "CURLOPT_RESUME_FROM_LARGE,")
+    # The original kurl treats CURLMSG_DONE errors as EOF. A shortened
+    # Content-Length response must not be accepted as a complete file.
+    done = "if (ku->l_buf < ku->m_buf - CURL_MAX_WRITE_SIZE) ku->done_reading = 1;"
+    if code.count(done) != 1:
+        raise ValueError("Review pinned kurl completion handler")
+    code = code.replace(done, """if (rc != CURLM_OK || !n_running) {
+            int pending;
+            CURLMsg *msg = curl_multi_info_read(ku->multi, &pending);
+            ku->done_reading = 1;
+            if (rc != CURLM_OK || !msg || msg->msg != CURLMSG_DONE ||
+                msg->data.result != CURLE_OK) {
+                ku->err = -(int)CURLE_RECV_ERROR;
+                ku->l_buf = 0;
+                return -1;
+            }
+        }""")
     (work / "kurl.c").write_text(code)
     member = work / name
     subprocess.run([*CC, *FLAGS, "-c", work / "kurl.c", "-o", member], check=True)

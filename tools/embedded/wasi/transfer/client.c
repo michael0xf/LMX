@@ -24,6 +24,7 @@ int wt_read(const char *url,char *pem,unsigned pem_size,unsigned char *out,unsig
         kurl_t *stream=kurl_open(url,NULL);
         if(!stream)return -2;
         ssize_t n=kurl_read(stream,out,cap);
+        if(kurl_error(stream))n=-1;
         kurl_close(stream);
         return n;
     }

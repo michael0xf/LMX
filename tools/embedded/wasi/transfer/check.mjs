@@ -9,10 +9,11 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {get,transferModule} from './index.mjs';
 
-async function test(module,options) {
+async function test(fetchBytes,options) {
   const body=Buffer.concat([Buffer.from('LMX Ядро\0'),Buffer.alloc(87041,123)]);
   const handler=(req,res)=>{
-    if(req.url!=='/sample?x=1')res.writeHead(404);
+    if(req.url==='/incomplete')res.writeHead(200,{'Content-Length':body.length+1,Connection:'close'});
+    else if(req.url!=='/sample?x=1')res.writeHead(404);
     res.end(body);
   };
   const server=options?https.createServer(options,handler):http.createServer(handler);
@@ -21,10 +22,13 @@ async function test(module,options) {
   try {
     const url=(options?'https':'http')+'://127.0.0.1:'+server.address().port+'/sample?x=1';
     for (const klib of [false,true]) {
-      const request={module,klib,ca:options?.cert};
-      assert.deepEqual(await get(url,request),body);
-      if(options)await assert.rejects(get(url,{module,klib}),/request failed/);
-      else await assert.rejects(get(url,{...request,maxBytes:3}),/too large|request failed/);
+      const request={klib,ca:options?.cert};
+      assert.deepEqual(await fetchBytes(url,request),body);
+      if(options)await assert.rejects(fetchBytes(url,{klib}),/request failed/);
+      else {
+        await assert.rejects(fetchBytes(url,{...request,maxBytes:3}),/too large|request failed/);
+        await assert.rejects(fetchBytes(new URL('/incomplete',url),request),/request failed/);
+      }
     }
   } finally {
     server.closeAllConnections();
@@ -32,9 +36,9 @@ async function test(module,options) {
   }
 }
 
-export async function checkTransfer(module=transferModule()){
-  await assert.rejects(get('file:///sample',{module}),/HTTP/);
-  await test(module);
+export async function checkTransfer(fetchBytes=get){
+  await assert.rejects(fetchBytes('file:///sample'),/HTTP/);
+  await test(fetchBytes);
   if(process.env.LMX_WASI_TEST_TLS==='1'){
     const temp=mkdtempSync(join(tmpdir(),'lmx-wasi-curl-'));
     try{
@@ -42,7 +46,7 @@ export async function checkTransfer(module=transferModule()){
       execFileSync('openssl',['req','-x509','-newkey','ec','-pkeyopt','ec_paramgen_curve:P-256',
         '-nodes','-days','1','-keyout',key,'-out',cert,'-subj','/CN=127.0.0.1',
         '-addext','subjectAltName=IP:127.0.0.1','-addext','extendedKeyUsage=serverAuth'],{stdio:'pipe'});
-      await test(module,{key:readFileSync(key),cert:readFileSync(cert)});
+      await test(fetchBytes,{key:readFileSync(key),cert:readFileSync(cert)});
       console.log('WASI curl and kurl HTTPS: accepted explicit CA and rejected untrusted certificate');
     } finally { rmSync(temp,{recursive:true,force:true}); }
   }
@@ -50,5 +54,5 @@ export async function checkTransfer(module=transferModule()){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const module=process.argv[2]?new WebAssembly.Module(readFileSync(process.argv[2])):transferModule();
-  console.log('WASI HTTP checks passed',await checkTransfer(module));
+  console.log('WASI HTTP checks passed',await checkTransfer((url,opts)=>get(url,{...opts,module})));
 }

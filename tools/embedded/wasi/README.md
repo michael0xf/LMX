@@ -63,12 +63,14 @@ import {openFull} from './abi/full/full.mjs';
 const full = await openFull();
 const sqlite = await full.resolve('liblmx_sqlite3.a', 'sqlite3_libversion_number');
 console.log(sqlite.fn());
+console.log((await full.pnetcdf([6, 7, 42])).values);
 ```
 
 `full.names` перечисляет библиотеки. Вызов `full.symbols(name)` возвращает их
 функции из `link.json`. Указатели относятся к памяти конкретного модуля
 (`sqlite.memory` в примере). Не передавайте их между модулями. Для PnetCDF
-используйте `mpi/index.mjs`, для HTTP(S) через libcurl и KURL — `transfer/index.mjs`,
+используйте `full.pnetcdf(values)`, для HTTP(S) через libcurl и KURL —
+`full.get(url)` и `full.get(url, {klib: true})`,
 для параллельных вычислений — `threads/index.mjs`. Эти модули управляют
 потоками и обменом данными. В `providers.json` приведены их контрольные суммы.
 OpenSSL работает в WebAssembly. В `check/l2` находятся пример с пятью методами
@@ -170,7 +172,8 @@ The 198 wasm32 static archives also have dynamically loadable WebAssembly
 implementations. Use `openFull()` as shown above, `full.names` for the archive
 names and `full.symbols(name)` for each module’s exported functions. Pass
 pointers only within one module’s memory. The low-level `full.module(name)`
-loads verified code for a custom host. The bundled drivers in `mpi/`,
+loads verified code for a custom host. Use `full.get(url)` with a trusted URL for HTTP(S) and
+`full.pnetcdf(values)` for a two-worker vector round-trip. The bundled drivers in `mpi/`,
 `transfer/` and `threads/` supply the corresponding host services.
 `check-all.mjs` exercises selected calls for all 198 libraries including
 OpenSSL in WebAssembly. Coverage of the C API depends on the library.

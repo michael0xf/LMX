@@ -22,7 +22,7 @@ def build(abi, work, tool):
     subprocess.run([*cc,*thread,'-c',work/'l2/lmx.c','-o',program],check=True)
     for mode, inputs in [('static',[abi/lib for lib in LIBS]), ('dynamic',[HERE/'imports.c'])]:
         subprocess.run([*cc,*thread,program,tool/'system.c',tool/'tag.s',*inputs,
-                        '-Wl,--stack,8388608,--export-table,--export=__stack_pointer',
+                        '-Wl,-s,--stack,8388608,--export-table,--export=__stack_pointer',
                         '-lwasi-emulated-mman','-lwasi-emulated-signal','-lwasi-emulated-process-clocks',
                         '-o',sample/(mode+'.wasm')],check=True)
     for name in ('imports.c','check.mjs'):

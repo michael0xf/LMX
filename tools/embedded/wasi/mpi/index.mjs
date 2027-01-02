@@ -18,12 +18,12 @@ function module() {
   return compiled;
 }
 
-export function vector(format, values) {
+export function vector(format, values, selected) {
   if (format !== 'pnetcdf' || !Array.isArray(values) || values.length < 2 || values.length > 65536)
     throw TypeError('PnetCDF expects 2 to 65536 int32 values');
   for (const v of values)
     if (!Number.isInteger(v) || (v | 0) !== v) throw TypeError('Expected int32 values');
-  const code = module(), count = values.length, mid = Math.floor(count / 2);
+  const code = selected ?? module(), count = values.length, mid = Math.floor(count / 2);
   const sync = new Int32Array(new SharedArrayBuffer(8 * 4));
   const slots = [0, 1].map(() => new Uint8Array(new SharedArrayBuffer(1048576)));
   const channels = [new MessageChannel(), new MessageChannel()];

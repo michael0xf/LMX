@@ -178,10 +178,9 @@
     }
   },
   "wasmProfile": "node-full",
-  "wasmRevision": 5,
+  "wasmRevision": 6,
   "ntFullOnly": true,
   "build": [
-    "windows-nt4-x86",
     "wasm-wasi-node"
   ]
 }

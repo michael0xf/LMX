@@ -63,7 +63,18 @@ export async function openFull({preopens={},imports={}}={}) {
     if(typeof fn!=='function')throw TypeError('Unresolved '+symbol);
     return {...api,fn};
   }
-  return Object.freeze({names:Object.freeze(names),module,open,resolve,
+  // A C call that blocks on the network or a collective needs the host
+  // driver in a different thread. Keep the same verified module cache.
+  async function get(url,options={}) {
+    const {get}=await import('./transfer/index.mjs');
+    const code=await module(options.klib?'liblmx_klib.a':'libcurl.a');
+    return get(url,{...options,module:code});
+  }
+  async function pnetcdf(values) {
+    const {vector}=await import('./mpi/index.mjs');
+    return vector('pnetcdf',values,await module('libpnetcdf.a'));
+  }
+  return Object.freeze({names:Object.freeze(names),module,open,resolve,get,pnetcdf,
     symbols:name=>[...entry(name).exports]});
 }
 
@@ -78,12 +89,17 @@ export async function checkLinks() {
     const archive=await verified(name,info.sha256);
     assert.equal(archive.toString('ascii',0,8),'!<arch>\n');
     const mod=await full.module(name);
-    if(!tables.has(mod))tables.set(mod,new Set(WebAssembly.Module.exports(mod)
-      .filter(x=>x.kind==='function').map(x=>x.name)));
+    if(!tables.has(mod)) {
+      const driver=WebAssembly.Module.imports(mod).some(x=>['lmx_transfer','lmx_mpi'].includes(x.module));
+      const functions=driver ? WebAssembly.Module.exports(mod).filter(x=>x.kind==='function').map(x=>x.name)
+        : Object.entries((await full.open(name)).exports).filter(([,f])=>typeof f==='function').map(([key])=>key);
+      tables.set(mod,new Set(functions));
+    }
     assert(providers.modules[info.module].archives.includes(name),name);
     assert(info.exports.length>0,name);
     for(const symbol of info.exports)assert(tables.get(mod).has(symbol),name+' '+symbol);
   }
+  assert.deepEqual((await full.pnetcdf([6,7,42])).values,[6,7,42]);
   const sqlite=await full.resolve('liblmx_sqlite3.a','sqlite3_libversion_number');
   assert(sqlite.fn()>3000000);
   await assert.rejects(full.resolve('libssl.a','sqlite3_libversion_number'),RangeError);

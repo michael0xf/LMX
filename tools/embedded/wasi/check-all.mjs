@@ -17,7 +17,7 @@ import {checkEvents} from './event/check.mjs';
 import {checkDB} from './db/check.mjs';
 import {checkMPI} from './mpi/check.mjs';
 import {checkScience} from './science/check.mjs';
-import {checkLinks} from './full.mjs';
+import {checkLinks,openFull} from './full.mjs';
 import {checkL2} from './check/l2/check.mjs';
 import {checkOpenSSL} from './openssl/check.mjs';
 import {checkTransfer} from './transfer/check.mjs';
@@ -78,7 +78,7 @@ try {
       } else if(group==='host') {
         await checkNode();
         add(checkOpenSSL());
-        add(await checkTransfer());
+        add(await checkTransfer((await openFull()).get));
         await checkClients();
         await checkSFTP();
         if(process.env.LMX_WASI_TEST_SSH==='1')console.log('OpenSSH: portable SFTP checks passed');

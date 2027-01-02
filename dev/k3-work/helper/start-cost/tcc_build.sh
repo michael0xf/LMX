@@ -6,4 +6,4 @@ export TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc TCC_LIBDIR=/home/
 cd "$1" || exit 2
 . tools/lmx_dev/target_row.sh
 lmx_target "$2" /usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0 2>/dev/null
-"$TCC" -B"$TCC_LIBDIR" $CFLAGS $XFLAGS -g -o "$3" "$4" $LIBS
+"$TCC" -B"$TCC_LIBDIR" ${CFLAGS:-} ${XFLAGS:-} -g -o "$3" "$4" ${LIBS:-}

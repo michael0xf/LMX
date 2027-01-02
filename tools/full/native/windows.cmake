@@ -63,6 +63,14 @@ get_target_property(_pdf lmx_pdfio SOURCES)
 list(REMOVE_ITEM _pdf "${_ttf}")
 set_property(TARGET lmx_pdfio PROPERTY SOURCES "${_pdf};${_win}/ttf.c")
 
+# Keep UTF-8 decoding independent of the system code page on MinGW x64.
+if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+    get_target_property(_xls_sources lmx_xls SOURCES)
+    list(FILTER _xls_sources EXCLUDE REGEX "/locale[.]c$")
+    set_property(TARGET lmx_xls PROPERTY SOURCES
+        "${_xls_sources};${CMAKE_CURRENT_LIST_DIR}/win-xls.c")
+endif()
+
 # zlib uses a platform-specific 's' suffix on Windows. Only one static
 # implementation is present here, so keep the same archive ID as on Unix.
 set_property(TARGET zlibstatic PROPERTY ARCHIVE_OUTPUT_NAME z)

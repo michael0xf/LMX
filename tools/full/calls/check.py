@@ -194,6 +194,9 @@ def execute(args):
     results.unlink(missing_ok=True)
     cases = clients()
     expected = {name: exp for name, (_, exp, _) in cases.items()}
+    if args.target.startswith('windows-'):
+        # cwalk joins and normalizes with the target's native separator.
+        expected['liblmx_cwalk.a'] = r'\tmp\b'
     record = out / 'build.json'
     image = image_name(args.target)
     if not args.run_only:

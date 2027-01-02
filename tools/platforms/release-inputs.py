@@ -3,6 +3,8 @@
 
 Run locally with gh. Pass commit SHAs or numeric run IDs. By default print the
 verified JSON. --write replaces only the requested local file, without a push.
+For kit-inputs or platform-publication, --freedos VERSION updates only the
+four FreeDOS packages, keeping every other approval and preview unchanged.
 """
 import argparse
 from contextlib import redirect_stdout
@@ -19,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from verify_platform_run import verify
 from embedded.publish import PORTS, REPO, api, metadata
+from release_packages import FREEDOS_SUFFIX, freedos_version
 
 PRODUCERS = {
     "android-publication": {"android-release"},
@@ -30,6 +33,7 @@ PRODUCERS = {
     "kit-publication": {"release-kits"},
 }
 TARGETS = ["windows-x64", "macos-arm64", "macos-x86_64"]
+FREEDOS_PRODUCERS = {"kit-inputs": "platforms", "platform-publication": "release-kits"}
 
 
 def require(ok, reason):
@@ -51,7 +55,7 @@ def origin(stage, name):
     return {"compact-clients"}
 
 
-def indexed(stage, refs):
+def indexed(stage, refs, *, freedos=None):
     runs = set()
     for ref in refs:
         if re.fullmatch("[0-9a-f]{40}", ref):
@@ -64,7 +68,7 @@ def indexed(stage, refs):
     for rid in sorted(runs):
         run = metadata(f"actions/runs/{rid}")
         workflow = Path(run["path"]).stem
-        if workflow not in PRODUCERS[stage]:
+        if workflow not in PRODUCERS[stage] or (freedos and workflow != FREEDOS_PRODUCERS[stage]):
             continue
         require(run["path"] == f".github/workflows/{workflow}.yml" and
                 run["repository"]["full_name"] == run["head_repository"]["full_name"] == REPO and
@@ -90,12 +94,32 @@ def download(item):
     return zipfile.ZipFile(io.BytesIO(raw))
 
 
-def collect(stage, version, template, artifacts):
-    sdk = version.replace("-r", "-abi1-r")
-    doc = json.loads(re.sub(r"\b\d+-(abi1-)?r\d+\b", lambda m: sdk if m[1] else version, template))
+def freedos_request(stage, version, template):
+    require(stage in FREEDOS_PRODUCERS, "Use --freedos with kit-inputs or platform-publication")
+    require(re.fullmatch(r"[1-9]\d*-r(?:0|[1-9]\d*)", version), "Invalid FreeDOS version")
+    doc = json.loads(template)
+    packages = doc["packages"] if stage == "kit-inputs" else doc
+    previous = freedos_version(packages)
+    require(tuple(map(int, version.split("-r"))) >= tuple(map(int, previous.split("-r"))),
+            "Refusing to roll back FreeDOS")
+    renamed = {name.replace(previous, version, 1) if name.endswith(FREEDOS_SUFFIX) else name: pin
+               for name, pin in packages.items()}
+    if stage == "kit-inputs":
+        doc["packages"] = renamed
+        doc["build"] = ["freedos-x86"]
+        return doc
+    return renamed
+
+
+def collect(stage, version, template, artifacts, *, freedos=None):
+    if freedos is not None:
+        doc = freedos_request(stage, freedos, template)
+    else:
+        sdk = version.replace("-r", "-abi1-r")
+        doc = json.loads(re.sub(r"\b\d+-(abi1-)?r\d+\b", lambda m: sdk if m[1] else version, template))
     if stage == "terminal-inputs":
         doc["build"] = TARGETS
-    if stage == "kit-inputs":
+    if stage == "kit-inputs" and freedos is None:
         doc.pop("ntFullOnly", None)
         doc["ports"] = {}
         doc["build"] = TARGETS + ["linux-x86_64", "linux-riscv64-musl", "android-arm64",
@@ -103,7 +127,7 @@ def collect(stage, version, template, artifacts):
     groups = [doc["packages"], doc.get("full", {})] if "packages" in doc else [doc]
     if stage == "android-publication":
         groups, doc = [], None
-    needed = {name: group for group in groups for name in group}
+    needed = {name: group for group in groups for name in group if not freedos or name.endswith(FREEDOS_SUFFIX)}
     found = set()
     for workflow, run, jobs, item in artifacts:
         rid, sha = run["id"], run["head_sha"]
@@ -114,7 +138,7 @@ def collect(stage, version, template, artifacts):
                 names = [f"LMX-{edition}{version}-android.apk" for edition in ("", "Compact-")]
                 require(doc == {"version": version, "run": rid,
                                 "sha256": {n: digest(z.read(n)) for n in names}}, "APK mismatch")
-        if stage == "kit-inputs":
+        if stage == "kit-inputs" and freedos is None:
             for port, (producer, pattern) in PORTS.items():
                 if workflow == producer and item["name"] == pattern.format(version=version, sha=sha):
                     require(run["event"] == "push" and run["conclusion"] == "success" and
@@ -131,7 +155,7 @@ def collect(stage, version, template, artifacts):
         found.add(name)
     require(doc is not None, "Missing signed APK pair")
     require(found == needed.keys(), f"Missing {sorted(needed.keys() - found)}")
-    if stage == "kit-inputs":
+    if stage == "kit-inputs" and freedos is None:
         require(doc["ports"].keys() == PORTS.keys(), f"Missing {sorted(PORTS.keys() - doc['ports'].keys())}")
     return doc
 
@@ -140,12 +164,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=PRODUCERS)
     parser.add_argument("refs", nargs="+")
+    parser.add_argument("--freedos", metavar="VERSION", help="update only FreeDOS for kit-inputs or platform-publication")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
+    if args.freedos is not None and args.stage not in FREEDOS_PRODUCERS:
+        parser.error("--freedos requires kit-inputs or platform-publication")
     path = ROOT / ".github" / (args.stage + ".json")
     version, = re.findall(r"^default_version=(\d+-r\d+)$", Path(__file__).with_name("packages.sh").read_text(), re.M)
     with redirect_stdout(sys.stderr):
-        data = collect(args.stage, version, path.read_text(), indexed(args.stage, args.refs))
+        data = collect(args.stage, version, path.read_text(),
+                       indexed(args.stage, args.refs, freedos=args.freedos), freedos=args.freedos)
     text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     if args.write:
         path.write_text(text)

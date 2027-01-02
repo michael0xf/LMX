@@ -6,9 +6,11 @@ For each [path, old_blob, new_blob, edits] apply [start, stop, replacement] edit
 in order to text.split('\\n'), then join with '\\n'. Null blob IDs denote missing
 files. Verify both blob IDs before publishing any of the changes.
 
-In site-release.json, "wasm" can advance independently of "version" and
-"sdk". Omit it to include WASI in the next common release.
+In site-release.json, "wasm" and "freedos" can advance independently of
+"version" and "sdk". Omit a platform to keep its current files during a
+selective update or include it in the next common release.
 """
+import argparse
 import difflib
 import json
 import os
@@ -22,7 +24,8 @@ from zipfile import ZipFile
 import catalog
 from measure import measure
 from verify_full import verify
-from release_packages import BASE, PACKAGE, inventory
+from full import verify_freedos
+from release_packages import BASE, FREEDOS_SUFFIX, PACKAGE, freedos_editions, freedos_version, inventory
 
 REGISTRY = 'tools/platforms/catalog.json'
 WASI_SUFFIX = '-wasm-wasi-node-full198.zip'
@@ -51,17 +54,22 @@ def generate(*args):
 
 def release_names(request, old_files, previous, old_sdk):
     version, sdk = request.get('version'), request.get('sdk')
-    wasm = request.get('wasm', version)
-    require(set(request) <= {'version', 'sdk', 'wasm'} and
-            all(isinstance(v, str) and re.fullmatch(r'\d+-r\d+', v) for v in (version, wasm))
-            and sdk == version.replace('-r', '-abi1-r'), 'Check version, sdk and wasm in site-release.json')
-    require(previous != version or 'wasm' in request, 'Site already points to this release')
+    independent = {WASI_SUFFIX: 'wasm', FREEDOS_SUFFIX: 'freedos'}
+    require(set(request) <= {'version', 'sdk', *independent.values()} and
+            all(isinstance(v, str) and re.fullmatch(r'[1-9]\d*-r(?:0|[1-9]\d*)', v)
+                for v in (version, request.get('wasm', version), request.get('freedos', version)))
+            and sdk == version.replace('-r', '-abi1-r'), 'Check version, sdk, wasm and freedos in site-release.json')
     require(sum(name.endswith(WASI_SUFFIX) for name in old_files) == 1, 'Expected one WASI ZIP')
+    if 'freedos' in request or any(name.endswith(FREEDOS_SUFFIX) for name in old_files):
+        freedos_version(old_files)
     rename = {}
     for name in old_files:
         old = catalog.version(name)
-        if name.endswith(WASI_SUFFIX):
-            tag = wasm
+        platform = next((key for suffix, key in independent.items() if name.endswith(suffix)), None)
+        if platform:
+            tag = request.get(platform, old if previous == version else version)
+            require(tuple(map(int, tag.split('-r'))) >= tuple(map(int, old.split('-r'))),
+                    f'Refusing to roll back {platform} from {old} to {tag}')
         else:
             require(old in (previous, old_sdk), f'Unexpected current version for {name}')
             tag = sdk if old == old_sdk else version
@@ -82,6 +90,8 @@ def pins(names, version):
     for group in ('kit', 'platform'):
         for name, item in load(f'.github/{group}-publication.json').items():
             if name in names:
+                require(group == 'platform' or not name.endswith(FREEDOS_SUFFIX),
+                        'FreeDOS requires platform-publication.json')
                 add(name, item['sha256'])
     if any(name.endswith('.apk') for name in names):
         android = load('.github/android-publication.json')
@@ -92,21 +102,30 @@ def pins(names, version):
     return expected
 
 
-def measure_all(folder, digests, *, wasi_only=False):
-    if wasi_only:
-        require(len(digests) == 1 and next(iter(digests)).endswith(WASI_SUFFIX),
-                'A WASI-only release must replace exactly one ZIP')
+def measure_all(folder, digests, *, partial=False, freedos_dir=None):
+    dos = {name for name in digests if name.endswith(FREEDOS_SUFFIX)}
+    wasm = {name for name in digests if name.endswith(WASI_SUFFIX)}
+    if partial:
+        require(digests and dos | wasm == digests.keys() and len(wasm) <= 1,
+                'A selective release can only replace FreeDOS or WASI')
+    if freedos_dir is not None:
+        require(partial and dos and not wasm, '--freedos-dir requires a FreeDOS-only release')
+    if dos:
+        tag = freedos_version(dos)
+        editions = freedos_editions(tag)
+    full = []
     sizes = {}
     wasi = None
     images = []
     # Discard each verified file before fetching the next.
     for i, (name, digest) in enumerate(sorted(digests.items()), 1):
         print(f'Verifying {i}/{len(digests)} {name}')
-        path = folder / name
-        subprocess.run(['curl', '-q', '--fail', '--silent', '--show-error', '--location',
-                        '--proto', '=https', '--proto-redir', '=https', '--retry', '3',
-                        '--connect-timeout', '25', '--max-time', '1200',
-                        '--output', path, BASE + name], check=True)
+        path = (freedos_dir or folder) / name
+        if freedos_dir is None:
+            subprocess.run(['curl', '-q', '--fail', '--silent', '--show-error', '--location',
+                            '--proto', '=https', '--proto-redir', '=https', '--retry', '3',
+                            '--connect-timeout', '25', '--max-time', '1200',
+                            '--output', path, BASE + name], check=True)
         require(subprocess.check_output(['sha256sum', path], text=True).split()[0] == digest,
                 f'Published SHA-256 differs from approval for {name}')
         sizes[name] = measure(path)
@@ -119,10 +138,22 @@ def measure_all(folder, digests, *, wasi_only=False):
                         'Expected the shared Commander for both WASI interfaces')
         if name.endswith('-windows-nt4-x86-full198.zip'):
             images.append(verify(path)['image'])
-        path.unlink()
-    if not wasi_only:
+        if name in dos:
+            if name.startswith('LMX-Compact-'):
+                report = verify_freedos.verify_compact(path)
+            else:
+                report = verify_freedos.verify(path)
+                full.append(report)
+            require(report['version'] == tag and report['variant'] == editions[name],
+                    f'FreeDOS descriptor differs from filename: {name}')
+        if freedos_dir is None:
+            path.unlink()
+    if dos:
+        verify_freedos.check_pair(*full)
+    if not partial:
         require(len(images) == 2 and images[0] == images[1], 'Different or missing NT images')
-    require(wasi is not None, 'Missing WASI Full kit')
+        require(dos, 'Missing FreeDOS kits')
+        require(wasi is not None, 'Missing WASI Full kit')
     return sizes, wasi
 
 
@@ -142,7 +173,7 @@ def render_guides(previous, old_sdk, version, sdk, wasi):
                 before, after = expand(old), expand(new)
                 require(text.count(before) == 1, f'Review changed release paragraph in {name}')
                 text = text.replace(before, after)
-        if name.startswith('html/commander-download.'):
+        if wasi is not None and name.startswith('html/commander-download.'):
             marker = (r'В комплекте (\d+) статических библиотек и (\d+) библиотек для динамической загрузки'
                       if name.endswith('.ru.md') else
                       r'The kit contains (\d+) static libraries and (\d+) dynamically loadable libraries')
@@ -178,6 +209,10 @@ def emit(head, changed):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--freedos-dir', type=Path,
+                        help='check the four approved FreeDOS ZIPs from this folder instead of downloading them')
+    args = parser.parse_args()
     head = git('rev-parse', 'HEAD')
     require(os.environ.get('GITHUB_SHA', head) == head and not git('status', '--porcelain'),
             'Use a clean checkout of the requested commit')
@@ -203,10 +238,10 @@ def main():
             'Unexpected symlink in site output')
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        wasi_only = previous == version
-        downloads = pending if wasi_only else digests
-        sizes, wasi = measure_all(folder, downloads, wasi_only=wasi_only)
-        if wasi_only:
+        partial = previous == version
+        downloads = pending if partial else digests
+        sizes, wasi = measure_all(folder, downloads, partial=partial, freedos_dir=args.freedos_dir)
+        if partial:
             sizes.update({name: catalog.sizes[name] for name in retained})
         data = folder / 'sizes.json'
         data.write_text(json.dumps(sizes), encoding='utf8')
@@ -215,8 +250,13 @@ def main():
         for old, new in rename.items():
             text = text.replace(f'"{old}"', f'"{new}"')
         text = text.replace(f'"{previous}"', f'"{version}"')  # Compact versions
-        text, n = re.subn(r'"wasmCoverage": \[\d+, \d+\]', f'"wasmCoverage": [{wasi["static"]}, {wasi["dynamic"]}]', text)
-        require(n == 1, 'Check WASM counts in the download list')
+        if wasi is not None:
+            text, n = re.subn(r'"wasmCoverage": \[\d+, \d+\]', f'"wasmCoverage": [{wasi["static"]}, {wasi["dynamic"]}]', text)
+            require(n == 1, 'Check WASM counts in the download list')
+        if any(name.endswith(FREEDOS_SUFFIX) for name in downloads):
+            text, n = re.subn(r'("loader": \["freedos-i386"\],)(?: "freedosCoverage": \d+,)?',
+                              rf'\1 "freedosCoverage": {len(verify_freedos.EXPECTED)},', text)
+            require(n == 1, 'Check FreeDOS counts in the download list')
         registry.write_text(text, encoding='utf8')
         render_guides(previous, old_sdk, version, sdk, wasi)
         for name in manifests:

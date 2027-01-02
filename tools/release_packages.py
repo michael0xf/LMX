@@ -12,6 +12,34 @@ TAG = 'lmx-downloads'
 ROOT = Path(__file__).resolve().parents[1]
 BASE = f'https://github.com/{REPO}/releases/download/{TAG}/'
 PACKAGE = r'LMX-[\w.-]+\.(?:zip|apk)'
+FREEDOS_SUFFIX = '-freedos-x86.zip'
+
+
+def freedos_editions(tag):
+    return {f'LMX-{prefix}{tag}{FREEDOS_SUFFIX}': role for prefix, role in (
+        ('', 'lmx'), ('Terminal-', 'lmx-terminal'),
+        ('Compact-', 'loader'), ('Compact-Terminal-', 'loader-terminal'))}
+
+
+def freedos_version(names):
+    """Full, Compact and their terminal counterparts move as one release."""
+    files = {name for name in names if name.endswith(FREEDOS_SUFFIX)}
+    match = re.search(r'-(\d+-r\d+)-freedos-x86\.zip$', next(iter(files), ''))
+    if not match or files != freedos_editions(match[1]).keys():
+        raise SystemExit('Expected all four FreeDOS ZIPs of the same version')
+    return match[1]
+
+
+def check_freedos_replacements(old, expected):
+    """Validate a complete replacement, returning True for a FreeDOS-only retirement."""
+    removed = set(old) - set(expected)
+    if any(name.endswith(FREEDOS_SUFFIX) for name in removed):
+        previous = freedos_version(removed)
+        current = freedos_version(expected)
+        if tuple(map(int, current.split('-r'))) <= tuple(map(int, previous.split('-r'))):
+            raise SystemExit('Refusing to retire FreeDOS without a newer complete release')
+        return removed == freedos_editions(previous).keys()
+    return False
 
 
 def gh(*args):
@@ -165,11 +193,12 @@ def sync():
         diff = git('diff', '--no-renames', '-U0', release+'^', release, '--', manifest)
         old = {name: sha for sha, name in re.findall(
             r'^-([a-f0-9]{64})  (' + PACKAGE + ')$', diff, re.M)}
+        freedos_only = check_freedos_replacements(old, expected)
         # An approved pair of Android APKs or a set of previews can be
         # superseded while staging, before the site ever links to them.
         # Require both approvals from first-parent history and an exact
         # installed replacement in the active, verified site inventory.
-        for source in ('android', 'commander'):
+        for source in (() if freedos_only else ('android', 'commander')):
             approval = f'.github/{source}-publication.json'
             commit = git('log', '-1', '--first-parent', '--format=%H', release, '--', approval).strip()
             if not commit or not git('show', '-s', '--format=%P', commit).strip():

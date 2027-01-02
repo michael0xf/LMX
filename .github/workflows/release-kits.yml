@@ -192,6 +192,84 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
+  freedos-test:
+    name: freedos-test (${{ matrix.variant }}, ${{ matrix.mode }})
+    needs: [inputs, bundle]
+    if: contains(fromJSON(needs.inputs.outputs.platforms), 'freedos-x86')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [graphics, terminal]
+        mode: [direct, fat16]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            dev/k3-work/astra-web/x86/dos
+            lmx-dev/libraries
+            third_party/lmx_c99_compact
+            tools/full
+            tools/embedded/wasi
+            tools/platforms
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: LMX-*-freedos-x86
+          path: dist
+      - name: Exercise original ZIP members or the copies unpacked by FreeDOS on FAT16
+        env:
+          VARIANT: ${{ matrix.variant }}
+          MODE: ${{ matrix.mode }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          here=tools/full/dos/clients
+          sudo bash tools/platforms/dependencies.sh freedos
+          bash tools/platforms/freedos.sh "$RUNNER_TEMP/sdk"
+          source "$RUNNER_TEMP/sdk/env.sh"
+          # The primary archives have already passed full_libraries.fetch_code.
+          # Fetch only the generated includes from that exact producer.
+          id=$(jq -er '.sources[] | select(.targets | index("freedos-x86")) | .run' .github/library-inputs.json)
+          [[ $id =~ ^[1-9][0-9]+$ ]]
+          gh run download "$id" -n headers-freedos-x86 -D "$RUNNER_TEMP/headers"
+          work="$RUNNER_TEMP/includes"
+          python3 -B "$here/headers.py" unpack "$RUNNER_TEMP/headers/headers.tar.gz" "$work"
+          sh "$here/noise.sh" "$work/netlib"
+          export NOISE_SYS="$work/netlib/NOISE386.SYS"
+          for kit in dist/*-freedos-x86; do (cd "$kit" && sha256sum -c SHA256SUMS); done
+          ui=(dist/LMX-[0-9]*-freedos-x86/*.zip)
+          tty=(dist/LMX-Terminal-*-freedos-x86/*.zip)
+          out="$RUNNER_TEMP/test-dos"
+          mkdir -p "$out"
+          python3 -B tools/full/verify_freedos.py "${ui[@]}" "${tty[@]}" > "$out/inventory.json"
+          full=${ui[0]}
+          compact=(dist/LMX-Compact-[0-9]*-freedos-x86/*.zip)
+          if [[ $VARIANT == terminal ]]; then
+            full=${tty[0]}
+            compact=(dist/LMX-Compact-Terminal-*-freedos-x86/*.zip)
+          fi
+          if [[ $MODE == direct ]]; then
+            python3 -Bu "$here/launch.py" --output "$out/screens" "$full"
+            test "${#compact[@]}" = 1
+            unzip -p "${compact[0]}" LMX/LMX.EXE > "$out/LMX.EXE"
+            DOS_STANDALONE=1 sh dev/k3-work/astra-web/x86/dos/compact/check.sh "$out/LMX.EXE" > "$out/compact.log"
+            grep -a 'OK: embedded graph\|Installed toy' "$out/compact.log"
+            sh "$here/check.sh" "$full" "$work" "$out/direct"
+          else
+            sh "$here/check.sh" "$full" "$work" "$out/fat16" --fat16
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: checks-freedos-${{ matrix.variant }}-${{ matrix.mode }}
+          path: |
+            ${{ runner.temp }}/test-dos/**/*.json
+            ${{ runner.temp }}/test-dos/**/*.txt
+            ${{ runner.temp }}/test-dos/**/*.log
+          if-no-files-found: warn
   portable-smoke:
     name: portable-smoke (${{ matrix.os }})
     needs: [inputs, bundle]

@@ -14,6 +14,10 @@ def producer(workflow, name):
         if re.fullmatch(r'LMX-(?:Terminal-)?\d+-r\d+-windows-nt4-x86-full198\.zip', name):
             return ['bundle (windows-nt4-x86)', 'nt-full']
         legacy = re.fullmatch(r'LMX-(?:Compact-)?(?:Terminal-)?\d+-r\d+-(freedos-x86|windows-nt4-x86)\.zip', name)
+        if legacy and legacy[1] == 'freedos-x86':
+            return ['bundle (freedos-x86)'] + [
+                f'freedos-test ({variant}, {mode})'
+                for variant in ('graphics', 'terminal') for mode in ('direct', 'fat16')]
         if legacy:
             return [f'bundle ({legacy[1]})']
         preview = re.fullmatch(r'LMX-Preview-\d+-r\d+-(linux-riscv64-musl-graphics|mir-linux-x86_64-(?:terminal|graphics)|wasm-wasi-node)\.zip', name)

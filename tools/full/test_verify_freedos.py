@@ -70,6 +70,23 @@ class FreeDOS(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'archives'):
             audit.check_pair(first, changed)
 
+    def test_compact(self):
+        files = dict.fromkeys(('LMX/LMX.EXE', 'LMX/LOADER.LMX', 'LMX/SOURCE.ZIP', 'LMX/REBUILD.BAT'), b'data')
+        files['LMX/ABI/LIBLMX.A'] = library(1)
+        for role in ('loader', 'loader-terminal', 'lmx'):
+            files['LMX/PACKAGE.LMX'] = (f'package:\r\n    name: "{role}"\r\n    version: "233-r36"\r\n'
+                                        '    platform: "freedos-i386"\r\n    entry: "LMX/LMX.EXE"\r\n')
+            for extra in ({}, {audit.MAP: b'bad'}, {'LMX/TOO-LONG.TXT1': b'bad'},
+                          {'LMX/ABI/LIBLMX.A': b'bad'}):
+                with ZipFile(self.path, 'w') as output:
+                    for path, data in (files | extra).items():
+                        output.writestr(path, data)
+                if extra or role == 'lmx':
+                    with self.assertRaises(ValueError):
+                        audit.verify_compact(self.path)
+                else:
+                    self.assertEqual(audit.verify_compact(self.path), dict(variant=role, version='233-r36'))
+
     def test_services_are_verified_separately(self):
         result = audit.verify(self.build())
         self.assertEqual(set(result['archives']), set(audit.EXPECTED))

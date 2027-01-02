@@ -66,14 +66,14 @@ jobs:
           [[ $sha =~ ^[0-9a-f]{40}$ ]]
           git merge-base --is-ancestor "$sha" HEAD
           git diff --exit-code "$sha" HEAD -- index.html html/ tools/platforms/ tools/release_packages.py \
-            .github/kit-publication.json .github/android-publication.json .github/commander-publication.json \
+            .github/kit-publication.json .github/platform-publication.json .github/android-publication.json .github/commander-publication.json \
             .github/workflows/pages.yml .github/workflows/module-catalogue.yml lmx-dev/libraries/install/modules.v2.*
           release=$(git log -1 --first-parent --format=%H HEAD -- 'html/downloads/*/SHA256SUMS')
           [[ $release =~ ^[0-9a-f]{40}$ ]]
           git merge-base --is-ancestor "$release" "$sha"
           git diff --no-renames -U0 "$release^" "$release" -- 'html/downloads/*/SHA256SUMS' > "$RUNNER_TEMP/changes"
-          # NT x86 and FreeDOS have an independent publisher. Never retire either here.
-          if grep -E '^[+-].*-(windows-nt4|freedos)-x86[.]zip$' "$RUNNER_TEMP/changes"; then exit 1; fi
+          # Keep NT on its own release cycle. FreeDOS requires all four replacements.
+          if grep -E '^[+-].*-windows-nt4-x86[.]zip$' "$RUNNER_TEMP/changes"; then exit 1; fi
           python3 -B tools/platforms/catalog.py --check
           [[ $(python3 -B tools/platforms/catalogue-state.py) == changed=no ]]
       - name: Verify the public site and the exact list served to the loader

@@ -32,8 +32,9 @@ source = change(source, '"modules.v2.lmx"', '"MODULES2.LMX"', 2)
 for args in (r"@path[0] req\root one", r"req\dest req\root @toolLabel[0]",
              r"@gccDest[0] req\root r\needs", r"@path[0] req\root @tag[0]"):
     source = change(source, f"c.li_join({args})", f"c.li_dos_module({args})")
+# Both individual operations and each row of an explicit selection use the same DOS alias.
 source = change(source, r"c.li_join(req\dest req\root @label[0])",
-                r"c.li_dos_module(req\dest req\root @label[0])", 2)
+                r"c.li_dos_module(req\dest req\root @label[0])", 3)
 source = change(source,
                 r"c.li_join(path req\root @label[0]) = 0 || (create = 0 && c.li_folder(path) = 0) || (create >= 0 && c.li_private(path) = 0)",
                 r"c.li_dos_target(path req\root req\target create) = 0")

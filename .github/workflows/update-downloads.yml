@@ -27,6 +27,7 @@ jobs:
             /tools/platforms/measure.py
             /tools/platforms/verify_full.py
             /tools/full/archives.txt
+            /tools/full/verify_freedos.py
             /tools/platforms/site-text.json
             /tools/platforms/update-downloads.py
             /index.html

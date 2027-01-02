@@ -313,17 +313,22 @@ def legacy(inputs, work, target):
     sources = developer_sources()
     # DOS can access these files without long-name support. Keep the
     # original linker names in a plain-text map beside the objects.
-    extra, mapping = {}, []
+    extra, mapping, aliases = {}, [], {}
     prefix = "LMX/ABI/FULL/" if dos else "LMX/abi/full/"
     for i, path in enumerate(sorted(p for p in code.rglob("*") if p.is_file()), 1):
         leaf = path.relative_to(code).as_posix()
         if dos:
             suffix = ".JSN" if path.suffix == ".json" else path.suffix.upper()
             leaf = f"L{i:07d}" + suffix
+            aliases[path.name] = leaf
             mapping.append(f"{leaf}  {path.name}\r\n")
         extra[prefix + leaf] = path.read_bytes()
     if mapping:
         extra["LMX/ABI/FULL/FILES.TXT"] = "".join(mapping).encode("ascii")
+        sys.path.insert(0, str(ROOT / 'tools/full'))
+        from dos.kit import extras
+        from verify_freedos import verify_compact
+        extra.update(extras(aliases, work))
     # Preserve the same executable/graph pairs in both starting sets.
     export = runpy.run_path(str(ROOT / "tools/platforms/lmx-sources.py"))
     compact_sources = BytesIO()
@@ -396,6 +401,9 @@ def legacy(inputs, work, target):
                 export["verify_src"](source)
             for name, data in additions.items():
                 require(archive.read(name) == data, name)
+        if dos and compact:
+            info = verify_compact(dest)
+            require(info['version'] in dest.name, dest.name)
         if not dos and not compact:
             from verify_full import verify
             print(dest.name, verify(dest))

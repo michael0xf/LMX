@@ -10,7 +10,7 @@ import time
 here = Path(__file__).resolve().parent
 
 
-def control(args):
+def control(args, *, read_screen=None, observed=None):
     args[args.index("-monitor") + 1] = "stdio"
     guest = subprocess.Popen([os.environ["REAL_QEMU"], *args], stdin=subprocess.PIPE,
                              stdout=subprocess.DEVNULL, text=True)
@@ -37,8 +37,10 @@ def control(args):
     def expect(*parts, timeout=12):
         end = time.monotonic() + timeout
         while time.monotonic() < end:
-            text = screen()
+            text = read_screen(command) if read_screen else screen()
             if all(part in text for part in parts):
+                if observed:
+                    observed(text)
                 return text
             time.sleep(.5)
         raise RuntimeError(f"Expected {parts!r}\n{text}")

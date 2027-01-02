@@ -59,7 +59,7 @@ def check_cross_inventory(report):
     require(report.get('full') is True and len(built) == len(names) and not losses,
             'Incomplete Full image or missing inputs or symbols')
     print(target, len(built), 'of', len(names), 'archives,',
-          shared['strong'], 'strong symbols,', missing, 'missing from the image')
+          shared.get('strong', shared.get('exports')), 'symbols,', missing, 'missing from the image')
 
 
 def check_image(archive, index, directory, target):

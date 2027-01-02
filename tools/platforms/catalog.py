@@ -8,9 +8,13 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
+from full import identifiers
 from release_packages import (BASE, FREEDOS_SUFFIX, NT4_COMPACT_SUFFIX, NT4_FULL_SUFFIX,
                               NT4_SUFFIXES, freedos_version, inventory, nt4_version)
 
+LIBRARIES = len(identifiers.canonical())
+ARM64 = 'linux-arm64-gnu'
+ARM64_SUFFIX = f'-{ARM64}.zip'
 registry = Path(__file__).with_suffix('.json')
 catalog = json.loads(registry.read_text(encoding='utf8'))
 sizes = catalog.get('sizes')
@@ -42,6 +46,25 @@ def version(file):
     check(found, f'Missing version in {file}')
     return found[1]
 
+
+def linux_arm64(tag):
+    """Linux ARM64 has a native glibc loader and its own Embedded SDK."""
+    sdk = tag.replace('-r', '-abi1-r')
+    return {
+        'name': 'Linux ARM64', 'loader': [ARM64],
+        'window': f'LMX-{tag}{ARM64_SUFFIX}',
+        'terminal': f'LMX-Terminal-{tag}{ARM64_SUFFIX}',
+        'sdk': f'LMX-Embedded-{sdk}{ARM64_SUFFIX}', 'compact': tag,
+        'clients': {'window': f'LMX-Compact-{tag}{ARM64_SUFFIX}',
+                    'terminal': f'LMX-Compact-Terminal-{tag}{ARM64_SUFFIX}'},
+        'tested': ['C', 'Python', 'Fortran'], 'note': 'gnu',
+    }
+
+
+def desktop_files(target):
+    return {target['sdk'], *target['clients'].values(), *(target[v] for v in views)}
+
+
 def wasi_commander():
     """Return the shared Commander ZIP, or None for the old standalone panels."""
     wasi = [t for t in targets if t.get('previewNote') == 'commander-wasi']
@@ -58,13 +81,18 @@ def wasi_commander():
 def validate():
     seen, files = set(), set()
     check(len(set(adapters)) == len(adapters) > 0, 'Check adapter list')
+    if 'fullCoverage' in catalog:
+        check(catalog['fullCoverage'] == LIBRARIES, 'Check Full inventory')
     for t in targets:
         for key in t['loader']:
             check(key not in seen and not key.endswith(('-window','-terminal')), key)
             seen.add(key)
         check(sum(k in t for k in ('port', 'standalone', 'clients')) == 1, t)
-        if 'freedosCoverage' in t:
-            check('freedos-i386' in t['loader'] and t['freedosCoverage'] == 198, t)
+        if 'freedosCoverage' in t or 'freedos-i386' in t['loader']:
+            check('freedos-i386' in t['loader'] and t.get('freedosCoverage') == LIBRARIES, t)
+        if 'wasmCoverage' in t or t.get('previewNote') == 'commander-wasi':
+            check(t.get('previewNote') == 'commander-wasi' and
+                  t.get('wasmCoverage') == [LIBRARIES, LIBRARIES], t)
         if 'clients' in t:
             check(set(t['clients']) == set(views) and all(view in t for view in views), t)
             check('display' not in t or set(t['display']) == set(views), t)
@@ -108,6 +136,14 @@ def validate():
         freedos_version(files)
     if 'windows-i686' in seen:
         nt4_version(files)
+    arm_files = {f for f in files if f.endswith(ARM64_SUFFIX)}
+    if arm_files or ARM64 in seen:
+        linux = next(t for t in targets if 'linux-x86_64-gnu' in t['loader'])
+        arm = next((t for t in targets if ARM64 in t['loader']), {})
+        expected = linux_arm64(version(linux['window']))
+        check(arm_files == desktop_files(expected) and
+              all(arm.get(k) == expected[k] for k in ('loader', *views, 'sdk', 'compact', 'clients')),
+              'Expected five Linux ARM64 ZIPs matching the common release')
     if sizes is not None:
         check(isinstance(sizes, dict), 'Expected sizes keyed by archive filename')
         check(set(sizes) == files, f'Check archive sizes for {sorted(files ^ sizes.keys())}')
@@ -144,11 +180,15 @@ def size_label(file, lang):
             else f' ({download} download, {unpacked} unpacked)')
 
 def full_note(lang):
+    count = catalog.get('fullCoverage')
     if lang == 'ru':
         return ('Full — полностью загруженный Compact. Вместе с графами ядра, библиотек и приложений поставляется двоичный код для выбранной платформы. '
+                + (f'Каждая сборка Full содержит один и тот же набор из {count} библиотек Си. ' if count else '') +
                 'Заголовки и примеры для других языков доступны в SDK и репозитории.')
     return ('Full is Compact with all modules. It includes the kernel, library and application graphs with native code built '
-            'for the selected platform. Get headers and examples for other languages from the SDK or repository.')
+            'for the selected platform. ' +
+            (f'Every Full build includes the same {count} C libraries. ' if count else '') +
+            'Get headers and examples for other languages from the SDK or repository.')
 
 
 def size_note(lang):
@@ -194,9 +234,10 @@ def rows(lang, compact, fallback=False, *, interface=None):
             if view == 'terminal' and t.get('note') == 'ndk':
                 notes.append('нужна оболочка' if ru else 'requires a shell')
             if not compact and file.endswith(NT4_FULL_SUFFIX):
-                notes.append('198 статических библиотек и общая DLL' if ru else '198 static libraries and a shared DLL')
+                notes.append(f'{LIBRARIES} статических библиотек и общая DLL' if ru else
+                             f'{LIBRARIES} static libraries and a shared DLL')
             if not compact and t.get('freedosCoverage'):
-                notes.append('198 статических библиотек' if ru else '198 static libraries')
+                notes.append(f'{LIBRARIES} статических библиотек' if ru else f'{LIBRARIES} static libraries')
             if t.get('verification') and not (compact and t['verification'] == 'nt32checks'):
                 notes.append(word(t['verification']))
             if file in words:
@@ -353,6 +394,32 @@ def wasi_guide(text, ru, release):
     return section(text, '- **WASM · WASI · Node.js.**', following, lines + [''])
 
 
+def desktop_guide(path, text, ru):
+    """Keep the x86-64 musl and compiler instructions specific to that CPU."""
+    if any(ARM64 in t['loader'] for t in targets):
+        text = re.sub(r'Linux x86-64(?=, Windows x64| (?:and|or|и|или) macOS)',
+                      'Linux (x86-64, ARM64)', text)
+        text = text.replace('Для встраивания в Linux x86-64 нужна glibc. Сам Commander использует musl.',
+                            'В Linux x86-64 для встраивания нужна glibc, а Commander использует musl. '
+                            'В Linux ARM64 и библиотеке, и Commander нужна glibc.')
+        text = text.replace('Embedding on Linux x86-64 requires glibc. Commander itself uses musl.',
+                            'On Linux x86-64 the library requires glibc and Commander uses musl. '
+                            'On Linux ARM64 both the library and Commander require glibc.')
+        text = text.replace('В Linux x86-64 для библиотеки нужна glibc.',
+                            'В Linux на x86-64 и ARM64 для библиотеки нужна glibc.')
+        text = text.replace('The Linux x86-64 library requires glibc.',
+                            'The Linux libraries for x86-64 and ARM64 require glibc.')
+    if path.name.startswith('commander-download.') and catalog.get('fullCoverage'):
+        old = ('Для работы с PostgreSQL, MySQL и MongoDB в DOS потребуется перенести клиентские библиотеки.'
+               if ru else 'Running PostgreSQL, MySQL and MongoDB clients on DOS requires a native port.')
+        new = (f'В Full есть {LIBRARIES} статических библиотек, в том числе `liblmx_pq.a` и `libmongoc2.a`. '
+               'В файле `ABI/FULL/FILES.TXT` указаны их короткие имена для DOS.'
+               if ru else f'Full includes {LIBRARIES} static libraries, including `liblmx_pq.a` and `libmongoc2.a`. '
+               'See `ABI/FULL/FILES.TXT` for the short DOS filenames.')
+        text = text.replace(old, new)
+    return text
+
+
 def render(path, text, files=None):
     if path.suffix == '.html':
         prefix = 'html/' if path.parent == ROOT else ''
@@ -371,6 +438,7 @@ def render(path, text, files=None):
         return section(text, '    <section><h2>Download LMX</h2>', '      <p><a href="'+prefix+'read.html?doc=commander', ['    <section><h2>Download LMX</h2>']+lines)
     lang = path.name.split('.')[1]
     ru = lang=='ru'
+    text = desktop_guide(path, text, ru)
     if path.name.startswith(('commander-download.', 'verify-downloads.')):
         wasi = wasi_commander()
         if not wasi:

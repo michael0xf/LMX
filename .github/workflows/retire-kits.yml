@@ -38,6 +38,8 @@ jobs:
             /tools/platforms/catalogue-state.py
             /tools/platforms/catalog.json
             /tools/platforms/catalog.py
+            /tools/full/identifiers.py
+            /tools/full/archives.txt
             /lmx-dev/libraries/install/modules.v2.*
             /html/downloads/*/SHA256SUMS
             /index.html

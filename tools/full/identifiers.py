@@ -63,6 +63,8 @@ def validate_files(folder, target, manifest, *, staged=False):
         if len(data) <= 68 or not data.startswith(b'!<arch>\n'):
             raise ValueError('Empty or invalid archive ' + name)
         hashes[name] = sha256(data).hexdigest()
+    if len(set(hashes.values())) != len(hashes):
+        raise ValueError('One archive supplied under multiple names for ' + target)
     if 'archiveSHA256' in manifest and manifest['archiveSHA256'] != hashes:
         raise ValueError('Archive bytes changed after compilation for ' + target)
     return hashes

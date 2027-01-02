@@ -118,6 +118,18 @@ def package(target, src, compact, work, out):
         objects = full_libraries.deliver(tree, target)
         subprocess.run([sys.executable, "-B", "tools/full/dual.py", target, objects, "--source", src], check=True)
     replacements = launcher(src)
+    # Android terminal must retain the image that its Commander was linked
+    # against. Include the C++ runtime in the final physical manifest.
+    if full and target.startswith("android-"):
+        folder_full = tree / "abi/full"
+        with ZipFile(src) as android:
+            for leaf in ("liblmx_full.so", "inventory.json", "libc++_shared.so"):
+                (folder_full / leaf).write_bytes(android.read("LMX/abi/full/" + leaf))
+        path = folder_full / "contents.json"
+        manifest = json.loads(path.read_text())
+        manifest["files"] = sorted(set(manifest["files"]) | {"libc++_shared.so"})
+        full_libraries.validate_files(folder_full, target, manifest)
+        path.write_text(json.dumps(manifest, indent=2) + "\n")
     expected = {}
     with ZipFile(src) as old, ZipFile(dest, "x") as new:
         names = old.namelist()
@@ -216,9 +228,10 @@ def package(target, src, compact, work, out):
             names = {row.split("\t")[1] for row in staged}
             require(root+"abi/full/contents.json" in archive.namelist(), dest.name)
             print(dest.name, len(names)-1, "LMX sources", tree.name)
-    if wasi:
-        from verify_full import verify
-        print(dest.name, verify(dest))
+    if full:
+        sys.path.insert(0, str(ROOT / "tools/full/coverage"))
+        from inventory import inspect
+        print(dest.name, "checked", len(inspect(dest, target)["archives"]), "libraries")
     digest = sha256(dest.read_bytes()).hexdigest()
     line = f"{digest}  {dest.name}\n"
     (folder / "SHA256SUMS").write_text(line, encoding="ascii")

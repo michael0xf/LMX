@@ -26,6 +26,125 @@ class ReleasePlan(TestCase):
     def plan(self, request, files):
         return update.release_names(request, files, self.initial['version'], self.initial['sdk'])
 
+    def test_add_arm64_once_with_all_five_approvals(self):
+        special = set(nt4_editions('233-r34')) | set(freedos_editions('233-r36')) | {
+            self.wasm.replace('r34', 'r35')}
+        old = self.files - {self.wasm} | special
+        request = dict(version='233-r38', sdk='233-abi1-r38', nt4='233-r34',
+                       wasm='233-r35', freedos='233-r36', add=['linux-arm64-gnu'])
+        renamed = self.plan(request, old)
+        self.assertEqual({f for f in old if renamed[f] == f}, special)
+        new = update.catalog.desktop_files(update.catalog.linux_arm64(request['version']))
+        self.assertEqual(new, {f'LMX-{p}233-r38-linux-arm64-gnu.zip' for p in
+                               ('', 'Terminal-', 'Compact-', 'Compact-Terminal-')} |
+                         {'LMX-Embedded-233-abi1-r38-linux-arm64-gnu.zip'})
+        approvals = dict.fromkeys(new, {'sha256': 'a' * 64})
+        with patch.object(update, 'load', side_effect=[approvals, {}]):
+            self.assertEqual(set(update.pins(new, request['version'])), new)
+        for name in new:
+            partial = {k: v for k, v in approvals.items() if k != name}
+            with patch.object(update, 'load', side_effect=[partial, {}]), self.assertRaisesRegex(
+                    SystemExit, 'approvals'):
+                update.pins(new, request['version'])
+        for change in (self.initial, {'add': ['linux-arm64']}, {'add': request['add'] * 2},
+                       {'add': 'linux-arm64-gnu'}, {'version': '233-r33', 'sdk': '233-abi1-r33'}):
+            with self.assertRaises(SystemExit):
+                self.plan(request | change, old)
+        active = set(renamed.values()) | new
+        next_release = request | {'version': '233-r39', 'sdk': '233-abi1-r39'}
+        with self.assertRaisesRegex(SystemExit, 'only once'):
+            update.release_names(next_release, active, '233-r38', '233-abi1-r38')
+        del next_release['add']
+        moved = update.release_names(next_release, active, '233-r38', '233-abi1-r38')
+        self.assertEqual({moved[f] for f in new}, {f.replace('r38', 'r39') for f in new})
+
+    def test_arm64_common_registry_and_bilingual_guides(self):
+        catalog = update.catalog
+        linux = next(t for t in catalog.targets if 'linux-x86_64-gnu' in t['loader'])
+        previous = catalog.version(linux['window'])
+        files = catalog.validate()
+        special = {f for f in files if f.endswith((update.WASI_SUFFIX, update.FREEDOS_SUFFIX,
+                                                   *update.NT4_SUFFIXES))}
+        request = dict(version='999-r38', sdk='999-abi1-r38', nt4=update.nt4_version(files),
+                       wasm=catalog.version(catalog.wasi_commander()), freedos=update.freedos_version(files))
+        addition = None
+        if not any(f.endswith(catalog.ARM64_SUFFIX) for f in files):
+            request['add'] = [catalog.ARM64]
+            addition = catalog.linux_arm64(request['version'])
+        rename = update.release_names(request, files, previous, catalog.version(linux['sdk']))
+        native = update.native_payloads(rename, addition)
+        self.assertCountEqual(native['LMX-999-r38-android.apk'], ['android-arm64', 'android-x86_64'])
+        text = update.registry_text(catalog.registry.read_text(encoding='utf8'), rename, previous,
+                                    request['version'], addition, dict(static=198, dynamic=198), True)
+        proposed = json.loads(text)
+        arm = next(t for t in proposed['targets'] if catalog.ARM64 in t['loader'])
+        names = set(rename.values()) | catalog.desktop_files(arm)
+        self.assertEqual({f for f in names if f in files}, special)
+        self.assertEqual(len(special), 9)
+        proposed['sizes'] = {n: dict(size=7, unpacked=17) for n in names}
+        with patch.multiple(catalog, catalog=proposed, targets=proposed['targets'], sizes=proposed['sizes']):
+            self.assertEqual(catalog.validate(), names)
+            for view in catalog.views:
+                self.assertEqual(native[arm[view]], ['linux-arm64'])
+                self.assertNotIn(arm['clients'][view], native)
+            self.assertNotIn(arm['sdk'], native)
+            for page in sorted(update.PAGES):
+                path = catalog.ROOT / page
+                result = catalog.render(path, path.read_text(encoding='utf8'), names)
+                self.assertEqual(result, catalog.render(path, result, names))
+                self.assertIn('ARM64', result, page)
+                if path.name.startswith('language.'):
+                    self.assertIn('| Linux ARM64 | C, Python, Fortran', result)
+                    for file in (*arm['clients'].values(), arm['sdk']):
+                        self.assertEqual(result.count(catalog.BASE + file), 1)
+                elif path.name.startswith('index.'):
+                    for view in catalog.views:
+                        self.assertEqual(result.count(catalog.BASE + arm[view]), 1)
+                    self.assertIn('198', catalog.full_note('ru' if '.ru.' in page else 'en'))
+                elif path.name.startswith('verify-downloads.'):
+                    for tag in {catalog.version(f) for f in names}:
+                        self.assertEqual(result.count(f'downloads/{tag}/SHA256SUMS'), 1)
+            for key, reduced in (('wasmCoverage', [198, 197]), ('freedosCoverage', 137)):
+                row = next(t for t in catalog.targets if key in t)
+                with patch.dict(row, {key: reduced}), self.assertRaises(SystemExit):
+                    catalog.validate()
+            with patch.dict(arm, sdk=linux['sdk']), self.assertRaisesRegex(SystemExit, 'five Linux ARM64'):
+                catalog.validate()
+
+    def test_arm64_zip_checks_actual_abi_and_edition(self):
+        arm = update.catalog.linux_arm64('233-r38')
+        elf = b'\x7fELF\x02\x01' + b'\0' * 10 + b'\x03\x00\xb7\x00'
+        with TemporaryDirectory() as folder:
+            for name in update.catalog.desktop_files(arm):
+                path = Path(folder) / name
+                sdk = name == arm['sdk']
+                full = not sdk and name not in arm['clients'].values()
+                root = 'LMX-Embedded/' if sdk else 'LMX/'
+                abi = root + ('abi/' if full else '')
+                entries = {abi + 'lmx-cli': elf, abi + 'liblmx.so': elf}
+                if full:
+                    entries.update({'LMX/lmx': elf, 'LMX/terminal/lmx': elf, abi + 'full/liblmx_full.so': elf})
+                if name not in (arm['terminal'], arm['clients']['terminal']):
+                    entries[root + ('window/lmx' if full else 'lmx-gui')] = elf
+                if sdk:
+                    entries.update({root + f: b'data' for f in ('lmx.h', 'bindings/files.txt', 'fortran/lmx.f90',
+                                                              'pascal/lmx.pas', 'lmx/_api.py')})
+                def write(extra):
+                    with ZipFile(path, 'w') as z:
+                        for member, blob in (entries | extra).items():
+                            z.writestr(member, blob)
+                write({})
+                update.check_arm64(path)
+                for bad in ({abi + 'liblmx.so': elf[:-2] + b'\x3e\x00'}, {'../escape': b''},
+                            {abi + 'lmx-cli': b''}, {'LMX/abi/full/liblmx_full.so': b'wrong'}):
+                    write(bad)
+                    with self.assertRaises(SystemExit):
+                        update.check_arm64(path)
+                if name == arm['clients']['terminal']:
+                    write({'LMX/lmx-gui': b'wrong edition'})
+                    with self.assertRaisesRegex(SystemExit, 'interface'):
+                        update.check_arm64(path)
+
     def test_only_wasi_then_common_release(self):
         renamed = self.plan(self.request, self.files)
         changed = {old: new for old, new in renamed.items() if old != new}

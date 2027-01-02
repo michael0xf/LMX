@@ -8,7 +8,8 @@ files. Verify both blob IDs before publishing any of the changes.
 
 In site-release.json, "wasm", "freedos" and "nt4" can advance independently of
 "version" and "sdk". Omit a platform to keep its current files during a
-selective update or include it in the next common release.
+selective update or include it in the next common release. To add Linux
+ARM64 on a common release, specify "add": ["linux-arm64-gnu"] once.
 """
 import argparse
 import difflib
@@ -57,10 +58,16 @@ def generate(*args):
 def release_names(request, old_files, previous, old_sdk):
     version, sdk = request.get('version'), request.get('sdk')
     independent = {'wasm': WASI_SUFFIX, 'freedos': FREEDOS_SUFFIX, 'nt4': NT4_SUFFIXES}
-    require(set(request) <= {'version', 'sdk', *independent} and
+    require(set(request) <= {'version', 'sdk', 'add', *independent} and
             all(isinstance(v, str) and re.fullmatch(r'[1-9]\d*-r(?:0|[1-9]\d*)', v)
                 for v in (version, *(request.get(key, version) for key in independent)))
             and sdk == version.replace('-r', '-abi1-r'), 'Check version, sdk, wasm, freedos and nt4 in site-release.json')
+    require(tuple(map(int, version.split('-r'))) >= tuple(map(int, previous.split('-r'))),
+            'Refusing to roll back the common release')
+    if 'add' in request:
+        require(request['add'] == [catalog.ARM64] and version != previous and
+                not any(name.endswith(catalog.ARM64_SUFFIX) for name in old_files),
+                'Add Linux ARM64 only once, with a new common release')
     require(sum(name.endswith(WASI_SUFFIX) for name in old_files) == 1, 'Expected one WASI ZIP')
     if 'freedos' in request or any(name.endswith(FREEDOS_SUFFIX) for name in old_files):
         freedos_version(old_files)
@@ -106,6 +113,56 @@ def pins(names, version):
     return expected
 
 
+def native_payloads(rename, addition):
+    """Map each common Full file to every ABI it must provide, including both APK ABIs."""
+    from full.coverage import inventory as coverage
+    payloads = {}
+    for target, files in coverage.catalog_rows().items():
+        if target not in (coverage.NT, coverage.DOS, coverage.WASI):
+            for old in files:
+                payloads.setdefault(rename[old], []).append(target)
+    if addition:
+        for view in catalog.views:
+            payloads[addition[view]] = ['linux-arm64']
+    return payloads
+
+
+def check_arm64(path):
+    """Validate the ABI shared by both Compact and Full editions and the SDK."""
+    sdk = path.name.startswith('LMX-Embedded-')
+    full = not sdk and not path.name.startswith('LMX-Compact-')
+    terminal = path.name.startswith(('LMX-Terminal-', 'LMX-Compact-Terminal-'))
+    root = 'LMX-Embedded/' if sdk else 'LMX/'
+    abi = root + ('abi/' if full else '')
+    with ZipFile(path) as archive:
+        names = archive.namelist()
+        require(len(names) == len(set(names)) and
+                all(n.startswith(root) and '..' not in n.split('/') and '\\' not in n for n in names),
+                f'Invalid Linux ARM64 ZIP layout: {path.name}')
+        required = {abi + 'lmx-cli', abi + 'liblmx.so'}
+        gui = root + ('window/lmx' if full else 'lmx-gui')
+        require((gui in names) == (not terminal), f'Wrong Linux ARM64 interface: {path.name}')
+        images = [abi + 'liblmx.so', abi + 'lmx-cli']
+        if full:
+            required.update((root + 'lmx', root + 'terminal/lmx'))
+            images.append(abi + 'full/liblmx_full.so')
+        else:
+            require(not any('/abi/full/' in n or n.endswith('/liblmx_full.so') for n in names),
+                    f'Unexpected Full library in {path.name}')
+            if sdk:
+                required.update(root + f for f in ('lmx.h', 'bindings/files.txt', 'fortran/lmx.f90',
+                                                    'pascal/lmx.pas', 'lmx/_api.py'))
+        require(required <= set(names) and all(archive.getinfo(n).file_size for n in required),
+                f'Incomplete Linux ARM64 ZIP: {path.name}')
+        for name in images:
+            with archive.open(name) as stream:
+                header = stream.read(20)
+            types = (3,) if name.endswith('.so') else (2, 3)  # ELF ET_DYN or ET_EXEC
+            require(header[:6] == b'\x7fELF\x02\x01' and int.from_bytes(header[16:18], 'little') in types
+                    and int.from_bytes(header[18:20], 'little') == 183,  # EM_AARCH64
+                    f'Expected an ARM64 ELF image: {name} in {path.name}')
+
+
 def nt4_loader(path, tag, role):
     """Check the actual Compact payload, including the one inside each Full ZIP."""
     gcc, = (row for row in catalog.catalog['x86_tools']
@@ -140,10 +197,16 @@ def nt4_loader(path, tag, role):
         return sha256(dll).digest()
 
 
-def measure_all(folder, digests, *, partial=False, freedos_dir=None, nt4_dir=None):
+def measure_all(folder, digests, *, partial=False, freedos_dir=None, nt4_dir=None, native=None):
     dos = {name for name in digests if name.endswith(FREEDOS_SUFFIX)}
     wasm = {name for name in digests if name.endswith(WASI_SUFFIX)}
     nt = {name for name in digests if name.endswith(NT4_SUFFIXES)}
+    if native is not None:
+        from full.coverage.inventory import inspect
+        full_names = {name for name in digests.keys() - nt - dos - wasm
+                      if not name.startswith(('LMX-Compact-', 'LMX-Embedded-', 'LMX-Loader-'))}
+        require(not partial and native.keys() == full_names and all(native.values()),
+                'Check the native Full releases and their target ABIs')
     if partial:
         require(digests and (nt == digests.keys() or dos | wasm == digests.keys()) and len(wasm) <= 1,
                 'A selective release can only replace NT4, FreeDOS or WASI')
@@ -175,6 +238,13 @@ def measure_all(folder, digests, *, partial=False, freedos_dir=None, nt4_dir=Non
         require(subprocess.check_output(['sha256sum', path], text=True).split()[0] == digest,
                 f'Published SHA-256 differs from approval for {name}')
         sizes[name] = measure(path)
+        if name.endswith(catalog.ARM64_SUFFIX):
+            check_arm64(path)
+        if native is not None:
+            for target in native.get(name, []):
+                report = inspect(path, target)
+                require(report['sha256'] == digest and len(report['archives']) == catalog.LIBRARIES,
+                        f'Incorrect Full coverage: {name} ({target})')
         if name.endswith(WASI_SUFFIX):
             wasi = verify(path)
             with ZipFile(path) as archive:
@@ -236,6 +306,33 @@ def render_guides(previous, old_sdk, version, sdk, wasi):
         page.write_text(text, encoding='utf8')
 
 
+def registry_text(text, rename, previous, version, addition, wasi, dos):
+    """Keep the hand-formatted registry and unmodified platform records intact."""
+    for old, new in rename.items():
+        text = text.replace(f'"{old}"', f'"{new}"')
+    if previous != version:
+        text = text.replace(f'"compact": "{previous}"', f'"compact": "{version}"')
+        text, n = re.subn(r'(?:  "fullCoverage": \d+,\n)?  "targets": \[',
+                          f'  "fullCoverage": {catalog.LIBRARIES},\n  "targets": [', text)
+        require(n == 1, 'Check the Full count in the download list')
+    if addition:
+        # Insert the new record after Linux x86-64 without changing other rows.
+        anchor = re.search(r'^    \{\n      "name": "Linux x86-64",.*?^    \},', text, re.M | re.S)
+        require(anchor, 'Review Linux placement in the download list')
+        lines = [f'      "{k}": {json.dumps(v)}' for k, v in addition.items()]
+        record = '\n    {\n' + ',\n'.join(lines) + '\n    },'
+        text = text[:anchor.end()] + record + text[anchor.end():]
+    if wasi is not None:
+        require(wasi['static'] == wasi['dynamic'] == catalog.LIBRARIES, 'Incomplete WASM inventory')
+        text, n = re.subn(r'"wasmCoverage": \[\d+, \d+\]', f'"wasmCoverage": [{wasi["static"]}, {wasi["dynamic"]}]', text)
+        require(n == 1, 'Check WASM counts in the download list')
+    if dos:
+        text, n = re.subn(r'("loader": \["freedos-i386"\],)(?: "freedosCoverage": \d+,)?',
+                          rf'\1 "freedosCoverage": {catalog.LIBRARIES},', text)
+        require(n == 1, 'Check FreeDOS counts in the download list')
+    return text
+
+
 def emit(head, changed):
     result = []
     for path in sorted(changed):
@@ -280,6 +377,9 @@ def main():
     # An unchanged package stays pinned to its published digest even if its
     # approval is no longer present in the current publication request.
     names = set(rename.values())
+    addition = catalog.linux_arm64(version) if request.get('add') else None
+    if addition:
+        names.update(catalog.desktop_files(addition))
     retained = {name: digest for name, digest in inventory().items() if name in names}
     pending = pins(names - retained.keys(), version)
     digests = retained | pending
@@ -292,23 +392,15 @@ def main():
         partial = previous == version
         downloads = pending if partial else digests
         sizes, wasi = measure_all(folder, downloads, partial=partial,
+                                  native=None if partial else native_payloads(rename, addition),
                                   freedos_dir=args.freedos_dir, nt4_dir=args.nt4_dir)
         if partial:
             sizes.update({name: catalog.sizes[name] for name in retained})
         data = folder / 'sizes.json'
         data.write_text(json.dumps(sizes), encoding='utf8')
         registry = Path(REGISTRY)
-        text = registry.read_text(encoding='utf8')
-        for old, new in rename.items():
-            text = text.replace(f'"{old}"', f'"{new}"')
-        text = text.replace(f'"{previous}"', f'"{version}"')  # Compact versions
-        if wasi is not None:
-            text, n = re.subn(r'"wasmCoverage": \[\d+, \d+\]', f'"wasmCoverage": [{wasi["static"]}, {wasi["dynamic"]}]', text)
-            require(n == 1, 'Check WASM counts in the download list')
-        if any(name.endswith(FREEDOS_SUFFIX) for name in downloads):
-            text, n = re.subn(r'("loader": \["freedos-i386"\],)(?: "freedosCoverage": \d+,)?',
-                              rf'\1 "freedosCoverage": {len(verify_freedos.EXPECTED)},', text)
-            require(n == 1, 'Check FreeDOS counts in the download list')
+        text = registry_text(registry.read_text(encoding='utf8'), rename, previous, version, addition, wasi,
+                             any(name.endswith(FREEDOS_SUFFIX) for name in downloads))
         registry.write_text(text, encoding='utf8')
         render_guides(previous, old_sdk, version, sdk, wasi)
         for name in manifests:

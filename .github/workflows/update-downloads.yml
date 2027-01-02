@@ -24,6 +24,10 @@ jobs:
             /tools/release_packages.py
             /tools/platforms/catalog.json
             /tools/platforms/catalog.py
+            /tools/full/identifiers.py
+            /tools/full/coverage/inventory.py
+            /tools/full/verify.py
+            /tools/full/required-exports.txt
             /tools/platforms/measure.py
             /tools/platforms/verify_full.py
             /tools/full/archives.txt

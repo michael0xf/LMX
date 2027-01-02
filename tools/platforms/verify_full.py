@@ -5,7 +5,10 @@ from pathlib import Path
 import sys
 from zipfile import ZipFile
 
-EXPECTED = set((Path(__file__).resolve().parents[1]/"full/archives.txt").read_text().splitlines())
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"full"))
+from identifiers import canonical, validate
+
+EXPECTED = set(canonical())
 
 
 def require(condition, message):
@@ -24,7 +27,7 @@ def verify(path):
         digest = lambda name: sha256(read(name)).hexdigest()
         catalog = data('contents.json')
         files = {p[len(root):] for p in members if p.startswith(root) and not p.endswith('/')}
-        require(set(catalog['files']) == files - {'contents.json'}, 'Check final inventory')
+        validate('windows-nt4-x86' if windows else 'wasm-wasi-node', catalog, sorted(files - {'contents.json'}))
         require(catalog['target'] == ('windows-nt4-x86' if windows else 'wasm-wasi-node'), 'Check ABI target')
         require(len(EXPECTED) == 198 and set(catalog['present']) == EXPECTED and not catalog['missing']
                 and set(f for f in files if f.endswith('.a') and f != 'liblmx_full.dll.a') == EXPECTED,

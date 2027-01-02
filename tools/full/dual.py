@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from identifiers import canonical, validate_files
 
 HERE = Path(__file__).resolve().parent
 TARGETS = ['windows-nt4-x86','wasm-wasi-node']
@@ -24,8 +25,9 @@ def build(target, abi, source):
         if source is None:
             raise ValueError('WASI requires --source with the Tool archive')
         run('../embedded/wasi/package.py', abi, source)
-    names = set((HERE/'archives.txt').read_text().splitlines())
+    names = set(canonical())
     inventory = json.loads((abi/'contents.json').read_text())
+    validate_files(abi, target, inventory)
     report = json.loads((abi/'report.json').read_text())
     dynamic = (report['libraries'] if target == 'windows-nt4-x86'
                else json.loads((abi/'link.json').read_text()))

@@ -39,6 +39,7 @@ def prepare(version):
         return f".github/workflows/{name}.yml"
 
     for name, prefix, count in (
+        ("arm-kits", "LMX_VERSION: ", 1),
         ("commander-gcc", "LMX_VERSION: |commander-arm64-gnu-", 2),
         ("embedded-cross", "COMPACT_VERSION: ", 1),
         ("embedded-desktop", "COMMANDER_VERSION: ", 1),
@@ -47,6 +48,7 @@ def prepare(version):
         ("terminal-desktop", "VERSION: ", 2),
     ):
         update(workflow(name), f"({prefix})" + VERSION, version, count)
+    update(workflow("arm-kits"), r"(LMX_SDK: )[0-9]+-abi1-r[0-9]+", sdk)
     update(workflow("embedded-cross"), r"(LMX-Embedded-)[0-9]+-abi1-r[0-9]+", sdk)
     update(workflow("embedded-desktop"), r"(LMX_VERSION: |EMBEDDED_VERSION: )[0-9]+-abi1-r[0-9]+", sdk, 2)
 

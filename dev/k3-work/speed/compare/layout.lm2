@@ -1,0 +1,20 @@
+Model:
+    n :int 7
+    up:
+        return: int
+        run:
+            n += 1
+            return: n
+Probe:
+    return: int
+    run:
+        xs :[3]Model
+        a :@Model @xs[0]
+        b :@Model @xs[1]
+        c :@Model @xs[2]
+        p :int a\up\run()
+        q :int b\up\run()
+        r :int c\up\run()
+        s :int Model\up\run()
+        return: 0
+end: Probe

@@ -41,9 +41,51 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
+  fixture:
+    needs: kit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: test-tree
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: nt-gcc-candidate
+          path: input
+      - name: Build a disposable NT Compact for a separate test publisher
+        working-directory: test-tree
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          ulimit -s 65536
+          sudo bash tools/platforms/dependencies.sh nt4
+          work="$RUNNER_TEMP/build"
+          x=dev/k3-work/astra-web/x86
+          testdir="$GITHUB_WORKSPACE/fixture"
+          python3 -B "$RECIPE/ntcheck/stage.py" "$GITHUB_WORKSPACE/input/gcc472n2.zip" "$testdir"
+          sh lmx-dev/libraries/install/https/release-ca.sh "$RUNNER_TEMP/ca"
+          export INSTALL_CA_FILE="$RUNNER_TEMP/ca/mozilla.pem" INSTALL_CA_NOTICE="$RUNNER_TEMP/ca/ca-roots.txt"
+          sh "$x/core.sh" "$work"
+          bash "$x/nt/full/build.sh" "$work/host/lmx" "$work/full"
+          # Only this throwaway checkout sees the test key. Restore it even on failure.
+          prefix=lmx-dev/libraries/install
+          trap 'git restore -- "$prefix/modules.v2.lmx" "$prefix/modules.v2.pub"' EXIT
+          cp "$testdir/test.pub" "$prefix/modules.v2.pub"
+          cp "$testdir/builtin.lmx" "$prefix/modules.v2.lmx"
+          bash "$x/nt/compact/build.sh" "$work/host/lmx" "$work/full" "$work/compact"
+          cp -r "$work/compact/console" "$testdir/compact"
+          grep -aqF "$(cat "$testdir/test.pub")" "$testdir/compact/lmx.dll"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          path: fixture/
+          name: nt4-offline-test-only
+          if-no-files-found: error
+          retention-days: 14
   windows:
     name: Windows Server 2025 smoke test (not NT4 acceptance)
-    needs: kit
+    needs: [kit, fixture]
     runs-on: windows-2025
     timeout-minutes: 25
     steps:
@@ -58,11 +100,17 @@ jobs:
         with:
           name: nt-gcc-candidate
           path: input
-      - name: Install the same archive twice outside the checkout and compile with its own gcc.exe
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: nt4-offline-test-only
+          path: fixture
+      - name: Install twice via the offline Compact loader, compile, run and inspect the results
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $tools = (Resolve-Path $env:RECIPE).Path
+          $fixture = (Resolve-Path fixture).Path
+          $mirror = "$fixture\mirror"
           $homeDir = Join-Path $env:RUNNER_TEMP NTTest
           New-Item $homeDir -ItemType Directory | Out-Null
           $pkg = (Resolve-Path 'input/gcc472n2.zip').Path
@@ -80,15 +128,26 @@ jobs:
           $actual = Get-ChildItem $full -Filter '*.a' -File | Where-Object Name -ne 'liblmx_full.dll.a'
           if (Compare-Object $ids $actual.Name -CaseSensitive) { throw 'Unexpected Full libraries' }
           foreach ($site in @('first', 'other\second')) {
-            $env:GCCROOT = "$homeDir\$site\gcc"
+            $app = "$homeDir\$site\app"
+            $env:GCCROOT = "$app\data\modules\gcc@4.7.2-2"
             $out = "$homeDir\$site\out"
             New-Item $out -ItemType Directory -Force | Out-Null
-            [IO.Compression.ZipFile]::ExtractToDirectory($pkg, $env:GCCROOT)
+            Copy-Item "$fixture\compact" $app -Recurse
+            Push-Location $app
+            .\lmx.exe check
+            if ($LASTEXITCODE -ne 0) { throw 'Compact check' }
+            .\lmx.exe install list --from $mirror --yes
+            if ($LASTEXITCODE -ne 0) { throw 'Compact list' }
+            if ((Get-FileHash data\modules\modules.v2.lmx).Hash -ne (Get-FileHash "$mirror\modules.lmx").Hash) { throw 'Mirror mismatch' }
+            .\lmx.exe install add gcc 4.7.2-2 --from $mirror --yes
+            if ($LASTEXITCODE -ne 0 -or !(Test-Path "$env:GCCROOT\.lmx-installed")) { throw 'Compact installation' }
+            if ((Get-FileHash "$mirror\tools\gcc472n2.zip").Hash -ne $digest) { throw 'Wrong installer' }
+            Pop-Location
             Push-Location $env:GCCROOT
             & "$env:SystemRoot\System32\cmd.exe" /d /c "check.cmd $full $out"
             if ($LASTEXITCODE -ne 0) { throw "GCC test failed in $site" }
             Pop-Location
             python -B "$tools\nt-pe.py" $env:GCCROOT $full $out
             if ($LASTEXITCODE -ne 0) { throw "PE32 audit failed in $site" }
-            Remove-Item -LiteralPath $env:GCCROOT -Recurse
+            Remove-Item -LiteralPath $app -Recurse
           }

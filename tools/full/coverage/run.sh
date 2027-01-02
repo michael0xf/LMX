@@ -22,10 +22,13 @@ case "$TARGET" in
         ;;
     macos-*)
         bash tools/full/deps.sh
+        # The Intel dylib refers to @rpath/libmpi.12.dylib, and the
+        # Apple Silicon dylib to Homebrew's open-mpi/lib/libmpi.40.dylib.
+        # Keep the Conda version of libiconv out of the system search path.
         if [[ $TARGET == macos-x86_64 ]]; then
-            export DYLD_LIBRARY_PATH=$RUNNER_TEMP/mpi-tools/lib
+            test -f "$RUNNER_TEMP/mpi-tools/lib/libmpi.12.dylib"
         else
-            export DYLD_LIBRARY_PATH="$(brew --prefix open-mpi)/lib"
+            test -f "$(brew --prefix open-mpi)/lib/libmpi.40.dylib"
         fi
         command+=(--cc clang)
         ;;

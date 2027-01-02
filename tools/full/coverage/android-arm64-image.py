@@ -37,23 +37,55 @@ def sdk_image():
     return image.resolve(strict=True)
 
 
+def gpt_offset(source, size):
+    # API 30 arm64-v8a r02 starts with a complete GPT disk. Its logical
+    # partition sectors are relative to super, not the start of the disk.
+    source.seek(512)
+    header = source.read(92)
+    if header[:8] != b'EFI PART':
+        return 0
+    lba, count, stride = unpack_from('<QII', header, 72)
+    if count > 4096 or not 128 <= stride <= 4096 or 512*lba + count*stride > size:
+        raise ValueError('Invalid Android GPT partition table')
+    source.seek(512*lba)
+    for _ in range(count):
+        entry = source.read(stride)
+        if not any(entry[:16]):
+            continue
+        name = entry[56:128].decode('utf-16le').rstrip('\0')
+        first, last = unpack_from('<QQ', entry, 32)
+        print('Android GPT', name, 'sectors', first, last, flush=True)
+        if name in ('super', 'super_a', 'system', 'system_a'):
+            if first > last or (last+1)*512 > size:
+                raise ValueError('Invalid Android GPT partition range')
+            return first*512
+    raise ValueError('Missing super or system partition in Android GPT')
+
+
 def system_partition(image, work):
     # Some SDKs ship a sparse super.img as system.img. Read the LP metadata
-    # of the primary slot and copy the linear extents of its system partition.
+    # of the primary slot. libext2fs can read contiguous filesystems in place.
+    print('Android image', image, image.stat().st_size, 'bytes', flush=True)
+    if shutil.which('file'):
+        subprocess.run(['file', image], check=False)
+    subprocess.run(['df', '-h', image, work], check=False)
     with image.open('rb') as source:
         if source.read(4) == bytes.fromhex('3aff26ed'):
+            print('Android sparse image, converting to raw', flush=True)
             raw = work / 'raw.img'
             subprocess.run(['simg2img', image, raw], check=True)
             image = raw
     with image.open('rb') as source:
-        source.seek(4096)
+        size = image.stat().st_size
+        base = gpt_offset(source, size)
+        source.seek(base + 4096)
         if source.read(4) != b'gDla':  # LP_METADATA_GEOMETRY_MAGIC
-            return image
-        source.seek(12288)
+            return f'{image}?offset={base}' if base else image
+        source.seek(base + 12288)
         header = source.read(128)
         if header[:4] != b'0PLA':
             raise ValueError('Invalid Android super metadata')
-        start = 12288 + unpack_from('<I', header, 8)[0]
+        start = base + 12288 + unpack_from('<I', header, 8)[0]
         parts, count, stride = unpack_from('<III', header, 80)
         extents, total, extent_size = unpack_from('<III', header, 92)
         for i in range(count):
@@ -63,18 +95,29 @@ def system_partition(image, work):
                 continue
             if first + number > total:
                 raise ValueError('Invalid system extent count')
+            print('Android super at byte', base, 'system extents', number, flush=True)
+            regions = []
+            for j in range(first, first + number):
+                source.seek(start + extents + extent_size*j)
+                blocks, kind, offset, device = unpack_from('<QIQI', source.read(extent_size))
+                position, length = base + offset*512, blocks*512
+                if kind == 1:
+                    regions.append((None, length))
+                    continue
+                if kind or device:
+                    raise ValueError('Expected a linear extent on device zero')
+                if position + length > size:
+                    raise ValueError('Invalid Android system extent')
+                if number == 1:
+                    return f'{image}?offset={position}'
+                regions.append((position, length))
             target = work / 'system.img'
             with target.open('wb') as out:
-                for j in range(first, first + number):
-                    source.seek(start + extents + extent_size*j)
-                    blocks, kind, offset, device = unpack_from('<QIQI', source.read(extent_size))
-                    length = blocks*512
-                    if kind == 1:
+                for position, length in regions:
+                    if position is None:
                         out.seek(length, 1)
                         continue
-                    if kind or device:
-                        raise ValueError('Expected a linear extent on device zero')
-                    source.seek(offset*512)
+                    source.seek(position)
                     while length:
                         chunk = source.read(min(length, 1024*1024))
                         if not chunk:
@@ -90,8 +133,16 @@ def extract(image, paths, dest):
     dest.mkdir(exist_ok=True, parents=True)
     for path in paths:
         # rdump creates the last path component under the current directory.
-        subprocess.run(['debugfs', '-R', f'rdump {path} .', image], cwd=dest, check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        result = subprocess.run(['debugfs', '-R', f'rdump {path} .', image], cwd=dest, check=True,
+                                stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        # debugfs can report errors with exit status zero. No root privileges
+        # are needed to use the files and not every APEX has a lib64 directory.
+        for message in result.stderr.splitlines():
+            if message.startswith('debugfs ') or 'while changing ownership' in message:
+                continue
+            if dest.name != 'system' and 'File not found' in message:
+                continue
+            print('debugfs', path, message, flush=True)
 
 
 def payload(package, work):
@@ -116,11 +167,16 @@ def prepare(root):
         tree = work / 'root'
         system = tree / 'system'
         partition = system_partition(sdk_image(), work)
+        print('Android system filesystem', partition, flush=True)
+        for directory in ('/', '/system'):
+            print('debugfs ls', directory, flush=True)
+            subprocess.run(['debugfs', '-R', f'ls {directory}', partition], check=False)
         for prefix in ('/system', ''):
             extract(partition, [prefix + '/lib64', prefix + '/apex'], system)
             if (system / 'lib64/libandroid.so').is_file():
                 break
         else:
+            subprocess.run(['df', '-h', work], check=False)
             raise ValueError('Cannot find libandroid.so in the Android system partition')
         # APEX packages may be raw, compressed or already flattened.
         apex = tree / 'apex'

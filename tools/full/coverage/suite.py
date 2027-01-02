@@ -27,12 +27,32 @@ def published(name, work):
     return dest
 
 
+def apk_probe(pin, work):
+    """Use the exact signed APK before approving publication of the pair."""
+    repo = os.environ['GITHUB_REPOSITORY']
+    run = str(int(pin['run']))
+    metadata = checked_json(subprocess.check_output(['gh','api',f'repos/{repo}/actions/runs/{run}']))
+    require(metadata['head_branch'] == 'main' and metadata['head_sha'] == pin['commit'] and
+            metadata['head_repository']['full_name'] == metadata['repository']['full_name'] == repo and
+            metadata['path'] == '.github/workflows/android-release.yml' and
+            metadata['conclusion'] == 'success', 'Android signing run')
+    version = pin['version']
+    require(re.fullmatch(r'\d+-r\d+',version),version)
+    base = f'LMX-{version}-android'
+    subprocess.run(['gh','run','download',run,'-n',base+'-signed','-D',work/'signed'],check=True)
+    archive = work/'signed'/(base+'.apk')
+    require(digest(archive.read_bytes()) == pin['sha256'][archive.name], 'Signed Android APK digest')
+    return archive.rename(work/archive.name)
+
+
 def acquired(args):
     group = source(args.target)
     if args.build:
         # Test new builds before making them release inputs.
         candidates = checked_json((HERE/'probes.json').read_bytes())
-        versions = [row for row in candidates if group in row['targets']]
+        if group in ABI and candidates.get('android'):
+            yield apk_probe(candidates['android'], args.work)
+        versions = [row for row in candidates['sources'] if group in row['targets']]
         if versions:
             producer, = versions
             full_libraries.fetch_code([dict(producer, targets=[group])],args.work)

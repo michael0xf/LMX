@@ -37,6 +37,9 @@ def collect(root, out, stage):
     rows, summary = [], []
     delivery = {}
     public = stage == 'public'
+    if not public and 'SELECTED_ABIS' in os.environ:
+        expected = set(checked_json(os.environ['SELECTED_ABIS']))
+        require(expected and expected <= (build_ids() | {MIR}), 'Unknown probe target')
     if public:
         try:
             delivery = installation(root)

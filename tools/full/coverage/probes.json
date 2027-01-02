@@ -1,12 +1,23 @@
-[
-  {
-    "run": 53333839126,
-    "commit": "d17edcca46b73b21a5600ac80cc81efb0eddf967",
-    "targets": [
-      "android-arm64",
-      "android-x86_64",
-      "linux-riscv64-musl",
-      "windows-x64"
-    ]
+{
+  "sources": [
+    {
+      "run": 53333839126,
+      "commit": "d17edcca46b73b21a5600ac80cc81efb0eddf967",
+      "targets": [
+        "android-arm64",
+        "android-x86_64",
+        "linux-riscv64-musl",
+        "windows-x64"
+      ]
+    }
+  ],
+  "android": {
+    "version": "233-r38",
+    "run": 53334617553,
+    "sha256": {
+      "LMX-233-r38-android.apk": "37361fe9d2c299ab641c153eff37cf8a957f8a46ab8328b160fbf8678abdfa36",
+      "LMX-Compact-233-r38-android.apk": "62ca29f6c4ad06ee2e7a29f462377ec78bf11040a274f878e9a863af6ed01640"
+    },
+    "commit": "c23ae040465b4cb7e9282693d7e693f20889317a"
   }
-]
+}

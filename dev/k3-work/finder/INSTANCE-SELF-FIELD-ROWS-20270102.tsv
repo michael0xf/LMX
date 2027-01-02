@@ -1,0 +1,172 @@
+row	file	entry	expected	note	matched_pattern_lines	has_merge_or_instance_or_index_call
+walk_v3_p1_decl_paren	walk_v3_p1_decl_paren.lm2	WalkV3P1DeclParen\run	0	the address of a field of a group is the address of its place	11	yes
+signature_inline	signature_inline.lm2	SignatureInline\run	0	a signature written at its alias in the root of the file as the TYPE of DATA and of locals (e085, e087): positional, named, public labels, an Array input	36,41,45,50	yes
+array_literal	array_literal.lm2	ArrayLiteral\run	0	a written literal as the actual of an Array input, direct and through a signature, in a condition and a loop (e087): the answers of a named Array	43	yes
+signature_literal	signature_literal.lm2	SignatureLiteral\run	0	a string literal to an Array input through a variable of a signature (e087)	19	yes
+model_input	model_input.lm2	ModelGo\turn	0	an input of the TYPE @Model of a called method takes a Structure of the same shape, and refuses another		no
+interpreter_records	interpreter_records.lm2	InterpreterRecords\run	0	a field of a record of the registry of C through a pointer in the interpreter: read, written, its address, a path through it; refused to a text from outside	81	yes
+interpreter_copy	interpreter_copy.lm2	InterpreterCopy\run	0	in the interpreter a method of a Structure written copy or merge has the sources' fields: copy the records themselves, merge a copy per activation; a second activation sees no write of the first and t	44,46,48	yes
+copy_merge_frame	copy_merge_frame.lm2	CopyMergeFrame\run	0	a method of a Structure written `copy(@A)` reads A's own records, of one written `merge(@A @B)` its activation's copies, the last source of a name winning; a store inside the activation shows through 	24	yes
+pointer_path_other_refused	pointer_path_other_refused.lm2	PointerPathOther\run	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one Links\Seen\p in PointerPathOther\run	another Model deep inside	16	yes
+callback_plain	callback_plain.lm2	CallbackPlain\run	7	a method that reads no graph is given by its own address, on any thread	16	yes
+book_s2575_01b	book_s2575_01b.lm2	Probe\run	9	s2575/01b (LMX_semantics :2584): a call through a pointer to a signature with its input left out takes the default of the called method (written since 230; refused by words before)	12	yes
+merge_model	merge_model.lm2	Probe\run	56	`merge(@Model ())`: a copy, the model unchanged	6	yes
+merge_twice	merge_twice.lm2	Probe\run	156	two copies are apart (412)	8,9	yes
+merge_shared	merge_shared.lm2	Probe\run	251	sharing kept inside the copy (507); green with and without apply221	10	yes
+interpreter_compose	interpreter_compose.lm2	InterpreterCompose\run	0	five of the programs interpreted; merge of a Structure with `:@ @X` fields is not (a raw graph holds no record there)	42,50	yes
+field_call_pointer	field_call_pointer.lm2	FieldCallPointer\run	44	the field of the Structure that a pointer points at: read, stored, called	17,22	yes
+field_call_number	field_call_number.lm2	FieldCallNumber\run	refused:11 the name is no method and no place that holds one	a field of a number holds no method	17	yes
+field_signed_direct	field_signed_direct.lm2	FieldSignedDirect\run	34	a field of a named signature, `f :@S`, is called by its path	24	yes
+field_signed_named	field_signed_named.lm2	FieldSignedNamed\run	43	the labels are those of the signature	24	yes
+field_signed_changed	field_signed_changed.lm2	FieldSignedChanged\run	99	another method of the signature is stored while the program runs	24	yes
+field_signed_omitted	field_signed_omitted.lm2	FieldSignedOmitted\run	refused:15 an input left out of a call through a pointer to a signature	as through a variable of the signature	24	yes
+field_signed_other	field_signed_other.lm2	FieldSignedOther\run	refused:15 a field of a signature that holds a method of other inputs, or one that declares failures	the signature and the method differ	25	yes
+field_signed_fixed	field_signed_fixed.lm2	FieldSignedFixed\run	99	a field of a method in an immutable owner: read, handed on, called, and equal to the address of the method	18,19,28	yes
+field_unwritten_beside	field_unwritten_beside.lm2	FieldUnwrittenBeside\run	34	a second field of the same Structure whose method can be written keeps its machine code and is called	14,15	yes
+interpreter_field_unwritten	interpreter_field_unwritten.lm2	InterpreterFieldUnwritten\run	0	the interpreter calls through the field of a compiled program a method that has no machine code, and the one beside it	18,19	yes
+field_later_signed	field_later_signed.lm2	FieldLaterSigned\run	10	a field of a signature: the method and the signature both stand later	3	yes
+view_merged	view_merged.lm2	ViewMerged\run	0	an object made by merge and its prototype through the same methods, each with its own fields	45	yes
+model_path_local	model_path_local.lm2	ModelPathLocal\run	0	a local pointer to a Model named by a path	14	yes
+signature_field	signature_field.lm2	SignatureField\run	23	a field whose TYPE is a signature written under its alias, `S :: (int: a b; return: int)`: called with the labels of the signature	11	yes
+signature_field_changed	signature_field_changed.lm2	SignatureFieldChanged\run	34	another method of the same signature stored into it; by the name of the Structure and behind a pointer; labels and positions	17,23	yes
+array_view_merged	array_view_merged.lm2	ArrayViewMerged\run	100	an object made by merge and its prototype: each method call takes the Array of its own	17	yes
+admit_bare_address	admit_bare_address.lm2	BareAddress\run	0	a bare `@` address handed to `@Path`: local, field, element of `@@`; read and write through it	37	yes
+array_address_view	../programs/array_address_view.lm2	ArrayAddressView\run	83	`u :@[]int @(S\xs)`	30	yes
+array_address_actual	../programs/array_address_actual.lm2	ArrayAddressActual\run	105	`@(S\xs)` as an actual for `@[]int`: the callee writes the field	30	yes
+array_address_stored	../programs/array_address_stored.lm2	ArrayAddressStored\run	33	`S\units := @(S\xs)`	30	yes
+array_address_elements	../programs/array_address_elements.lm2	ArrayAddressElements\run	refused:11 a pointer to an Array takes the address of an Array with elements of its own TYPE u: elements double, given int	`u :@[]double @(S\xs)` of an Array of int: refused, both TYPEs told	30	yes
+merge_two	../programs/merge_two.lm2	MERGE_TWO\run	2	examples: merge of several sources in code (semantics 14.3)	11	yes
+merge_three	../programs/merge_three.lm2	MERGE_THREE\run	3	examples: merge of several sources in code (semantics 14.3)	13	yes
+merge_same	../programs/merge_same.lm2	MERGE_SAME\run	17	examples: merge of several sources in code (semantics 14.3)	12	yes
+merge_last	../programs/merge_last.lm2	MERGE_LAST\run	31	examples: merge of several sources in code (semantics 14.3)	13	yes
+merge_pointer	../programs/merge_pointer.lm2	MERGE_POINTER\run	52	examples: merge of several sources in code (semantics 14.3)	13	yes
+merge_one_map	../programs/merge_one_map.lm2	MERGE_ONE_MAP\run	51	examples: merge of several sources in code (semantics 14.3)	14	yes
+merge_to_model	../programs/merge_to_model.lm2	MERGE_TO_MODEL\run	64	examples: merge of several sources in code (semantics 14.3)	12	yes
+merge_other_type	../programs/merge_other_type.lm2	MERGE_OTHER_TYPE\run	abort	examples: merge of several sources in code (semantics 14.3)	11	yes
+sljit_places	sljit_places.lm2	SljitPlaces\run	0	packages: sljit; SLJIT: the place of every field of every record of the kernel, counted for a unit, is the one C gives it	43,44,45,54,55	yes
+rule_s0256_02a	../programs/rules/s0256_02a.lm2	Probe\run	0	LMX_semantics.en.md:256: Storage can grow by adding regions without moving existing records. Array element storage may be resized separately from its stable descriptor.	7,13	yes
+rule_s1134_01a	../programs/rules/s1134_01a.lm2	Probe\run	0	LMX_semantics.en.md:1086: Names, initializer values and body trees are not signature match criteria. Positions are not rearranged by names.	11	yes
+sig_array_pointer	../programs/sig_array_pointer.lm2	Probe\run	6	a pointer to an Array among the inputs of a signature (s1081)	11	yes
+sig_array_value	../programs/sig_array_value.lm2	Probe\run	6	an Array by value among the inputs of a signature, the same TYPE	11	yes
+sig_array_argument_differs	../programs/sig_array_argument_differs.lm2	Probe\run	refused:11 the method does not satisfy the signature of the place in Probe\run	the method passed as an argument to an input of the signature	16	yes
+sig_array_assigned_differs	../programs/sig_array_assigned_differs.lm2	Probe\run	refused:11 the method does not satisfy the signature of the place in Probe\run	the method assigned to a place of the signature	16,17	yes
+rule_g0745_01a	../programs/rules/g0745_01a.lm2	Probe\run	0	LMX_grammar.en.md:745: Attached calls and indices bind before prefix `@`: `@encoded[i]` takes the address of the selected element … To address the complete path result, wr…	14	yes
+method_ref_other	method_ref_other.lm2	MethodRefOther\run	refused:11 the method is of another signature	a method of another signature is not stored into p :@ @m	13	yes
+sig_count_refused	sig_count_refused.lm2	SigCountRefused\run	refused:11 the method does not satisfy the signature of the place	an input more than the signature	12	yes
+sig_one_of_two	sig_one_of_two.lm2	SigOneOfTwo\run	refused:11 the method does not satisfy the signature of the place	a signature of one input takes no method of two (:1084)	11	yes
+sig_pointer_copy	sig_pointer_copy.lm2	SigPointerCopy\run	0	a copy of a pointer to a signature, declared and stored	11,13	yes
+sig_in_group	sig_in_group.lm2	SigInGroup\run	0	a signature in a group by a path, the right method	7,20	yes
+sig_default_signature	sig_default_signature.lm2	SigDefaultSignature\run	0	a value in the signature and none in the method	11	yes
+sig_default_method	sig_default_method.lm2	SigDefaultMethod\run	0	a value in the method and none in the signature	11	yes
+alias_path_root	alias_path_root.lm2	AliasPathRoot\run	0	signature aliases by a path at the root, with a root call beside them	10,11,26	yes
+model_result_null	../programs/model_result_null.lm2	Probe\run	refused:15 a pointer to a Structure that declares a result and holds a method is not written yet	`:@Calc 0` refused by words		no
+model_result_init	../programs/model_result_init.lm2	Probe\run	refused:15 a local that points to a Structure of the source	`:@Calc @Calc` refused by words		no
+model_result_input	../programs/model_result_input.lm2	Probe\run	refused:15 an input of the group has no TYPE text for the header of its functions	an input `:@Calc` refused by words		no
+sys_name_variable_v3	../programs/sys_name_variable_v3.lm2	Probe\run	3	a literal given to an Array input through a pointer to a signature: the entry takes the given Array (lm_in_s); the method's length is 3	13	yes
+c225_merge_null_catch	c225_merge_null_catch.lm2	C225MERGE\check	0	a merge with a null source inside a catch; interpreter	17	yes
+length_under_address	length_under_address.lm2	LengthUnderAddress\run	0	length of an element that is a Structure, of its address, and of a method under @	41,46,50	yes
+kept_moved	../programs/kept_moved.lm2	Go\run	8	two records change places between two turns: the number holds another record, so the search is made anew and finds the same field, 7, and then 1 by its own name	14	yes
+merge_retain_beside	../programs/merge_retain_beside.lm2	MERGE_RETAIN_BESIDE\run	1	the branch is kept; refused at the merge before	14	yes
+merge_retain_nested	../programs/merge_retain_nested.lm2	MERGE_RETAIN_NESTED\run	1	the branch is kept; refused at the merge before	14	yes
+merge_retain_one_source	../programs/merge_retain_one_source.lm2	MERGE_RETAIN_ONE_SOURCE\run	1	the branch is kept; refused at the merge before	13	yes
+merge_copy_independent	../programs/merge_copy_independent.lm2	MERGE_COPY_INDEPENDENT\run	0	examples: one qualifier alone is no retention: the branch is copied	13	yes
+merge_copy_one_source	../programs/merge_copy_one_source.lm2	MERGE_COPY_ONE_SOURCE\run	3	examples: one source with no qualifier: a copy, as before	11	yes
+merge_copy_one_independent	../programs/merge_copy_one_independent.lm2	MERGE_COPY_ONE_INDEPENDENT\run	0	examples: one source, one qualifier: copied	12	yes
+imported_signature	imported_signature.lm2	Probe\run	0	the name of a signature of an imported source is a TYPE (:2970)	13	yes
+imported_model	imported_model.lm2	Probe\run	0	a model, its signature and an implementation imported together (:2995)	18	yes
+signature_values	signature_values.lm2	SignatureValues\run	0	one signature for every way of writing it	24,39,41,43,45	yes
+signature_values_interpreted	signature_values_interpreted.lm2	-	0	the same interpreted	23,38,40,42,44	yes
+aim_merge_store	../programs/aim_merge_store.lm2	Probe\run	3	a merge of a Structure with a method is stored into by its field, the source stays 3	12	yes
+merge_path_last	../programs/merge_path_last.lm2	Probe\run	refused:11 a path into a Structure written as a `merge`: take it into the frame first, `m :@ (merge(..))` y in Probe\run	s2542/01a, due 9: the result of a merge is composed once a frame and shared by its uses, which is not written yet; a read of the source would change after a store	9	yes
+silent_path_argument	../programs/silent_path_argument.lm2	-	refused:11 a call that gives no value is used as a value	a field of a pointer as the argument of a call: 225 stopped without a reason (14); the words now are its own fault (mac-haiku)	13,18	yes
+model_candidate_scrambled	model_candidate_scrambled.lm2	Probe\run	8	a local declared with a Structure of another layout reads the fields by their names		no
+model_candidate_more	model_candidate_more.lm2	Probe\run	1	the candidate has a field the Model lacks, written through the view		no
+model_candidate_more_kept	model_candidate_more_kept.lm2	Probe\run	0	the same field, read back from the candidate		no
+model_candidate_written	model_candidate_written.lm2	Probe\run	1	a write through the view reaches the candidate		no
+model_candidate_written_kept	model_candidate_written_kept.lm2	Probe\run	0	the candidate after the write		no
+model_candidate_only_x	model_candidate_only_x.lm2	Probe\run	32	a candidate without a field the program does not ask for		no
+model_candidate_handed	model_candidate_handed.lm2	Probe\run	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one	a view of another layout handed to an input of the Model is refused		no
+model_candidate_pointer_other	model_candidate_pointer_other.lm2	PointerOther\run	0	the row pointer_other of refused_rows_a, admitted by slice 1a		no
+model_candidate_extra	model_candidate_extra.lm2	Probe\run	refused:11 the Model of this pointer has no field of this name	a view names only the fields of its Model		no
+model_candidate_missing	model_candidate_missing.lm2	Probe\run	refused:11 the Structure that this pointer was declared with has no field of this name	a field the Structure of the view lacks		no
+model_candidate_extra_stored	model_candidate_extra_stored.lm2	Probe\run	refused:11 the Model of this pointer has no field of this name	a store through a view into a field its Model does not name		no
+model_place_interpreted	model_place_interpreted.lm2	-	8	a local of TYPE @Model declared with a target, in the interpreter		no
+field_no_value_int	../programs/field_no_value_int.lm2	Probe\run	1	s1414/01a: the field the Model states without a value	15	yes
+field_no_value_int_letter	../programs/field_no_value_int_letter.lm2	-	1	s1414/01a: the field the Model states without a value (the interpreter, by a letter)	15	yes
+field_code	../programs/field_code.lm2	Probe\run	7	a field of the TYPE @ holding an address is called, its value taken	11	yes
+unnamed_field_merged	../programs/unnamed_field_merged.lm2	Uc2\run	7	merge copies the complete used graph, the target with it (LMX_semantics.en.md:2597)	13	yes
+field_automatic	field_automatic.lm2	Probe\run	0	a field of a method with an automatic TYPE input: two TYPEs, a pointer, the bare name	24,25,26	yes
+omitted_default_signature	../programs/omitted_default_signature.lm2	Probe\run	0	an input left out of a call through a pointer to a signature takes the called method's default	16,21	yes
+merge_held_link	../programs/merge_held_link.lm2	Mh1\run	1	a branch under `independent: immutable:` stays: the copy refers to the original	15	yes
+merge_held_inside	../programs/merge_held_inside.lm2	Mh2\run	1	a Structure inside the branch	9,15,16	yes
+merge_held_own_link	../programs/merge_held_own_link.lm2	Mh3\run	14	a branch with a reference inside itself	15	yes
+merge_held_one_only	../programs/merge_held_one_only.lm2	Mh4\run	10	what is `immutable` alone is copied	19	yes
+merge_held_read	../programs/merge_held_read.lm2	Mh5\run	85	the branch is read through the copy; the rest of the copy is its own	16	yes
+merge_held_twice	../programs/merge_held_twice.lm2	Mh6\run	11	two references to one branch stay one	14	yes
+merge_held_mutable	../programs/merge_held_mutable.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in independent\immutable	refused when the graph is taken; at the merge before	16	yes
+merge_held_mutable_path	../programs/merge_held_mutable_path.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in independent\immutable	refused when the graph is taken; at the merge before	9,17	yes
+merge_held_immutable_target	../programs/merge_held_immutable_target.lm2	Probe\run	2	it refers to another immutable Structure: kept	17	yes
+model_block_read	model_block_read.lm2	Probe\run	7	a field of a block of the Model behind a pointer (s1430/05a)		no
+model_block_store	model_block_store.lm2	Probe\run	10	stored through the pointer into the block of the value, 5 + 5		no
+model_block_deep	model_block_deep.lm2	Probe\run	32	two blocks deep, then a field of the Model itself		no
+array_pointer_compare_address	../programs/array_pointer_compare_address.lm2	Probe\run	63	the address of an Array field, `@(Box\xs)`, compares as an address	9,10,11,12,13	yes
+array_pointer_compare_address_letter	../programs/array_pointer_compare_address_letter.lm2	-	63	the address of an Array field, `@(Box\xs)`, compares as an address (the interpreter, by a letter)	9,10,11,12,13	yes
+merge_with_empty	../programs/merge_with_empty.lm2	Probe\run	220	own: an empty group supplies nothing to a merge; of empty groups alone the merge is empty	8,9,10	yes
+merge_literal	../programs/merge_literal.lm2	Probe\run	185	own: a model and a written group of named fields; two merges are two Structures	8,9	yes
+merge_literal_computed	../programs/merge_literal_computed.lm2	Probe\run	79	own: a field of the written group is computed when the merge is	8,10	yes
+group_two_threads	../programs/group_two_threads.lm2	Probe\turn	40	own: two Threads compute a field of a written group at once	12	yes
+place_regression_to_fable_en_2066	../programs/place_regression_to_fable_en_2066.lm2	Probe\run	51	merge: the written field 1 replaces 0 (rule 1); 1 + 50	9	yes
+place_regression_to_fable_en_2066_letter	../programs/place_regression_to_fable_en_2066_letter.lm2	-	51	merge: the written field 1 replaces 0 (rule 1); 1 + 50; the same program by the letter road (BookDriver)	9	yes
+place_regression_to_fable_en_2067	../programs/place_regression_to_fable_en_2067.lm2	Probe\run	54	merge: the written field 4 (rule 1); 4 + 50	9	yes
+place_regression_to_fable_en_2067_letter	../programs/place_regression_to_fable_en_2067_letter.lm2	-	54	merge: the written field 4 (rule 1); 4 + 50; the same program by the letter road (BookDriver)	9	yes
+place_regression_to_fable_en_2068	../programs/place_regression_to_fable_en_2068.lm2	Probe\run	56	merge: the written field 6 (rule 1); 6 + 50	9	yes
+place_regression_to_fable_en_2068_letter	../programs/place_regression_to_fable_en_2068_letter.lm2	-	56	merge: the written field 6 (rule 1); 6 + 50; the same program by the letter road (BookDriver)	9	yes
+place_design_10_18_en_180	../programs/place_design_10_18_en_180.lm2	Probe\run	52	merge: the written field 2 (rule 1); 2 + 50	9	yes
+place_design_10_18_en_180_letter	../programs/place_design_10_18_en_180_letter.lm2	-	52	merge: the written field 2 (rule 1); 2 + 50; the same program by the letter road (BookDriver)	9	yes
+place_design_10_18_en_181	../programs/place_design_10_18_en_181.lm2	Probe\run	53	merge: the written field 3 (rule 1); 3 + 50	9	yes
+place_design_10_18_en_181_letter	../programs/place_design_10_18_en_181_letter.lm2	-	53	merge: the written field 3 (rule 1); 3 + 50; the same program by the letter road (BookDriver)	9	yes
+place_design_10_18_en_182	../programs/place_design_10_18_en_182.lm2	Probe\run	55	merge: the written field 5 (rule 1); 5 + 50	9	yes
+place_design_10_18_en_182_letter	../programs/place_design_10_18_en_182_letter.lm2	-	55	merge: the written field 5 (rule 1); 5 + 50; the same program by the letter road (BookDriver)	9	yes
+place_design_19_23_en_154	../programs/place_design_19_23_en_154.lm2	Probe\run	61	merge returned from a method: value 1 (rule 2); 1 + 60	8	yes
+place_design_19_23_en_154_letter	../programs/place_design_19_23_en_154_letter.lm2	-	61	merge returned from a method: value 1 (rule 2); 1 + 60; the same program by the letter road (BookDriver)	8	yes
+place_design_19_23_en_156	../programs/place_design_19_23_en_156.lm2	Probe\run	70	merge returned from a method: value 10 (rule 2); 10 + 60	8	yes
+place_design_19_23_en_156_letter	../programs/place_design_19_23_en_156_letter.lm2	-	70	merge returned from a method: value 10 (rule 2); 10 + 60; the same program by the letter road (BookDriver)	8	yes
+place_perl_p22_56	../programs/place_perl_p22_56.lm2	Probe\run	73	merge with a computed field: initial 3 (rule 1); 3 + 70	10	yes
+place_perl_p22_56_letter	../programs/place_perl_p22_56_letter.lm2	-	73	merge with a computed field: initial 3 (rule 1); 3 + 70; the same program by the letter road (BookDriver)	10	yes
+literal_merge_fields	../programs/literal_merge_fields.lm2	Probe\run	69	two merges: a 5 b 2 and a 1 b 7 (rule 1); 52 + 17	11,12	yes
+literal_merge_fields_letter	../programs/literal_merge_fields_letter.lm2	-	69	two merges: a 5 b 2 and a 1 b 7 (rule 1); 52 + 17; the same program by the letter road (BookDriver)	11,12	yes
+literal_merge_added_field	../programs/literal_merge_added_field.lm2	Probe\run	129	a new field c is appended to the model Pair (LMX_semantics:1622): a 1, b 2, c 9; 100 + 20 + 9	10	yes
+literal_merge_added_field_letter	../programs/literal_merge_added_field_letter.lm2	-	129	a new field c is appended to the model Pair (LMX_semantics:1622): a 1, b 2, c 9; 100 + 20 + 9; the same program by the letter road (BookDriver)	10	yes
+literal_merge_group_first	../programs/literal_merge_group_first.lm2	Probe\run	12	merge((a :int 5), @Pair): the later a 1 replaces 5; b 2 appended (LMX_semantics:1622); 10 + 2	10	yes
+literal_merge_group_first_letter	../programs/literal_merge_group_first_letter.lm2	-	12	merge((a :int 5), @Pair): the later a 1 replaces 5; b 2 appended (LMX_semantics:1622); 10 + 2; the same program by the letter road (BookDriver)	10	yes
+literal_merge_char	../programs/literal_merge_char.lm2	Probe\run	102	merge replaces abc by de; strlen 2 + first letter 100 (rule 1; kernel/memory.lm2:52)	9	yes
+literal_merge_double	../programs/literal_merge_double.lm2	Probe\run	25	merge replaces 1.0 by 2.5; (2.5 * 10.0) as int = 25	9	yes
+literal_merge_double_letter	../programs/literal_merge_double_letter.lm2	-	25	the same program by the letter road (BookDriver)	9	yes
+literal_merge_three_sources	../programs/literal_merge_three_sources.lm2	Probe\run	49	the last source B supplies v = 9 (html/LMX_semantics.en.md:1622); 9 + 40	11	yes
+literal_merge_three_sources_letter	../programs/literal_merge_three_sources_letter.lm2	-	49	the same program by the letter road (BookDriver)	11	yes
+merge_outer	../programs/merge_outer.lm2	Probe\run	27	own: a method of a merged copy writes the copy of the outer Structure that its code names (14.3.3): the written one keeps 2	14	yes
+merge_outer_twice	../programs/merge_outer_twice.lm2	Probe\run	176	own: two merges are two copies of the outer Structure too	14,15	yes
+merge_outer_shared	../programs/merge_outer_shared.lm2	Probe\run	32	own: two methods that name one outer Structure share its one copy	18	yes
+merge_outer_levels	../programs/merge_outer_levels.lm2	Probe\run	refused:15 A call of a method reached through a path is not written yet	own: an outer name two levels above the Model, and one beside it; the interpreter gives 41	17	yes
+merge_outer_array	../programs/merge_outer_array.lm2	Probe\run	refused:15 a method behind a pointer that uses a place above the Structure the pointer holds	own: an outer Array that a method of the copy writes; the interpreter gives 92	13	yes
+merge_independent_own	../programs/merge_independent_own.lm2	Probe\run	87	own: a Model under `independent`: the method of the copy reads and writes the fields of the copy	13	yes
+instance_deep	../programs/instance_deep.lm2	Probe\run	127	own: both roads (the translator since 233): the instances of `xs :[2]Model` share nothing with the Model or with one another, two levels down; an Array declared later has the values of the Model (the 		no
+instance_grown	../programs/instance_grown.lm2	Probe\run	111	own: both roads (the translator since 233): the instances that sys.resize adds, after a cut too, are new instances of the Model as it stands; the interpreter gives it; the translator does not take the		no
+instance_array_field	../programs/instance_array_field.lm2	Probe\run	103	own: an Array of the Model with a written value: each instance has its own, filled		no
+instance_inner_pointer	../programs/instance_inner_pointer.lm2	Probe\run	refused:15 a form that is not written, and the walk names no rule of it in Probe\run	own: until 233 the translator refuses the step by words; the interpreter gives 108, the answer of the row in 233. a pointer into the Model leads into the instance; one to a Structure outside leads to 		no
+instance_listed_bare	../programs/instance_listed_bare.lm2	Probe\run	104	own: both roads (the translator since 233): a bare name of a Structure in the list asks a new instance too, by the same maker; `@Model` is the Model itself; the interpreter gives it; the translator do		no
+instance_method	../programs/instance_method.lm2	Probe\run	118	own: a flat Model with a method: the instance is what merge gives		no
+instance_method_outer	../programs/instance_method_outer.lm2	Probe\run	57	own: a method called through an instance writes the copy of the outer Structure that merge made for this instance; the other instance and the written one keep theirs		no
+instance_method_own	../programs/instance_method_own.lm2	Probe\run	94	own: a method called through an instance writes the field of that instance		no
+instance_kept_branch	../programs/instance_kept_branch.lm2	Probe\run	162	own: a branch under both `independent` and `immutable` stays the original in every instance (14.3.3)		no
+merge_independent_parent	../programs/merge_independent_parent.lm2	Owner\run	177	own: the root of a copy of a Model written under `independent` has no parent (9.3.3; the case of Astra); nor has one whose code uses nothing above it (merge-used)	14,15,16	yes
+merge_used_parent	../programs/merge_used_parent.lm2	Owner\run	174	own: a copy has an ancestor only where the code of the Model uses one: by a name, by `parent`; a Model of data, and one whose code names its own fields alone, are copied without (14.3.3)	25,26,27	yes
+merge_used_bytes	../programs/merge_used_bytes.lm2	Owner\run	75	own: a merge of a Model of data takes the bytes of the Model, whatever the program holds beside it: the root here has more than 750 names	22	yes
+merge_used_reference	../programs/merge_used_reference.lm2	Probe\run	refused:15 a pointer place takes a target of its Model's own layout	own: a reference of the Model to its own ancestor brings that ancestor into the copy, whole, and the copy stands in it; the interpreter gives 94	10	yes
+astra_independent_merge	astra_independent_merge.lm2	IndependentProbe\run	0	Astra's independent_merge (her check.sh, models)	26	yes
+astra_subscriber	astra_subscriber.lm2	ReceiverProbe\run	0	Astra's subscriber (her check.sh, models)	26,27	yes
+astra_compiled	astra_compiled.lm2	Compiled\run	0	Astra's merge-copier compiled (check.sh compiled)	19	yes
+astra_owner	astra_owner.lm2	Letter\turn	0	Astra's merge-copier letters/owner (check.sh owner)	38,47	yes
+instance_text_field	../programs/instance_text_field.lm2	Probe\run	127	own: an instance of a Model with a written text has its own, filled		no
+book_35_letter	book_35_letter.lm2	-	126	book 35 (9.3 — html/LMX_semantics.en.md:1678): Calling a method, changing a local pointer or constructing a `merge` result does not remove protection from the original value. | interpreter (run.out): 	25	yes
+element_of_pointers	element_of_pointers.lm2	Probe\run	110	own: in an Array of pointers the same paths go to what the element points at	15	yes

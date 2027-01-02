@@ -1,0 +1,62 @@
+name: Publish the guest-tested NT GCC tool and matching sources
+on:
+  push:
+    branches: [main]
+    paths: ['.github/nt-gcc-publication.json']
+permissions: {}
+jobs:
+  upload:
+    if: github.repository == 'michael0xf/LMX' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Check the exact successful run and both approved digests before uploading
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          request=.github/nt-gcc-publication.json
+          run=$(jq -er '.run | select(type=="number")' "$request")
+          sha=$(jq -er .commit "$request")
+          [[ $run =~ ^[1-9][0-9]+$ && $sha =~ ^[0-9a-f]{40}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" |
+            jq -e --arg sha "$sha" --arg repo "$GITHUB_REPOSITORY" '
+              .head_repository.full_name==$repo and .head_sha==$sha and .head_branch=="main" and
+              .path==".github/workflows/nt-gcc.yml" and .conclusion=="success" and
+              (.event=="push" or .event=="workflow_dispatch")'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs" |
+            jq -e '(.jobs|length)==3 and all(.jobs[]; .conclusion=="success") and
+              any(.jobs[]; .name=="fixture") and any(.jobs[]; .name=="kit")'
+          mkdir candidate
+          gh run download "$run" -n nt-gcc-candidate -D candidate
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/lmx-downloads" > release.json
+          # Never upload the test Compact or its isolated mirror. Keep the old kit
+          # and source archive for previous signed catalogues.
+          pending=()
+          for file in LMX-x86-tool-sources-r2.zip gcc472n2.zip; do
+            hash=$(jq -er --arg file "$file" '.sha256[$file]' "$request")
+            [[ $hash =~ ^[a-f0-9]{64}$ ]]
+            echo "$hash  $file" >> expected
+            old=$(jq -r --arg file "$file" '.assets[] | select(.name==$file) | .digest' release.json)
+            if [[ -n $old ]]; then
+              [[ $old == "sha256:$hash" ]]
+            else
+              pending+=("$file")
+            fi
+          done
+          (cd candidate && sha256sum -c ../expected &&
+           unzip -tqq gcc472n2.zip && unzip -tqq LMX-x86-tool-sources-r2.zip)
+          for file in "${pending[@]}"; do gh release upload lmx-downloads "candidate/$file"; done
+          mkdir verify
+          for file in gcc472n2.zip LMX-x86-tool-sources-r2.zip; do
+            curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 3 \
+              "https://github.com/$GITHUB_REPOSITORY/releases/download/lmx-downloads/$file" -o "verify/$file"
+          done
+          (cd verify && sha256sum -c ../expected)

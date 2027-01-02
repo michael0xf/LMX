@@ -1,6 +1,7 @@
-"""Check selective FreeDOS and WASI releases and a later common release offline."""
+"""Check selective NT4, FreeDOS and WASI releases and a later common release offline."""
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, main
@@ -10,7 +11,9 @@ from zipfile import ZipFile
 spec = spec_from_file_location('update_downloads', Path(__file__).with_name('update-downloads.py'))
 update = module_from_spec(spec)
 spec.loader.exec_module(update)
-from release_packages import check_freedos_replacements, freedos_editions
+from release_packages import (check_freedos_replacements, check_nt4_replacements,
+                              freedos_editions, nt4_editions)
+import release_packages
 
 
 class ReleasePlan(TestCase):
@@ -69,6 +72,129 @@ class ReleasePlan(TestCase):
                                  (old, new | {min(old)}), (new, old)):
             with self.assertRaises(SystemExit):
                 check_freedos_replacements(removed, current)
+
+    def test_nt4_after_freedos_keeps_other_platforms(self):
+        old = set(nt4_editions('233-r34'))
+        new = set(nt4_editions('233-r37'))
+        retained = set(self.plan(self.request, self.files).values()) | set(freedos_editions('233-r36'))
+        for request in (self.initial, dict(self.request, freedos='233-r36')):
+            renamed = self.plan(dict(request, nt4='233-r37'), old | retained)
+            self.assertEqual({k for k, v in renamed.items() if k != v}, old)
+            self.assertEqual(set(renamed.values()), new | retained)
+        for version in ('233-r35', '233-r37', '233-abi1-r38', 'bad'):
+            with self.assertRaises(SystemExit):
+                self.plan(dict(self.initial, nt4=version), new | retained)
+        for broken in (set(), old - {min(old)}, old | new,
+                       {n.replace('-full198.zip', '.zip') for n in old}):
+            with self.assertRaisesRegex(SystemExit, 'four NT4 ZIPs'):
+                self.plan(dict(self.initial, nt4='233-r37'), retained | broken)
+        merged = self.plan(dict(version='233-r38', sdk='233-abi1-r38'), new | retained)
+        self.assertEqual(set(merged.values()), set(nt4_editions('233-r38')) |
+                         set(freedos_editions('233-r38')) | {f.replace('r34', 'r38') for f in self.files})
+        approvals = dict.fromkeys(new, {'sha256': 'b' * 64})
+        with patch.object(update, 'load', side_effect=[{}, approvals]):
+            self.assertEqual(update.pins(new, '233-r34'), dict.fromkeys(new, 'b' * 64))
+        with patch.object(update, 'load', side_effect=[approvals, {}]):
+            self.assertRaises(SystemExit, update.pins, new, '233-r34')
+
+    def test_nt4_retire_rejects_partial_mixed_and_older_releases(self):
+        old = set(nt4_editions('233-r34'))
+        new = set(nt4_editions('233-r37'))
+        dos = set(freedos_editions('233-r36'))
+        self.assertTrue(check_nt4_replacements(old | dos, new | dos))
+        self.assertFalse(check_nt4_replacements(dos, new))
+        for removed, active in ((old, set()), (old, new - {min(new)}), (old - {min(old)}, new),
+                                (old, new | {min(old)}), (new, old), (old | dos, new),
+                                (old | {self.wasm}, new)):
+            with self.assertRaises(SystemExit):
+                check_nt4_replacements(removed, active)
+        linux = 'LMX-233-r34-linux-x86_64.zip'
+        self.assertTrue(check_nt4_replacements(old | {linux}, new | {linux.replace('r34', 'r37')}))
+
+    def test_nt4_retire_selects_only_the_exact_previous_public_assets(self):
+        old = dict.fromkeys(nt4_editions('233-r34'), 'a' * 64)
+        active = dict.fromkeys(set(nt4_editions('233-r37')) | set(freedos_editions('233-r36')) |
+                               set(self.plan(self.request, self.files).values()), 'b' * 64)
+        assets = dict(active, **old)
+        assets['LMX-233-r33-windows-nt4-x86-full198.zip'] = 'c' * 64
+        assets['gcc472n1.zip'] = 'd' * 64
+
+        def query(command, text):
+            if command[:2] == ['gh', 'api']:
+                return json.dumps({'assets': [dict(name=n, digest='sha256:' + h) for n, h in assets.items()]})
+            self.assertEqual(command[:3], ['git', '-C', release_packages.ROOT])
+            self.assertEqual(command[-1], 'html/downloads/*/SHA256SUMS' if command[3] != 'show' else 'release')
+            if command[3] == 'log':
+                return 'release'
+            if command[3] == 'show':
+                return 'parent'
+            if command[3:5] == ['diff', '--name-only']:
+                return ''
+            self.assertEqual(command[3:6], ['diff', '--no-renames', '-U0'])
+            return ''.join(f'-{h}  {n}\n' for n, h in old.items())
+
+        with patch('sys.argv', ['release_packages.py', '--retire']), \
+                patch.object(release_packages, 'inventory', return_value=active), \
+                patch.object(release_packages.subprocess, 'check_output', side_effect=query), \
+                patch.object(release_packages, 'gh') as remove, patch('builtins.print'):
+            release_packages.sync()
+            self.assertEqual([c.args for c in remove.call_args_list],
+                             [('release', 'delete-asset', release_packages.TAG, n, '--yes') for n in sorted(old)])
+            for name in (min(old), min(active)):
+                remove.reset_mock()
+                with patch.dict(assets, {name: 'e' * 64}), self.assertRaises(SystemExit):
+                    release_packages.sync()
+                remove.assert_not_called()
+
+    def test_local_nt4_checks_scripts_descriptors_and_shared_images(self):
+        editions = nt4_editions('233-r37')
+        gcc, = (r for r in update.catalog.catalog['x86_tools']
+                if r['name'] == 'gcc' and r['platform'] == 'windows-i686')
+        version = gcc['version']
+        dll = ('MZ' + gcc['path'] + gcc['sha256']).encode()
+        with TemporaryDirectory() as tmp, patch.object(update, 'verify', return_value={'image': 'dll'}) as verify, \
+                patch('builtins.print'):
+            source = Path(tmp)
+            digests = {}
+            def kit(name, extra=None):
+                role = editions[name]
+                full = role.startswith('lmx')
+                files = {'LMX/abi/lmx.dll' if full else 'LMX/lmx.dll': dll}
+                for root in (['LMX/', 'LMX/abi/'] if full else ['LMX/']):
+                    edition = role if root == 'LMX/' else role.replace('lmx', 'compact')
+                    files[root + 'PACKAGE.LMX'] = (f'package:\n    name: "{edition}"\n    version: "233-r37"\n'
+                                                   '    platform: "windows-i686"\n    entry: "LMX/lmx.exe"\n')
+                    files[root + 'lmx.exe'] = b'MZ'
+                    files[root + 'GET.CMD'] = f'set LMARG=gcc {version}\r\n'
+                    files[root + 'GCCENV.CMD'] = rf'gcc@{version}\bin\gcc.exe'
+                with ZipFile(source / name, 'w') as z:
+                    for path, data in (files | (extra or {})).items():
+                        z.writestr(path, data)
+                digests[name] = sha256((source / name).read_bytes()).hexdigest()
+
+            for name in editions:
+                kit(name)
+            sizes, wasi = update.measure_all(None, digests, partial=True, nt4_dir=source)
+            self.assertIsNone(wasi)
+            self.assertEqual(verify.call_count, 2)
+            self.assertEqual(sizes, {n: update.measure(source / n) for n in editions})
+            for path, data, message in (('LMX/GET.CMD', 'gcc old', 'GCC version'),
+                                        ('LMX/GCCENV.CMD', 'gcc old', 'GCC version'),
+                                        ('LMX/PACKAGE.LMX', 'wrong', 'descriptor'),
+                                        ('LMX/lmx.dll', b'MZold', 'approved GCC'),
+                                        ('LMX/lmx.dll', dll + b'other', 'Different NT4 loaders')):
+                kit('LMX-Compact-233-r37-windows-nt4-x86.zip', {path: data})
+                with self.assertRaisesRegex(SystemExit, message):
+                    update.measure_all(None, digests, partial=True, nt4_dir=source)
+            kit('LMX-Compact-233-r37-windows-nt4-x86.zip')
+            verify.side_effect = [{'image': 'first'}, {'image': 'second'}]
+            with self.assertRaisesRegex(SystemExit, 'missing NT images'):
+                update.measure_all(None, digests, partial=True, nt4_dir=source)
+            with self.assertRaisesRegex(SystemExit, 'NT4-only'):
+                update.measure_all(None, {self.wasm: '0' * 64}, partial=True, nt4_dir=source)
+            digests.pop(min(editions))
+            with self.assertRaisesRegex(SystemExit, 'four NT4 ZIPs'):
+                update.measure_all(None, digests, partial=True, nt4_dir=source)
 
     def test_only_changed_kit_needs_approval(self):
         name = self.wasm.replace('r34', 'r35')

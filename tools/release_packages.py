@@ -13,6 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = f'https://github.com/{REPO}/releases/download/{TAG}/'
 PACKAGE = r'LMX-[\w.-]+\.(?:zip|apk)'
 FREEDOS_SUFFIX = '-freedos-x86.zip'
+NT4_FULL_SUFFIX = '-windows-nt4-x86-full198.zip'
+NT4_COMPACT_SUFFIX = '-windows-nt4-x86.zip'
+NT4_SUFFIXES = (NT4_FULL_SUFFIX, NT4_COMPACT_SUFFIX)
 
 
 def freedos_editions(tag):
@@ -21,13 +24,28 @@ def freedos_editions(tag):
         ('Compact-', 'loader'), ('Compact-Terminal-', 'loader-terminal'))}
 
 
-def freedos_version(names):
+def nt4_editions(tag):
+    return {f'LMX-{prefix}{tag}{suffix}': role for prefix, suffix, role in (
+        ('', NT4_FULL_SUFFIX, 'lmx'), ('Terminal-', NT4_FULL_SUFFIX, 'lmx-terminal'),
+        ('Compact-', NT4_COMPACT_SUFFIX, 'compact'),
+        ('Compact-Terminal-', NT4_COMPACT_SUFFIX, 'compact-terminal'))}
+
+
+def edition_version(names, suffix, editions, platform):
     """Full, Compact and their terminal counterparts move as one release."""
-    files = {name for name in names if name.endswith(FREEDOS_SUFFIX)}
-    match = re.search(r'-(\d+-r\d+)-freedos-x86\.zip$', next(iter(files), ''))
-    if not match or files != freedos_editions(match[1]).keys():
-        raise SystemExit('Expected all four FreeDOS ZIPs of the same version')
+    files = {name for name in names if name.endswith(suffix)}
+    match = re.search(r'-(\d+-r\d+)-', next(iter(files), ''))
+    if not match or files != editions(match[1]).keys():
+        raise SystemExit(f'Expected all four {platform} ZIPs of the same version')
     return match[1]
+
+
+def freedos_version(names):
+    return edition_version(names, FREEDOS_SUFFIX, freedos_editions, 'FreeDOS')
+
+
+def nt4_version(names):
+    return edition_version(names, NT4_SUFFIXES, nt4_editions, 'NT4')
 
 
 def check_freedos_replacements(old, expected):
@@ -89,6 +107,28 @@ def product(filename):
         r'(-[a-z0-9_]+(?:-[a-z0-9_]+)*\.(?:zip|apk))', filename)
     if match:
         return (match[1], match[3], match[5]), (int(match[2]), int(match[4]))
+
+
+def check_nt4_replacements(old, expected):
+    """An NT-only update may retire exactly its four replaced ZIPs."""
+    removed = set(old) - set(expected)
+    if not any(name.endswith(NT4_SUFFIXES) for name in removed):
+        return False
+    previous = nt4_version(removed)
+    current = nt4_version(expected)
+    revision = tuple(map(int, current.split('-r')))
+    if revision <= tuple(map(int, previous.split('-r'))):
+        raise SystemExit('Refusing to retire NT4 without a newer complete release')
+    others = removed - nt4_editions(previous).keys()
+    if others:
+        # Only a common release may also retire other targets. Require an
+        # actual Linux Full update and same-product successors for all removals.
+        active = {product(name)[0] for name in expected if product(name) and product(name)[1] == revision}
+        if (not any(re.fullmatch(r'LMX-\d+-r\d+-linux-x86_64\.zip', name) for name in others)
+                or any(not product(name) or product(name)[0] not in active or product(name)[1] >= revision
+                       for name in others)):
+            raise SystemExit('Unexpected removals alongside four NT4 ZIPs')
+    return True
 
 
 def artifact_candidates(expected, artifacts, repository_id):
@@ -194,11 +234,12 @@ def sync():
         old = {name: sha for sha, name in re.findall(
             r'^-([a-f0-9]{64})  (' + PACKAGE + ')$', diff, re.M)}
         freedos_only = check_freedos_replacements(old, expected)
+        nt4_changed = check_nt4_replacements(old, expected)
         # An approved pair of Android APKs or a set of previews can be
         # superseded while staging, before the site ever links to them.
         # Require both approvals from first-parent history and an exact
         # installed replacement in the active, verified site inventory.
-        for source in (() if freedos_only else ('android', 'commander')):
+        for source in (() if freedos_only or nt4_changed else ('android', 'commander')):
             approval = f'.github/{source}-publication.json'
             commit = git('log', '-1', '--first-parent', '--format=%H', release, '--', approval).strip()
             if not commit or not git('show', '-s', '--format=%P', commit).strip():

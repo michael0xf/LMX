@@ -71,9 +71,8 @@ jobs:
           release=$(git log -1 --first-parent --format=%H HEAD -- 'html/downloads/*/SHA256SUMS')
           [[ $release =~ ^[0-9a-f]{40}$ ]]
           git merge-base --is-ancestor "$release" "$sha"
-          git diff --no-renames -U0 "$release^" "$release" -- 'html/downloads/*/SHA256SUMS' > "$RUNNER_TEMP/changes"
-          # Keep NT on its own release cycle. FreeDOS requires all four replacements.
-          if grep -E '^[+-].*-windows-nt4-x86[.]zip$' "$RUNNER_TEMP/changes"; then exit 1; fi
+          # release_packages.py --retire checks both sets of four x86 replacements
+          # against the previous manifests and the live release digests.
           python3 -B tools/platforms/catalog.py --check
           [[ $(python3 -B tools/platforms/catalogue-state.py) == changed=no ]]
       - name: Verify the public site and the exact list served to the loader

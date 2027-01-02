@@ -8,7 +8,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-from release_packages import BASE, FREEDOS_SUFFIX, freedos_version, inventory
+from release_packages import (BASE, FREEDOS_SUFFIX, NT4_COMPACT_SUFFIX, NT4_FULL_SUFFIX,
+                              NT4_SUFFIXES, freedos_version, inventory, nt4_version)
 
 registry = Path(__file__).with_suffix('.json')
 catalog = json.loads(registry.read_text(encoding='utf8'))
@@ -96,7 +97,7 @@ def validate():
                 full = file
                 if file == 'missing' and view == 'window' and view in t.get('previews', {}):
                     full = t['terminal'].replace('LMX-Terminal-', 'LMX-', 1)
-                full = full.replace('-windows-nt4-x86-full198.zip', '-windows-nt4-x86.zip')
+                full = full.replace(NT4_FULL_SUFFIX, NT4_COMPACT_SUFFIX)
                 check(client == full.replace('LMX-', 'LMX-Compact-', 1), client)
                 files.add(client)
             if 'standalone' in t:
@@ -105,6 +106,8 @@ def validate():
                 files.add(loader)
     if 'freedos-i386' in seen:
         freedos_version(files)
+    if 'windows-i686' in seen:
+        nt4_version(files)
     if sizes is not None:
         check(isinstance(sizes, dict), 'Expected sizes keyed by archive filename')
         check(set(sizes) == files, f'Check archive sizes for {sorted(files ^ sizes.keys())}')
@@ -190,7 +193,7 @@ def rows(lang, compact, fallback=False, *, interface=None):
                 file = t['clients'][view]
             if view == 'terminal' and t.get('note') == 'ndk':
                 notes.append('нужна оболочка' if ru else 'requires a shell')
-            if not compact and file.endswith('-windows-nt4-x86-full198.zip'):
+            if not compact and file.endswith(NT4_FULL_SUFFIX):
                 notes.append('198 статических библиотек и общая DLL' if ru else '198 static libraries and a shared DLL')
             if not compact and t.get('freedosCoverage'):
                 notes.append('198 статических библиотек' if ru else '198 static libraries')
@@ -281,8 +284,9 @@ def verification_guide(text, ru, wasi, files):
         return ', '.join(link(tag) for tag in sorted(tags))
 
     packages = {version(f) for f in files if f != wasi and not f.startswith('LMX-Embedded-')
-                and not f.endswith(FREEDOS_SUFFIX)}
+                and not f.endswith((FREEDOS_SUFFIX, *NT4_SUFFIXES))}
     dos = {version(f) for f in files if f.endswith(FREEDOS_SUFFIX)}
+    nt = {version(f) for f in files if f.endswith(NT4_SUFFIXES)}
     sdk = {version(f) for f in files if f.startswith('LMX-Embedded-')}
     full_label = 'Full, Compact и Preview' if ru else 'Full, Compact and Preview'
     sdk_label = 'SDK LMX Embedded' if ru else 'LMX Embedded SDK'
@@ -290,15 +294,20 @@ def verification_guide(text, ru, wasi, files):
     for tag in sorted(dos - packages):
         exceptions.append('FreeDOS')
         separate[tag] = [f'[FreeDOS](commander-download.{lang}.md#freedos)']
+    for tag in sorted(nt - packages):
+        exceptions.append('Windows NT x86')
+        separate.setdefault(tag, []).append(f'[Windows NT x86](commander-download.{lang}.md#nt4)')
     if version(wasi) not in packages:
         exceptions.append('WASM')
         label = 'WASM для Node.js' if ru else 'WASM for Node.js'
         separate.setdefault(version(wasi), []).append(f'[{label}](commander-download.{lang}.md#wasm)')
     conjunction = ' и ' if ru else ' and '
-    qualifier = (' кроме ' if ru else ' except ') + conjunction.join(exceptions) if exceptions else ''
+    def listing(items):
+        return ', '.join(items[:-1]) + conjunction + items[-1] if len(items) > 1 else items[0]
+    qualifier = (' кроме ' if ru else ' except ') + listing(exceptions) if exceptions else ''
     lines = [f'- [{full_label}](index.html?lang={lang}#downloads){qualifier} — {checksums(packages)}.']
     for tag, labels in separate.items():
-        lines.append(f'- {conjunction.join(labels)} — {checksums([tag])}.')
+        lines.append(f'- {listing(labels)} — {checksums([tag])}.')
     lines.append(f'- [{sdk_label}](read.html?doc=language&lang={lang}#compact-sdk) — {checksums(sdk)}.')
     # Retire the original "all packages belong to one release" sentence.
     following = 'В имени SDK' if ru else 'In SDK filenames'
@@ -307,7 +316,7 @@ def verification_guide(text, ru, wasi, files):
 
 def legacy_versions(text, ru, files):
     dos = freedos_version(files)
-    nt, = {version(f) for f in files if f.endswith('-windows-nt4-x86-full198.zip')}
+    nt = nt4_version(files)
     versions = nt if dos == nt else f'(FreeDOS {dos}, Windows NT {nt})'
     title = ('Установка по требованию в Full и Compact' if ru else
              'On-demand installation in Full and Compact')

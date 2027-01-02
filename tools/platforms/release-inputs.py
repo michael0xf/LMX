@@ -3,8 +3,8 @@
 
 Run locally with gh. Pass commit SHAs or numeric run IDs. By default print the
 verified JSON. --write replaces only the requested local file, without a push.
-For kit-inputs or platform-publication, --freedos VERSION updates only the
-four FreeDOS packages, keeping every other approval and preview unchanged.
+For kit-inputs or platform-publication, --freedos VERSION or --nt4 VERSION
+updates the four ZIPs of one platform, keeping all other approvals and previews.
 """
 import argparse
 from contextlib import redirect_stdout
@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from verify_platform_run import verify
 from embedded.publish import PORTS, REPO, api, metadata
-from release_packages import FREEDOS_SUFFIX, freedos_version
+from release_packages import (FREEDOS_SUFFIX, NT4_COMPACT_SUFFIX, NT4_FULL_SUFFIX, NT4_SUFFIXES,
+                              edition_version, freedos_version, nt4_editions, nt4_version)
 
 PRODUCERS = {
     "android-publication": {"android-release"},
@@ -33,7 +34,7 @@ PRODUCERS = {
     "kit-publication": {"release-kits"},
 }
 TARGETS = ["windows-x64", "macos-arm64", "macos-x86_64"]
-FREEDOS_PRODUCERS = {"kit-inputs": "platforms", "platform-publication": "release-kits"}
+X86_PRODUCERS = {"kit-inputs": "platforms", "platform-publication": "release-kits"}
 
 
 def require(ok, reason):
@@ -55,7 +56,8 @@ def origin(stage, name):
     return {"compact-clients"}
 
 
-def indexed(stage, refs, *, freedos=None):
+def indexed(stage, refs, *, freedos=None, nt4=None):
+    selective = freedos is not None or nt4 is not None
     runs = set()
     for ref in refs:
         if re.fullmatch("[0-9a-f]{40}", ref):
@@ -68,7 +70,7 @@ def indexed(stage, refs, *, freedos=None):
     for rid in sorted(runs):
         run = metadata(f"actions/runs/{rid}")
         workflow = Path(run["path"]).stem
-        if workflow not in PRODUCERS[stage] or (freedos and workflow != FREEDOS_PRODUCERS[stage]):
+        if workflow not in PRODUCERS[stage] or (selective and workflow != X86_PRODUCERS[stage]):
             continue
         require(run["path"] == f".github/workflows/{workflow}.yml" and
                 run["repository"]["full_name"] == run["head_repository"]["full_name"] == REPO and
@@ -94,32 +96,53 @@ def download(item):
     return zipfile.ZipFile(io.BytesIO(raw))
 
 
-def freedos_request(stage, version, template):
-    require(stage in FREEDOS_PRODUCERS, "Use --freedos with kit-inputs or platform-publication")
-    require(re.fullmatch(r"[1-9]\d*-r(?:0|[1-9]\d*)", version), "Invalid FreeDOS version")
+def nt4_inputs(version):
+    # platforms creates plain ZIPs. release-kits adds -full198 only to Full.
+    return {name.replace(NT4_FULL_SUFFIX, NT4_COMPACT_SUFFIX): role
+            for name, role in nt4_editions(version).items()}
+
+
+def x86_request(stage, template, freedos, nt4):
+    require(freedos is None or nt4 is None, "Choose either --freedos or --nt4")
+    if nt4 is not None:
+        version, target, option = nt4, "windows-nt4-x86", "--nt4"
+        suffixes = NT4_SUFFIXES
+    else:
+        version, target, option = freedos, "freedos-x86", "--freedos"
+        suffixes = (FREEDOS_SUFFIX,)
+    require(stage in X86_PRODUCERS, f"Use {option} with kit-inputs or platform-publication")
+    require(re.fullmatch(r"[1-9][0-9]*-r(?:0|[1-9][0-9]*)", version), f"Invalid {option} version")
     doc = json.loads(template)
     packages = doc["packages"] if stage == "kit-inputs" else doc
-    previous = freedos_version(packages)
+    if nt4 is None:
+        previous = freedos_version(packages)
+    elif stage == "kit-inputs":
+        previous = edition_version(packages, NT4_SUFFIXES, nt4_inputs, "NT4")
+    else:
+        previous = nt4_version(packages)
     require(tuple(map(int, version.split("-r"))) >= tuple(map(int, previous.split("-r"))),
-            "Refusing to roll back FreeDOS")
-    renamed = {name.replace(previous, version, 1) if name.endswith(FREEDOS_SUFFIX) else name: pin
+            f"Refusing to roll back {target}")
+    renamed = {name.replace(previous, version, 1) if name.endswith(suffixes) else name: pin
                for name, pin in packages.items()}
     if stage == "kit-inputs":
         doc["packages"] = renamed
-        doc["build"] = ["freedos-x86"]
-        return doc
-    return renamed
+        doc["build"] = [target]
+        if nt4 is not None:
+            doc.pop("ntFullOnly", None)
+        return doc, suffixes
+    return renamed, suffixes
 
 
-def collect(stage, version, template, artifacts, *, freedos=None):
-    if freedos is not None:
-        doc = freedos_request(stage, freedos, template)
+def collect(stage, version, template, artifacts, *, freedos=None, nt4=None):
+    if freedos is not None or nt4 is not None:
+        doc, suffixes = x86_request(stage, template, freedos, nt4)
     else:
+        suffixes = ()
         sdk = version.replace("-r", "-abi1-r")
         doc = json.loads(re.sub(r"\b\d+-(abi1-)?r\d+\b", lambda m: sdk if m[1] else version, template))
     if stage == "terminal-inputs":
         doc["build"] = TARGETS
-    if stage == "kit-inputs" and freedos is None:
+    if stage == "kit-inputs" and not suffixes:
         doc.pop("ntFullOnly", None)
         doc["ports"] = {}
         doc["build"] = TARGETS + ["linux-x86_64", "linux-riscv64-musl", "android-arm64",
@@ -127,7 +150,7 @@ def collect(stage, version, template, artifacts, *, freedos=None):
     groups = [doc["packages"], doc.get("full", {})] if "packages" in doc else [doc]
     if stage == "android-publication":
         groups, doc = [], None
-    needed = {name: group for group in groups for name in group if not freedos or name.endswith(FREEDOS_SUFFIX)}
+    needed = {name: group for group in groups for name in group if not suffixes or name.endswith(suffixes)}
     found = set()
     for workflow, run, jobs, item in artifacts:
         rid, sha = run["id"], run["head_sha"]
@@ -138,7 +161,7 @@ def collect(stage, version, template, artifacts, *, freedos=None):
                 names = [f"LMX-{edition}{version}-android.apk" for edition in ("", "Compact-")]
                 require(doc == {"version": version, "run": rid,
                                 "sha256": {n: digest(z.read(n)) for n in names}}, "APK mismatch")
-        if stage == "kit-inputs" and freedos is None:
+        if stage == "kit-inputs" and not suffixes:
             for port, (producer, pattern) in PORTS.items():
                 if workflow == producer and item["name"] == pattern.format(version=version, sha=sha):
                     require(run["event"] == "push" and run["conclusion"] == "success" and
@@ -155,7 +178,7 @@ def collect(stage, version, template, artifacts, *, freedos=None):
         found.add(name)
     require(doc is not None, "Missing signed APK pair")
     require(found == needed.keys(), f"Missing {sorted(needed.keys() - found)}")
-    if stage == "kit-inputs" and freedos is None:
+    if stage == "kit-inputs" and not suffixes:
         require(doc["ports"].keys() == PORTS.keys(), f"Missing {sorted(PORTS.keys() - doc['ports'].keys())}")
     return doc
 
@@ -164,16 +187,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=PRODUCERS)
     parser.add_argument("refs", nargs="+")
-    parser.add_argument("--freedos", metavar="VERSION", help="update only FreeDOS for kit-inputs or platform-publication")
+    subset = parser.add_mutually_exclusive_group()
+    subset.add_argument("--freedos", metavar="VERSION", help="update only the four FreeDOS packages")
+    subset.add_argument("--nt4", metavar="VERSION", help="update only the four Windows NT x86 packages")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    if args.freedos is not None and args.stage not in FREEDOS_PRODUCERS:
-        parser.error("--freedos requires kit-inputs or platform-publication")
+    selection = dict(freedos=args.freedos, nt4=args.nt4)
+    if any(v is not None for v in selection.values()) and args.stage not in X86_PRODUCERS:
+        parser.error("--freedos and --nt4 require kit-inputs or platform-publication")
     path = ROOT / ".github" / (args.stage + ".json")
     version, = re.findall(r"^default_version=(\d+-r\d+)$", Path(__file__).with_name("packages.sh").read_text(), re.M)
     with redirect_stdout(sys.stderr):
         data = collect(args.stage, version, path.read_text(),
-                       indexed(args.stage, args.refs, freedos=args.freedos), freedos=args.freedos)
+                       indexed(args.stage, args.refs, **selection), **selection)
     text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     if args.write:
         path.write_text(text)

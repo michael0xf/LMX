@@ -15,7 +15,7 @@ from release_packages import freedos_editions
 from verify_platform_run import producer
 
 
-class FreeDOSInputs(unittest.TestCase):
+class ReleaseInputs(unittest.TestCase):
     old = '233-r34'
     tag = '233-r36'
     nt = 'LMX-Compact-233-r34-windows-nt4-x86.zip'
@@ -48,7 +48,7 @@ class FreeDOSInputs(unittest.TestCase):
         return workflow, run, jobs, item
 
     def test_selective_build_and_publication(self):
-        for stage, workflow in inputs.FREEDOS_PRODUCERS.items():
+        for stage, workflow in inputs.X86_PRODUCERS.items():
             with self.subTest(stage=stage):
                 template = self.template(stage)
                 artifacts = [self.artifact(workflow, name) for name in freedos_editions(self.tag)]
@@ -80,7 +80,7 @@ class FreeDOSInputs(unittest.TestCase):
             inputs.collect(stage, self.old, template, artifacts, freedos=self.tag)
 
     def test_wrong_version_or_stage(self):
-        for stage in inputs.PRODUCERS.keys() - inputs.FREEDOS_PRODUCERS.keys():
+        for stage in inputs.PRODUCERS.keys() - inputs.X86_PRODUCERS.keys():
             with self.assertRaisesRegex(ValueError, '--freedos'):
                 inputs.collect(stage, self.old, '{}', [], freedos=self.tag)
         stage = 'platform-publication'
@@ -117,8 +117,76 @@ class FreeDOSInputs(unittest.TestCase):
             self.assertEqual([(workflow, data['name']) for workflow, _, _, data in records],
                              [('platforms', item['name'])])
 
+    def nt_names(self, stage, version):
+        suffix = '-full198' if stage == 'platform-publication' else ''
+        return [f'LMX-{version}-windows-nt4-x86{suffix}.zip',
+                f'LMX-Terminal-{version}-windows-nt4-x86{suffix}.zip',
+                f'LMX-Compact-{version}-windows-nt4-x86.zip',
+                f'LMX-Compact-Terminal-{version}-windows-nt4-x86.zip']
+
+    def nt_template(self, stage):
+        doc = self.template(stage)
+        packages = doc.get('packages', doc)
+        packages.update(dict.fromkeys(self.nt_names(stage, self.old), packages[self.nt]))
+        return doc
+
+    def test_nt4_updates_only_the_four_requested_builds(self):
+        for stage, workflow in inputs.X86_PRODUCERS.items():
+            with self.subTest(stage=stage):
+                doc = self.nt_template(stage)
+                template = json.dumps(doc)
+                packages = doc.get('packages', doc)
+                artifacts = []
+                for old, name in zip(self.nt_names(stage, self.old), self.nt_names(stage, '233-r37')):
+                    artifacts.append(self.artifact(workflow, name))
+                    del packages[old]
+                    packages[name] = dict(run=31, sha256=inputs.digest(name.encode('ascii')))
+                artifacts.append(self.artifact(workflow, min(freedos_editions(self.old))))
+                if stage == 'kit-inputs':
+                    del doc['ntFullOnly']
+                    doc['build'] = ['windows-nt4-x86']
+                self.assertEqual(inputs.collect(stage, self.old, template, artifacts, nt4='233-r37'), doc)
+
+    def test_nt4_requires_exact_archive_names_and_successful_jobs(self):
+        for stage, workflow in inputs.X86_PRODUCERS.items():
+            with self.subTest(stage=stage):
+                doc = self.nt_template(stage)
+                template = json.dumps(doc)
+                names = self.nt_names(stage, '233-r37')
+                artifacts = [self.artifact(workflow, name) for name in names]
+                for bad in (artifacts[1:], artifacts + artifacts[:1]):
+                    with self.assertRaises(ValueError):
+                        inputs.collect(stage, self.old, template, bad, nt4='233-r37')
+                job = artifacts[0][2][-1]
+                expected = 'nt-full' if stage == 'platform-publication' else 'packages (nt4)'
+                self.assertEqual(job['name'], expected)
+                job['conclusion'] = 'skipped'
+                with self.assertRaisesRegex(ValueError, 'unsuccessful'):
+                    inputs.collect(stage, self.old, template, artifacts, nt4='233-r37')
+                job['conclusion'] = 'success'
+                packages = doc.get('packages', doc)
+                full = self.nt_names(stage, self.old)[0]
+                other = 'kit-inputs' if stage == 'platform-publication' else 'platform-publication'
+                packages[self.nt_names(other, self.old)[0]] = packages.pop(full)
+                with self.assertRaisesRegex(SystemExit, 'NT4 ZIPs'):
+                    inputs.collect(stage, self.old, json.dumps(doc), artifacts, nt4='233-r37')
+
+    def test_nt4_rejects_rollback_mixed_selection_and_wrong_stage(self):
+        stage = 'kit-inputs'
+        doc = self.nt_template(stage)
+        for version in ('', '233-r033', '233-r33', '233-abi1-r37', '233-r37-beta'):
+            with self.assertRaisesRegex(ValueError, 'Invalid|roll back'):
+                inputs.collect(stage, self.old, json.dumps(doc), [], nt4=version)
+        with self.assertRaisesRegex(ValueError, 'either'):
+            inputs.collect(stage, self.old, json.dumps(doc), [], freedos=self.tag, nt4='233-r37')
+        with self.assertRaisesRegex(ValueError, '--nt4'):
+            inputs.collect('kit-publication', self.old, '{}', [], nt4='233-r37')
+        doc['packages'][self.nt.replace(self.old, self.tag)] = doc['packages'].pop(self.nt)
+        with self.assertRaisesRegex(SystemExit, 'NT4 ZIPs'):
+            inputs.collect(stage, self.old, json.dumps(doc), [], nt4='233-r37')
+
     def test_common_release_still_requires_all_approvals_and_ports(self):
-        for stage, workflow in inputs.FREEDOS_PRODUCERS.items():
+        for stage, workflow in inputs.X86_PRODUCERS.items():
             template = json.dumps(self.template(stage))
             artifacts = [self.artifact(workflow, name) for name in freedos_editions(self.tag)]
             with self.assertRaisesRegex(ValueError, 'windows-nt4'):

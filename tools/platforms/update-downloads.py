@@ -6,12 +6,13 @@ For each [path, old_blob, new_blob, edits] apply [start, stop, replacement] edit
 in order to text.split('\\n'), then join with '\\n'. Null blob IDs denote missing
 files. Verify both blob IDs before publishing any of the changes.
 
-In site-release.json, "wasm" and "freedos" can advance independently of
+In site-release.json, "wasm", "freedos" and "nt4" can advance independently of
 "version" and "sdk". Omit a platform to keep its current files during a
 selective update or include it in the next common release.
 """
 import argparse
 import difflib
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -25,7 +26,8 @@ import catalog
 from measure import measure
 from verify_full import verify
 from full import verify_freedos
-from release_packages import BASE, FREEDOS_SUFFIX, PACKAGE, freedos_editions, freedos_version, inventory
+from release_packages import (BASE, FREEDOS_SUFFIX, NT4_FULL_SUFFIX, NT4_SUFFIXES, PACKAGE,
+                              freedos_editions, freedos_version, inventory, nt4_editions, nt4_version)
 
 REGISTRY = 'tools/platforms/catalog.json'
 WASI_SUFFIX = '-wasm-wasi-node-full198.zip'
@@ -54,18 +56,20 @@ def generate(*args):
 
 def release_names(request, old_files, previous, old_sdk):
     version, sdk = request.get('version'), request.get('sdk')
-    independent = {WASI_SUFFIX: 'wasm', FREEDOS_SUFFIX: 'freedos'}
-    require(set(request) <= {'version', 'sdk', *independent.values()} and
+    independent = {'wasm': WASI_SUFFIX, 'freedos': FREEDOS_SUFFIX, 'nt4': NT4_SUFFIXES}
+    require(set(request) <= {'version', 'sdk', *independent} and
             all(isinstance(v, str) and re.fullmatch(r'[1-9]\d*-r(?:0|[1-9]\d*)', v)
-                for v in (version, request.get('wasm', version), request.get('freedos', version)))
-            and sdk == version.replace('-r', '-abi1-r'), 'Check version, sdk, wasm and freedos in site-release.json')
+                for v in (version, *(request.get(key, version) for key in independent)))
+            and sdk == version.replace('-r', '-abi1-r'), 'Check version, sdk, wasm, freedos and nt4 in site-release.json')
     require(sum(name.endswith(WASI_SUFFIX) for name in old_files) == 1, 'Expected one WASI ZIP')
     if 'freedos' in request or any(name.endswith(FREEDOS_SUFFIX) for name in old_files):
         freedos_version(old_files)
+    if 'nt4' in request or any(name.endswith(NT4_SUFFIXES) for name in old_files):
+        nt4_version(old_files)
     rename = {}
     for name in old_files:
         old = catalog.version(name)
-        platform = next((key for suffix, key in independent.items() if name.endswith(suffix)), None)
+        platform = next((key for key, suffix in independent.items() if name.endswith(suffix)), None)
         if platform:
             tag = request.get(platform, old if previous == version else version)
             require(tuple(map(int, tag.split('-r'))) >= tuple(map(int, old.split('-r'))),
@@ -90,8 +94,8 @@ def pins(names, version):
     for group in ('kit', 'platform'):
         for name, item in load(f'.github/{group}-publication.json').items():
             if name in names:
-                require(group == 'platform' or not name.endswith(FREEDOS_SUFFIX),
-                        'FreeDOS requires platform-publication.json')
+                require(group == 'platform' or not name.endswith((FREEDOS_SUFFIX, *NT4_SUFFIXES)),
+                        'FreeDOS and NT4 require platform-publication.json')
                 add(name, item['sha256'])
     if any(name.endswith('.apk') for name in names):
         android = load('.github/android-publication.json')
@@ -102,14 +106,55 @@ def pins(names, version):
     return expected
 
 
-def measure_all(folder, digests, *, partial=False, freedos_dir=None):
+def nt4_loader(path, tag, role):
+    """Check the actual Compact payload, including the one inside each Full ZIP."""
+    gcc, = (row for row in catalog.catalog['x86_tools']
+            if row['platform'] == 'windows-i686' and row['name'] == 'gcc')
+    with ZipFile(path) as archive:
+        names = archive.namelist()
+        require(len(set(n.lower() for n in names)) == len(names) and archive.testzip() is None,
+                f'Invalid NT4 ZIP: {path.name}')
+
+        def check_client(root, edition):
+            desc = archive.read(root + 'PACKAGE.LMX').decode('ascii').splitlines()
+            require(desc == ['package:', f'    name: "{edition}"', f'    version: "{tag}"',
+                             '    platform: "windows-i686"', '    entry: "LMX/lmx.exe"'],
+                    f'NT4 descriptor differs from filename: {path.name}')
+            require(archive.read(root + 'lmx.exe').startswith(b'MZ'), f'Missing NT4 client: {path.name}')
+            version = gcc['version']
+            get = archive.read(root + 'GET.CMD').decode('ascii').splitlines()
+            env = archive.read(root + 'GCCENV.CMD').decode('ascii')
+            require(f'set LMARG=gcc {version}' in get and rf'gcc@{version}\bin\gcc.exe' in env,
+                    f'Wrong GCC version in NT4 scripts: {path.name}')
+
+        check_client('LMX/', role)
+        full = path.name.endswith(NT4_FULL_SUFFIX)
+        if full:
+            check_client('LMX/abi/', role.replace('lmx', 'compact'))
+        else:
+            require(not any(name.lower().startswith('lmx/abi/full/') for name in names),
+                    f'Unexpected Full payload in NT4 Compact: {path.name}')
+        dll = archive.read('LMX/abi/lmx.dll' if full else 'LMX/lmx.dll')
+        require(dll.startswith(b'MZ') and gcc['path'].encode() in dll and gcc['sha256'].encode() in dll,
+                f'NT4 loader does not contain the approved GCC: {path.name}')
+        return sha256(dll).digest()
+
+
+def measure_all(folder, digests, *, partial=False, freedos_dir=None, nt4_dir=None):
     dos = {name for name in digests if name.endswith(FREEDOS_SUFFIX)}
     wasm = {name for name in digests if name.endswith(WASI_SUFFIX)}
+    nt = {name for name in digests if name.endswith(NT4_SUFFIXES)}
     if partial:
-        require(digests and dos | wasm == digests.keys() and len(wasm) <= 1,
-                'A selective release can only replace FreeDOS or WASI')
+        require(digests and (nt == digests.keys() or dos | wasm == digests.keys()) and len(wasm) <= 1,
+                'A selective release can only replace NT4, FreeDOS or WASI')
     if freedos_dir is not None:
-        require(partial and dos and not wasm, '--freedos-dir requires a FreeDOS-only release')
+        require(partial and dos == digests.keys(), '--freedos-dir requires a FreeDOS-only release')
+    if nt4_dir is not None:
+        require(partial and nt == digests.keys(), '--nt4-dir requires an NT4-only release')
+    local = freedos_dir or nt4_dir
+    if nt:
+        nt_tag = nt4_version(nt)
+        nt_roles = nt4_editions(nt_tag)
     if dos:
         tag = freedos_version(dos)
         editions = freedos_editions(tag)
@@ -117,11 +162,12 @@ def measure_all(folder, digests, *, partial=False, freedos_dir=None):
     sizes = {}
     wasi = None
     images = []
+    loaders = set()
     # Discard each verified file before fetching the next.
     for i, (name, digest) in enumerate(sorted(digests.items()), 1):
         print(f'Verifying {i}/{len(digests)} {name}')
-        path = (freedos_dir or folder) / name
-        if freedos_dir is None:
+        path = (local or folder) / name
+        if local is None:
             subprocess.run(['curl', '-q', '--fail', '--silent', '--show-error', '--location',
                             '--proto', '=https', '--proto-redir', '=https', '--retry', '3',
                             '--connect-timeout', '25', '--max-time', '1200',
@@ -136,8 +182,10 @@ def measure_all(folder, digests, *, partial=False, freedos_dir=None):
                 require({'commander.mjs', 'commander/launch.mjs', 'terminal/lmx.wasm', 'window/lmx.wasm'} <= files
                         and 'lmx.wasm' not in files and not any(f.startswith('programs/panels/') for f in files),
                         'Expected the shared Commander for both WASI interfaces')
-        if name.endswith('-windows-nt4-x86-full198.zip'):
-            images.append(verify(path)['image'])
+        if name in nt:
+            loaders.add(nt4_loader(path, nt_tag, nt_roles[name]))
+            if name.endswith(NT4_FULL_SUFFIX):
+                images.append(verify(path)['image'])
         if name in dos:
             if name.startswith('LMX-Compact-'):
                 report = verify_freedos.verify_compact(path)
@@ -146,12 +194,14 @@ def measure_all(folder, digests, *, partial=False, freedos_dir=None):
                 full.append(report)
             require(report['version'] == tag and report['variant'] == editions[name],
                     f'FreeDOS descriptor differs from filename: {name}')
-        if freedos_dir is None:
+        if local is None:
             path.unlink()
     if dos:
         verify_freedos.check_pair(*full)
-    if not partial:
+    if nt or not partial:
         require(len(images) == 2 and images[0] == images[1], 'Different or missing NT images')
+        require(len(loaders) == 1, 'Different NT4 loaders in Compact and Full')
+    if not partial:
         require(dos, 'Missing FreeDOS kits')
         require(wasi is not None, 'Missing WASI Full kit')
     return sizes, wasi
@@ -210,8 +260,9 @@ def emit(head, changed):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--freedos-dir', type=Path,
-                        help='check the four approved FreeDOS ZIPs from this folder instead of downloading them')
+    local = parser.add_mutually_exclusive_group()
+    local.add_argument('--freedos-dir', type=Path, help='check the four approved FreeDOS ZIPs from this folder')
+    local.add_argument('--nt4-dir', type=Path, help='check the four approved NT4 ZIPs from this folder')
     args = parser.parse_args()
     head = git('rev-parse', 'HEAD')
     require(os.environ.get('GITHUB_SHA', head) == head and not git('status', '--porcelain'),
@@ -240,7 +291,8 @@ def main():
         folder = Path(tmp)
         partial = previous == version
         downloads = pending if partial else digests
-        sizes, wasi = measure_all(folder, downloads, partial=partial, freedos_dir=args.freedos_dir)
+        sizes, wasi = measure_all(folder, downloads, partial=partial,
+                                  freedos_dir=args.freedos_dir, nt4_dir=args.nt4_dir)
         if partial:
             sizes.update({name: catalog.sizes[name] for name in retained})
         data = folder / 'sizes.json'

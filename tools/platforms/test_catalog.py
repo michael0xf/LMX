@@ -1,4 +1,4 @@
-"""Exercise bilingual download lists for independent WASI and FreeDOS releases."""
+"""Exercise bilingual download lists for independent WASI, NT4 and FreeDOS releases."""
 from pathlib import Path
 import re
 import unittest
@@ -41,6 +41,7 @@ class WasiDownloads(unittest.TestCase):
         target = next(t for t in catalog.targets if 'freedos-i386' in t['loader'])
         old = catalog.version(target['window'])
         nt = next(catalog.version(t['window']) for t in catalog.targets if 'windows-i686' in t['loader'])
+        common = next(catalog.version(t['window']) for t in catalog.targets if 'linux-x86_64-gnu' in t['loader'])
         self.select('999-r1')
         with patch.dict(target, freedosCoverage=198), patch.dict(target['clients']):
             for tag in ('999-r2', '999-r1', nt):
@@ -69,7 +70,39 @@ class WasiDownloads(unittest.TestCase):
                         if page == 'verify-downloads':
                             links = re.findall(r'\(downloads/([^/]+)/SHA256SUMS\)', text)
                             self.assertCountEqual(links, {catalog.version(f) for f in files})
-                            self.assertEqual(f'commander-download.{lang}.md#freedos' in text, tag != nt)
+                            self.assertEqual(f'commander-download.{lang}.md#freedos' in text, tag != common)
+
+    def test_nt4_manifests_keep_dos_and_wasi(self):
+        nt = next(t for t in catalog.targets if 'windows-i686' in t['loader'])
+        common = next(catalog.version(t['window']) for t in catalog.targets if 'linux-x86_64-gnu' in t['loader'])
+        dos = next(catalog.version(t['window']) for t in catalog.targets if 'freedos-i386' in t['loader'])
+        self.select('999-r1')
+        retained = {name for name in catalog.validate() if not name.endswith(catalog.NT4_SUFFIXES)}
+        with patch.dict(nt), patch.dict(nt['clients']):
+            for tag in ('999-r3', dos, '999-r1', common):
+                for mapping in (nt, nt['clients']):
+                    for view in catalog.views:
+                        old = mapping[view]
+                        new = mapping[view] = old.replace(catalog.version(old), tag)
+                        catalog.sizes[new] = catalog.sizes.pop(old)
+                files = catalog.validate()
+                self.assertEqual(files - retained, {nt[v] for v in catalog.views} | set(nt['clients'].values()))
+                self.assertTrue(retained <= files)
+                for lang in ('ru', 'en'):
+                    for page in ('index', 'language', 'commander-download', 'verify-downloads'):
+                        path = catalog.ROOT / 'html' / f'{page}.{lang}.md'
+                        text = catalog.render(path, path.read_text(encoding='utf8'), files)
+                        self.assertEqual(text, catalog.render(path, text, files))
+                        if page in ('index', 'language'):
+                            mapping = nt if page == 'index' else nt['clients']
+                            for view in catalog.views:
+                                self.assertEqual(text.count(catalog.BASE + mapping[view]), 1)
+                        elif tag != dos:
+                            self.assertIn(f'(FreeDOS {dos}, Windows NT {tag})', text)
+                        if page == 'verify-downloads':
+                            links = re.findall(r'\(downloads/([^/]+)/SHA256SUMS\)', text)
+                            self.assertCountEqual(links, {catalog.version(f) for f in files})
+                            self.assertEqual(f'commander-download.{lang}.md#nt4' in text, tag != common)
 
     def test_partial_and_combined_releases(self):
         for lang in ('ru', 'en'):

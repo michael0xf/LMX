@@ -43,12 +43,14 @@ def prepare(work):
         'event_deferred_cb_schedule_(buffer->cb_queue, &buffer->deferred)': '(abort(), 0)',
         'event_deferred_cb_cancel_(buffer->cb_queue, &buffer->deferred)': 'abort()',
         'bufferevent_incref_(buffer->parent)': 'abort()',
-        'close(seg->fd)': 'abort()',
     }
     for call, trap in unsupported.items():
         if buf.count(call) != 1:
             raise RuntimeError(f'Unexpected evbuffer source for {call}')
         buf = buf.replace(call, trap)
+    util = (SRC / 'evutil.c').read_text()
+    start = util.index('int\nevutil_vsnprintf(')
+    buf += '\n' + util[start:util.index('\n}', start) + 2] + '\n'
     (work / 'core.c').write_text('#define EVENT__DISABLE_THREAD_SUPPORT 1\n' + buf)
 
     # The upstream URI parser lives in the same unit as the HTTP server.
@@ -80,16 +82,28 @@ def build(abi, work):
         obj = work / (key + '.o')
         subprocess.run([*cc, '-c', work / (key + '.c'), '-o', obj], check=True)
         archives.append(work / name)
-        subprocess.run([ZIG, 'ar', 'rcs', archives[-1], obj], check=True)
+        parts = [obj]
+        if key == 'core':
+            errors = work / 'errors.o'
+            subprocess.run([*cc, '-c', HERE / 'errors.c', '-o', errors], check=True)
+            parts.append(errors)
+        subprocess.run([ZIG, 'ar', 'rcs', archives[-1], *parts], check=True)
+        shutil.copyfile(archives[-1], abi / name)
     exports = ['malloc', 'free', 'evbuffer_new', 'evbuffer_free', 'evbuffer_get_length',
                'evbuffer_add', 'evbuffer_remove', 'evhttp_uri_parse', 'evhttp_uri_free',
                'last_warning', 'lock_new', 'lock_free', 'lock_enter', 'lock_try', 'lock_leave',
                '__stack_pointer', 'stack_top']
     exports += ['evhttp_uri_get_' + s for s in 'scheme host port path query fragment userinfo'.split()]
+    import runpy
+    symbols = runpy.run_path(str(HERE.parent/'build.py'))['symbols']
+    for a in archives:
+        exports.extend(sorted(symbols(a)))
+    # Deferred callbacks require an event base and a live event loop.
+    exports = sorted(set(exports) - {'evbuffer_defer_callbacks'})
     module = out / 'event.wasm'
     subprocess.run([*cc, '-mexec-model=reactor', '-Wl,--import-memory,--export-memory,--shared-memory',
                     '-Wl,--stack,2097152,--initial-memory=8388608,--max-memory=67108864',
-                    *['-Wl,--export=' + name for name in exports], *archives, HERE / 'errors.c',
+                    *['-Wl,--export=' + name for name in exports], *archives,
                     '-lwasi-emulated-signal', '-o', module], check=True)
     doc = dict(archives=ARCHIVES, sha256=hashlib.sha256(module.read_bytes()).hexdigest())
     (out / 'event.json').write_text(json.dumps(doc, indent=2) + '\n')

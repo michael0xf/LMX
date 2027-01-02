@@ -179,6 +179,7 @@ def build(abi, work):
             objects = list(pool.map(compile_unit, sorted(units, key=lambda p: p.name)))
             subprocess.run([ZIG, 'ar', 'rcs', work/name, *objects], check=True)
             public = symbols(work/name)
+            shutil.copyfile(work/name, abi/name)
             inventory[name] = len(public)
             exports.update(public)
             print('WASI science:', name, len(public), 'symbols', flush=True)

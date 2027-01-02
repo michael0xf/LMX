@@ -1,3 +1,4 @@
+import {WASI} from 'node:wasi';
 import {readFileSync} from 'node:fs';
 import {Worker} from 'node:worker_threads';
 import {createHash} from 'node:crypto';
@@ -12,9 +13,10 @@ function open() {
     code = new WebAssembly.Module(bytes);
   }
   const memory = new WebAssembly.Memory({initial: 128, maximum: 1024, shared: true});
-  const api = new WebAssembly.Instance(code, {env: {memory}}).exports;
-  api._initialize();
-  return api;
+  const wasi = new WASI({version: 'preview1', args: [], env: {}, preopens: {}, returnOnExit: true});
+  const instance = new WebAssembly.Instance(code, {...wasi.getImportObject(), env: {memory}});
+  wasi.initialize(instance);
+  return instance.exports;
 }
 
 function allocate(api, n) {

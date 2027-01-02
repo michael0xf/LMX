@@ -21,6 +21,6 @@ export function checkSystem(libs) {
   assert.equal(api.jit(['*',-2147483648,-2147483648]),'4611686018427387904');
   assert.equal(api.jit(['+',-2,44]),'42');
   assert.equal(api.jit(['-',19,32]),'-13');
-  return ['libapr-1.a','libaprutil-1.a','liblmx_extras_tinyfiledialogs.a','liblmx_klib.a',
+  return ['libapr-1.a','libaprutil-1.a','liblmx_extras_tinyfiledialogs.a',
           'liblmx_klib_posix.a','libSDL3.a','liblmx_cute_sound.a','liblmx_sljit.a'];
 }

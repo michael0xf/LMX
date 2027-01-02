@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
@@ -15,7 +16,7 @@ def index(abi):
     def data(name):
         return json.loads((abi/name).read_text())
 
-    for name in ("coverage.mjs", "check-all.mjs", "guest.mjs", "run.mjs", "ports/check.mjs",
+    for name in ("full.mjs", "coverage.mjs", "check-all.mjs", "guest.mjs", "run.mjs", "ports/check.mjs",
                  "ports/README.md", "README.md", "extra/check.mjs", "check-node.mjs", "network.mjs",
                  "scientific.mjs", "host/db-check.mjs", "host/portable.mjs"):
         dest = "host/index.mjs" if name == "host/portable.mjs" else name
@@ -33,15 +34,12 @@ def index(abi):
         modules[name] = dict(archives=sorted(archives), sha256=digest)
         wasm.update(archives)
 
-    # These names identify entries in the project catalogue. Only the static
-    # archives listed in contents.json are shipped as standalone .a files.
-    # klib exports ksplit_core and has a dedicated test. Its transport is
-    # partial. KANN uses the separate parallel kernel below.
-    main = set(reactor["linked"]) - set(reactor["partial"])
-    if "liblmx_klib.a" in reactor["linked"]:
-        main.add("liblmx_klib.a")
+    # The default reactor has a small curl URL implementation. Prefer the
+    # HTTP(S) transport and the parallel KANN implementation in Full.
+    transfer = data("transfer/transfer.json")
+    main = set(reactor["linked"]) - set(reactor["partial"]) - set(transfer["archives"])
     record("libraries.wasm", main, reactor["sha256"])
-    for key in ("science", "db", "event"):
+    for key in ("science", "db", "event", "openssl", "transfer"):
         info = data(f"{key}/{key}.json")
         record(f"{key}/{key}.wasm", info["archives"], info["sha256"])
     record("mpi/pnetcdf.wasm", ["libpnetcdf.a"], (abi/"mpi/pnetcdf.sha256").read_text().strip())
@@ -51,21 +49,23 @@ def index(abi):
                                 "liblmx_klib_posix.a"])
     record("system/media.wasm", ["libSDL3.a", "liblmx_cute_sound.a"])
     record("system/jit.wasm", ["liblmx_sljit.a"])
-    node = {"libcrypto.a": "node:crypto", "libssl.a": "node:tls"}
     inventory = data("contents.json")
-    if (len(set(catalog)) != 198 or wasm | set(node) != set(catalog) or wasm.intersection(node)
-            or set(inventory["present"]) != set(reactor["linked"]) | set(reactor["unlinked"])
-            or set(inventory["missing"]) != set(catalog) - set(inventory["present"])):
-        raise ValueError(f"Invalid coverage: missing {set(catalog) - wasm - set(node)}, extra {wasm-set(catalog)}")
-    providers = dict(archives=sorted(catalog), wasm=sorted(wasm), node=sorted(node),
-                     modules=modules, builtins=node)
+    if len(set(catalog)) != 198 or wasm != set(catalog):
+        raise ValueError(f"Invalid coverage: missing {set(catalog) - wasm}, extra {wasm-set(catalog)}")
+    providers = dict(archives=sorted(catalog), wasm=sorted(wasm), node=[],
+                     modules=modules, builtins={})
+    runpy.run_path(str(HERE/"link/inventory.py"))["pair"](abi, providers)
+    inventory.update(present=sorted(wasm), missing=[])
+    report = dict(target=inventory["target"], verifiedArchives=len(wasm), full=True,
+                  modules=len(modules), symbols="link.json", providers="providers.json")
+    (abi/"report.json").write_text(json.dumps(report, indent=2) + "\n")
     (abi/"providers.json").write_text(json.dumps(providers, indent=2) + "\n")
     inventory["files"] = sorted(p.relative_to(abi).as_posix() for p in abi.rglob("*")
                                 if p.is_file() and p != abi/"contents.json")
     if any(Path(name).suffix.lower() in {".so",".dll",".exe",".node",".dylib"} for name in inventory["files"]):
         raise ValueError("Native dependency in portable kit")
     (abi/"contents.json").write_text(json.dumps(inventory, indent=2) + "\n")
-    print(f"Distinct library coverage: {len(wasm)} WASM + {len(node)} Node = {len(catalog)}")
+    print(f"WASI: {len(wasm)} static and {len(wasm)} dynamically loadable libraries")
 
 
 def demo(root, source):
@@ -80,6 +80,9 @@ def demo(root, source):
             if path.startswith("LMX-Tool/") or path == "wasi.mjs":
                 archive.extract(path, work)
         shutil.copyfile(header, work/"LMX-Tool"/header.name)
+        abi = root/"abi/full"
+        subprocess.run([sys.executable, "-B", HERE.parents[1]/"full/l2-client.py", abi, work], check=True)
+        subprocess.run([sys.executable, "-B", HERE/"link/client.py", abi, work, work/"LMX-Tool"], check=True)
         subprocess.run(["node", "LMX-Tool/lmx.mjs", target/"recipe.lm2", target,
                         target/"program.lm2", "product"], cwd=work, check=True)
         subprocess.run(["node", "LMX-Tool/compile.mjs", "product"], cwd=work, check=True)
@@ -90,7 +93,7 @@ def demo(root, source):
 if __name__ == "__main__":
     abi, source = (Path(p).resolve() for p in sys.argv[1:])
     for step in ("ports/", "extra/", "", "workers/", "threads/", "system/", "science/", "mpi/",
-                 "db/", "event/", "clients/", "sftp/"):
+                 "db/", "event/", "clients/", "sftp/", "openssl/", "transfer/"):
         subprocess.run([sys.executable, "-B", HERE/(step+"build.py"), abi], check=True)
-    index(abi)
     demo(abi.parents[1], source)
+    index(abi)

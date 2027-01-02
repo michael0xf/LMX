@@ -83,7 +83,7 @@ export async function checkExtra(libs) {
             e.curl_free(read(out));
         }
         e.curl_url_cleanup(url);
-        checked.push('libcurl.a');
+        // The separate transport check accounts for libcurl.
 
         const buf = alloc(12), builder = alloc(64);
         assert.equal(e.trilogy_buffer_init(buf, 8), 0);

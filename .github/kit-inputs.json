@@ -177,9 +177,11 @@
       "input": "729c486fd271f1fc73145d57861508b25f0077fce12444e49e7933ed20073438"
     }
   },
-  "wasmProfile": "node-portable",
-  "wasmRevision": 4,
+  "wasmProfile": "node-full",
+  "wasmRevision": 5,
+  "ntFullOnly": true,
   "build": [
+    "windows-nt4-x86",
     "wasm-wasi-node"
   ]
 }

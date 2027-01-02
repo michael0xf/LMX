@@ -1,13 +1,16 @@
+import {WASI} from 'node:wasi';
 // Three instances share the heap. Only the main instance runs C constructors.
 import {workerData, parentPort} from 'node:worker_threads';
 const {module, memory, lane}=workerData;
-const api=new WebAssembly.Instance(module,{env:{memory}}).exports;
+const wasi = new WASI({version: 'preview1', args: [], env: {}, preopens: {}, returnOnExit: true});
+const instance = new WebAssembly.Instance(module, {...wasi.getImportObject(), env: {memory}});
+const api = instance.exports;
 if (lane>=0) {
   api.__stack_pointer.value=api.stack_top(lane);
   parentPort.postMessage('ready');
   api.serve(lane);
 } else {
-  api._initialize();
+  wasi.initialize(instance);
   parentPort.on('message',({task,data})=>{
     const output=execute(task,data);
     parentPort.postMessage({result:output,mask:api.stop_pool()});

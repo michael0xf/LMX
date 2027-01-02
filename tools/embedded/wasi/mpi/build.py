@@ -70,11 +70,17 @@ def build(abi, work):
 
     with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
         objects = list(pool.map(compile_one, files))
+    # Ship the same communicator implementation used by the reactor.
+    objects.append(compile_one(HERE / "runtime.c"))
     archive = work / "libpnetcdf.a"
     subprocess.run([ZIG, "ar", "rcs", archive, *objects], check=True)
+    shutil.copyfile(archive, abi / archive.name)
+    import runpy
+    symbols = runpy.run_path(str(HERE.parent/'build.py'))['symbols']
+    exports = sorted(s for s in symbols(archive) if s.startswith(('ncmpi_', 'lmx_')))
     module = out / "pnetcdf.wasm"
     subprocess.run([*flags, "-mexec-model=reactor", "-Wl,--export=malloc", "-Wl,--export=free",
-                    "-Wl,--export=lmx_pnetcdf", HERE / "runtime.c", archive, "-o", module], check=True)
+                    *["-Wl,--export="+s for s in exports], archive, "-o", module], check=True)
     (out / "pnetcdf.sha256").write_text(hashlib.sha256(module.read_bytes()).hexdigest() + "\n")
     for name in ("index.mjs", "rank.mjs", "check.mjs"):
         shutil.copyfile(HERE / name, out / name)

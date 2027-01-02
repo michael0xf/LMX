@@ -1,6 +1,5 @@
-/* Minimal two-rank communicator for a private PnetCDF dataset. Each Node
- * worker has a separate linear memory and opens its own WASI descriptors.
- * The only transport primitive exchanges a bounded block with the peer. */
+/* Local PnetCDF communicator. Ranks have separate address spaces and open
+ * independent file descriptors. Only the transport is platform-specific. */
 #include <pnetcdf.h>
 #include <fcntl.h>
 #include <unistd.h>
@@ -10,15 +9,38 @@
 #include <string.h>
 #include <limits.h>
 
+#ifdef _WIN32
+#include "exchange.h"
+#define REQUIRE(test) do { if (!(test)) return MPI_ERR_IO; } while (0)
+#else
 __attribute__((import_module("lmx_mpi"), import_name("exchange")))
-void exchange(int tag, const void *src, void *dst, int bytes);
+void wasi_exchange(int tag, const void *src, void *dst, int bytes);
+static int exchange(int tag, const void *src, void *dst, int bytes) {
+    wasi_exchange(tag, src, dst, bytes); /* Node throws on transport failure */
+    return MPI_SUCCESS;
+}
+#define REQUIRE(test) do { if (!(test)) unsupported(__func__); } while (0)
+#endif
 
 #define CHECK(call) do { int result = (call); if (result != 0) return result; } while (0)
-#define REQUIRE(test) do { if (!(test)) unsupported(__func__); } while (0)
 
 enum {KEYS=4};
 struct communicator { int rank, size; void *attr[KEYS]; unsigned present; };
+#ifdef _WIN32
+static struct communicator world = {0,1}, self = {0,1};
+MPI_Comm lmx_mpi_world(void) { return &world; }
+MPI_Comm lmx_mpi_self(void) { return &self; }
+int lmx_mpi_pair(int rank, uintptr_t read_pipe, uintptr_t write_pipe) {
+    REQUIRE((rank == 0 || rank == 1) && read_pipe && write_pipe);
+    incoming = (HANDLE)read_pipe;
+    outgoing = (HANDLE)write_pipe;
+    my_rank = world.rank = rank;
+    world.size = 2;
+    return MPI_SUCCESS;
+}
+#else
 struct communicator world, self;
+#endif
 static struct { copy_fn copy; delete_fn release; void *data; } attrs[KEYS];
 static int keys;
 
@@ -60,13 +82,14 @@ static int release_attrs(MPI_Comm c) {
 }
 static MPI_Comm new_comm(MPI_Comm c) {
     MPI_Comm result = calloc(1, sizeof(*result));
-    REQUIRE(result);
+    if (!result) return NULL;
     result->rank = c->rank;
     result->size = c->size;
     return result;
 }
 int MPI_Comm_dup(MPI_Comm c, MPI_Comm *out) {
     *out = new_comm(c);
+    REQUIRE(*out);
     for (int i = 0; i < keys; i++) {
         if (!(c->present & (1u << i)) || !attrs[i].copy) continue;
         int present = 0;
@@ -87,23 +110,24 @@ int MPI_Comm_split_type(MPI_Comm c, int kind, int key, MPI_Info info, MPI_Comm *
     /* Both ranks execute on the same machine. */
     REQUIRE(kind == MPI_COMM_TYPE_SHARED && key == 0 && !info);
     *out = new_comm(c);
+    REQUIRE(*out);
     return MPI_SUCCESS;
 }
 
 static int item_size(MPI_Datatype type) {
     static const unsigned char sizes[] = {0,1,1,1,1,2,2,4,4,4,4,8,8,4,8};
-    REQUIRE(type > 0 && type < (int)sizeof(sizes));
+    if (type <= 0 || type >= (int)sizeof(sizes)) return 0;
     return sizes[type];
 }
 static int length(int count, MPI_Datatype type) {
     const int size = item_size(type);
-    REQUIRE(count >= 0 && count <= INT_MAX / size);
+    if (!size || count < 0 || count > INT_MAX / size) return -1;
     return count * size;
 }
-int MPI_Type_size(MPI_Datatype type, int *size) { *size = item_size(type); return MPI_SUCCESS; }
-int MPI_Type_size_x(MPI_Datatype type, MPI_Count *size) { *size = item_size(type); return MPI_SUCCESS; }
+int MPI_Type_size(MPI_Datatype type, int *size) { *size = item_size(type); REQUIRE(*size); return MPI_SUCCESS; }
+int MPI_Type_size_x(MPI_Datatype type, MPI_Count *size) { *size = item_size(type); REQUIRE(*size); return MPI_SUCCESS; }
 int MPI_Type_get_envelope(MPI_Datatype type, int *ints, int *adds, int *types, int *combiner) {
-    item_size(type);
+    REQUIRE(item_size(type));
     *ints = *adds = *types = 0;
     *combiner = MPI_COMBINER_NAMED;
     return MPI_SUCCESS;
@@ -111,6 +135,7 @@ int MPI_Type_get_envelope(MPI_Datatype type, int *ints, int *adds, int *types, i
 int MPI_Get_address(const void *address, MPI_Aint *ptr) { *ptr = (MPI_Aint)address; return MPI_SUCCESS; }
 int MPI_Get_count(const MPI_Status *status, MPI_Datatype type, int *count) {
     int n = item_size(type);
+    REQUIRE(n);
     *count = status->bytes % n ? MPI_UNDEFINED : status->bytes / n;
     return MPI_SUCCESS;
 }
@@ -120,31 +145,35 @@ int MPI_Error_string(int code, char *msg, int *size) {
     return MPI_SUCCESS;
 }
 int MPI_Barrier(MPI_Comm c) {
-    if (c->size == 2) exchange(1, NULL, NULL, 0);
+    if (c->size == 2) return exchange(1, NULL, NULL, 0);
     return MPI_SUCCESS;
 }
 int MPI_Bcast(void *data, int count, MPI_Datatype type, int root, MPI_Comm c) {
-    REQUIRE(root >= 0 && root < c->size);
+    int bytes = length(count, type);
+    REQUIRE(bytes >= 0 && root >= 0 && root < c->size);
     if (c->size == 2)
-        exchange(2 + root, c->rank == root ? data : NULL, c->rank == root ? NULL : data, length(count, type));
+        return exchange(2 + root, c->rank == root ? data : NULL, c->rank == root ? NULL : data, bytes);
     return MPI_SUCCESS;
 }
 int MPI_Allgather(const void *src, int n, MPI_Datatype t, void *dst, int n2, MPI_Datatype t2, MPI_Comm c) {
     REQUIRE(t == t2 && n == n2);
     int bytes = length(n, t);
+    REQUIRE(bytes >= 0);
     void *mine = (char *)dst + c->rank * bytes;
     if (src != MPI_IN_PLACE) memcpy(mine, src, bytes);
-    if (c->size == 2) exchange(4, mine, (char *)dst + (1 - c->rank) * bytes, bytes);
+    if (c->size == 2) return exchange(4, mine, (char *)dst + (1 - c->rank) * bytes, bytes);
     return MPI_SUCCESS;
 }
 int MPI_Allreduce(const void *src, void *dst, int n, MPI_Datatype t, int op, MPI_Comm c) {
     REQUIRE(op == MPI_MIN || op == MPI_MAX);
     const int bytes = length(n, t);
+    REQUIRE(bytes >= 0);
     if (src != MPI_IN_PLACE) memcpy(dst, src, bytes);
     if (c->size == 1 || !bytes) return MPI_SUCCESS;
     void *peer = malloc(bytes);
     REQUIRE(peer);
-    exchange(100 * op + t, dst, peer, bytes);
+    int rc = exchange(100 * op + t, dst, peer, bytes);
+    if (rc) { free(peer); return rc; }
 #define REDUCE(T) do { \
     T *a = dst, *b = peer; \
     for (int i = 0; i < n; i++) \
@@ -153,7 +182,7 @@ int MPI_Allreduce(const void *src, void *dst, int n, MPI_Datatype t, int op, MPI
     switch (t) {
         case MPI_INT: REDUCE(int); break;
         case MPI_LONG_LONG_INT: REDUCE(long long); break;
-        default: unsupported("MPI_Allreduce datatype");
+        default: free(peer); return UNSUPPORTED(MPI_Allreduce);
     }
     free(peer);
     return MPI_SUCCESS;
@@ -230,20 +259,20 @@ int MPI_File_open(MPI_Comm c, const char *path, int mode, MPI_Info info, MPI_Fil
     return MPI_SUCCESS;
 }
 static int fence(MPI_File file, int code) {
-    if (file->collective) exchange(code, NULL, NULL, 0);
+    if (file->collective) return exchange(code, NULL, NULL, 0);
     return MPI_SUCCESS;
 }
 int MPI_File_close(MPI_File *file) {
     int rc = close((*file)->fd);
-    fence(*file, 5);
+    int peer = fence(*file, 5);
     free(*file);
     *file = MPI_FILE_NULL;
-    return rc ? MPI_ERR_IO : MPI_SUCCESS;
+    return rc ? MPI_ERR_IO : peer;
 }
 int MPI_File_sync(MPI_File file) {
     int rc = fsync(file->fd);
-    fence(file, 6);
-    return rc ? MPI_ERR_IO : MPI_SUCCESS;
+    int peer = fence(file, 6);
+    return rc ? MPI_ERR_IO : peer;
 }
 int MPI_File_get_info(MPI_File file, MPI_Info *out) { return MPI_Info_create(out); }
 int MPI_File_set_view(MPI_File file, MPI_Offset view, MPI_Datatype unit, MPI_Datatype type,
@@ -254,6 +283,7 @@ int MPI_File_set_view(MPI_File file, MPI_Offset view, MPI_Datatype unit, MPI_Dat
 }
 int MPI_File_read_at(MPI_File file, MPI_Offset off, void *dst, int count, MPI_Datatype type, MPI_Status *status) {
     int bytes = length(count, type), done = 0;
+    REQUIRE(bytes >= 0 && off >= 0 && off <= LLONG_MAX - file->view - bytes);
     while (done < bytes) {
         ssize_t n = pread(file->fd, (char *)dst + done, bytes - done, file->view + off + done);
         if (n < 0) return io_status();
@@ -265,11 +295,12 @@ int MPI_File_read_at(MPI_File file, MPI_Offset off, void *dst, int count, MPI_Da
 }
 int MPI_File_read_at_all(MPI_File f, MPI_Offset off, void *dst, int n, MPI_Datatype t, MPI_Status *s) {
     int rc = MPI_File_read_at(f, off, dst, n, t, s);
-    fence(f, 8);
+    CHECK(fence(f, 8));
     return rc;
 }
 int MPI_File_write_at(MPI_File file, MPI_Offset off, const void *src, int count, MPI_Datatype type, MPI_Status *status) {
     int bytes = length(count, type), done = 0;
+    REQUIRE(bytes >= 0 && off >= 0 && off <= LLONG_MAX - file->view - bytes);
     while (done < bytes) {
         ssize_t n = pwrite(file->fd, (const char *)src + done, bytes - done, file->view + off + done);
         if (n <= 0) return io_status();
@@ -280,10 +311,11 @@ int MPI_File_write_at(MPI_File file, MPI_Offset off, const void *src, int count,
 }
 int MPI_File_write_at_all(MPI_File f, MPI_Offset off, const void *src, int n, MPI_Datatype t, MPI_Status *s) {
     int rc = MPI_File_write_at(f, off, src, n, t, s);
-    fence(f, 9);
+    CHECK(fence(f, 9));
     return rc;
 }
 
+#ifndef _WIN32
 int lmx_pnetcdf(int rank, int size, int *src, int *dst) {
     REQUIRE((rank == 0 || rank == 1) && size >= 2 && size <= 65536);
     world.rank = rank;
@@ -310,3 +342,4 @@ int lmx_pnetcdf(int rank, int size, int *src, int *dst) {
     CHECK(release_attrs(&self));
     return NC_NOERR;
 }
+#endif

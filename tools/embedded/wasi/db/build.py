@@ -110,7 +110,8 @@ def build(abi, work):
     inputs = {"liblmx_pq.a": postgres(work), "libmongoc2.a": (mongo_units, mongo_flags)}
     for name, (units, opts) in inputs.items():
         ports["compile_archive"](work, name, units, [*flags, *opts])
-        funcs = [f for f in symbols(work / name) if f.startswith(("PQ", "mongoc_"))]
+        shutil.copyfile(work / name, abi / name)
+        funcs = symbols(work / name)
         if not funcs:
             raise ValueError(f"No public exports found in {name}")
         archives[name] = len(funcs)

@@ -11,15 +11,18 @@ node abi/full/check-all.mjs
 и сравнивает последовательный и параллельный расчёты KANN. Устанавливать Open MPI,
 системные библиотеки Linux или пакеты npm не нужно.
 
-Из 198 библиотек каталога у 196 проверены отдельные функции в WebAssembly.
-Для двух остальных используются встроенные в Node.js компоненты OpenSSL.
-В `abi/full/providers.json` перечислены модули и проверки. О подключении СУБД,
-SFTP, звука и научных форматов читайте в `abi/full/README.md`.
+Все 198 библиотек есть в виде отдельных файлов `.a` и в загружаемых
+модулях WebAssembly. В `abi/full/full.mjs` находится общий загрузчик,
+в `abi/full/link.json` перечислены доступные функции по библиотекам.
+Проверка запускает одну программу LMX с обоими способами линковки.
+О подключении СУБД, SFTP, звука и научных форматов читайте в `abi/full/README.md`.
 
 ## System services for LMX
 
 Run both commands above from the extracted directory with Node.js 24.
 The demo queries SQLite, squares an array in parallel and compares serial
 and parallel KANN costs. No Linux libraries, Open MPI or npm install are needed.
-The checks exercise selected functions of 196 libraries in WebAssembly and
-two OpenSSL components built into Node.js. See `abi/full/README.md` for details.
+All 198 libraries are available as static wasm32 archives and in dynamically
+loaded WebAssembly modules. The checks exercise selected functions of each
+library and run the same L2 client with both types of linkage.
+See `abi/full/README.md` for the resolver, host permissions and limits.

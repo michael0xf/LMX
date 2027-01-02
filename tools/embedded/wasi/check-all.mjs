@@ -17,6 +17,10 @@ import {checkEvents} from './event/check.mjs';
 import {checkDB} from './db/check.mjs';
 import {checkMPI} from './mpi/check.mjs';
 import {checkScience} from './science/check.mjs';
+import {checkLinks} from './full.mjs';
+import {checkL2} from './check/l2/check.mjs';
+import {checkOpenSSL} from './openssl/check.mjs';
+import {checkTransfer} from './transfer/check.mjs';
 import {checkNode} from './check-node.mjs';
 import {checkClients} from './clients/check.mjs';
 import {checkSFTP} from './sftp/check.mjs';
@@ -36,6 +40,8 @@ function add(items,set=wasm) {
 }
 let last;
 try {
+  await checkLinks();
+  await checkL2();
   await checkWorkers();
   const api=await services();
   for (const name of ['process','database','curlGet','playPCM','vector']) assert(!api.has(name));
@@ -70,7 +76,9 @@ try {
         add(await checkEvents());
         add(checkDB());
       } else if(group==='host') {
-        add(await checkNode(),node);
+        await checkNode();
+        add(checkOpenSSL());
+        add(await checkTransfer());
         await checkClients();
         await checkSFTP();
         if(process.env.LMX_WASI_TEST_SSH==='1')console.log('OpenSSH: portable SFTP checks passed');
@@ -90,5 +98,5 @@ try {
   assert.deepEqual([...wasm,...node].sort(),catalog.archives);
   assert.equal(catalog.archives.length,198);
   console.log('PASS: '+(wasm.size+node.size)+'/'+catalog.archives.length+
-    ' distinct library checks. WASM: '+wasm.size+'. Node OpenSSL: '+node.size+'.');
+    ' distinct library checks. WASM: '+wasm.size+'. Node-only: '+node.size+'.');
 } finally {rmSync(dir,{recursive:true,force:true});}

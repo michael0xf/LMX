@@ -1,8 +1,10 @@
+import {WASI} from 'node:wasi';
 import {parentPort, workerData} from 'node:worker_threads';
 
 const {lane, code, memory} = workerData;
 // Data and heap are shared. Only the coordinator runs C constructors.
-const api = new WebAssembly.Instance(code, {env: {memory}}).exports;
+const wasi = new WASI({version: 'preview1', args: [], env: {}, preopens: {}, returnOnExit: true});
+const api = new WebAssembly.Instance(code, {...wasi.getImportObject(), env: {memory}}).exports;
 api.__stack_pointer.value = api.stack_top(lane);
 parentPort.once('message', ({lock, buffer, data, length}) => {
   if (api.lock_try(lock) === 0) throw Error('Evbuffer mutex did not exclude another worker');

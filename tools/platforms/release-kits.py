@@ -27,10 +27,10 @@ def require(ok, label):
 
 def select(name):
     if name.endswith(("-wasm-wasi-node-full.zip", "-wasm-wasi-node-host-full.zip",
-                      "-wasm-wasi-node-portable-full.zip")):
+                      "-wasm-wasi-node-portable-full.zip", "-wasm-wasi-node-full198.zip")):
         return "wasm-wasi-node"
     for platform in ("windows-nt4-x86", "freedos-x86"):
-        if name.endswith("-" + platform + ".zip"):
+        if name.endswith(("-" + platform + ".zip", "-" + platform + "-full198.zip")):
             return platform
     if name.startswith("LMX-Preview-"):
         return "linux-riscv64-musl" if name.endswith("-musl-graphics.zip") else "linux-x86_64"
@@ -44,6 +44,8 @@ def acquire(target, request, work):
     for name, pin in request["packages"].items():
         if select(name) != target:
             continue
+        if target == "windows-nt4-x86" and request.get("ntFullOnly") and name.startswith("LMX-Compact-"):
+            continue
         path = work / name
         run = str(pin["run"])
         require(run.isdecimal(), run)
@@ -55,7 +57,7 @@ def acquire(target, request, work):
         inputs.append(path)
     for port, pin in request.get("ports", {}).items():
         require(port in previews.PORTS, port)
-        suffix = "-portable-full" if port == "wasm-wasi-node" else ""
+        suffix = "-full198" if port == "wasm-wasi-node" else ""
         name = "LMX-Preview-" + request["previewVersion"] + "-" + port + suffix + ".zip"
         if select(name) != target:
             continue
@@ -111,7 +113,7 @@ def package(target, src, compact, work, out):
     wasi = target == "wasm-wasi-node"
     if wasi:
         objects = full_libraries.deliver(tree, target)
-        subprocess.run([sys.executable, "-B", "tools/embedded/wasi/package.py", objects, src], check=True)
+        subprocess.run([sys.executable, "-B", "tools/full/dual.py", target, objects, "--source", src], check=True)
     replacements = launcher(src)
     expected = {}
     with ZipFile(src) as old, ZipFile(dest, "x") as new:
@@ -172,7 +174,8 @@ def package(target, src, compact, work, out):
                          "compile.mjs", "system.c", "tag.s", "sys/wait.h", "lmx_services.h"):
                 require(new.getinfo("LMX-Tool/" + leaf).file_size > 0, leaf)
             for leaf in ("libraries.wasm", "libraries.mjs", "contents.json", "reactor.json",
-                         "providers.json", "guest.mjs", "run.mjs", "check-all.mjs", "workers/batch.wasm",
+                         "providers.json", "full.mjs", "link.json", "openssl/openssl.wasm",
+                         "transfer/transfer.wasm", "check/l2/static.wasm", "check/l2/dynamic.wasm", "guest.mjs", "run.mjs", "check-all.mjs", "workers/batch.wasm",
                          "event/event.wasm", "threads/pool.wasm", "mpi/pnetcdf.wasm",
                          "system/text.wasm", "system/media.wasm", "system/jit.wasm",
                          "science/science.wasm", "db/db.wasm", "clients/index.mjs",
@@ -227,13 +230,15 @@ def legacy(inputs, work, target):
     from lmx_sources import developer_sources
     dos = target == "freedos-x86"
     code = full_libraries.deliver(work / "native", target)
+    if not dos:
+        subprocess.run([sys.executable, "-B", "tools/full/dual.py", target, code], check=True)
     sources = developer_sources()
     # DOS can access these files without long-name support. Keep the
     # original linker names in a plain-text map beside the objects.
     extra, mapping = {}, []
     prefix = "LMX/ABI/FULL/" if dos else "LMX/abi/full/"
-    for i, path in enumerate(sorted(code.iterdir()), 1):
-        leaf = path.name
+    for i, path in enumerate(sorted(p for p in code.rglob("*") if p.is_file()), 1):
+        leaf = path.relative_to(code).as_posix()
         if dos:
             suffix = ".JSN" if path.suffix == ".json" else path.suffix.upper()
             leaf = f"L{i:07d}" + suffix
@@ -254,11 +259,13 @@ def legacy(inputs, work, target):
             initial.update(path.relative_to(ROOT).as_posix()
                            for path in (ROOT / "lmx-dev/libraries" / group).glob("*.lm2"))
         initial.add("docs/com.mtk.map/http/app/http.lm2")
-    for src in inputs:
-        folder = Path("dist") / src.stem
-        folder.mkdir(parents=True)
-        dest = folder / src.name
+    for idx, src in enumerate(inputs):
         compact = src.name.startswith("LMX-Compact-")
+        stem = src.stem if dos or compact else src.stem + "-full198"
+        folder = Path("dist") / stem
+        folder.mkdir(parents=True)
+        dest = folder / (stem + ".zip")
+        inputs[idx] = dest
         paired = src.with_name(src.name.replace("LMX-Compact-", "LMX-", 1))
         additions = {}
         with ZipFile(paired) as pair:
@@ -298,6 +305,8 @@ def legacy(inputs, work, target):
                     graph = loader_graph(data)
                     if graph:
                         additions["LMX/LOADER.LMX"] = graph
+                if not compact and not dos and name == "LMX/README.TXT":
+                    data += b"\r\nFull C libraries: see abi/full/README.md for 198 static archives, lmx_full.dll and examples.\r\n"
                 if compact and name == "LMX/README.TXT":
                     data += b"\r\nSOURCE.ZIP holds the complete src tree.\r\nTOOL/LMX.EXE and TOOL/LMX.LMX translate the kernel. Run GET GCC, then REBUILD.\r\n"
                 archive.writestr(copy(item), data, compresslevel=6)
@@ -331,7 +340,7 @@ def main():
         legacy(inputs, work, target)
         return outputs(inputs)
     if target == "wasm-wasi-node":
-        require(request["wasmProfile"] == "node-portable" and request["wasmRevision"] >= 4,
+        require(request["wasmProfile"] == "node-full" and request["wasmRevision"] >= 5,
                 "Expected portable WASI Full profile")
         src, = inputs
         subprocess.run([sys.executable, "-B", "tools/platforms/source-kit.py",

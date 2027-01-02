@@ -7,10 +7,12 @@ import sys
 
 def producer(workflow, name):
     if workflow == 'release-kits':
-        if re.fullmatch(r'LMX-Preview-\d+-r\d+-wasm-wasi-node-portable-full\.zip', name):
+        if re.fullmatch(r'LMX-Preview-\d+-r\d+-wasm-wasi-node-(?:portable-full|full198)\.zip', name):
             return ['bundle (wasm-wasi-node)', 'portable-smoke (windows-2025)', 'portable-smoke (macos-15)']
         if re.fullmatch(r'LMX-Preview-\d+-r\d+-wasm-wasi-node-(?:host-)?full\.zip', name):
             return ['bundle (wasm-wasi-node)']
+        if re.fullmatch(r'LMX-(?:Terminal-)?\d+-r\d+-windows-nt4-x86-full198\.zip', name):
+            return ['bundle (windows-nt4-x86)', 'nt-full']
         legacy = re.fullmatch(r'LMX-(?:Compact-)?(?:Terminal-)?\d+-r\d+-(freedos-x86|windows-nt4-x86)\.zip', name)
         if legacy:
             return [f'bundle ({legacy[1]})']

@@ -31,8 +31,8 @@ Each `sql(statement, maxRows = 100)` call opens a new in-memory database. Use on
 
 The `exports` object exposes the C symbols, including `malloc` and `free`. Pointers are wasm32 offsets into `exports.memory.buffer`. Reacquire views whenever memory grows. The wrapper provides the functions shown above. Other C entry points require their original declarations and data layouts.
 
-- `contents.json` lists the available static archives and missing targets. The original `report.json` records the earlier object compilation pass. The final linker also builds Expat using WASI libc.
-- `reactor.json` records the linked archives and symbol counts. `partial` describes omitted components and `unlinked` lists static archives whose remaining dependencies need another host. The reactor uses WASI Preview 1 alone. No host directory is preopened.
+- `contents.json` lists the available static archives and missing targets. See `report.json` for the final inventory. The final linker also builds Expat using WASI libc.
+- `reactor.json` describes only the main module and records its linked archives and symbol counts. `partial` describes omitted components and `unlinked` lists static archives whose remaining dependencies need another host. The reactor uses WASI Preview 1 alone. No host directory is preopened.
 - `--info` lists runtime versions and coverage. The integration test exercises SQL, zlib, CRC32, Expat, lwIP, cJSON, QR and PNG. It does not exercise every exported symbol.
 
 ## Как запустить программу LMX с системными функциями
@@ -54,11 +54,27 @@ node abi/full/check-all.mjs
 оценки ошибки модели KANN. Первая вычислена последовательно, вторая в потоках.
 Для всех проверок достаточно Node.js 24. Код и зависимости уже в ZIP.
 
-В `providers.json` перечислены 198 библиотек каталога. Для 196 проверены
-отдельные функции в WebAssembly. SHA-256 и TLS выполняют встроенные в Node.js
-компоненты OpenSSL. В поле `modules` указано, где искать каждую проверенную
-библиотеку WASM. В `contents.json` перечислены отдельные файлы `.a`.
-Часть библиотек поставляется только внутри модулей WASM. Полнота интерфейсов C
+Все 198 библиотек поставляются в виде отдельных архивов для wasm32-wasi
+и доступны через загружаемые модули. К примеру, так из файла в корне ZIP
+можно запросить версию SQLite.
+
+```js
+import {openFull} from './abi/full/full.mjs';
+const full = await openFull();
+const sqlite = await full.resolve('liblmx_sqlite3.a', 'sqlite3_libversion_number');
+console.log(sqlite.fn());
+```
+
+`full.names` перечисляет библиотеки. Вызов `full.symbols(name)` возвращает их
+функции из `link.json`. Указатели относятся к памяти конкретного модуля
+(`sqlite.memory` в примере). Не передавайте их между модулями. Для PnetCDF
+используйте `mpi/index.mjs`, для HTTP(S) через libcurl и KURL — `transfer/index.mjs`,
+для параллельных вычислений — `threads/index.mjs`. Эти модули управляют
+потоками и обменом данными. В `providers.json` приведены их контрольные суммы.
+OpenSSL работает в WebAssembly. В `check/l2` находятся пример с пятью методами
+LMX и его версии со статической и динамической линковкой.
+
+Полнота интерфейсов C
 зависит от библиотеки. Например, tinyfiledialogs проверяет имена и цвета,
 SDL создаёт программную поверхность, а обработчик звука декодирует WAV.
 Показ окна и вывод на устройство выполняет приложение, которое запускает LMX.
@@ -150,8 +166,14 @@ file transfer APIs. Grant access to fixed requests through the operation map.
 Credentials stay in the embedding application. The HTTP client in `network.mjs`
 accepts an optional CA file, checks TLS and limits responses to 1 MiB.
 
-`check-all.mjs` exercises selected operations of 196 libraries in WebAssembly
-and two Node OpenSSL components. This count does not imply a complete C API.
+The 198 wasm32 static archives also have dynamically loadable WebAssembly
+implementations. Use `openFull()` as shown above, `full.names` for the archive
+names and `full.symbols(name)` for each module’s exported functions. Pass
+pointers only within one module’s memory. The low-level `full.module(name)`
+loads verified code for a custom host. The bundled drivers in `mpi/`,
+`transfer/` and `threads/` supply the corresponding host services.
+`check-all.mjs` exercises selected calls for all 198 libraries including
+OpenSSL in WebAssembly. Coverage of the C API depends on the library.
 For example, libevent implements buffers, URI parsing and shared locks,
 tinyfiledialogs handles names and colors, SDL draws to software surfaces,
 and the private lwIP network exercises TCP and UDP inside the reactor.

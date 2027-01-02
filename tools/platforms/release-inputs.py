@@ -96,6 +96,7 @@ def collect(stage, version, template, artifacts):
     if stage == "terminal-inputs":
         doc["build"] = TARGETS
     if stage == "kit-inputs":
+        doc.pop("ntFullOnly", None)
         doc["ports"] = {}
         doc["build"] = TARGETS + ["linux-x86_64", "linux-riscv64-musl", "android-arm64",
                                   "android-x86_64", "freedos-x86", "windows-nt4-x86", "wasm-wasi-node"]

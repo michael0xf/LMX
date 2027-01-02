@@ -248,10 +248,10 @@ for file do
             case "$platform" in
                 linux-x86_64) platform=linux-x86_64-gnu ;;
                 windows-x64) platform=windows-x86_64 ;;
-                windows-nt4-x86) platform=windows-i686 ;;
+                windows-nt4-x86|windows-nt4-x86-full198) platform=windows-i686 ;;
                 freedos-x86) platform=freedos-i386 ;;
                 # The Full suffix distinguishes the ZIP, not the loader target.
-                wasm-wasi-node-full|wasm-wasi-node-host-full|wasm-wasi-node-portable-full)
+                wasm-wasi-node-full|wasm-wasi-node-host-full|wasm-wasi-node-portable-full|wasm-wasi-node-full198)
                     if [ "$name" = lmx-preview ]; then platform=wasm-wasi-node; fi ;;
             esac
             unzip -tqq "$out/apps/$base"

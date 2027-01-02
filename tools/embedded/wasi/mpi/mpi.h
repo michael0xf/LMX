@@ -1,5 +1,4 @@
-/* Local MPI operations used by PnetCDF for contiguous collective file I/O.
- * Only the fixed WASM entry point in runtime.c is exposed to applications. */
+/* Local MPI operations used by PnetCDF for contiguous collective file I/O. */
 #ifndef LMX_LOCAL_MPI_H
 #define LMX_LOCAL_MPI_H
 #include <stdint.h>
@@ -18,8 +17,6 @@
 #define MPI_COMM_NULL NULL
 #define MPI_FILE_NULL NULL
 #define MPI_STATUSES_IGNORE NULL
-#define MPI_COMM_WORLD (&world)
-#define MPI_COMM_SELF (&self)
 #define MPI_OFFSET MPI_LONG_LONG_INT
 #define MPI_COUNT MPI_LONG_LONG_INT
 #define MPI_COMM_TYPE_SHARED 1
@@ -48,7 +45,19 @@ typedef struct { int bytes; } MPI_Status;
 typedef struct info *MPI_Info;
 typedef struct file_handle *MPI_File;
 typedef struct communicator *MPI_Comm;
+#ifdef _WIN32
+/* Single-rank by default. A launcher connects two ranks with anonymous pipes.
+ * Accessors keep the ABI identical for DLL imports and static linking. */
+MPI_Comm lmx_mpi_world(void);
+MPI_Comm lmx_mpi_self(void);
+int lmx_mpi_pair(int rank, uintptr_t incoming, uintptr_t outgoing);
+#define MPI_COMM_WORLD lmx_mpi_world()
+#define MPI_COMM_SELF lmx_mpi_self()
+#else
 extern struct communicator world, self;
+#define MPI_COMM_WORLD (&world)
+#define MPI_COMM_SELF (&self)
+#endif
 typedef int (*copy_fn)(MPI_Comm,int,void *,void *,void *,int *);
 typedef int (*delete_fn)(MPI_Comm,int,void *,void *);
 
@@ -89,9 +98,13 @@ int MPI_Error_string(int,char *,int *);
 
 /* A new datatype, communication pattern or file operation must be
  * implemented before an additional entry point can depend on it. */
+#ifdef _WIN32
+#define UNSUPPORTED(name) MPI_ERR_IO
+#else
 __attribute__((import_module("lmx_mpi"), import_name("unsupported"), noreturn))
 void unsupported(const char *);
 #define UNSUPPORTED(name) (unsupported(#name), MPI_ERR_IO)
+#endif
 #define MPI_Type_get_contents(...) UNSUPPORTED(MPI_Type_get_contents)
 #define MPI_Type_contiguous(...) UNSUPPORTED(MPI_Type_contiguous)
 #define MPI_Type_create_hvector(...) UNSUPPORTED(MPI_Type_create_hvector)

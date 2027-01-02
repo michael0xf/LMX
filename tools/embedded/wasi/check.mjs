@@ -15,7 +15,14 @@ assert(WebAssembly.Module.imports(mod).every(item => item.module === 'wasi_snaps
 const manifest = JSON.parse(await readFile(resolve(root, 'contents.json'), 'utf8'));
 const libs = await openLibraries();
 const e = libs.exports;
-assert.deepEqual([...Object.keys(libs.info.linked), ...Object.keys(libs.info.unlinked)].sort(), manifest.present);
+if (manifest.files.includes('link.json')) {
+  const pairs=JSON.parse(await readFile(resolve(root,'link.json'),'utf8'));
+  assert.deepEqual(Object.keys(pairs).sort(),manifest.present);
+  assert.equal(manifest.present.length,198);
+  assert.deepEqual(manifest.missing,[]);
+} else {
+  assert.deepEqual([...Object.keys(libs.info.linked), ...Object.keys(libs.info.unlinked)].sort(), manifest.present);
+}
 assert(Object.keys(libs.info.linked).length >= 151);
 assert(libs.functions > 17000);
 assert.deepEqual(libs.sql("SELECT 6*7 AS n, 'Снег' AS text, NULL AS absent, x'ff' AS data"), {

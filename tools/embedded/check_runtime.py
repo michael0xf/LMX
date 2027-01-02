@@ -97,8 +97,13 @@ def check_wasi(root):
         rows = json.loads(subprocess.check_output(['node', '-e', script, path]))
         relative = path.relative_to(root).as_posix()
         if relative in {'abi/full/workers/batch.wasm', 'abi/full/threads/pool.wasm', 'abi/full/event/event.wasm'}:
-            require(rows == [dict(module='env', name='memory', kind='memory')], f'{relative}: worker imports')
-            print(f'{relative}: shared memory only')
+            memory = dict(module='env', name='memory', kind='memory')
+            require(rows.count(memory) == 1, f'{relative}: worker memory')
+            rows.remove(memory)
+            require((not rows or relative != 'abi/full/workers/batch.wasm') and
+                    all(item['module'] == 'wasi_snapshot_preview1' and item['kind'] == 'function'
+                        for item in rows), f'{relative}: worker imports')
+            print(f'{relative}: shared memory, {len(rows)} WASI functions')
             continue
         if relative == 'abi/full/mpi/pnetcdf.wasm':
             for name in ('exchange', 'unsupported'):
@@ -109,6 +114,16 @@ def check_wasi(root):
                                  for item in rows), f'{relative}: unexpected MPI dependencies')
             print(f'{relative}: WASI and local MPI only')
             continue
+        if relative in {'abi/full/check/l2/dynamic.wasm', 'abi/full/transfer/transfer.wasm'}:
+            expected = ({'lmx_transfer': ['io']} if relative.endswith('transfer.wasm') else
+                        {'lmx_full': ['LZ4_versionNumber', 'ZSTD_versionNumber',
+                                      'mz_zip_validate_file_archive', 'sqlite3_libversion_number']})
+            for module, functions in expected.items():
+                for name in functions:
+                    bridge = dict(module=module, name=name, kind='function')
+                    require(rows.count(bridge) == 1, f'{relative}: expected {module}.{name}')
+                    rows.remove(bridge)
+            require(all(item['module'] == 'wasi_snapshot_preview1' for item in rows), relative)
         if relative == 'programs/services/lmx.wasm':
             bridge = dict(module='lmx', name='call', kind='function')
             require(rows.count(bridge) == 1, 'LMX service import')

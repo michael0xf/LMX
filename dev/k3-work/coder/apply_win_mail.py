@@ -3,8 +3,13 @@
 #   - the block: the CRITICAL_SECTION, then two places of a waiter, each an event and a mark; only the owner of a box and the one who closes it wait
 #   - wait: takes a free place, resets its event, marks it, leaves the section, waits to the deadline, enters and frees the place: a signal between the leaving and the
 #     waiting stays in the event and is not lost
-#   - one and all: the event of every marked place is set (a false wake is allowed, the callers ask again): `all` wakes the owner and the closer, and one who came later
-#     has a place and an event of his own, so he takes nobody's wake
+#   - one and all: called with the section held, and what is waited for changes under the same section; the event of every marked place is set (a false wake is allowed, the
+#     callers ask again): `all` wakes the owner and the closer, and one who came later has a place and an event of his own, so he takes nobody's wake
+#   - a wait that ends by the deadline: the caller looks again under the section before it says no (the gate does); a signal left in the event is reset by the next wait
+#   - the deadline is of a clock that does not step back and is counted again at every wait; longer than a DWORD is cut to 4294967294 ms and waited again
+#   - the third way (no free place, or the second event cannot be made) leaves the section for a millisecond and is a false wake; it is counted in the block, and `destroy`
+#     says the count to stderr where it is not 0
+#   - destroy is called by the closer after `drain`, which has waited out everyone else who registered
 import io, os, sys
 
 tree = sys.argv[1]
@@ -28,7 +33,7 @@ swap(r'''                mail_bytes:
                 mail_bytes:
                     return: size_t
                     read:
-                        return: sizeof(c.CRITICAL_SECTION) + 2U * sizeof(c.HANDLE) + 2U * sizeof(int)
+                        return: sizeof(c.CRITICAL_SECTION) + 2U * sizeof(c.HANDLE) + 3U * sizeof(int)
 ''')
 
 start = s.index(r'''                mail_pair:
@@ -64,6 +69,9 @@ new = r'''                mail_pair:
                                     return: 1
                                 events[place] := 0
                             place += 1
+                        marks :@int (cast: (@int) (block + sizeof(c.CRITICAL_SECTION) + 2U * sizeof(c.HANDLE)))
+                        if: marks[2] != 0
+                            c.fprintf(c.stderr "mail: a third waiter %d times\\n" marks[2])
                         c.DeleteCriticalSection((cast: (@c.CRITICAL_SECTION) block))
                         return: 0
                     lock:
@@ -97,16 +105,15 @@ new = r'''                mail_pair:
                         place :int 0
                         while: place < 2 && marks[place] != 0
                             place += 1
-                        if: place = 2
-                            # a third waiter is none of the gate's: he lets the others work a moment and is woken falsely
+                        if: place < 2 && events[place] = 0
+                            events[place] := c.CreateEventA(c.NULL 0 0 c.NULL)
+                        if: place = 2 || events[place] = 0
+                            # a third waiter is none of the gate's (or the second event cannot be made): he lets the others work a moment and is woken falsely
+                            marks[2] := marks[2] + 1
                             c.LeaveCriticalSection((cast: (@c.CRITICAL_SECTION) block))
                             c.Sleep(1U)
                             c.EnterCriticalSection((cast: (@c.CRITICAL_SECTION) block))
                             return: 0
-                        if: events[place] = 0
-                            events[place] := c.CreateEventA(c.NULL 0 0 c.NULL)
-                            if: events[place] = 0
-                                return: 1
                         if: c.ResetEvent(events[place]) = 0
                             return: 1
                         marks[place] := 1

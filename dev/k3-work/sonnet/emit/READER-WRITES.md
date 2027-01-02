@@ -32,7 +32,10 @@ temporary of that kind.
 **Steps, each green and measured** (generations equal; the graph printed as `lmx.lmx` byte for byte as 233's; the whole table both roads; start, peak, rest):
 0. The judge: a count of records in the graph's arena that nothing reaches from its root, in a debug build, on the kernel and every program of the table (fable_pc).
 1. The list of every maker of a record in the Reader and the operators, by kind: stays / will be replaced / temporary (finder, haiku counts, fifth reads).
-2. The temporaries R touches become records from the builder's root (S4's part, decision D). No change of what is built.
+2. S4 (plan 78: 0 places of memory that is no LMX record in the code that builds; decision D): the temporaries become records from the builder's root. No change of what is built.
+   finder's inventory on 233 (`READING-MEMORY-233-S4.tsv`, 171 places): 75 allocate (45 C heap, 24 raw bytes in the text's `scratch`, 6 in another arena), 96 free; 22 of the 75 are
+   `Emit`'s and go with it, **53 are to be made records** (reader 27, builder 25, `l1_graph` 1). Places where a text is refused: 226 (`REFUSAL-POINTS.tsv`; reader 185, `Emit` 20,
+   builder 13, `l1_graph` 8), for haiku's programs.
 3. A refusal leaves the root and the graph's arena byte for byte (the donor below; fifth).
 4. The Reader writes the spellings into the owner; then the records the builder never changes; `Emit` keeps what already stands there.
 5. The `:` Frames and literals: temporaries of the builder, the final record written at settle; `Emit` goes when nothing is left for it.

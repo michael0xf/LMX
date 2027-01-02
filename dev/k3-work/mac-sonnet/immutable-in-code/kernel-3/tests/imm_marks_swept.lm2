@@ -1,0 +1,57 @@
+# imm_marks_swept.lm2 (mac-sonnet, 2 January 2027; fable_pc's condition): an Array made under `immutable:` by interpreted code takes a row of `immutable`, and the row
+# leaves when the last reference is gone and the arena is swept. A child Thread calls `SweptProbe\once` for its first hundred turns and lives on; the root reads the rows
+# of the child's arena while it sleeps: the greatest count must be above the first, the last must come back to it. Exit 0; 1 no row was laid; 2 the rows stay
+include: "<stdio.h>"
+include: "<unistd.h>"
+SweptProbe:
+    return: int
+    once:
+        immutable: a :[]int [1 2 3]
+        return: a[0]
+SweptChild:
+    turns :int 0
+    sys.actor\period := 1
+    SweptChild\turns += 1
+    if: SweptChild\turns < 100
+        x :int SweptProbe\once()
+    if: SweptChild\turns >= 5000
+        success := 1
+ImmMarksSwept:
+    import: @layout
+    rows:
+        child :@KernelLmx
+        return: int
+        held:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(child)
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            sets :@KernelLmx (cast: (@KernelLmx) (roots\marked)@)
+            if: sets = 0
+                return: 0
+            table :@KernelLmx ModifierMarks\sets_word_to_ref_lmx\table(sets ModifierMarks\words\immutable_word)
+            if: table = 0
+                return: 0
+            return: (cast: (int) ((cast: (@size_t) ((cast: (@@) table\storage))[1]))@)
+    ---
+    return: int
+    run:
+        child :@KernelLmx sys.thread(@SweptChild)
+        if: child = 0
+            return: 125
+        first :int ImmMarksSwept\rows\held(child)
+        most :int first
+        now :int first
+        k :int 0
+        while: k < 400
+            c.usleep(5000)
+            now := ImmMarksSwept\rows\held(child)
+            if: now > most
+                most := now
+            k += 1
+        c.printf("first %d most %d last %d\n" first most now)
+        c.fflush(c.stdout)
+        code :int 0
+        if: most <= first
+            code := 1
+        if: code = 0 && now > first + 2
+            code := 2
+        return: code

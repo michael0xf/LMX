@@ -1,9 +1,9 @@
-# apply.py KERNELFOLDER: `immutable:` in a method body (mac-sonnet; 29 December; FORM.md, accepted by fable_pc). Written over build/texts/mc/f50; lays over the kernel of
-# 2 January too, not built there yet. Done on both roads: the block is read as a block, modifier blocks nest; a write by name, by path or by an element under it is
+# apply.py KERNELFOLDER: `immutable:` in a method body (mac-sonnet; FORM.md, accepted by fable_pc). Lays over the sources of 234 (build/texts/r234/gen/sources, C
+# fcbb5128cb8d124c) with no refusal. Done on both roads: the block is read as a block, modifier blocks nest; a write by name, by path or by an element under it is
 # refused (a pointer's own replacement is the one condition, `immutable_written`); a declaration whose target is not immutable is refused; `@n` of an immutable number
-# is refused as not written yet; on the interpreter's road the Arrays and Structures declared take their rows, so a write through a pointer is refused.
-# Seen on one generation of f50 with the programs of mac-haiku/immutable-code-rows. NOT done: three generations, the table, the two rows of the returned address and of
-# the row that leaves at collection, the price of a program without `immutable:`.
+# is refused as not written yet; on the interpreter's road the Arrays and Structures declared take their rows, so a write through a pointer is refused, and the row
+# leaves at the sweep. Seen on one generation of 234: the programs of mac-haiku/immutable-code-rows, and the rows of ROWS.tsv here. NOT done: three generations and
+# the table (the lead).
 import pathlib, sys
 
 root = pathlib.Path(sys.argv[1])
@@ -20,13 +20,22 @@ def edit(name, pairs):
 WORDS = 'the place is immutable: nothing writes it (LMX_semantics 9.3.2)'
 CONST = 'the binding is const: nothing writes it by name (LMX_semantics :1648)'
 
+# the walk remembers that it met an `immutable:` block of a body: only then is a write asked about one (a program without one pays a comparison)
+edit('layout.lm2', [
+    ('            address_of :@@\n', '            address_of :@@\n            # 1 once the walk met an `immutable:` block of a method body\n            frozen_met :int\n', 1),
+])
+
 # the translator
 edit('walk.lm2', [
+    ('                state\\answer := (cast: (@OperationAnswer) Memory\\count_size\\allocate(1U sizeof(OperationAnswer)))\n',
+     '                state\\answer := (cast: (@OperationAnswer) Memory\\count_size\\allocate(1U sizeof(OperationAnswer)))\n                state\\frozen_met := 0\n', 1),
     ('''                if: state\\flat != 0 && Walk\\lmx_text_to_int\\among(word "const") != 0
-''', '''                if: state\\flat != 0 && Walk\\lmx_text_to_int\\among(word "immutable") != 0 && Walk\\state_slot_to_int_unfrozen\\found(state slot) != 0
-                    return: Walk\\state_rule_to_int\\refuse(state "a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2)")
-                if: state\\flat != 0 && Walk\\lmx_text_to_int\\among(word "immutable") != 0 && Walk\\state_slot_to_int_numbers\\addressed(state slot) != 0
-                    return: Walk\\state_rule_to_int\\refuse(state "the address of an immutable number is not written yet (LMX_semantics 9.3.2)")
+''', '''                if: state\\flat != 0 && Walk\\lmx_text_to_int\\among(word "immutable") != 0
+                    state\\frozen_met := 1
+                    if: Walk\\state_slot_to_int_unfrozen\\found(state slot) != 0
+                        return: Walk\\state_rule_to_int\\refuse(state "a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2)")
+                    if: Walk\\state_slot_to_int_numbers\\addressed(state slot) != 0
+                        return: Walk\\state_rule_to_int\\refuse(state "the address of an immutable number is not written yet (LMX_semantics 9.3.2)")
                 if: state\\flat != 0 && Walk\\lmx_text_to_int\\among(word "const immutable") != 0
 ''', 1),
     # a modifier over a modifier: the block that holds the name and every modifier block around it are asked
@@ -68,6 +77,8 @@ edit('walk.lm2', [
             # a write that an `immutable:` of the body forbids: the place by its name, unless it is a pointer, whose replacement writes no value (:1656; the one
             # condition), and a path or an element whose first name stands under it
             immutable_written:
+                if: state\\frozen_met = 0
+                    return: 0
                 arena :@KernelArena state\\arena
                 leaf :@@ Walk\\state_grouped_to_ref_ref\\left(state slot)
                 name :@KernelLmx 0
@@ -281,6 +292,8 @@ once('''                if: Printer\\arena_place\\field(state\\arena cell) = Pri
                     answer := Walk\\state_slot_to_int_const\\bound(walking cell)
 ''', '''                if: Printer\\arena_place\\field(state\\arena cell) = Printer\\field\\composite
                     answer := Walk\\state_slot_to_int_const\\bound(walking cell)
+                if: answer = 0
+                    walking\\frozen_met := 1
                 if: answer = 0 && Walk\\state_slot_immutable_written\\immutable_written(walking cell) != 0
                     answer := 2
 ''')

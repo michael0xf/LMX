@@ -60,6 +60,14 @@ for line in (K / "mac-finder/DOUBLES-234.tsv").read_text().split("\n"):
     if len(p) >= 4 and p[0] == "B":
         doubled.add(p[1].split()[0])
 
+# grounds found by finder for tables whose notes name none (dev/k3-work/finder/GROUNDS-234.tsv, rule R1)
+FOUND = {"mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv": "html/LMX_semantics.en.md:2077: an element of a Structure TYPE is a new instance, made as merge makes it"}
+NOTES = {}                                          # name -> the grounded note of the direct road, which its letter shares
+for table in SOURCES:
+    if (K / table).is_file():
+        for name, file, entry, expected, note in rows_of(table):
+            if GROUND.search(note) and entry != "-":
+                NOTES.setdefault(name, " ".join(note.split()))
 picked, left = {}, []
 for table in SOURCES:
     if not (K / table).is_file():
@@ -76,6 +84,14 @@ for table in SOURCES:
         if name in doubled:
             left.append((name, table, "the same program as another row (mac-finder, group B)"))
             continue
+        if table in FOUND and not GROUND.search(note):
+            note = (FOUND[table] + "; " + note).rstrip("; ")
+        # a letter runs the same program: its expectation rests on the rule its direct twin names
+        if not GROUND.search(note) and entry == "-":
+            for twin in (re.sub(r"_letter$", "", name), re.sub(r"_letter$", "_run", name), re.sub(r"_l$", "_t", name), re.sub(r"_l$", "", name)):
+                if twin != name and twin in NOTES:
+                    note = NOTES[twin] + "; the interpreter, by a letter"
+                    break
         if len(re.sub(r"[#\s]", "", note)) < 15:
             left.append((name, table, "no ground for the expectation in the note"))
             continue

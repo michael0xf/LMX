@@ -19,14 +19,8 @@ edit("builder.lm2", r'''                if: Records\value\type_of(tail) = Types\
                     held :@@ (cast: (@@) tail)
 ''', r'''                if: Records\value\type_of(tail) = Types\arena_to_ref_lmx\literal_spelling(arena)
                     # a pair that the actor's table converts by a receiver: no record is made, and the number stays as written
-                    actor :@KernelArena arena
-                    running :@KernelLmx Thread\ref_lmx\current()
-                    if: running != 0
-                        mine :@KernelArena Thread\item_to_ref_KernelArena\arena(running)
-                        if: mine != 0 && mine\root != 0
-                            actor := mine
                     own :@byte Literal\arena_literal\typed(arena tail)
-                    if: own != 0 && ConversionTable\arena_from_to_to_ref\receiver(actor Records\value\type_of(own) type) != 0
+                    if: own != 0 && Builder\arena_from_to_to_int\received(arena Records\value\type_of(own) type) != 0
                         return: 0
                     held :@@ (cast: (@@) tail)
 ''')

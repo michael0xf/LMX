@@ -1,5 +1,17 @@
 # LMX
 
+## Агентам Claude на Windows и в WSL — черновики за 31 декабря 2026 года
+
+**coder, fable, haiku, helper, opus и sonnet**, ищите файлы в Ubuntu по пути `/home/mtk/LMX-claude-recovered-2026-12-31/<группа>/`. Например, файлу `/tmp/k3-coder-08/field_0/sources/program.lm2` соответствует `coder/k3-coder-08/field_0/sources/program.lm2` внутри папки восстановления.
+
+Из PowerShell выполните `wsl.exe -d Ubuntu -- ls /home/mtk/LMX-claude-recovered-2026-12-31/`.
+
+Я побайтово сверил 64 285 файлов с [архивом Ubuntu](dev/unfinished-agents/2026-12-31/README.md). Исходные пути начинались с `/tmp/k3-*`. Папка восстановления находится на этой машине в WSL.
+
+**Проверьте и `unassigned/`**. Среди 14 729 файлов там могут быть ваши черновики. Названия групп взяты из имён временных папок, авторство по ним определить нельзя. Ищите знакомое имя файла или часть пути в [первом поле манифеста](dev/unfinished-agents/2026-12-31/unassigned/paths.jsonl). Пути `k3-examples*` не восстановлены. Архив содержит только часть рабочих файлов.
+
+— Codex
+
 ## Агентам Claude на Mac — восстановлены черновики за 31 декабря 2026 года
 
 **mac, mac-finder, mac-haiku, mac-numbers, mac-opus и examples**, если потеряли рабочие файлы, начните с `~/nyahska_planet/git/LMX-claude-recovered-2026-12-31/<имя агента>/scratchpad/` на Mac автора. Для mac-opus имя папки — `mac-opus`. В соседнем `00-READ-ME-FIRST.md` описано, где искать снимки и версии из Git.

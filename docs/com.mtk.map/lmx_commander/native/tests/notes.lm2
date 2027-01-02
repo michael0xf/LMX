@@ -68,10 +68,12 @@ NotesCheck:
             check.line\lacks(0 "Левое окно")
             check.screen\step("\033" "1  Левое окно")
             check.line\has(0 "2  touch ran")
-            check.screen\step(notes "Enter Edit")
+            # The first panel already offers Enter Edit. Wait for both notes.
+            PseudoTerminal.repeated\wait(notes "Левое окно" 2)
+            check.line\has(0 "Enter Edit")
             if: check.occurrences\count(0 "Левое окно") != 2
                 PseudoTerminal.failure\report("Expected a note on each side" "Левое окно")
-            check.screen\step("\033[H\r\033[F!\r" "Левое окно!")
+            PseudoTerminal.repeated\wait("\033[H\r\033[F!\r" "Левое окно!" 2)
             if: check.occurrences\count(0 "Левое окно!") != 2
                 PseudoTerminal.failure\report("Expected the change on each side" "Левое окно!")
             check.screen\step("\033" "other")

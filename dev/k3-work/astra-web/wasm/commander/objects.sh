@@ -23,6 +23,7 @@ for view in terminal window; do
     source=$stage/../native/$view/product
     cmp "$source/lmx.lmx" "$dir/product/lmx.lmx"
     grep -Eq 'lm_program_c_rows\[[1-9][0-9]+\]' "$source/lmx.c"
+    python3 -B "$here/posix/debugger.py" "$source/lmx.c" "$dir/product/commander.c"
     sh "$lib/install/https/ca.sh" "$dir"
     set -- -I"$here/include" -I"$here/tty" -I"$dir" -I"$native" -I"$native/tables" \
         -I"$native/panels" -I"$native/audio" -I"$native/gui" -I"$lib/crypto/include" \
@@ -55,5 +56,5 @@ for view in terminal window; do
         -D_WASI_EMULATED_PROCESS_CLOCKS -DLMX_NAV_SERVERS -DDECNUMDIGITS=34 \
         -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES -Dkiss_fft_scalar=double \
         -DBUILD_XLSXIO_STATIC -DXML_STATIC -DLIBSSH2_STATIC \
-        -c "$source/lmx.c" -o "$dir/product/commander.o"
+        -c "$dir/product/commander.c" -o "$dir/product/commander.o"
 done

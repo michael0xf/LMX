@@ -20,6 +20,13 @@ table needed by interpreted programs and the rows used for each local
 database catalogue. Zig cross-compiles that C for wasm32-wasi. The compact
 WASI translator alone would leave the dispatch table empty.
 
+The debugger runs in its own process. The build adapter in
+`posix/debugger.py` polls its control mailbox at interpreter safe points
+and uses the direct call in NcActivity for synchronous tasks. It checks
+the generated method signatures and stops on an unrecognised shape.
+These changes are local to Commander. Programs that call `sys.thread`
+still require a runtime with thread support.
+
 The two variants share the Node host in `commander/`. The application has
 the same filesystem, process and network access as its user. The host
 interfaces are for trusted Commander code only. See [runtime requirements](kit.md).

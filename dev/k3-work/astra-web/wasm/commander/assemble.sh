@@ -15,6 +15,7 @@ for name in LICENSE LMX-Tool abi core host licenses wasi.mjs; do
     cp -R "$base/$name" "$out/"
 done
 mkdir -p "$out/programs/commander" "$out/commander"
+cp "$here/posix/debugger.py" "$out/programs/commander/"
 cp -R "$base/programs/services" "$out/programs/"
 cp "$root/third_party/lmx_c99_compact/vendor/sdl3/LICENSE.txt" "$out/licenses/SDL3.txt"
 cp "$build/wasi/media/"*LICENSE* "$build/wasi/media/pdfio-NOTICE.txt" "$out/licenses/"

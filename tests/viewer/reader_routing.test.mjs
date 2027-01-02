@@ -138,8 +138,8 @@ test("both editions render a stable project list and the language page links bac
     const tty = lang === "ru" ? "терминал" : "terminal";
     assert.deepEqual(previews, [
       ["linux-riscv64-musl-graphics", gui],
-      ["mir-linux-x86_64-graphics", gui], ["wasm-wasi-node", gui],
-      ["mir-linux-x86_64-terminal", tty], ["wasm-wasi-node", tty]
+      ["mir-linux-x86_64-graphics", gui], ["wasm-wasi-node-full198", gui],
+      ["mir-linux-x86_64-terminal", tty], ["wasm-wasi-node-full198", tty]
     ]);
     const programs = new Set();
     const list = index.split(compactLink)[1].split("<ul>")[1].split("</ul>")[0];
@@ -199,7 +199,7 @@ test("both editions render a stable project list and the language page links bac
     assert.doesNotMatch(before, /lmx-downloads\/LMX-(?:Compact|Embedded)-/);
     assert.match(compact, /href="#embedded"/);
     assert.match(compact, /lmx-downloads\/LMX-Embedded-/);
-    assert.match(compact, /<\/ul>\s*<p><span id="md-author"><\/span><a href="https:\/\/michael0xf\.github\.io\/lastcontact\/michael0xf\.html">[^<]+<\/a><\/p>\s*$/);
+    assert.match(compact, /<p><span id="md-access"><\/span>[^<]+<\/p>\s*<p><span id="md-author"><\/span><a href="https:\/\/michael0xf\.github\.io\/lastcontact\/michael0xf\.html">[^<]+<\/a><\/p>\s*$/);
     const contentsList = page.split("<ol>")[1].split("</ol>")[0];
     const language = links(contentsList.replace(/<ul>[\s\S]*?<\/ul>/g, ""));
     assert.equal(language.pop().hash, "#embedded");
@@ -207,8 +207,18 @@ test("both editions render a stable project list and the language page links bac
       `operators/types.${lang}.md`, "examples.html", "operators.html", "patterns.html", "LMX", "index.html"]);
     const apiLink = `href="read.html?doc=c-api&amp;lang=${lang}"`;
     assert.equal(page.split(apiLink).length - 1, 1);
-    const embedded = page.split('id="md-embedded"')[1].split('id="md-adapters"')[0];
-    assert.ok(embedded.includes(`<a ${apiLink}>`), lang + " Embedded API link");
+    if (lang === "ru") {
+      const paragraph = before.split('id="md-modules"')[1].split("</p>")[0];
+      assert.ok(paragraph.includes(`<a ${apiLink}>`), "C API in the modularity paragraph");
+      assert.ok(paragraph.includes('href="read.html?doc=c-api&amp;lang=ru#lmx_loader_apply"'));
+      assert.match(paragraph, /установит или удалит/);
+      for (const id of ["adapter-tests", "compact-window", "compact-terminal", "compact-sdk"]) {
+        assert.ok(page.includes(`id="md-${id}"`) && page.includes(`href="#${id}"`), id);
+      }
+    } else {
+      const embedded = page.split('id="md-embedded"')[1].split('id="md-adapters"')[0];
+      assert.ok(embedded.includes(`<a ${apiLink}>`), lang + " Embedded API link");
+    }
     assert.equal(language.at(-1).hash, "#project-documents");
     // the repository link (item 8) leads outside the site and carries no lang
     for (const link of [...contents.slice(0, 10), ...language.filter(item => item.hostname !== "github.com")]) assert.equal(link.searchParams.get("lang"), lang);
@@ -237,8 +247,15 @@ test("both C API guides introduce optional modules before the native API and tab
     for (const fragment of ["columns:", "rows:", "lmx_at", "table.open", "table.sum", "lmx_write"]) {
       assert.ok(tables.includes(fragment), `${lang} #tables ${fragment}`);
     }
-    // Include filenames and link targets in this check, not only visible text.
-    assert.doesNotMatch(page.slice(anchor("usage"), anchor("mix")), /mp3|csv|json|sqlite|\btoy\b/i, lang);
+    // The platform notes demonstrate resolving SQLite from the WASI Full build.
+    // Keep optional modules out of the core API, including filenames and link targets.
+    const usage = page.slice(anchor("usage"), anchor("mix"));
+    const availability = page.slice(anchor("availability"), anchor("messages"));
+    const wasi = availability.match(/<strong>WASI [\s\S]*?<code>sqlite\.memory<\/code>/)?.[0];
+    assert.ok(wasi?.includes("<code>abi/full/link.json</code>"), lang + " WASI module index");
+    assert.ok(wasi.includes("liblmx_sqlite3.a") && wasi.includes("sqlite3_libversion_number"), lang);
+    assert.doesNotMatch(usage, /mp3|csv|\btoy\b/i, lang);
+    assert.doesNotMatch(usage.replace(wasi, ""), /json|sqlite/i, lang);
   }
 });
 

@@ -1,0 +1,12 @@
+[
+  {
+    "run": 53333839126,
+    "commit": "d17edcca46b73b21a5600ac80cc81efb0eddf967",
+    "targets": [
+      "android-arm64",
+      "android-x86_64",
+      "linux-riscv64-musl",
+      "windows-x64"
+    ]
+  }
+]

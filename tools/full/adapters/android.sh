@@ -25,6 +25,10 @@ trap 'kill "$pid" || true' EXIT
 for _ in {1..90}; do
   kill -0 "$pid" || break
   if timeout 5 adb -s emulator-5582 shell getprop sys.boot_completed | tr -d '\r' | grep -Fx 1; then
+    if (( $# > 0 )); then
+      ANDROID_SERIAL=emulator-5582 "$@"
+      exit 0
+    fi
     work=/data/local/tmp/lmx-abi
     adb -s emulator-5582 shell mkdir -p "$work"
     adb -s emulator-5582 push ./pnetcdf-check ./lmx ./lmx.lmx ./*.so ./sample.zip ./invalid.zip "$work/"

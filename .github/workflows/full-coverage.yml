@@ -1,0 +1,165 @@
+name: Full library calls by ABI
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/full-coverage.yml'
+      - '.github/library-inputs.json'
+      - 'tools/full/coverage/**'
+      - 'tools/full/calls/**'
+      - 'tools/full/delivery/**'
+      - 'lmx-dev/libraries/install/modules.v2.lmx'
+permissions:
+  contents: read
+  actions: read
+env:
+  STAGE: ${{ contains(github.event.head_commit.message, '[prove]') && 'build' || 'public' }}
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  clients:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[prove]') || contains(github.event.head_commit.message, '[coverage]')
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [linux-x86_64, linux-arm64, mir-linux-x86_64, linux-riscv64-musl, windows-x64, windows-nt4-x86, macos-arm64, macos-x86_64, android-arm64, android-x86_64, wasm-wasi-node, freedos-x86]
+    runs-on: ${{ matrix.target == 'macos-arm64' && 'macos-15' || matrix.target == 'macos-x86_64' && 'macos-15-intel' || matrix.target == 'linux-arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 60
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/full
+            tools/embedded/wasi
+            tools/platforms
+            third_party/lmx_c99_compact
+            lmx-dev/libraries
+            html/downloads
+            dev/k3-work/astra-web/x86/dos
+      - uses: actions/setup-node@v4
+        if: matrix.target == 'wasm-wasi-node'
+        with:
+          node-version: 24
+      - name: Verify contents, compile and run clients or transfer the PE build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/full/coverage/run.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: startsWith(matrix.target,'windows-')
+        with:
+          name: clients-${{ matrix.target }}
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/evidence/${{ matrix.target }}/inventory.json
+            ${{ runner.temp }}/clients/*/calls.exe
+            ${{ runner.temp }}/clients/*/*.dll
+            ${{ runner.temp }}/clients/*/build.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && !startsWith(matrix.target,'windows-')
+        with:
+          name: proof-${{ matrix.target }}
+          if-no-files-found: error
+          path: ${{ runner.temp }}/evidence/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: logs-${{ matrix.target }}
+          path: |
+            ${{ runner.temp }}/clients/**/*.log
+            ${{ runner.temp }}/clients/**/actual.txt
+            ${{ runner.temp }}/clients/**/expected.txt
+  windows:
+    needs: clients
+    if: always() && !cancelled() && needs.clients.result != 'skipped'
+    runs-on: windows-2025
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [windows-x64, windows-nt4-x86]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/full
+            tools/platforms
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: clients-${{ matrix.target }}
+          path: ${{ runner.temp }}
+      - name: Run PE clients and check exact output on Windows
+        env:
+          TARGET: ${{ matrix.target }}
+        shell: pwsh
+        run: |
+          python -Bu tools/full/coverage/suite.py $env:TARGET "$env:RUNNER_TEMP/clients" "$env:RUNNER_TEMP/evidence/$env:TARGET" --run-only
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: proof-${{ matrix.target }}
+          if-no-files-found: error
+          path: ${{ runner.temp }}/evidence/
+  delivery:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[delivery]') || contains(github.event.head_commit.message, '[coverage]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/full
+            tools/platforms
+            html/downloads
+            lmx-dev/libraries/install
+      - name: Install whole packages from the signed catalogue through Compact
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y qemu-user
+          python3 -Bu tools/full/delivery/check.py --work "$RUNNER_TEMP/install" --output "$RUNNER_TEMP/delivery.json" --qemu-riscv64 /usr/bin/qemu-riscv64
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: proof-delivery
+          if-no-files-found: error
+          path: ${{ runner.temp }}/delivery.json
+  report:
+    needs: [clients, windows, delivery]
+    if: always() && !cancelled() && needs.clients.result != 'skipped'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/full
+            tools/platforms
+            lmx-dev/libraries/install
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: proof-*
+          path: proof
+          merge-multiple: true
+      - name: Reject duplicates, substitutions, missing identifiers and registration without execution
+        run: |
+          python3 -B tools/full/coverage/test_matrix.py
+          python3 -B tools/full/test_verify.py
+          python3 -B tools/full/test_verify_freedos.py
+      - name: Match every library, variant, image hash and installation
+        if: always()
+        run: python3 -B tools/full/coverage/report.py proof results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: library-matrix-${{ env.STAGE }}
+          if-no-files-found: error
+          path: |
+            results/
+            proof/

@@ -1,5 +1,5 @@
 # apply_one_road.py TREE: plan 78, first slice: ONE road for every text appended to a graph (opus, 2 January 2027: «the direct road after a collection is to go»).
-# Base: hn234 + dev/k3-work/fifth/static/apply_libname.py.
+# Base: hn234 + dev/k3-work/fifth/static/apply_libname.py; it applies unchanged over in234, the final tree of 234.
 #
 # Before: a text appended after a collection was read and built straight in the owner's arena (`direct`), because the owner's list of waiting cells is gone then and
 # only the whole pass of the Builder walks the old cells. Now every text is built in the builder's arena and made in the owner's by the Emit; where the list is gone,
@@ -75,4 +75,34 @@ edit("builder.lm2", [
 ])
 edit("splice.lm2", [("the one look after the pieces", "Builder\\arena_root_from\\owing(arena loaded length(loaded) @late)",
                      "Builder\\arena_root_from\\owing(arena loaded length(loaded) length(loaded) @late)")])
-print("applied one road: a text appended is built in the builder's arena after a collection too")
+
+# THE CASE OF THIS ROAD (no case of the table appended after a collection; finder, 2 January 2027; the steps are haiku's): builder_continue with what a collection does to
+# the list of waiting cells done between the first text and the second. With the pass over the old cells switched off its third comparison fails (haiku's control, run on the same steps).
+tests = os.path.join(tree, "lmx-dev", "kernel-3", "tests")
+case = io.open(os.path.join(tests, "builder_continue.lm2"), encoding="utf-8", newline="").read()
+nl = "\r\n" if "\r\n" in case else "\n"
+case = case.replace("\r\n", "\n")
+anchor = ("            if: Builder\\arena_root_bytes_count_refusal\\continued(arena two second ")
+steps = ("            # what a collection does to the list of waiting cells (kernel/collection.lm2)\n"
+         "            Names\\arena_to_int\\forget(arena)\n"
+         "            roots :@KernelRootFields (cast: (@KernelRootFields) arena\\root\\storage)\n"
+         "            (roots\\type_index)@ := 0\n"
+         "            arena\\waiting_cells := 0\n"
+         "            if: arena\\waiting_arena != 0\n"
+         "                Arena\\arena\\release(arena\\waiting_arena)\n"
+         "                arena\\waiting_arena := 0\n"
+         "            arena\\waiting_lost := 1\n")
+assert case.count(anchor) == 1, ("the case", case.count(anchor))
+case = case.replace(anchor, steps + anchor).replace("BuilderContinueCheck", "BuilderContinueCollected")
+case = "# builder_continue, each text appended after what a collection does to the list of waiting cells (apply_one_road.py).\n" + case
+io.open(os.path.join(tests, "builder_continue_collected.lm2"), "w", encoding="utf-8", newline="").write(case.replace("\n", nl))
+table = os.path.join(tree, "tools", "lmx_dev", "acceptance_cases.tsv")
+rows = io.open(table, encoding="utf-8", newline="").read()
+nl = "\r\n" if "\r\n" in rows else "\n"
+assert "builder_continue_collected" not in rows
+if not rows.endswith(nl):
+    rows += nl
+rows += "\t".join(["builder_continue_collected", "builder_continue_collected.lm2", "BuilderContinueCollected\\run", "0",
+                   "a root continued after a collection has dropped the list of waiting cells is the graph of the two texts read as one"]) + nl
+io.open(table, "w", encoding="utf-8", newline="").write(rows)
+print("applied one road: a text appended is built in the builder's arena after a collection too; case builder_continue_collected")

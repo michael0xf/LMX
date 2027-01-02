@@ -28,9 +28,9 @@ jobs:
         shell: bash
     env:
       MAC_ARCH: ${{ matrix.arch }}
-      LMX_VERSION: 233-abi1-r34
-      EMBEDDED_VERSION: 233-abi1-r34
-      COMMANDER_VERSION: 233-r34
+      LMX_VERSION: 233-abi1-r38
+      EMBEDDED_VERSION: 233-abi1-r38
+      COMMANDER_VERSION: 233-r38
       LMX_PRODUCT: embedded
       INSTALL: lmx-dev/libraries/install
       MACOSX_DEPLOYMENT_TARGET: "11.0"

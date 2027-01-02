@@ -32,8 +32,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      COMPACT_VERSION: 233-r34
-      NAME: LMX-Embedded-233-abi1-r34-${{ matrix.target }}
+      COMPACT_VERSION: 233-r38
+      NAME: LMX-Embedded-233-abi1-r38-${{ matrix.target }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

@@ -46,7 +46,7 @@ jobs:
     timeout-minutes: 15
     env:
       TARGET: ${{ matrix.target }}
-      VERSION: 233-r34
+      VERSION: 233-r38
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -92,7 +92,7 @@ jobs:
         target: ${{ fromJSON(needs.inputs.outputs.targets) }}
     timeout-minutes: 10
     env:
-      VERSION: 233-r34
+      VERSION: 233-r38
     runs-on: ${{ matrix.target == 'windows-x64' && 'windows-2025' || matrix.target == 'macos-arm64' && 'macos-15' || 'macos-15-intel' }}
     steps:
       - uses: actions/download-artifact@v4

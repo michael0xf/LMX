@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 env:
-  LMX_VERSION: 233-r34
+  LMX_VERSION: 233-r38
   HOSTCC: gcc
   CC: gcc
   LMX_DB_JOBS: "3"
@@ -55,7 +55,7 @@ jobs:
           grep -E '^MySQL .*PostgreSQL .*MongoDB ' "$RUNNER_TEMP/clients.txt"
       - uses: actions/upload-artifact@v4
         with:
-          name: commander-arm64-gnu-233-r34
+          name: commander-arm64-gnu-233-r38
           path: ${{ runner.temp }}/dist
           if-no-files-found: error
           compression-level: 0

@@ -6,10 +6,18 @@ import sys
 from pathlib import Path
 from zipfile import ZipFile
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'full'))
+from verify import verify
+
 flavor, apk = sys.argv[1:]
 if flavor not in ("compact", "full"):
     raise SystemExit("Expected compact or full")
+if flavor == "full":
+    verify(Path(apk))
 with ZipFile(apk) as package:
+    if flavor == "compact" and any(n.startswith("assets/full/") or n.endswith("/liblmx_full.so")
+                                   for n in package.namelist()):
+        raise SystemExit("Unexpected Full code in Compact")
     def read(path):
         blob = package.read("assets/" + path)
         if not blob:

@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE.parents[3] / 'third_party/lmx_c99_compact/vendor/libevent'
 ZIG = os.environ.get('ZIG', 'zig')
 ARCHIVES = {
-    'libevent_core.a': 'evbuffer allocation, append, length, remove, free',
+    'libevent_core.a': 'evbuffer and deferred evbuffer callbacks',
     'libevent_extra.a': 'evhttp_uri_parse, URI component accessors and free',
     'libevent_pthreads.a': 'evthread POSIX lock callbacks for nonrecursive wasm32 mutexes',
 }
@@ -36,18 +36,27 @@ def configure(work):
 
 
 def prepare(work):
-    # Keep allocation and chain management intact. There is no event loop to
-    # own deferred callbacks. No entry point enables those or attaches an fd.
+    # Buffer callbacks run on one owner thread. Socket bufferevents are
+    # outside this in-memory port, and cannot own a deferred buffer.
     buf = (SRC / 'buffer.c').read_text()
-    unsupported = {
-        'event_deferred_cb_schedule_(buffer->cb_queue, &buffer->deferred)': '(abort(), 0)',
-        'event_deferred_cb_cancel_(buffer->cb_queue, &buffer->deferred)': 'abort()',
-        'bufferevent_incref_(buffer->parent)': 'abort()',
-    }
-    for call, trap in unsupported.items():
-        if buf.count(call) != 1:
-            raise RuntimeError(f'Unexpected evbuffer source for {call}')
-        buf = buf.replace(call, trap)
+    guard = 'buffer->cb_queue = base;'
+    if buf.count(guard) != 1:
+        raise ValueError('Review evbuffer callback ownership')
+    buf = buf.replace(guard, """if (!base || buffer->parent || buffer->deferred_cbs)
+            return -1;
+        buffer->cb_queue = base;""")
+    # Once a standalone buffer uses deferred dispatch it cannot attach to a
+    # socket bufferevent. No bufferevent producer exists in this build.
+    buf = buf.replace('buf->parent = bev;', 'if (!buf->deferred_cbs) buf->parent = bev;')
+    for fragment in ('if (buffer->parent)\n\t\t\t\tbufferevent_incref_(buffer->parent);',
+                     'if (parent)\n\t\tbufferevent_decref_(parent);'):
+        if buf.count(fragment) != 1:
+            raise ValueError('Review deferred buffer parent lifetime')
+        buf = buf.replace(fragment, '')
+    events = (SRC / 'event.c').read_text()
+    start = events.index('void\nevent_deferred_cb_init_(')
+    buf += '\n' + events[start:events.index('\n}', start) + 2] + '\n'
+    buf += (HERE / 'queue.c').read_text()
     util = (SRC / 'evutil.c').read_text()
     start = util.index('int\nevutil_vsnprintf(')
     buf += '\n' + util[start:util.index('\n}', start) + 2] + '\n'
@@ -98,12 +107,11 @@ def build(abi, work):
     symbols = runpy.run_path(str(HERE.parent/'build.py'))['symbols']
     for a in archives:
         exports.extend(sorted(symbols(a)))
-    # Deferred callbacks require an event base and a live event loop.
-    exports = sorted(set(exports) - {'evbuffer_defer_callbacks'})
+    exports = sorted(set(exports) | {'lmx_deferred_check'})
     module = out / 'event.wasm'
     subprocess.run([*cc, '-mexec-model=reactor', '-Wl,--import-memory,--export-memory,--shared-memory',
                     '-Wl,--stack,2097152,--initial-memory=8388608,--max-memory=67108864',
-                    *['-Wl,--export=' + name for name in exports], *archives,
+                    *['-Wl,--export=' + name for name in exports], HERE / 'queue_check.c', *archives,
                     '-lwasi-emulated-signal', '-o', module], check=True)
     doc = dict(archives=ARCHIVES, sha256=hashlib.sha256(module.read_bytes()).hexdigest())
     (out / 'event.json').write_text(json.dumps(doc, indent=2) + '\n')

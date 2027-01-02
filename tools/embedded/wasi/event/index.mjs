@@ -160,3 +160,5 @@ export async function mergeLines(left, right) {
     await Promise.all(workers.map(worker => worker.terminate()));
   }
 }
+
+export {open as openEvent};

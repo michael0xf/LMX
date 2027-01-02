@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
-import {parseURI, concatenate, mergeLines} from './index.mjs';
+import {parseURI, concatenate, mergeLines, openEvent} from './index.mjs';
 
 export async function checkEvents() {
+  assert.equal(openEvent().lmx_deferred_check(), 1);
   assert.deepEqual(parseURI('https://abc:xyz@example.net:8443/docs?q=42#part'), {
     scheme: 'https', userinfo: 'abc:xyz', host: 'example.net', port: 8443,
     path: '/docs', query: 'q=42', fragment: 'part'

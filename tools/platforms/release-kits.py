@@ -220,6 +220,9 @@ def package(target, src, compact, work, out):
             names = {row.split("\t")[1] for row in staged}
             require(root+"abi/full/contents.json" in archive.namelist(), dest.name)
             print(dest.name, len(names)-1, "LMX sources", tree.name)
+    if wasi:
+        from verify_full import verify
+        print(dest.name, verify(dest))
     digest = sha256(dest.read_bytes()).hexdigest()
     line = f"{digest}  {dest.name}\n"
     (folder / "SHA256SUMS").write_text(line, encoding="ascii")
@@ -318,6 +321,9 @@ def legacy(inputs, work, target):
                 export["verify_src"](source)
             for name, data in additions.items():
                 require(archive.read(name) == data, name)
+        if not dos and not compact:
+            from verify_full import verify
+            print(dest.name, verify(dest))
         line = f"{full_libraries.digest(dest)}  {dest.name}\n"
         (folder / "SHA256SUMS").write_text(line, encoding="ascii")
         print(line, end="", flush=True)

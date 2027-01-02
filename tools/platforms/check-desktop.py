@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 WINDOWS = set("""advapi32 bcrypt crypt32 dnsapi dwrite gdi32 imm32 iphlpapi
-    kernel32 msvcrt ole32 secur32 setupapi shell32 user32 version winmm ws2_32""".split())
+    kernel32 msvcrt ole32 oleaut32 comdlg32 rpcrt4 secur32 setupapi shell32 user32 version winmm ws2_32""".split())
 GLIBC = {"libm.so.6", "libc.so.6", "ld-linux-x86-64.so.2"}
 MUSL = {"libc.so", "libc.musl-x86_64.so.1"}
 
@@ -102,6 +102,12 @@ def check(path):
         if nt_full and not {"LMX/SRC/FILES.TSV", "LMX/TOOL/LMX.EXE", "LMX/MODULES/FILES.TSV"} <= members:
             sys.exit(f"{path.name}: missing kernel, Tool or modules")
         library, clients = check_kit(path, archive, nt_full=nt_full) if kit or nt_full else (None, set())
+        nt_dual = path.name.endswith("-windows-nt4-x86-full198.zip")
+        if nt_dual:
+            from verify_full import verify
+            verify(path)
+            library = "LMX/abi/lmx.dll"
+            clients = {"LMX/abi/lmx.exe","LMX/abi/check.exe"}
         binaries = set()
         for item in archive.infolist():
             with archive.open(item) as source:
@@ -133,6 +139,11 @@ def check(path):
                 local = (parent / name.removeprefix("@loader_path/")).as_posix()
                 if pe:
                     lib = name.lower()
+                    # These probes run with abi/full explicitly on PATH.
+                    if (nt_dual and lib == "lmx_full.dll" and "LMX/abi/full/lmx_full.dll" in members
+                            and item.filename in {"LMX/abi/full/check/"+probe+".exe"
+                               for probe in ("nt-dynamic","nt-pair-dll","l2/nt-l2")}):
+                        continue
                     if (lib.removesuffix(".dll") in WINDOWS or lib.startswith("api-ms-win-crt-")
                             or any(f.lower() == local.lower() for f in members)):
                         continue
@@ -145,7 +156,7 @@ def check(path):
                       or (name.startswith("@loader_path/") and local in members)):
                     continue
                 missing.append(f"{item.filename} requires {name}")
-        if (kit or nt_full) and not ({library} | clients) <= binaries:
+        if (kit or nt_full or nt_dual) and not ({library} | clients) <= binaries:
             missing.append("invalid Compact library or client image")
     if missing or not count:
         raise SystemExit(f"{path.name}: " + ("\n".join(missing) or "no desktop binaries"))

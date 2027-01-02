@@ -58,8 +58,12 @@ function arithmetic(compiler) {
   };
 }
 
+export function openMedia() {
+  return reactor('./media.wasm');
+}
+
 export function system(libs) {
-  const text=reactor('./text.wasm'),media=reactor('./media.wasm'),e=libs.exports;
+  const text=reactor('./text.wasm'),media=openMedia(),e=libs.exports;
   return {
     time:()=>text.apr_time_now(),
     basename:s=>withText(e,s,p=>readString(e,e.gb_path_base_name(p))),

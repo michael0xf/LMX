@@ -78,7 +78,7 @@ LMX и его версии со статической и динамическо
 
 Полнота интерфейсов C
 зависит от библиотеки. Например, tinyfiledialogs проверяет имена и цвета,
-SDL создаёт программную поверхность, а обработчик звука декодирует WAV.
+SDL рисует на программной поверхности и обрабатывает события. Микшер передаёт приложению стереозвук PCM с частотой 48 кГц. См. `system/README.md`.
 Показ окна и вывод на устройство выполняет приложение, которое запускает LMX.
 
 Чтобы пересобрать пример, установите Zig 0.17.1 и выберите пустой каталог результата.
@@ -177,8 +177,8 @@ loads verified code for a custom host. Use `full.get(url)` with a trusted URL fo
 `transfer/` and `threads/` supply the corresponding host services.
 `check-all.mjs` exercises selected calls for all 198 libraries including
 OpenSSL in WebAssembly. Coverage of the C API depends on the library.
-For example, libevent implements buffers, URI parsing and shared locks,
-tinyfiledialogs handles names and colors, SDL draws to software surfaces,
+For example, libevent implements buffers, deferred callbacks, URI parsing and shared locks,
+tinyfiledialogs handles names and colors, SDL draws to software surfaces, processes events and mixes audio into stereo PCM,
 and the private lwIP network exercises TCP and UDP inside the reactor.
 See `ports/README.md` for individual restrictions.
 

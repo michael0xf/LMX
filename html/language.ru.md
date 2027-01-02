@@ -131,7 +131,7 @@ LMX совмещает выразительность динамических �
 | Android 11+ | В SDK есть исходники адаптеров для 21 языка. В SDK выберите библиотеку из `jniLibs/` для своей архитектуры. Для Java и Kotlin нужна JNA под Android. |
 | Linux RISC-V 64 с musl | В SDK есть исходники адаптеров для 21 языка, включая Fortran. Соберите клиент для RV64GC с ABI LP64D. Для JVM нужна JNA под musl. |
 | MIR · Preview | Библиотека `abi/liblmx.so` предназначена для хоста Linux x86-64 с glibc. |
-| WASI · Node.js 24 | В одном ZIP находятся Commander, переводчик `LMX-Tool`, всё дерево `core/src` и библиотеки WASI. Для запуска панелей выполните `node commander.mjs`, для проверки перевода ядра — `node LMX-Tool/lmx.mjs --check`. В JavaScript импортируйте `openLibraries` из `./abi/full/libraries.mjs`. |
+| WASI · Node.js 24 | В общем ZIP для окна и терминала есть Commander, переводчик `LMX-Tool`, всё дерево `core/src` и библиотеки. Запустите панели командой `node commander.mjs`. Для проверки перевода ядра выполните `node LMX-Tool/lmx.mjs --check`. Для [проверки всех библиотек](commander-download.ru.md#wasm) нужны Linux x86-64 и Open MPI. |
 
 В нативных SDK JavaScript и TypeScript используют Node.js с Koffi, Java и Kotlin — JVM с JNA, C#, Visual Basic и PowerShell — .NET 8. Для Dart нужен нативный FFI, для Go — cgo. Для проверки Compact запустите пример счётчика на [C](c-api/example.c) или [Python](c-api/example.py). [Примеры для Compact](https://github.com/michael0xf/LMX/tree/main/tools/embedded/test-compact/clients) показывают, как изменить поле документа и проверить код `LMX_UNAVAILABLE` при вызове `tools/list` без обработчика приложения. Для получения списка методов через `lmx_message` нужен обработчик приложения.
 

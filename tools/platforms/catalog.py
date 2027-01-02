@@ -29,7 +29,7 @@ words = {
     # The loader offers Preview ZIPs as intact files.
     'rv64-graphics': ('musl и SDL3 в архиве', 'includes musl and SDL3'),
     'commander-mir': ('musl и библиотеки в архиве', 'bundled musl and libraries'),
-    'commander-wasi': ('Commander, Tool и библиотеки WASI · общий ZIP', 'Commander, Tool and WASI libraries · shared ZIP'),
+    'commander-wasi': ('общий ZIP · библиотек в WASM — {0}, с Linux x86-64 — {1}', 'shared ZIP · {0} libraries in WASM, {1} with Linux x86-64'),
 }
 
 def check(ok, message):
@@ -151,7 +151,7 @@ def rows(lang, compact, fallback=False, *, interface=None):
             if t.get("display"):
                 title += " " + t["display"][view]
             file = preview or t[view]
-            notes = [word(t['previewNote'])] if preview else []
+            notes = [word(t['previewNote']).format(*t.get('wasmCoverage', []))] if preview else []
             if compact:
                 if 'clients' not in t:
                     continue

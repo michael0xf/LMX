@@ -53,9 +53,15 @@ The Android and RISC-V terminal builds of Commander include MySQL, PostgreSQL an
 - **MIR · mir-run · Linux x86-64.** The terminal and window have separate ZIPs. In `LMX-MIR`, run `./terminal/lmx_commander` or `./window/lmx_commander`. Both include a musl loader, mir-run and XCB. They run without Bash or system glibc. The window uses an X11 or XWayland session. The ZIP includes the X11 clients, SDL3, ALSA and PulseAudio.
 - **WASM · WASI · Node.js.** The window and terminal share one ZIP. Commander can view and edit UTF-8 files, create folders, and copy, move, rename and delete files. F1 opens help, F9 shows file details and CRC32, and Shift+F9 runs a query in an in-memory SQLite database. In the folder containing `commander.mjs`, run `node commander.mjs` for the terminal or `node commander.mjs --gui` for a window. On Linux with a 24-bit X11 or XWayland display, Node.js is enough. The ZIP includes the X11 client. The WASM module contains the font and renders text. The optional `LMX_WASI_WINDOW=tk` mode requires Python 3 with Tk. Tested with Node.js 24 on Linux x86-64.
 
-The WASI ZIP contains three modules. The panels run in `lmx.wasm` and the translator runs in `LMX-Tool/lmx.wasm`. Run `node LMX-Tool/lmx.mjs --check` to translate the kernel from `core/src` and compare the graph with the copy in the ZIP. To rebuild the translator, install Zig 0.17.1 and run `node LMX-Tool/rebuild.mjs`.
+<a id="wasm"></a>The panels run in `lmx.wasm` and the translator runs in `LMX-Tool/lmx.wasm`. Run `node LMX-Tool/lmx.mjs --check` to translate the kernel from `core/src` and compare the graph with the copy in the ZIP. To rebuild the translator, install Zig 0.17.1 and run `node LMX-Tool/rebuild.mjs`.
 
-WASI includes 158 of 198 static libraries. The `abi/full/libraries.wasm` module links 151, including 4 with partial support. Run `node abi/full/libraries.mjs --info` for details. This WASI port runs on a single thread. POSIX child processes, audio, SSH and network database clients are unavailable.
+Run `node abi/full/run.mjs programs/services`. The LMX program gets 42 from SQLite and squares three numbers in parallel WASM workers. The translator itself is single-threaded. The Node.js application selects which programs may run as child processes.
+
+A WASM module can process audio in memory. Playback requires access to an audio device. In this kit, Node.js provides that access through optional Linux x86-64 libraries. They also support network database queries and SFTP downloads over SSH. The application chooses which operations to expose to LMX. See `abi/full/README.md` for examples.
+
+WebAssembly tests cover 164 of 198 libraries directly. The remaining 34 use the Linux x86-64 host. Run `node abi/full/check-all.mjs` to test the portable part. To test the entire set, run `node abi/full/check-all.mjs --host` on Linux x86-64 with Node.js 24 and Open MPI. The tests cover selected functions in each library.
+
+Some archives need extra host functions to run. WASI includes 169 of 198 static libraries. The `abi/full/libraries.wasm` module links 166, including 2 with partial support. Run `node abi/full/libraries.mjs --info` for details. The inventory for each mode is in `abi/full/providers.json`.
 
 To embed LMX on Linux RISC-V, use `LMX/abi/` from the graphical or terminal build. In MIR, `LMX-Tool` and `abi/liblmx.so` run on the Linux x86-64 host. The library requires glibc. [Choose an adapter](read.html?doc=language&lang=en#embedded).
 

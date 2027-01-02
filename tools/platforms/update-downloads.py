@@ -75,7 +75,12 @@ def wasi_counts(path):
                 'Check WASI library inventory')
         require(linked | unlinked == built and not linked & unlinked and partial <= linked,
                 'Check WASI linked libraries')
-        return len(built), len(built | missing), len(linked), len(partial)
+        providers = json.loads(archive.read('abi/full/providers.json'))
+        direct, host, extra = (set(providers[k]) for k in ('wasm', 'host', 'hostOnly'))
+        require(direct == linked - partial and extra == host - direct and
+                set(providers['archives']) == direct | host == built | missing,
+                'Check WASI and Linux coverage')
+        return len(built), len(built | missing), len(linked), len(partial), len(direct), len(extra)
 
 
 def measure_all(folder, digests):
@@ -121,6 +126,17 @@ def render_guides(previous, old_sdk, version, sdk, wasi):
                       if name.endswith('.ru.md') else
                       r'WASI includes \d+ of \d+ static libraries\. '
                       r'The `abi/full/libraries\.wasm` module links \d+, including \d+ with partial support\.')
+            coverage = (r'Прямо в WebAssembly прошли проверки для \d+ из \d+ библиотек\. Остальные \d+'
+                        if name.endswith('.ru.md') else
+                        r'WebAssembly tests cover \d+ of \d+ libraries directly\. The remaining \d+')
+
+            def totals(match):
+                values = iter((wasi[4], wasi[1], wasi[5]))
+                return re.sub(r'\d+', lambda _: str(next(values)), match[0])
+
+            text, n = re.subn(coverage, totals, text)
+            require(n == 1, f'Review WASI coverage in {name}')
+
             def counts(match):
                 values = iter(wasi)
                 return re.sub(r'\d+', lambda _: str(next(values)), match[0])
@@ -179,6 +195,8 @@ def main():
         data.write_text(json.dumps(sizes), encoding='utf8')
         registry = Path(REGISTRY)
         text = registry.read_text(encoding='utf8').replace(old_sdk, sdk).replace(previous, version)
+        text, n = re.subn(r'"wasmCoverage": \[\d+, \d+\]', f'"wasmCoverage": [{wasi[4]}, {wasi[1]}]', text)
+        require(n == 1, 'Check WASM counts in the download list')
         registry.write_text(text, encoding='utf8')
         render_guides(previous, old_sdk, version, sdk, wasi)
         for name in manifests:

@@ -42,7 +42,7 @@
         - [233-r34 · Linux RISC-V 64 musl · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-linux-riscv64-musl-graphics.zip) (63,77 МБ для скачивания, 203,25 МБ после распаковки) · musl и SDL3 в архиве
         - [233-r34 · Windows NT x86 · графика GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r34-windows-nt4-x86.zip) (31,44 МБ для скачивания, 101,17 МБ после распаковки) · XP SP3 и Windows 7 SP1 в ВМ не проверены
         - [233-r34 · MIR · Linux x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-mir-linux-x86_64-graphics.zip) (66,24 МБ для скачивания, 201,89 МБ после распаковки) · musl и библиотеки в архиве
-        - [233-r34 · WASM · WASI · Node.js · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-wasm-wasi-node-full.zip) (16,56 МБ для скачивания, 58,51 МБ после распаковки) · Commander, Tool и библиотеки WASI · общий ZIP
+        - [233-r34 · WASM · WASI · Node.js · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-wasm-wasi-node-host-full.zip) (30,74 МБ для скачивания, 97,46 МБ после распаковки) · общий ZIP · библиотек в WASM — 164, с Linux x86-64 — 198
     - <a id="full-terminal"></a>**Терминальные сборки**
         - [233-r34 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-linux-x86_64.zip) (58,23 МБ для скачивания, 192,28 МБ после распаковки)
         - [233-r34 · Windows x64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-windows-x64.zip) (54,98 МБ для скачивания, 203,84 МБ после распаковки)
@@ -54,7 +54,7 @@
         - [233-r34 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-linux-riscv64-musl.zip) (68,98 МБ для скачивания, 238,85 МБ после распаковки)
         - [233-r34 · Windows NT x86 · терминал Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-windows-nt4-x86.zip) (31,42 МБ для скачивания, 101,13 МБ после распаковки) · XP SP3 и Windows 7 SP1 в ВМ не проверены
         - [233-r34 · MIR · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-mir-linux-x86_64-terminal.zip) (58,79 МБ для скачивания, 185,05 МБ после распаковки) · musl и библиотеки в архиве
-        - [233-r34 · WASM · WASI · Node.js · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-wasm-wasi-node-full.zip) (16,56 МБ для скачивания, 58,51 МБ после распаковки) · Commander, Tool и библиотеки WASI · общий ZIP
+        - [233-r34 · WASM · WASI · Node.js · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-wasm-wasi-node-host-full.zip) (30,74 МБ для скачивания, 97,46 МБ после распаковки) · общий ZIP · библиотек в WASM — 164, с Linux x86-64 — 198
 12. <a id="compact"></a>[Скачать LMX Compact для встраивания](read.html?doc=language&lang=ru#compact)
 13. **Возможности Commander**
     - [Файловый менеджер](read.html?doc=commander&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Построитель микросервисов](read.html?doc=microservice&lang=ru) · [Блокнот](read.html?doc=notes&lang=ru) · [Совместная правка](read.html?doc=commander&lang=ru#wwm)

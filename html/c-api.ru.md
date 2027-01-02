@@ -158,7 +158,9 @@ if (!five) goto error;
 
 В сборке **Linux RISC-V 64** для `liblmx.so` нужно приложение под RV64GC, LP64D и musl. Пример на C проверяется под QEMU. [Условия сборки и проверки](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/README.md).
 
-В **WASI для Node.js 24** у библиотек C отдельная линейная память. Функция `openLibraries()` из `abi/full/libraries.mjs` загружает `libraries.wasm`. Для проверки SQLite выполните из корня распакованного ZIP команду `node abi/full/libraries.mjs --sql "SELECT 6*7 AS answer"`. Она вернёт строку со значением 42. Примеры вызова из JavaScript приведены в `abi/full/README.md`.
+В **WASI для Node.js 24** у библиотек C отдельная линейная память. Функция `openLibraries()` из `abi/full/libraries.mjs` загружает `libraries.wasm`. Для проверки SQLite выполните из корня распакованного ZIP команду `node abi/full/libraries.mjs --sql "SELECT 6*7 AS answer"`. Она вернёт строку со значением 42.
+
+В `programs/services` есть пример вызова из LMX. Запустите его командой `node abi/full/run.mjs programs/services`. Функция `lmx_call` передаёт имя операции и данные в UTF-8. Ответ можно прочитать через `lmx_result` до следующего вызова. В Linux x86-64 функция `openHost()` из `abi/full/host/index.mjs` даёт приложению на Node.js доступ к системным библиотекам. У хоста и WASM раздельная память, поэтому в системную функцию передают копию данных. Примеры и список зависимостей приведены в `abi/full/README.md`.
 
 В Linux библиотека называется `liblmx.so`, в macOS — `liblmx.dylib`, в Windows — `lmx.dll`. Подключите в C заголовок `#include "lmx.h"` из того же комплекта. В Linux x86-64 для библиотеки нужна glibc. Соберите и запустите пример из папки `LMX-Embedded`. В macOS вместо `$ORIGIN` укажите `@loader_path`.
 

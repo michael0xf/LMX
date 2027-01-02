@@ -128,4 +128,11 @@ program as one text too, or the chunk boundaries are written beside the graph's 
 
 **The collector** takes a joined chunk as any of the owner's.
 
+**fable_pc, 2 January: the form is accepted; code may go.** (a) The donor's first chunk by the text's size, one rule for every text, no separate case for short ones; the
+checkpoint in the owner's tail is not taken (a second way, names harder to undo, places depending on what stood before). 256 and 4 are to be MEASURED (records' bytes by source
+byte) and named. Judges: a one-line append's cost whole (chunk, head, page-index entry); a thousand one-line appends in a row: the owner's growth and one build's time before
+and after; a text from a kilobyte up: at most 4 bytes live by source byte. (b) The program is read as ONE text on both sides, the one that goes into the product, by one method
+(72.1's rule, as for the kernel); no chunk boundaries beside the graph's text; judge: fifth's place check carried to the program (N of N records, a small program, Mix,
+Commander). Texts appended while running need no repeatable places and go as donors.
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

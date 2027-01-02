@@ -1,0 +1,129 @@
+# apply_win_mail.py TREE (over in234): the Windows branch of the mail's sleeping lock, on what every Windows has (NT 4, TinyCC's headers and .def): a CRITICAL_SECTION and
+# auto-reset events. SRWLOCK and CONDITION_VARIABLE are in neither. Only kernel/platform.lm2 `os: win:` changes; the gate is as it was
+#   - the block: the CRITICAL_SECTION, then two places of a waiter, each an event and a mark; only the owner of a box and the one who closes it wait
+#   - wait: takes a free place, resets its event, marks it, leaves the section, waits to the deadline, enters and frees the place: a signal between the leaving and the
+#     waiting stays in the event and is not lost
+#   - one and all: the event of every marked place is set (a false wake is allowed, the callers ask again): `all` wakes the owner and the closer, and one who came later
+#     has a place and an event of his own, so he takes nobody's wake
+import io, os, sys
+
+tree = sys.argv[1]
+path = os.path.join(tree, "lmx-dev", "kernel-3", "kernel", "platform.lm2")
+raw = io.open(path, "r", encoding="utf-8", newline="").read()
+s = raw.replace("\r\n", "\n")
+
+
+def swap(old, new):
+    global s
+    assert s.count(old) == 1, (s.count(old), old[:200])
+    s = s.replace(old, new)
+
+
+swap(r'''                mail_bytes:
+                    return: size_t
+                    read:
+                        return: sizeof(c.SRWLOCK) + sizeof(c.CONDITION_VARIABLE)
+''', r'''                # the sleeping lock of a mail box on what every Windows has: a CRITICAL_SECTION, then two places of a waiter, each an auto-reset event and a mark. Only the
+                # owner of the box and the one who closes it wait
+                mail_bytes:
+                    return: size_t
+                    read:
+                        return: sizeof(c.CRITICAL_SECTION) + 2U * sizeof(c.HANDLE) + 2U * sizeof(int)
+''')
+
+start = s.index(r'''                mail_pair:
+                    block :@byte
+                    return: int
+                    condition:
+                        c.InitializeConditionVariable((cast: (@c.CONDITION_VARIABLE) (block + sizeof(c.SRWLOCK))))
+''')
+stop = s.index(r'''                stack_low:
+''', start)
+new = r'''                mail_pair:
+                    block :@byte
+                    return: int
+                    condition:
+                        events :@c.HANDLE (cast: (@c.HANDLE) (block + sizeof(c.CRITICAL_SECTION)))
+                        events[0] := c.CreateEventA(c.NULL 0 0 c.NULL)
+                        return: (cast: (int) (events[0] = 0))
+                mail_native:
+                    block :@byte
+                    return: int
+                    init:
+                        c.InitializeCriticalSection((cast: (@c.CRITICAL_SECTION) block))
+                        if: Platform\mail_pair\condition(block) != 0
+                            c.DeleteCriticalSection((cast: (@c.CRITICAL_SECTION) block))
+                            return: 1
+                        return: 0
+                    destroy:
+                        events :@c.HANDLE (cast: (@c.HANDLE) (block + sizeof(c.CRITICAL_SECTION)))
+                        place :int 0
+                        while: place < 2
+                            if: events[place] != 0
+                                if: c.CloseHandle(events[place]) = 0
+                                    return: 1
+                                events[place] := 0
+                            place += 1
+                        c.DeleteCriticalSection((cast: (@c.CRITICAL_SECTION) block))
+                        return: 0
+                    lock:
+                        c.EnterCriticalSection((cast: (@c.CRITICAL_SECTION) block))
+                        return: 0
+                    unlock:
+                        c.LeaveCriticalSection((cast: (@c.CRITICAL_SECTION) block))
+                        return: 0
+                    one:
+                        return: Platform\mail_native\all(block)
+                    all:
+                        events :@c.HANDLE (cast: (@c.HANDLE) (block + sizeof(c.CRITICAL_SECTION)))
+                        marks :@int (cast: (@int) (block + sizeof(c.CRITICAL_SECTION) + 2U * sizeof(c.HANDLE)))
+                        place :int 0
+                        while: place < 2
+                            if: marks[place] != 0
+                                if: c.SetEvent(events[place]) = 0
+                                    return: 1
+                            place += 1
+                        return: 0
+                mail_native_until:
+                    block :@byte
+                    until :uint64_t
+                    return: int
+                    wait:
+                        now :uint64_t Platform\uint64_t\read()
+                        if: now >= until
+                            return: 0
+                        events :@c.HANDLE (cast: (@c.HANDLE) (block + sizeof(c.CRITICAL_SECTION)))
+                        marks :@int (cast: (@int) (block + sizeof(c.CRITICAL_SECTION) + 2U * sizeof(c.HANDLE)))
+                        place :int 0
+                        while: place < 2 && marks[place] != 0
+                            place += 1
+                        if: place = 2
+                            # a third waiter is none of the gate's: he lets the others work a moment and is woken falsely
+                            c.LeaveCriticalSection((cast: (@c.CRITICAL_SECTION) block))
+                            c.Sleep(1U)
+                            c.EnterCriticalSection((cast: (@c.CRITICAL_SECTION) block))
+                            return: 0
+                        if: events[place] = 0
+                            events[place] := c.CreateEventA(c.NULL 0 0 c.NULL)
+                            if: events[place] = 0
+                                return: 1
+                        if: c.ResetEvent(events[place]) = 0
+                            return: 1
+                        marks[place] := 1
+                        mine :c.HANDLE events[place]
+                        left :uint64_t until - now
+                        if: left > 4294967294ULL
+                            left := 4294967294ULL
+                        c.LeaveCriticalSection((cast: (@c.CRITICAL_SECTION) block))
+                        waited :c.DWORD c.WaitForSingleObject(mine (cast: (c.DWORD) left))
+                        c.EnterCriticalSection((cast: (@c.CRITICAL_SECTION) block))
+                        marks[place] := 0
+                        return: (cast: (int) (waited != c.WAIT_OBJECT_0 && waited != c.WAIT_TIMEOUT))
+                    ---
+'''
+s = s[:start] + new + s[stop:]
+assert "SRWLOCK" not in s and "ConditionVariable" not in s
+if "\r\n" in raw:
+    s = s.replace("\n", "\r\n")
+io.open(path, "w", encoding="utf-8", newline="").write(s)
+print("ok the Windows mail waits on a critical section and events")

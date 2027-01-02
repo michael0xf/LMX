@@ -118,6 +118,55 @@ class Loader:
         args = [None if s is None else _name(s) for s in (name, version, folder)]
         return self._function("lmx_loader_apply")(_name(action), *args, bool(online), bool(consent))
 
+    def list(self, folder=None, *, online=False, consent=False):
+        """Return module rows. Pass a row or a slice of this list to install()."""
+        fn = self._function("lmx_loader_list")
+        path = None if folder is None else _name(folder)
+        required = C.c_size_t()
+        status = fn(path, online is True, consent is True, None, 0, C.byref(required))
+        if status or not required.value:
+            raise ModuleError(Status.IO, "Cannot read the module catalogue")
+        # The size query may refresh the cache. Render the local copy only.
+        for _ in range(2):
+            buffer = C.create_string_buffer(required.value)
+            status = fn(path, False, False, buffer, len(buffer), C.byref(required))
+            if status == 0:
+                rows = [tuple(row.split("\t")) for row in buffer.value.decode("utf-8").split("\n") if row]
+                if any(len(row) != 9 for row in rows):
+                    raise ModuleError(Status.FORMAT, "Invalid module catalogue row")
+                return rows
+            if status != 1 or required.value <= len(buffer):
+                break
+        raise ModuleError(Status.IO, "Cannot retrieve the module catalogue")
+
+    def install(self, selection, folder=None, *, online=False, consent=False):
+        """Install one or more (name@platform, version) pairs or list() rows with consent=True.
+
+        Return the completed count. On failure, ModuleError.diagnostic includes
+        the number of completed entries.
+        """
+        fn = self._function("lmx_loader_install")
+        if isinstance(selection, (tuple, list)) and selection and isinstance(selection[0], str):
+            selection = [selection]
+        pairs = []
+        for row in selection:
+            if not isinstance(row, (tuple, list)) or len(row) not in (2, 9):
+                raise ValueError("Expected a module pair or catalogue row")
+            name, version = map(_name, row[:2])
+            if any(not field or any(c in field for c in b"\t\r\n") for field in (name, version)):
+                raise ValueError("Invalid module name or version")
+            pairs.append(name + b"\t" + version)
+        if not pairs:
+            raise ValueError("Select at least one module")
+        completed = C.c_size_t()
+        path = None if folder is None else _name(folder)
+        status = fn(b"\n".join(pairs), path, online is True, consent is True, C.byref(completed))
+        if status:
+            code = Status.IO if consent is True else Status.DENIED
+            raise ModuleError(code, "Module installation failed",
+                              {"code": code, "status": status, "completed": completed.value})
+        return completed.value
+
 
 class _Owned:
     @property

@@ -116,6 +116,20 @@ public sealed class Context : IDisposable
     {
         lock (Loader) return Native.lmx_loader_check();
     }
+    public static int LoaderList(byte[]? buffer, out nuint required, string? folder = null,
+                                 bool online = false, bool consent = false)
+    {
+        lock (Loader)
+            return Native.lmx_loader_list(Optional(folder), online ? 1 : 0, consent ? 1 : 0,
+                buffer, (nuint)(buffer?.Length ?? 0), out required);
+    }
+    public static int LoaderInstall(string selection, out nuint completed, string? folder = null,
+                                    bool online = false, bool consent = false)
+    {
+        lock (Loader)
+            return Native.lmx_loader_install(CString(selection), Optional(folder),
+                online ? 1 : 0, consent ? 1 : 0, out completed);
+    }
     public static int LoaderApply(string action, string? name = null, string? version = null,
                                   string? folder = null, bool online = false, bool consent = false)
     {

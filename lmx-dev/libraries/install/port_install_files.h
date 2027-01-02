@@ -222,10 +222,10 @@ static int li_entry(const char *p,int executable) {
 #endif
 }
 
-/* An app is a regular installed entry below the user's module directory.
+/* A module has a regular installed entry below the private directory.
    Its receipt must name the exact archive in the accepted list. Never
    follow a replacement symlink or a reparse point on the way to the entry. */
-static char *li_app(const char *root,const char *label,const char *entry,const char *hash) {
+static char *li_receipt(const char *root,const char *label,const char *entry,const char *hash) {
     char dir[LI_CAP],path[LI_CAP],*mark,*p;
     if (!li_join(dir,root,label) || !li_folder(dir) ||
         !li_join(path,dir,".lmx-installed") || !(mark=li_read(path))) return NULL;
@@ -239,11 +239,15 @@ static char *li_app(const char *root,const char *label,const char *entry,const c
         *p='/';
     }
     if (!li_regular(path)) return NULL;
+    return strdup(path);
+}
+
+static char *li_app(const char *root,const char *label,const char *entry,const char *hash) {
 #ifdef _WIN32
     size_t n=strlen(entry);
     if (n<5 || strcmp(entry+n-4,".exe")) return NULL;
 #endif
-    return strdup(path);
+    return li_receipt(root,label,entry,hash);
 }
 
 /* Only the explicit run command enters this port. No shell or PATH lookup. */

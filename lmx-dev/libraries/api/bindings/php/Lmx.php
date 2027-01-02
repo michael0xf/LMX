@@ -99,6 +99,23 @@ final class Context {
         return $this->own($this->api->lmx_do($this->pointer(), $this->key($name), $this->optional($value), $this->optional($options)));
     }
     public function loaderCheck(): int { return $this->api->lmx_loader_check(); }
+    public function loaderList(?string $folder=null, bool $online=false, bool $consent=false): string {
+        if ($folder !== null) $this->key($folder);
+        $n = $this->api->new('size_t');
+        $rc = $this->api->lmx_loader_list($folder, (int)$online, (int)$consent, null, 0, FFI::addr($n));
+        if ($rc || !$n->cdata) throw new Error('Cannot read module catalogue', 14);
+        $buffer = $this->api->new('char[' . $n->cdata . ']');
+        if ($this->api->lmx_loader_list($folder, 0, 0, $buffer, $n->cdata, FFI::addr($n)))
+            throw new Error('Cannot retrieve module catalogue', 14);
+        return FFI::string($buffer, $n->cdata - 1);
+    }
+    public function loaderInstall(string $selection, ?string $folder=null, bool $online=false, bool $consent=false): array {
+        if ($folder !== null) $this->key($folder);
+        $completed = $this->api->new('size_t');
+        $rc = $this->api->lmx_loader_install($this->key($selection), $folder, (int)$online, (int)$consent,
+                                             FFI::addr($completed));
+        return ['status' => $rc, 'completed' => $completed->cdata];
+    }
     public function loaderApply(string $action, ?string $name=null, ?string $version=null,
                                 ?string $folder=null, bool $online=false, bool $consent=false): int {
         foreach ([$action, $name, $version, $folder] as $s) if ($s !== null) $this->key($s);

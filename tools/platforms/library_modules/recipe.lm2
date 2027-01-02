@@ -1,0 +1,5 @@
+recipe:
+    start: compact
+    packages: modules
+    product: "lmx.c"
+    checks:

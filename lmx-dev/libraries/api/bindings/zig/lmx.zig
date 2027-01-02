@@ -240,6 +240,16 @@ pub fn loaderCheck() c_int {
     defer loader.unlock();
     return c.lmx_loader_check();
 }
+pub fn loaderList(buffer: []u8, required: *usize, folder: ?[:0]const u8, online: bool, consent: bool) Error!c_int {
+    loader.lock();
+    defer loader.unlock();
+    return c.lmx_loader_list(try nullable(folder), @intFromBool(online), @intFromBool(consent), if (buffer.len == 0) null else buffer.ptr, buffer.len, required);
+}
+pub fn loaderInstall(selection: [:0]const u8, completed: *usize, folder: ?[:0]const u8, online: bool, consent: bool) Error!c_int {
+    loader.lock();
+    defer loader.unlock();
+    return c.lmx_loader_install(try name(selection), try nullable(folder), @intFromBool(online), @intFromBool(consent), completed);
+}
 pub fn loaderApply(action: [:0]const u8, package: ?[:0]const u8, version: ?[:0]const u8, folder: ?[:0]const u8, online: bool, consent: bool) Error!c_int {
     loader.lock();
     defer loader.unlock();

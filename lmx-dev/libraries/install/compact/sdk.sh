@@ -25,8 +25,8 @@ sed -n 's/^ *\(lmx_[A-Za-z0-9_]*\);$/\1/p' "$here/compact/exports.map" >"$sdk/ex
     sed -n 's/^LI_API int \(lmx_loader_[A-Za-z0-9_]*\)(.*/\1/p' "$sdk/lmx_loader.h"
 } >"$out/prototypes"
 LC_ALL=C sort -u "$out/prototypes" >"$out/public"
-[ "$(wc -l <"$out/public")" -eq 34 ] && cmp "$out/public" "$sdk/exports.txt" || {
-    echo 'Expected the 32 ABI 1 functions and both loader exports.' >&2
+[ "$(wc -l <"$out/public")" -eq 36 ] && cmp "$out/public" "$sdk/exports.txt" || {
+    echo 'Expected the 32 ABI 1 functions and four loader exports.' >&2
     exit 1
 }
 case "$target" in

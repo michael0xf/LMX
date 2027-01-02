@@ -52,6 +52,10 @@ internal static class Native
     [DllImport(Lib, CallingConvention = C)] internal static extern nint lmx_bind(nint owner, byte[] name);
     [DllImport(Lib, CallingConvention = C)] internal static extern nint lmx_invoke(nint method, nuint argc, nint[] argv, nint named);
     [DllImport(Lib, CallingConvention = C)] internal static extern int lmx_loader_check();
+    [DllImport(Lib, CallingConvention = C)] internal static extern int lmx_loader_list(
+        byte[]? folder, int online, int consent, [Out] byte[]? buffer, nuint capacity, out nuint required);
+    [DllImport(Lib, CallingConvention = C)] internal static extern int lmx_loader_install(
+        byte[] selection, byte[]? folder, int online, int consent, out nuint completed);
     [DllImport(Lib, CallingConvention = C)] internal static extern int lmx_loader_apply(
         byte[] action, byte[]? name, byte[]? version, byte[]? folder, int online, int consent);
 }

@@ -60,7 +60,7 @@ def generate():
         jl += [f'{name}(lib{argnames}) =',
                f'    ccall(dlsym(lib, :{name}), {julia(result)}, ({types}){argnames})']
     expected = re.findall(r'^\s*(lmx_\w+);?$', EXPORTS.read_text(encoding='utf8'), re.M)
-    if sorted(names) != sorted(expected) or len(set(names)) != 34:
+    if sorted(names) != sorted(expected) or len(set(names)) != 36:
         raise ValueError('Check exported ABI against both headers')
     yield 'php/abi.h', c
     yield 'luajit/lmx_abi.lua', ['-- ' + header, 'return [[', *c[1:], ']]']

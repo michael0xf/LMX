@@ -1,0 +1,157 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<sys/stat.h>"
+include: "<miniz.h>"
+include: "<cJSON.h>"
+include: "<openssl/sha.h>"
+
+# Produce unsigned rows and payloads only. No network or publishing key.
+LibraryModules:
+    State:
+        source :@char 0
+        zip :@c.mz_zip_archive 0
+        packed :int 0
+        version :@char 0
+        platform :@char 0
+        base :@char 0
+        data :@byte 0
+        size :size_t 0
+        rows :@c.FILE 0
+        sums :@c.FILE 0
+    ---
+    guard:
+        ok :int
+        detail :@char
+        check:
+            if: ok = 0
+                c.fprintf(c.stderr "Library catalogue failed at %s\n" detail)
+                c.exit(1)
+    argument:
+        key :@char
+        return: @char
+        read:
+            value :@char c.getenv(key)
+            guard\check(value != 0 && value[0] != 0 key)
+            return: value
+    token:
+        text :@char
+        return: int
+        valid:
+            n :size_t c.strlen(text)
+            return: n > 0U && n <= 96U && c.strchr("+-_." text[0]) = 0 && text[n - 1U] != '.' && c.strstr(text "..") = 0 && c.strspn(text "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-+._") = n
+    # Only literal names from tools/full/archives.txt can become output files.
+    # Check for duplicate ZIP members before accepting a path.
+    input:
+        name :@char
+        load:
+            path :[4096]char
+            if: State\packed
+                guard\check(c.snprintf(@path[0] 4096U "LMX/abi/full/%s" name) < 4096 name)
+                item :[512]char
+                index :int -1
+                i :int 0
+                total :int (cast: (int) c.mz_zip_reader_get_num_files(State\zip))
+                while: i < total
+                    if: c.mz_zip_reader_get_filename(State\zip i @item[0] 512U) > 0U && c.strcmp(@item[0] @path[0]) = 0
+                        guard\check(index < 0 name)
+                        index := i
+                    i += 1
+                info :c.mz_zip_archive_file_stat sys.c\zero(c.mz_zip_archive_file_stat)
+                guard\check(index >= 0 && c.mz_zip_reader_file_stat(State\zip index @info) && info\m_uncomp_size > 0U && info\m_uncomp_size <= 67108864U name)
+                State\size := (cast: (size_t) info\m_uncomp_size)
+                guard\check(c.mz_zip_reader_extract_to_mem(State\zip index State\data State\size 0U) name)
+            else:
+                guard\check(c.snprintf(@path[0] 4096U "%s/%s" State\source name) < 4096 name)
+                file :@c.FILE c.fopen(@path[0] "rb")
+                guard\check(file != 0 name)
+                State\size := c.fread(State\data 1U 67108865U file)
+                guard\check(State\size > 0U && State\size <= 67108864U && c.ferror(file) = 0 && c.fclose(file) = 0 name)
+            State\data[State\size] := 0
+    archive:
+        name :@char
+        emit:
+            size :size_t c.strlen(name)
+            guard\check(token\valid(name) && size > 2U && c.strcmp(name + size - 2U ".a") = 0 name)
+            input\load(name)
+            guard\check(State\size > 8U && c.memcmp(State\data "!<arch>\n" 8U) = 0 name)
+            path :[512]char
+            c.snprintf(@path[0] 512U "libraries/%s/%s/%s" State\platform State\version name)
+            file :@c.FILE c.fopen(@path[0] "wbx")
+            guard\check(file != 0 && c.fwrite(State\data 1U State\size file) = State\size && c.fclose(file) = 0 name)
+            digest :[32]byte
+            hex :[65]char
+            guard\check(c.SHA256(State\data State\size @digest[0]) != 0 name)
+            i :int 0
+            while: i < 32
+                c.snprintf(@hex[2 * i] 3U "%02x" (cast: (uint32_t) digest[i]))
+                i += 1
+            c.fprintf(State\sums "%s  %s\n" @hex[0] @path[0])
+            c.fprintf(State\rows "    module:\n        name: \"%.*s\"\n        version: \"%s\"\n" (cast: (int) size - 2) name State\version)
+            c.fprintf(State\rows "        kind: \"c99\"\n        platform: \"%s\"\n        needs: \"-\"\n        bytes: %zu\n" State\platform State\size)
+            c.fprintf(State\rows "        path: \"%s\"\n        primary: \"%s/%s\"\n        mirror: \"-\"\n" @path[0] State\base @path[0])
+            c.fprintf(State\rows "        sha256: \"%s\"\n        license: \"See LMX Full licenses/NOTICES.txt\"\n" @hex[0])
+            c.fprintf(State\rows "        archive: \"file\"\n        entry: \"%s\"\n" name)
+            guard\check(c.ferror(State\sums) = 0 && c.ferror(State\rows) = 0 name)
+    start:
+        return: int
+        run:
+            State\source := c.realpath(argument\read("LMX_INPUT") 0)
+            guard\check(State\source != 0 "LMX_INPUT")
+            State\version := argument\read("LMX_VERSION")
+            State\platform := argument\read("LMX_PLATFORM")
+            State\base := argument\read("LMX_BASE_URL")
+            serial :@char argument\read("LMX_SERIAL")
+            date :@char argument\read("LMX_DATE")
+            guard\check(token\valid(State\version) "LMX_VERSION")
+            guard\check(c.strcmp(State\platform "linux-x86_64-gnu") = 0 "LMX_PLATFORM")
+            guard\check(c.strncmp(State\base "https://" 8U) = 0 && c.strlen(State\base) <= 1536U && State\base[8] != '/' && State\base[c.strlen(State\base) - 1U] != '/' && c.strpbrk(State\base " \"\t\r\n?#") = 0 "LMX_BASE_URL")
+            guard\check(serial[0] != '0' && c.strlen(serial) <= 9U && c.strspn(serial "0123456789") = c.strlen(serial) "LMX_SERIAL")
+            guard\check(c.strlen(date) = 10U && date[4] = '-' && date[7] = '-' && c.strspn(date "0123456789-") = 10U "LMX_DATE")
+            inventory :@c.FILE c.fopen("tools/full/archives.txt" "rb")
+            guard\check(inventory != 0 "tools/full/archives.txt")
+            zip :c.mz_zip_archive sys.c\zero(c.mz_zip_archive)
+            State\zip := @zip
+            State\packed := c.mz_zip_reader_init_file(State\zip State\source 0U)
+            State\data := (cast: (@byte) c.malloc(67108865U))
+            guard\check(State\data != 0 "archive buffer")
+            input\load("contents.json")
+            meta :@c.cJSON c.cJSON_Parse((cast: (@char) State\data))
+            target :@char c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(meta "target"))
+            present :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(meta "present")
+            missing :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(meta "missing")
+            guard\check(target != 0 && c.strcmp(target "linux-x86_64") = 0 && c.cJSON_IsArray(present) && c.cJSON_IsArray(missing) && c.cJSON_GetArraySize(missing) = 0 "contents.json")
+            out :@char argument\read("LMX_OUTPUT")
+            guard\check(c.mkdir(out 448) = 0 && c.chdir(out) = 0 out)
+            parent :[512]char
+            c.snprintf(@parent[0] 512U "libraries/%s" State\platform)
+            guard\check(c.mkdir("libraries" 448) = 0 && c.mkdir(@parent[0] 448) = 0 out)
+            c.snprintf(@parent[0] 512U "libraries/%s/%s" State\platform State\version)
+            guard\check(c.mkdir(@parent[0] 448) = 0 out)
+            State\rows := c.fopen("rows.partial" "w+b")
+            State\sums := c.fopen("SHA256SUMS" "wb")
+            guard\check(State\rows != 0 && State\sums != 0 out)
+            name :[128]char
+            count :int 0
+            while: c.fgets(@name[0] 128 inventory) != 0
+                end :size_t c.strcspn(@name[0] "\r\n")
+                name[end] := 0
+                item :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(present count))
+                guard\check(item != 0 && c.strcmp(item @name[0]) = 0 && count < 1024 "archive inventory")
+                archive\emit(@name[0])
+                count += 1
+            guard\check(count > 0 && count = c.cJSON_GetArraySize(present) && c.ferror(inventory) = 0 && c.fclose(inventory) = 0 "archive inventory")
+            c.cJSON_Delete(meta)
+            if: State\packed
+                guard\check(c.mz_zip_reader_end(State\zip) State\source)
+            c.free(State\source)
+            guard\check(c.fclose(State\sums) = 0 && c.fflush(State\rows) = 0 && c.fseek(State\rows 0 c.SEEK_SET) = 0 out)
+            body :@c.FILE c.fopen("body.partial" "wb")
+            guard\check(body != 0 && c.fprintf(body "catalogue:\n    format: 1\n    serial: %s\n    date: \"%s\"\n" serial date) > 0 out)
+            n :size_t c.fread(State\data 1U 1048576U State\rows)
+            guard\check(c.ferror(State\rows) = 0 && c.fclose(State\rows) = 0 && c.ftell(body) + n + 139U <= 1048576U "catalogue size")
+            guard\check(c.fwrite(State\data 1U n body) = n && c.fclose(body) = 0 && c.rename("rows.partial" "modules.rows") = 0 && c.rename("body.partial" "modules.unsigned") = 0 out)
+            c.free(State\data)
+            c.printf("Prepared %d static archives for %s %s\n" count State\platform State\version)
+            return: 0

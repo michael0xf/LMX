@@ -154,6 +154,19 @@ public:
     }
 };
 inline int loader_check() { return lmx_loader_check(); }
+inline std::string loader_list(const char *folder = nullptr, bool online = false, bool consent = false) {
+    size_t size = 0;
+    int status = lmx_loader_list(folder, online, consent, nullptr, 0, &size);
+    if (status || !size) throw error(LMX_IO, "Cannot read module catalogue");
+    std::vector<char> bytes(size);
+    status = lmx_loader_list(folder, 0, 0, bytes.data(), bytes.size(), &size);
+    if (status || !size) throw error(LMX_IO, "Cannot retrieve module catalogue");
+    return std::string(bytes.data(), size - 1);
+}
+inline int loader_install(const std::string& selection, size_t& completed, const char *folder = nullptr,
+                          bool online = false, bool consent = false) {
+    return lmx_loader_install(detail::name(selection), folder, online, consent, &completed);
+}
 inline int loader_apply(const std::string& action, const char *name = nullptr,
                         const char *version = nullptr, const char *folder = nullptr,
                         bool online = false, bool consent = false) {

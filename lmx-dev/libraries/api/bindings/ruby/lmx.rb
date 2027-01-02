@@ -99,6 +99,23 @@ module LMX
     end
 
     def loader_check = @api.lmx_loader_check
+    def loader_list(folder: nil, online: false, consent: false)
+      path = folder.nil? ? 0 : Types.key(folder)
+      required = [0].pack('J')
+      rc = @api.lmx_loader_list(path, online.equal?(true) ? 1 : 0, consent.equal?(true) ? 1 : 0, 0, 0, required)
+      n = required.unpack1('J')
+      raise Error.new(14, 'Cannot read module catalogue') unless rc.zero? && n.positive?
+      bytes = "\0".b * n
+      rc = @api.lmx_loader_list(path, 0, 0, bytes, n, required)
+      raise Error.new(14, 'Cannot retrieve module catalogue') unless rc.zero?
+      bytes.byteslice(0, required.unpack1('J') - 1).force_encoding(Encoding::UTF_8)
+    end
+    def loader_install(selection, folder: nil, online: false, consent: false)
+      completed = [0].pack('J')
+      rc = @api.lmx_loader_install(Types.key(selection), folder.nil? ? 0 : Types.key(folder),
+                                   online.equal?(true) ? 1 : 0, consent.equal?(true) ? 1 : 0, completed)
+      [rc, completed.unpack1('J')]
+    end
     def loader_apply(action, name: nil, version: nil, folder: nil, online: false, consent: false)
       args = [name, version, folder].map { |s| s.nil? ? 0 : Types.key(s) }
       @api.lmx_loader_apply(Types.key(action), *args, online.equal?(true) ? 1 : 0, consent.equal?(true) ? 1 : 0)

@@ -149,6 +149,29 @@ final class Context {
           _ptr, _name(a, operation), _borrow(input), _borrow(options))));
 
   int loaderCheck() => _api.lmx_loader_check();
+  String loaderList({String? folder, bool online = false, bool consent = false}) =>
+      using((a) {
+        final path = _name(a, folder);
+        final n = a<Size>();
+        final rc = _api.lmx_loader_list(
+            path, online ? 1 : 0, consent ? 1 : 0, nullptr, 0, n);
+        if (rc != 0 || n.value == 0) {
+          throw const LmxException(14, 'Cannot read module catalogue');
+        }
+        final bytes = a<Uint8>(n.value);
+        if (_api.lmx_loader_list(path, 0, 0, bytes.cast(), n.value, n) != 0) {
+          throw const LmxException(14, 'Cannot retrieve module catalogue');
+        }
+        return utf8.decode(bytes.asTypedList(n.value - 1));
+      });
+  ({int status, int completed}) loaderInstall(String selection,
+          {String? folder, bool online = false, bool consent = false}) =>
+      using((a) {
+        final completed = a<Size>();
+        final status = _api.lmx_loader_install(_name(a, selection),
+            _name(a, folder), online ? 1 : 0, consent ? 1 : 0, completed);
+        return (status: status, completed: completed.value);
+      });
   int loaderApply(String action,
           {String? name,
           String? version,

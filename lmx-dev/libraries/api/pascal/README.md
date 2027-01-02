@@ -1,6 +1,6 @@
 # Free Pascal · ABI 1
 
-The unit declares all 34 C entry points using cdecl and the target C types.
+The unit declares the C entry points in exports.txt using cdecl and the target C types.
 For Windows use a Win32 compiler with the 32-bit DLL. In the extracted SDK
 root, run
 

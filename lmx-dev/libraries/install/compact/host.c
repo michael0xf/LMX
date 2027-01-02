@@ -7,11 +7,17 @@
 struct li_request {
     const char *args[4];
     int online, consent;
+    void *buffer;
+    size_t capacity, *result;
 };
 static __thread const struct li_request *li_current;
 static char *li_arg(int n) { return (char *)li_current->args[n]; }
 static int li_online(void) { return li_current->online; }
 static int li_consent(void) { return li_current->consent; }
+static int li_structured(void) { return li_current && li_current->result != NULL; }
+static char *li_buffer(void) { return (char *)li_current->buffer; }
+static size_t li_capacity(void) { return li_current->capacity; }
+static void li_result(size_t n) { *li_current->result = n; }
 
 /* The root, its children and the LMX TLS block belong to a context.
    The view of an active host call belongs only to its calling OS thread. */
@@ -60,7 +66,7 @@ static int li_call(const struct li_request *request)
 {
     char *args[] = {"lmx-loader", NULL};
     int result;
-    if (!li_tls_ready || ak_get()) return 2;
+    if (!li_tls_ready || li_current || ak_get()) return 2;
     li_current = request;
     result = li_generated_main(1, args);
     li_current = NULL;
@@ -70,15 +76,41 @@ static int li_call(const struct li_request *request)
 
 int lmx_loader_check(void)
 {
-    const struct li_request request = {{NULL, NULL, NULL, NULL}, 0, 0};
+    const struct li_request request = {0};
     return li_call(&request);
 }
 
 int lmx_loader_apply(const char *action, const char *name, const char *version,
                      const char *folder, int online, int consent)
 {
-    const struct li_request request = {{action, name, version, folder}, online, consent};
+    const struct li_request request = {{action, name, version, folder}, online, consent, NULL, 0, NULL};
     if (!action) return 2;
+    return li_call(&request);
+}
+
+int lmx_loader_list(const char *folder, int online, int consent,
+                    void *buffer, size_t capacity, size_t *required)
+{
+    const struct li_request request = {{"list", NULL, NULL, folder}, online, consent,
+                                       buffer, capacity, required};
+    int rc;
+    if (!required) return 2;
+    *required = 0;
+    if (!buffer && capacity) return 2;
+    if (capacity) ((char *)buffer)[0] = 0;
+    rc = li_call(&request);
+    if (rc) return rc;
+    return buffer && capacity < *required ? 1 : 0;
+}
+
+int lmx_loader_install(const char *selection, const char *folder,
+                       int online, int consent, size_t *completed)
+{
+    const struct li_request request = {{"add", selection, NULL, folder}, online, consent,
+                                       NULL, 0, completed};
+    if (!completed) return 2;
+    *completed = 0;
+    if (!selection || !*selection || !consent) return 2;
     return li_call(&request);
 }
 

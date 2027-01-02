@@ -45,6 +45,12 @@ loader:
             version :@char 0
             dest :@char 0
             target :@char 0
+            # Explicit API calls use a caller-owned output buffer or selection.
+            structured :int 0
+            buffer :@char 0
+            capacity :size_t 0U
+            result :size_t 0U
+            selection :@char 0
     ---
     word:
         s :@char
@@ -281,7 +287,8 @@ loader:
                     c.fputs("Cannot save the signed list.\n" c.stderr)
                     dispose\clear(book)
                     return: 0
-            c.printf("List %s / %d from %s, target %s\n" book\date book\serial book\source c.LI_PLATFORM)
+            if: req\structured = 0
+                c.printf("List %s / %d from %s, target %s\n" book\date book\serial book\source c.LI_PLATFORM)
             return: book
     eligible:
         r :@Row
@@ -562,10 +569,14 @@ loader:
                 return: 0
             label :[200]char
             c.snprintf(@label[0] 200U "%s@%s" r\name r\version)
-            installedPath :@char c.li_app(req\root @label[0] r\binary r\hash)
+            installedPath :@char c.li_receipt(req\root @label[0] r\binary r\hash)
             if: installedPath = 0
                 c.fprintf(c.stderr "Existing %s does not match the signed list or its entry is missing.\n" r\name)
                 return: -1
+            if: req\structured
+                matches :int c.strcmp(r\archive "file") != 0 || digest\check(r installedPath 0)
+                c.free(installedPath)
+                return: matches
             if: c.strcmp(r\name "gcc") = 0
                 c.printf("Use installed GCC: %s\n" installedPath)
             else:
@@ -581,7 +592,7 @@ loader:
         return: int
         add:
             r :@Row wanted
-            if: req\target = 0 && c.strcmp(wanted\name "gcc") = 0 && c.strcmp(wanted\kind "tool") = 0
+            if: req\structured = 0 && req\target = 0 && c.strcmp(wanted\name "gcc") = 0 && c.strcmp(wanted\kind "tool") = 0
                 dependency :[200]char
                 c.snprintf(@dependency[0] 200U "gcc@%s" wanted\version)
                 items :@@ book\rows
@@ -604,7 +615,7 @@ loader:
             gccDest :[4096]char
             gccStage :[4096]char
             haveTool :int 0
-            if: c.strcmp(r\name "lmx-tool") = 0 && c.strcmp(r\kind "app") = 0 && c.strncmp(r\needs "gcc@" 4U) = 0
+            if: req\structured = 0 && c.strcmp(r\name "lmx-tool") = 0 && c.strcmp(r\kind "app") = 0 && c.strncmp(r\needs "gcc@" 4U) = 0
                 version :@char r\needs + 4
                 if: word\valid(version) = 0 || c.li_join(@gccDest[0] req\root r\needs) = 0
                     return: 0
@@ -627,9 +638,12 @@ loader:
                 if: haveTool && haveGcc
                     return: 1
             else:
-                delivery\plan(req r req\dest)
+                if: req\structured = 0
+                    delivery\plan(req r req\dest)
                 if: dependencies\check(req r\needs) = 0
                     return: 0
+                if: req\structured && c.li_kind(req\dest) != 0
+                    return: delivery\present(req r req\dest) = 1
             if: req\yes = 0
                 c.puts("Add --yes to install.")
                 return: 1
@@ -653,6 +667,130 @@ loader:
             if: haveTool = 0
                 c.printf("Installed %s %s at %s/%s\n" r\name r\version req\dest r\binary)
             return: 1
+    # Catalogue fields cannot contain tabs or newlines. Measure and write
+    # the same representation without allocating a second catalogue.
+    output:
+        req :@Request
+        text :@char
+        put:
+            n :size_t c.strlen(text)
+            if: req\result + n < req\capacity
+                c.memcpy(req\buffer + req\result text n)
+            req\result += n
+    report:
+        req :@Request
+        book :@Index
+        write:
+            i :int 0
+            items :@@ book\rows
+            while: i < book\count
+                r :@Row (cast: (@Row) items[i])
+                number :[32]char
+                c.snprintf(@number[0] 32U "%d" (cast: int r\bytes))
+                output\put(req r\name)
+                output\put(req "@")
+                output\put(req r\platform)
+                output\put(req "\t")
+                output\put(req r\version)
+                output\put(req "\t")
+                output\put(req r\kind)
+                output\put(req "\t")
+                output\put(req @number[0])
+                output\put(req "\t")
+                output\put(req r\needs)
+                output\put(req "\t")
+                output\put(req r\license)
+                output\put(req "\t")
+                output\put(req r\hash)
+                output\put(req "\t")
+                output\put(req r\binary)
+                if: c.strcmp(r\platform c.LI_PLATFORM) = 0 || c.strcmp(r\platform "any") = 0
+                    output\put(req "\t1\n")
+                else:
+                    output\put(req "\t0\n")
+                i += 1
+            if: req\capacity != 0U
+                dest :@char req\buffer
+                if: req\result < req\capacity
+                    dest[req\result] := 0
+                else:
+                    dest[0] := 0
+            req\result += 1U
+    # Match the entire request against one verified snapshot under the
+    # installation lock. A bad selector must not start a partial download.
+    batch:
+        req :@Request
+        book :@Index
+        line :@char
+        chosen :@@
+        return: int
+        install:
+            count :int 0
+            base :[97]char
+            while: line[0] != 0
+                if: count >= book\count
+                    return: 0
+                nextLine :@char c.strchr(line 10)
+                if: nextLine != 0
+                    nextLine[0] := 0
+                tab :@char c.strchr(line 9)
+                if: tab = 0
+                    return: 0
+                tab[0] := 0
+                req\name := line
+                req\version := tab + 1
+                req\target := 0
+                if: selector\parse(req @base[0]) = 0
+                    return: 0
+                r :@Row select\find(req\name req\version book req\target)
+                if: r = 0
+                    c.fprintf(c.stderr "Unknown module %s %s.\n" line req\version)
+                    return: 0
+                j :int 0
+                while: j < count
+                    prior :@Row (cast: (@Row) chosen[j])
+                    if: prior = r
+                        return: 0
+                    if: c.strcmp(prior\name r\name) = 0 && c.strcmp(prior\version r\version) = 0
+                        if: (c.strcmp(prior\platform "any") = 0 || c.strcmp(prior\platform c.LI_PLATFORM) = 0) && (c.strcmp(r\platform "any") = 0 || c.strcmp(r\platform c.LI_PLATFORM) = 0)
+                            return: 0
+                    j += 1
+                chosen[count] := r
+                count += 1
+                if: nextLine = 0
+                    break
+                line := nextLine + 1
+            root :@char req\root
+            scoped :[4096]char
+            label :[200]char
+            i :int 0
+            while: i < count
+                item :@Row (cast: (@Row) chosen[i])
+                req\root := root
+                req\target := item\platform
+                c.snprintf(@label[0] 200U "%s@%s" item\name item\version)
+                if: storage\choose(req @scoped[0] 1) = 0 || c.li_join(req\dest req\root @label[0]) = 0 || publish\add(req book item) = 0
+                    return: 0
+                i += 1
+                req\result += 1U
+            return: count > 0
+    requested:
+        req :@Request
+        book :@Index
+        return: int
+        perform:
+            if: req\selection = 0
+                report\write(req book)
+                return: 1
+            # At most 1024 rows, each with three 96-byte tokens, @, tab and LF.
+            if: req\yes = 0 || c.strlen(req\selection) > 297984U
+                return: 0
+            copy :@char c.strdup(req\selection)
+            chosen :@@ (cast: (@@) c.calloc((cast: size_t book\count) sizeof(@)))
+            ok :int copy != 0 && chosen != 0 && batch\install(req book copy chosen)
+            c.free(chosen)
+            c.free(copy)
+            return: ok
     operation:
         req :@Request
         return: int
@@ -679,6 +817,10 @@ loader:
             book :@Index lists\choose(req)
             if: book = 0
                 return: 0
+            if: req\structured
+                success :int requested\perform(req book)
+                dispose\clear(book)
+                return: success
             r :@Row select\find(req\name req\version book req\target)
             ok :int 1
             if: req\name != 0
@@ -760,7 +902,7 @@ loader:
             if: c.li_join(req\temp req\root ".busy") = 0 || c.li_join(req\cache req\root "modules.v2.lmx") = 0 || c.li_mkdir(req\temp) = 0
                 c.fputs("Another installation is in progress or the working folder is unavailable.\n" c.stderr)
                 return: 0
-            if: req\online && req\yes = 0 && req\name = 0
+            if: req\structured = 0 && req\online && req\yes = 0 && req\name = 0
                 c.printf("With --yes: try %s then %s (up to 1048576 bytes per list) for %s\n" c.LI_GITHUB c.LI_GITLAB req\cache)
             ok :int operation\perform(req)
             if: c.li_remove(req\temp) = 0
@@ -776,6 +918,11 @@ loader:
             if: selector\parse(req @base[0]) = 0 || crypto.sodium\start\init() < 0 || loader\session\doWork(req) = 0
                 return: 2
             return: 0
+    request:
+        return: @Request
+        create:
+            value :@Request (merge(@Request ()))
+            return: value
     embedded:
         cmd :@char
         moduleName :@char
@@ -793,7 +940,7 @@ loader:
             else:
                 if: (c.strcmp(cmd "add") != 0 && c.strcmp(cmd "remove") != 0) || moduleName = 0 || revision = 0
                     return: 2
-            req :@Request (merge(@Request ()))
+            req :@Request request\create()
             if: req = 0
                 return: 2
             req\command := cmd
@@ -822,7 +969,7 @@ loader:
                 result :int c.li_run(path (n - 5U) (words + 5))
                 c.free(path)
                 return: result
-            req :@Request (merge(@Request ()))
+            req :@Request request\create()
             if: req = 0 || options\parse(req words n) = 0
                 usage\show()
                 return: 2

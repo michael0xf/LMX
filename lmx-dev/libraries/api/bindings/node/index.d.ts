@@ -23,6 +23,9 @@ export class Context {
     bytes(b: Uint8Array): Value;
     do(name: string, value?: Value | null, options?: Value | null): Value;
     loaderCheck(): number;
+    loaderList(folder?: string | null, online?: boolean, consent?: boolean): string;
+    loaderInstall(selection: string, folder?: string | null, online?: boolean,
+                  consent?: boolean): {status: number, completed: number};
     loaderApply(action: string, name?: string | null, version?: string | null, folder?: string | null,
                 online?: boolean, consent?: boolean): number;
 }

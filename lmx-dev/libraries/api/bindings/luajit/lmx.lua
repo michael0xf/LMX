@@ -97,6 +97,20 @@ function Context:operation(name, input, options)
     return owned(self, self.lib.lmx_do(ctx(self), key(name), optional(self, input), optional(self, options)))
 end
 function Context:loader_check() return self.lib.lmx_loader_check() end
+function Context:loader_list(folder, online, consent)
+    local path, n = folder and key(folder), ffi.new("size_t[1]")
+    local rc = self.lib.lmx_loader_list(path, online == true and 1 or 0, consent == true and 1 or 0, nil, 0, n)
+    assert(rc == 0 and n[0] > 0, "Cannot read module catalogue")
+    local bytes = ffi.new("char[?]", tonumber(n[0]))
+    assert(self.lib.lmx_loader_list(path, 0, 0, bytes, n[0], n) == 0, "Cannot retrieve module catalogue")
+    return ffi.string(bytes, tonumber(n[0]) - 1)
+end
+function Context:loader_install(selection, folder, online, consent)
+    local completed = ffi.new("size_t[1]")
+    local rc = self.lib.lmx_loader_install(key(selection), folder and key(folder),
+        online == true and 1 or 0, consent == true and 1 or 0, completed)
+    return rc, tonumber(completed[0])
+end
 function Context:loader_apply(action, name, version, folder, online, consent)
     return self.lib.lmx_loader_apply(key(action), name and key(name), version and key(version),
         folder and key(folder), online == true and 1 or 0, consent == true and 1 or 0)

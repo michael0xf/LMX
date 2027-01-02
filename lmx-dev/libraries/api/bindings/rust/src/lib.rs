@@ -291,6 +291,55 @@ pub fn loader_check() -> c_int {
     let _guard = LOADER.lock().unwrap_or_else(|e| e.into_inner());
     unsafe { ffi::lmx_loader_check() }
 }
+/// Return the status and required bytes including NUL. Pass an empty slice to measure.
+pub fn loader_list(
+    buffer: &mut [u8],
+    folder: Option<&str>,
+    online: bool,
+    consent: bool,
+) -> Result<(c_int, usize)> {
+    let f = folder.map(name).transpose()?;
+    let ptr = if buffer.is_empty() {
+        null_mut()
+    } else {
+        buffer.as_mut_ptr().cast()
+    };
+    let mut required = 0;
+    let _guard = LOADER.lock().unwrap_or_else(|e| e.into_inner());
+    let status = unsafe {
+        ffi::lmx_loader_list(
+            optional(&f),
+            online.into(),
+            consent.into(),
+            ptr,
+            buffer.len(),
+            &mut required,
+        )
+    };
+    Ok((status, required))
+}
+/// Return the status and completed count, including partial success on error.
+pub fn loader_install(
+    selection: &str,
+    folder: Option<&str>,
+    online: bool,
+    consent: bool,
+) -> Result<(c_int, usize)> {
+    let s = name(selection)?;
+    let f = folder.map(name).transpose()?;
+    let mut completed = 0;
+    let _guard = LOADER.lock().unwrap_or_else(|e| e.into_inner());
+    let status = unsafe {
+        ffi::lmx_loader_install(
+            s.as_ptr(),
+            optional(&f),
+            online.into(),
+            consent.into(),
+            &mut completed,
+        )
+    };
+    Ok((status, completed))
+}
 pub fn loader_apply(
     action: &str,
     package: Option<&str>,

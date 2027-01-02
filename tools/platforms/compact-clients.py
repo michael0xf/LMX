@@ -51,9 +51,20 @@ def package(path, version, out):
             check(not name.lower().endswith(('.sqlite', '.db', 'lmx.lmx')), name)
             source[name] = (archive.read(item), (item.external_attr >> 16) & 0o111)
     api = Path(__file__).resolve().parents[2] / 'lmx-dev/libraries/api'
+    exports = source['exports.txt'][0].decode('ascii').splitlines()
+    old = {'lmx_loader_check', 'lmx_loader_apply'}
+    current = old | {'lmx_loader_list', 'lmx_loader_install'}
+    header = source['lmx_loader.h'][0].decode()
+    loader = set(re.findall(r'^LI_API int (lmx_loader_\w+)\(', header, re.M))
+    check(loader in (old, current) and len(exports) == 32 + len(loader)
+          and exports == sorted(set(exports)) and loader <= set(exports), 'ABI 1')
     if not rv:
         for leaf in ('lmx.pas', 'checkpas.pas', 'nt4rtl.py', 'README.md'):
-            source['pascal/' + leaf] = (api.joinpath('pascal', leaf).read_bytes(), False)
+            payload = api.joinpath('pascal', leaf).read_bytes()
+            if leaf == 'lmx.pas' and loader == old:
+                # Do not promise the added loader entry points with an older DLL.
+                payload = re.sub(rb'^function lmx_loader_(?:list|install)\(.*\n', b'', payload, flags=re.M)
+            source['pascal/' + leaf] = (payload, False)
         for leaf in ('check_abi.py', 'cpp/check.cpp'):
             source['bindings/' + leaf] = (api.joinpath('bindings', leaf).read_bytes(), False)
     if rv:
@@ -63,7 +74,6 @@ def package(path, version, out):
     for name in (lib, cli, gui, 'lmx.h', 'lmx_loader.h', 'bindings/files.txt', 'lmx/_api.py',
                  'bindings/cpp/lmx.hpp', 'fortran/lmx.f90', 'check.c', 'example.py'):
         check(name in source, name)
-    check(len(set(source['exports.txt'][0].splitlines())) == 34, 'ABI 1')
     for leaf in source['bindings/files.txt'][0].decode().splitlines():
         check('bindings/' + leaf in source, leaf)
     guide = source['bindings/README.md'][0].decode()

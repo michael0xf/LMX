@@ -67,3 +67,7 @@ lmx_loader_check(lib) =
     ccall(dlsym(lib, :lmx_loader_check), Cint, ())
 lmx_loader_apply(lib, a0, a1, a2, a3, a4, a5) =
     ccall(dlsym(lib, :lmx_loader_apply), Cint, (Cstring, Cstring, Cstring, Cstring, Cint, Cint), a0, a1, a2, a3, a4, a5)
+lmx_loader_list(lib, a0, a1, a2, a3, a4, a5) =
+    ccall(dlsym(lib, :lmx_loader_list), Cint, (Cstring, Cint, Cint, Ptr{Cvoid}, Csize_t, Ref{Csize_t}), a0, a1, a2, a3, a4, a5)
+lmx_loader_install(lib, a0, a1, a2, a3, a4) =
+    ccall(dlsym(lib, :lmx_loader_install), Cint, (Cstring, Cstring, Cint, Cint, Ref{Csize_t}), a0, a1, a2, a3, a4)

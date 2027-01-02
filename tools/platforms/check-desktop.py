@@ -133,7 +133,17 @@ def check(path):
                 # Binutils 2.44 also prints the base ordinal and a hexadecimal hint.
                 row = r"^\s*\[\s*\d+\]\s+(?:\+base\[\s*\d+\]\s+[0-9a-fA-F]+\s+)?(lmx_\w+)\s*$"
                 exports = set(re.findall(row, output, re.M))
-                if len(exports) != 34 or exports != set(public):
+                old = {"lmx_loader_check", "lmx_loader_apply"}
+                current = old | {"lmx_loader_list", "lmx_loader_install"}
+                header = str(parent/"lmx_loader.h")
+                if header in members:
+                    loader = set(re.findall(r"^LI_API int (lmx_loader_\w+)\(",
+                                            archive.read(header).decode(), re.M))
+                else:
+                    # The NT Full 198 r34 archive shipped no ABI headers.
+                    loader = old if nt_dual and "-r34-" in path.name and len(public) == 34 else current
+                if (loader not in (old, current) or len(exports) != 32 + len(loader)
+                        or sorted(exports) != public or not loader <= exports):
                     missing.append(f"{library} does not export the ABI 1 interface")
             for name in needs:
                 local = (parent / name.removeprefix("@loader_path/")).as_posix()

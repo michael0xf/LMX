@@ -109,6 +109,21 @@ class Context {
     return owned(this, this[state].api.lmx_do(open(this), key(name), optional(this, value), optional(this, options)));
   }
   loaderCheck() { return this[state].api.lmx_loader_check(); }
+  loaderList(folder = null, online = false, consent = false) {
+    const api = this[state].api, path = folder === null ? null : key(folder), required = [0];
+    const rc = api.lmx_loader_list(path, online === true ? 1 : 0, consent === true ? 1 : 0, null, 0, required);
+    if (rc || !required[0]) throw new LmxError(14, 'Cannot read module catalogue');
+    const bytes = Buffer.alloc(index(Number(required[0])));
+    if (api.lmx_loader_list(path, 0, 0, bytes, bytes.length, required))
+      throw new LmxError(14, 'Cannot retrieve module catalogue');
+    return bytes.toString('utf8', 0, Number(required[0]) - 1);
+  }
+  loaderInstall(selection, folder = null, online = false, consent = false) {
+    const completed = [0];
+    const status = this[state].api.lmx_loader_install(key(selection), folder === null ? null : key(folder),
+      online === true ? 1 : 0, consent === true ? 1 : 0, completed);
+    return {status, completed: Number(completed[0])};
+  }
   loaderApply(action, name = null, version = null, folder = null, online = false, consent = false) {
     const args = [name, version, folder].map(v => v === null ? null : key(v));
     return this[state].api.lmx_loader_apply(key(action), ...args, online === true ? 1 : 0, consent === true ? 1 : 0);

@@ -21,6 +21,8 @@
     lmx_kind;
     lmx_loader_apply;
     lmx_loader_check;
+    lmx_loader_install;
+    lmx_loader_list;
     lmx_long;
     lmx_message;
     lmx_new;

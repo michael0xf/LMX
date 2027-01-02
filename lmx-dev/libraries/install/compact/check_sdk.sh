@@ -64,7 +64,8 @@ import sys
 
 lib = runpy.run_path('example.py')['load'](sys.argv[1])
 names = Path('exports.txt').read_text(encoding='ascii').splitlines()
-assert len(set(names)) == 34 and lib.lmx_abi() == 1
+assert len(names) == 36 and names == sorted(set(names)) and lib.lmx_abi() == 1
+assert {'lmx_loader_check', 'lmx_loader_apply', 'lmx_loader_list', 'lmx_loader_install'} <= set(names)
 for name in names:
     getattr(lib, name)
 assert not lib.lmx_open(2)
@@ -92,6 +93,22 @@ assert loader.check() == 0
 assert not (sdk / 'data').exists()
 assert loader.apply('list') == 0
 assert (sdk / 'data/modules/modules.v2.lmx').is_file()
+rows = loader.list()
+assert rows and all(len(r) == 9 and '@' in r[0] and r[8] in ('0', '1') for r in rows)
+try:
+    loader.install(rows[0])
+except lmx.ModuleError as failure:
+    assert failure.diagnostic['completed'] == 0
+else:
+    raise AssertionError('Installation without consent was accepted')
+for pair in [('a\nb', '1'), ('a', '1\rb'), ('a', '1\tb'), ('a\0', '1'), ()]:
+    try:
+        loader.install(pair, consent=True)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('Invalid selection was accepted')
+assert not list((sdk / 'data/modules').glob('*@*'))
 assert not (sdk / 'data/modules/.busy').exists()
 assert not Path('data').exists()
 assert not (Path.home() / '.lmx-modules').exists()
@@ -101,4 +118,4 @@ with lmx.Context() as c, c.read(b'count: 0\n') as document:
     document['count'] += 1
     assert document.dump_bytes() == data
 PY
-echo 'PASS: ABI 1, 34 exports, C90/C17/C++, ctypes and the lmx package agree, count reads back as 1.'
+echo 'PASS: ABI 1, 36 exports, C90/C17/C++, ctypes and the lmx package agree, count reads back as 1.'

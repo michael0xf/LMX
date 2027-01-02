@@ -399,6 +399,52 @@ func (v *Value) Invoke(args []*Value, named *Value) (*Value, error) {
 var loader sync.Mutex
 
 func LoaderCheck() int { loader.Lock(); defer loader.Unlock(); return int(C.lmx_loader_check()) }
+
+// LoaderList returns the required byte count including NUL and the loader status.
+// Pass nil to measure, then read the local catalogue with online set to false.
+func LoaderList(buffer []byte, folder *string, online, consent bool) (uint, int, error) {
+	var path *C.char
+	if folder != nil {
+		p, err := cstr(*folder)
+		if err != nil {
+			return 0, 0, err
+		}
+		path = p
+		defer C.free(unsafe.Pointer(path))
+	}
+	var data unsafe.Pointer
+	if len(buffer) > 0 {
+		data = unsafe.Pointer(unsafe.SliceData(buffer))
+	}
+	var required C.size_t
+	loader.Lock()
+	defer loader.Unlock()
+	status := C.lmx_loader_list(path, flag(online), flag(consent), data, C.size_t(len(buffer)), &required)
+	return uint(required), int(status), nil
+}
+
+// LoaderInstall returns the number of completed entries and the loader status.
+func LoaderInstall(selection string, folder *string, online, consent bool) (uint, int, error) {
+	s, err := cstr(selection)
+	if err != nil {
+		return 0, 0, err
+	}
+	defer C.free(unsafe.Pointer(s))
+	var path *C.char
+	if folder != nil {
+		path, err = cstr(*folder)
+		if err != nil {
+			return 0, 0, err
+		}
+		defer C.free(unsafe.Pointer(path))
+	}
+	var completed C.size_t
+	loader.Lock()
+	defer loader.Unlock()
+	status := C.lmx_loader_install(s, path, flag(online), flag(consent), &completed)
+	return uint(completed), int(status), nil
+}
+
 func LoaderApply(action string, name, version, folder *string, online, consent bool) (int, error) {
 	loader.Lock()
 	defer loader.Unlock()

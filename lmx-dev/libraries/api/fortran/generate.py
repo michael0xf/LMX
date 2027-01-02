@@ -39,8 +39,8 @@ module lmx
             for arg, param in zip(params, names):
                 yield f"      {native(arg[:-len(param)])}, value :: {param}"
             yield f"    end {kind}"
-    if count != 34:
-        raise ValueError(f'Expected 34 functions, got {count}')
+    if count != 36:
+        raise ValueError(f'Expected 36 functions, got {count}')
     yield '  end interface'
     yield 'end module lmx'
 

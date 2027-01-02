@@ -27,7 +27,9 @@ bindings = api/"bindings"
 dll = (args.compact/"lmx.dll").read_bytes()
 if not catalogue or catalogue not in dll or b"windows-i686" not in dll:
     raise SystemExit("Wrong embedded catalogue or platform")
-if len((args.compact/"exports.txt").read_text().splitlines()) != 34:
+exports = (args.compact/"exports.txt").read_text().splitlines()
+expected = re.findall(r"^\s*(lmx_\w+);$", (sdk/"exports.map").read_text(), re.M)
+if len(exports) != 36 or exports != expected:
     raise SystemExit("Incomplete ABI 1 library")
 
 

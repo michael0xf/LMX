@@ -58,6 +58,8 @@ function lmx_do(c: TLmxCtx; op: PAnsiChar; data, options: TLmxVal): TLmxVal; cde
 function lmx_bind(owner: TLmxVal; name: PAnsiChar): TLmxVal; cdecl; external LmxLibrary;
 function lmx_invoke(method: TLmxVal; argc: csize_t; argv: PLmxVal; named: TLmxVal): TLmxVal; cdecl; external LmxLibrary;
 function lmx_loader_check: cint; cdecl; external LmxLibrary;
+function lmx_loader_list(folder: PAnsiChar; online, consent: cint; buffer: Pointer; capacity: csize_t; out required: csize_t): cint; cdecl; external LmxLibrary;
+function lmx_loader_install(selection, folder: PAnsiChar; online, consent: cint; out completed: csize_t): cint; cdecl; external LmxLibrary;
 function lmx_loader_apply(action, name, version, folder: PAnsiChar; online, consent: cint): cint; cdecl; external LmxLibrary;
 
 { Copy a borrowed view before its owner is released. Preserve embedded NULs. }

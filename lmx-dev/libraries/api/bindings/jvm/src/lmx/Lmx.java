@@ -142,6 +142,26 @@ public final class Lmx implements Closeable {
     public int loaderCheck() {
         synchronized (Abi.class) { return api.lmx_loader_check(); }
     }
+    public int loaderList(byte[] buffer, long[] required, String folder, boolean online, boolean consent) {
+        if (required.length == 0) throw new IllegalArgumentException("Missing size output");
+        synchronized (Abi.class) {
+            Length size = new Length();
+            int status = api.lmx_loader_list(cstring(folder), online ? 1 : 0, consent ? 1 : 0,
+                    buffer, new Size(buffer == null ? 0 : buffer.length), size);
+            required[0] = size.value();
+            return status;
+        }
+    }
+    public int loaderInstall(String selection, long[] completed, String folder, boolean online, boolean consent) {
+        if (completed.length == 0) throw new IllegalArgumentException("Missing count output");
+        synchronized (Abi.class) {
+            Length count = new Length();
+            int status = api.lmx_loader_install(cstring(Objects.requireNonNull(selection)),
+                    cstring(folder), online ? 1 : 0, consent ? 1 : 0, count);
+            completed[0] = count.value();
+            return status;
+        }
+    }
     public int loaderApply(String action, String name, String version, String folder,
                            boolean online, boolean consent) {
         synchronized (Abi.class) {

@@ -1,7 +1,7 @@
 # LMX Compact · Embedded ABI 1
 
 Keep the shared library, the three headers and the licenses together. The same
-library supplies the 32 functions in `lmx.h` (ABI 1) and the two loader
+library supplies the 32 functions in `lmx.h` (ABI 1) and the four loader
 functions in `lmx_loader.h`. The complete list is in `exports.txt`.
 
 Run `./check` in the unpacked directory to read a counter and verify the
@@ -143,6 +143,58 @@ It uses the same message API and builds separately from the supplied application
 The library includes the full LMX graph. Call `lmx_loader_check()` to
 verify the built-in list, or `lmx_loader_apply("about", NULL, NULL, NULL, 0, 0)`
 to print the license. Both functions return zero on success.
+
+Use `lmx_loader_list` to obtain the catalogue as data. No module is
+installed by listing it, looking up a name or calling a function.
+`lmx_loader_install` accepts the exact selection made by the host. A
+single row and a group of rows use the same function.
+
+```c
+size_t bytes = 0, completed = 0;
+char *rows;
+int rc = lmx_loader_list(NULL, 0, 0, NULL, 0, &bytes);
+if (rc) return rc;
+rows = malloc(bytes);
+if (!rows) return 2;
+rc = lmx_loader_list(NULL, 0, 0, rows, bytes, &bytes);
+if (!rc) fputs(rows, stdout);
+free(rows);
+if (rc) return rc;
+/* After the host selects toy from a local copy of the repository. */
+return lmx_loader_install("toy@any\t1", folder, 0, 1, &completed);
+```
+
+The list is UTF-8 TSV without a header. Each LF-terminated row contains
+`name@platform`, version, kind, size in bytes, dependencies, license,
+SHA-256, entry path and a local flag (1 for the current target or `any`).
+The size includes the final NUL. A short buffer returns 1 and the new
+size. Other errors return 2. To request an online catalogue refresh, use
+`online=1` and `consent=1` on the size query, then read the accepted cache
+offline. The loader can retain a previously verified list if the refresh fails.
+
+Pass only the first two fields of each chosen row, separated by a tab,
+with LF between pairs. Omitting `@platform` selects a compatible variant.
+The loader validates every pair against one signed catalogue before it
+starts copying. It rejects unknown or repeated selectors. Supply any
+missing dependencies first, in the same selection or a previous call.
+Installation requires consent. HTTPS also requires `online=1`. A local
+folder may contain `modules.lmx` and the payloads under their signed paths.
+
+Each module is published separately. On failure, `completed` counts the
+successful prefix. Retrying accepts matching installed entries and checks
+the bytes of single-file modules again. Installing a static archive leaves
+linking to the application build.
+
+The Python adapter accepts an individual catalogue row or a list of rows.
+
+```python
+loader = lmx.Loader()
+rows = loader.list()
+toy = next(r for r in rows if r[:2] == ("toy@any", "1"))
+loader.install(toy, folder=repository_root, consent=True)
+# For a group chosen by the application, pass the selected rows together.
+# loader.install(selected_rows, folder=media_root, consent=True)
+```
 
 To preview the local list call `lmx_loader_apply("list", NULL, NULL, NULL, 0, 0)`.
 To preview a local installation call `lmx_loader_apply("add", name, version, folder, 0, 0)`.

@@ -35,3 +35,5 @@ lmx_val * lmx_bind(lmx_val *, const char *);
 lmx_val * lmx_invoke(lmx_val *, size_t, lmx_val *const *, lmx_val *);
 int lmx_loader_check(void);
 int lmx_loader_apply(const char *, const char *, const char *, const char *, int, int);
+int lmx_loader_list(const char *, int, int, void *, size_t, size_t *);
+int lmx_loader_install(const char *, const char *, int, int, size_t *);

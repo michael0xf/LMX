@@ -108,4 +108,10 @@ final class _Api {
   late final lmx_loader_apply = _lib.lookupFunction<
       Int Function(Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Int, Int),
       int Function(Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, int, int)>('lmx_loader_apply');
+  late final lmx_loader_list = _lib.lookupFunction<
+      Int Function(Pointer<Utf8>, Int, Int, Ptr, Size, Pointer<Size>),
+      int Function(Pointer<Utf8>, int, int, Ptr, int, Pointer<Size>)>('lmx_loader_list');
+  late final lmx_loader_install = _lib.lookupFunction<
+      Int Function(Pointer<Utf8>, Pointer<Utf8>, Int, Int, Pointer<Size>),
+      int Function(Pointer<Utf8>, Pointer<Utf8>, int, int, Pointer<Size>)>('lmx_loader_install');
 }

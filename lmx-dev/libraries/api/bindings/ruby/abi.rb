@@ -35,5 +35,7 @@ module LMX
     "void * lmx_invoke(void *, size_t, void **, void *)",
     "int lmx_loader_check()",
     "int lmx_loader_apply(const char *, const char *, const char *, const char *, int, int)",
+    "int lmx_loader_list(const char *, int, int, void *, size_t, size_t *)",
+    "int lmx_loader_install(const char *, const char *, int, int, size_t *)",
   ].freeze
 end

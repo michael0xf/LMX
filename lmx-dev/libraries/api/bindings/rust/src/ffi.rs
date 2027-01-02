@@ -38,6 +38,21 @@ extern "C" {
     pub fn lmx_bind(v: Val, name: *const c_char) -> Val;
     pub fn lmx_invoke(v: Val, argc: usize, argv: *const Val, named: Val) -> Val;
     pub fn lmx_loader_check() -> c_int;
+    pub fn lmx_loader_list(
+        folder: *const c_char,
+        online: c_int,
+        consent: c_int,
+        buffer: *mut c_void,
+        capacity: usize,
+        required: *mut usize,
+    ) -> c_int;
+    pub fn lmx_loader_install(
+        selection: *const c_char,
+        folder: *const c_char,
+        online: c_int,
+        consent: c_int,
+        completed: *mut usize,
+    ) -> c_int;
     pub fn lmx_loader_apply(
         action: *const c_char,
         name: *const c_char,

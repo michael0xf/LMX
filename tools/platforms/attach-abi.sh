@@ -10,7 +10,7 @@ compact=lmx-dev/libraries/install/compact
 cp html/c-api/{lmx.h,example.c,example.py} "$api/lmx_module.h" "$api/tests/table.c" \
    "$compact"/{lmx_loader.h,check.c} "$out/"
 sed -n 's/^ *\(lmx_[A-Za-z0-9_]*\);$/\1/p' "$compact/exports.map" >"$out/exports.txt"
-test "$(wc -l <"$out/exports.txt")" -eq 34
+test "$(wc -l <"$out/exports.txt")" -eq 36
 if [[ -n $product ]]; then
     found=0
     for file in liblmx.so liblmx.dylib lmx.dll; do

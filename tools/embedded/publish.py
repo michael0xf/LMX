@@ -88,8 +88,12 @@ def check_abi(z, port):
     check(image[:6] == bytes.fromhex("7f454c460201") and image[16:18] == b"\x03\x00"
           and int.from_bytes(image[18:20], "little") == (243 if rv else 62), port)
     exports = z.read(root + "exports.txt").decode().splitlines()
-    check(len(exports) == 34 and exports == sorted(set(exports))
-          and {"lmx_abi", "lmx_open", "lmx_loader_check", "lmx_loader_apply"} <= set(exports), port)
+    old = {"lmx_loader_check", "lmx_loader_apply"}
+    current = old | {"lmx_loader_list", "lmx_loader_install"}
+    header = z.read(root + "lmx_loader.h").decode()
+    loader = set(re.findall(r"^LI_API int (lmx_loader_\w+)\(", header, re.M))
+    check(loader in (old, current) and len(exports) == 32 + len(loader)
+          and exports == sorted(set(exports)) and ({"lmx_abi", "lmx_open"} | loader) <= set(exports), port)
     with tempfile.NamedTemporaryFile() as f:
         f.write(image)
         f.flush()

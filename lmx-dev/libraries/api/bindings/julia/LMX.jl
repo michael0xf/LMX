@@ -154,6 +154,22 @@ function invoke(v::Value, args::AbstractVector{Value}=Value[], named=nothing)
 end
 
 loader_check(c::Context) = (handle(c); lmx_loader_check(c.lib))
+function loader_list(c::Context; folder=nothing, online::Bool=false, consent::Bool=false)
+    handle(c)
+    n = Ref{Csize_t}(0)
+    rc = lmx_loader_list(c.lib, cstr(folder), Cint(online), Cint(consent), C_NULL, 0, n)
+    iszero(rc) && n[] > 0 || throw(LmxError(14, "Cannot read module catalogue"))
+    buffer = Vector{UInt8}(undef, n[])
+    rc = lmx_loader_list(c.lib, cstr(folder), 0, 0, buffer, length(buffer), n)
+    iszero(rc) || throw(LmxError(14, "Cannot retrieve module catalogue"))
+    return String(resize!(buffer, Int(n[]) - 1))
+end
+function loader_install(c::Context, selection::String; folder=nothing, online::Bool=false, consent::Bool=false)
+    handle(c)
+    completed = Ref{Csize_t}(0)
+    rc = lmx_loader_install(c.lib, selection, cstr(folder), Cint(online), Cint(consent), completed)
+    return (status=rc, completed=Int(completed[]))
+end
 function loader_apply(c::Context, action::String; name=nothing, version=nothing,
                       folder=nothing, online::Bool=false, consent::Bool=false)
     handle(c)

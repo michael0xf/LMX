@@ -6,6 +6,23 @@ hostRequest:
     serve:
         if: c.li_job() != 0
             return: tableRows\request\execute(c.li_job() c.li_count(c.li_job()))
+        if: c.li_structured()
+            req :@loader\independent\Request loader\request\create()
+            if: req = 0
+                return: 2
+            req\command := c.li_arg(0)
+            req\selection := c.li_arg(1)
+            req\folder := c.li_arg(3)
+            req\online := c.li_online()
+            req\yes := c.li_consent()
+            req\structured := 1
+            req\buffer := c.li_buffer()
+            req\capacity := c.li_capacity()
+            if: req\folder != 0 && c.strlen(req\folder) = 0U
+                return: 2
+            status :int loader\execute\apply(req)
+            c.li_result(req\result)
+            return: status
         if: c.li_arg(0) = 0
             return: standalone\verify()
         if: c.strcmp(c.li_arg(0) "about") = 0

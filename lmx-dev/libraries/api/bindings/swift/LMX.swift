@@ -203,6 +203,35 @@ public enum Loader {
     return lmx_loader_check()
   }
 
+  public static func list(
+    _ buffer: inout [UInt8], folder: String? = nil, online: Bool = false, consent: Bool = false
+  ) throws -> (status: CInt, required: Int) {
+    lock.lock()
+    defer { lock.unlock() }
+    var required = 0
+    let status = try withName(folder) { path in
+      buffer.withUnsafeMutableBytes { (bytes: UnsafeMutableRawBufferPointer) in
+        lmx_loader_list(path, online ? 1 : 0, consent ? 1 : 0,
+                        bytes.isEmpty ? nil : bytes.baseAddress, bytes.count, &required)
+      }
+    }
+    return (status, required)
+  }
+
+  public static func install(
+    _ selection: String, folder: String? = nil, online: Bool = false, consent: Bool = false
+  ) throws -> (status: CInt, completed: Int) {
+    lock.lock()
+    defer { lock.unlock() }
+    var completed = 0
+    let status = try withName(selection) { pairs in
+      try withName(folder) { path in
+        lmx_loader_install(pairs, path, online ? 1 : 0, consent ? 1 : 0, &completed)
+      }
+    }
+    return (status, completed)
+  }
+
   public static func apply(
     _ action: String, name: String? = nil, version: String? = nil,
     folder: String? = nil, online: Bool = false, consent: Bool = false

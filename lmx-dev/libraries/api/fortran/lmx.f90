@@ -215,5 +215,24 @@ module lmx
       integer(c_int), value :: online
       integer(c_int), value :: consent
     end function
+    function lmx_loader_list(folder, online, consent, buffer, capacity, required) result(r) bind(C)
+      import
+      integer(c_int) :: r
+      type(c_ptr), value :: folder
+      integer(c_int), value :: online
+      integer(c_int), value :: consent
+      type(c_ptr), value :: buffer
+      integer(c_size_t), value :: capacity
+      type(c_ptr), value :: required
+    end function
+    function lmx_loader_install(selection, folder, online, consent, completed) result(r) bind(C)
+      import
+      integer(c_int) :: r
+      type(c_ptr), value :: selection
+      type(c_ptr), value :: folder
+      integer(c_int), value :: online
+      integer(c_int), value :: consent
+      type(c_ptr), value :: completed
+    end function
   end interface
 end module lmx

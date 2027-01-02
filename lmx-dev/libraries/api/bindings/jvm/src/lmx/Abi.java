@@ -63,5 +63,7 @@ interface Abi extends Library {
     Pointer lmx_bind(Pointer owner, String name);
     Pointer lmx_invoke(Pointer method, Size count, Pointer[] arguments, Pointer named);
     int lmx_loader_check();
+    int lmx_loader_list(String folder, int online, int consent, byte[] buffer, Size capacity, Length required);
+    int lmx_loader_install(String selection, String folder, int online, int consent, Length completed);
     int lmx_loader_apply(String action, String name, String version, String folder, int online, int consent);
 }

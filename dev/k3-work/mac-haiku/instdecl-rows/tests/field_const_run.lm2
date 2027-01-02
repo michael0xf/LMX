@@ -1,0 +1,24 @@
+# instdecl field_const (mac-haiku)
+ProbeData:
+    x :int 1
+Probe:
+    import: @layout
+    independent:
+        Model:
+            n :int 7
+            ---
+            return: int
+            bump:
+                n := n + 1
+                return: n
+    Holder:
+        const:
+            own :Model
+        ---
+        return: int
+        call:
+            return: 0
+    return: int
+    run:
+        r :int Probe\Holder\call()
+        return: 0

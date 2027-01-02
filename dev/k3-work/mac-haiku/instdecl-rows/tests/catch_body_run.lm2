@@ -1,0 +1,23 @@
+# instdecl catch_body (mac-haiku)
+ProbeData:
+    x :int 1
+Probe:
+    import: @layout
+    independent:
+        Model:
+            n :int 7
+            ---
+            return: int
+            bump:
+                n := n + 1
+                return: n
+    Bad:
+        code :int 0
+    return: int
+    run:
+        i :int 0
+        i := i + 1
+        catch:
+            Bad:
+                m :Model
+        return: 0

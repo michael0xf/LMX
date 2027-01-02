@@ -1,0 +1,10 @@
+# idx_caught (mac-haiku, 2 January 2027, examples' sample): index outside the Array, caught by catch: interpreter: (the shape of array_callee_refused.lm2)
+Probe:
+    return: int
+    run:
+        b :[2]int [1 2]
+        x :int b[2]
+        catch:
+            interpreter:
+                return: 7
+        return: x

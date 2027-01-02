@@ -1,0 +1,8 @@
+# cap_b (mac-haiku, 2 January 2027, examples' item 79): capacity of a fixed Array through a pointer; scenario b
+Probe:
+    return: int
+    run:
+        f :[3]int [1 2 3]
+        p :@[]int @f
+        n :size_t sys.capacity(p)
+        return: 1

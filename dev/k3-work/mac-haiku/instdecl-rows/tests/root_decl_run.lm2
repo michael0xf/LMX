@@ -1,0 +1,9 @@
+# root_decl (mac-haiku): a single variable m :RootModel declared at the root of the file.
+RootModel:
+    n :int 7
+m :RootModel
+Probe:
+    return: int
+    run:
+        return: 0
+end: Probe

@@ -1,0 +1,21 @@
+# instdecl never_run (mac-haiku)
+ProbeData:
+    x :int 1
+Probe:
+    import: @layout
+    independent:
+        Model:
+            n :int 7
+            ---
+            return: int
+            bump:
+                n := n + 1
+                return: n
+    Never:
+        return: int
+        run:
+            m :Model
+            return: 0
+    return: int
+    run:
+        return: 0

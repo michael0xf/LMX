@@ -1,0 +1,13 @@
+# cap_c (mac-haiku, 2 January 2027, examples' item 79): capacity of a fixed Array through a pointer; scenario c
+Worker:
+    return: int
+    run:
+        f :[3]int [1 2 3]
+        p :@[]int @f
+        n :size_t sys.capacity(p)
+        return: 0
+Probe:
+    return: int
+    run:
+        child :@KernelLmx sys.thread(@Worker)
+        return: 1

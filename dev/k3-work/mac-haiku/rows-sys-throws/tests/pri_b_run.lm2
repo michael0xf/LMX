@@ -1,0 +1,6 @@
+# pri_b (mac-haiku, 2 January 2027, examples' item 79): sys.priority with an unknown name; scenario b
+Probe:
+    return: int
+    run:
+        n :int sys.priority("no_such_operator")
+        return: 1

@@ -1,0 +1,7 @@
+# idx_uncaught (mac-haiku, 2 January 2027, examples' sample): index outside the Array, no catch: the implicit failure ends the program
+Probe:
+    return: int
+    run:
+        b :[2]int [1 2]
+        x :int b[2]
+        return: x

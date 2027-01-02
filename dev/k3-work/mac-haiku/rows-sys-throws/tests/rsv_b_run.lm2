@@ -1,0 +1,8 @@
+# rsv_b (mac-haiku, 2 January 2027, examples' item 79): sys.reserve of a fixed Array through a pointer; scenario b
+Probe:
+    return: int
+    run:
+        f :[3]int [1 2 3]
+        p :@[]int @f
+        sys.reserve(p, 8U)
+        return: 1

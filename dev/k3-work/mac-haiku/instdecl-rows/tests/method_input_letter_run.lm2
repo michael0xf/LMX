@@ -1,0 +1,22 @@
+# instdecl method_input_letter (mac-haiku)
+ProbeData:
+    x :int 1
+Probe:
+    import: @layout
+    independent:
+        Model:
+            n :int 7
+            ---
+            return: int
+            bump:
+                n := n + 1
+                return: n
+    Go:
+        h :Model
+        ---
+        return: int
+        call:
+            return: 0
+    return: int
+    run:
+        return: Probe\Go\call(merge(@Model ()))

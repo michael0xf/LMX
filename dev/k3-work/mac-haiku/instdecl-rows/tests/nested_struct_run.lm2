@@ -1,0 +1,23 @@
+# instdecl nested_struct (mac-haiku)
+ProbeData:
+    x :int 1
+Probe:
+    import: @layout
+    independent:
+        Model:
+            n :int 7
+            ---
+            return: int
+            bump:
+                n := n + 1
+                return: n
+    Outer:
+        Inner:
+            own :Model
+            ---
+            return: int
+            call:
+                return: 0
+    return: int
+    run:
+        return: 0

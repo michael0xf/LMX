@@ -1,0 +1,10 @@
+# imm_b (mac-haiku, 2 January 2027, examples' item 79): sys.resize of an immutable Array through a pointer; scenario b
+H:
+    immutable:
+        items :[]int [1 2]
+Probe:
+    return: int
+    run:
+        p :@[]int @(H\immutable\items)
+        sys.resize(p, 3)
+        return: 1

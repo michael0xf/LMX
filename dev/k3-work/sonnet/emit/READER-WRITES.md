@@ -96,4 +96,9 @@ in the builder's arena; where a collection has dropped the list of waiting cells
 72 calls, all `apart`, `waiting_lost` 0), and no case of the table appends after a collection (finder, `TEXT-AFTER-BUILT-GRAPH-20270102.tsv`): haiku writes one.
 Of the 43 at start 38 are referred to from reached bytes (a table the judge does not walk; helper names it), 5 only from unreached ones.
 
+**The order after slice 1 (2 January).** «The spellings straight into the owner» does not go alone: the Reader interns while it parses (`reader.lm2` 765, 785) and may refuse
+later, so a refused text would leave spellings with the owner. The builder's arena is therefore the donor itself: R builds there and on success JOINS its chunks to the owner
+in place of `Emit`'s copy. For that the temporary records must lie apart from the final ones: the next slice, over helper's count by maker (records made / taken by `Emit`).
+haiku's text with a collection between the two texts (`haiku/builder-continue/`) passes on the base and on slice 1.
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

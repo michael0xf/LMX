@@ -1,0 +1,94 @@
+name: Verify the standalone NT GCC kit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/nt-gcc.yml'
+      - 'dev/k3-work/astra-web/x86/toolpacks/nt-inputs.py'
+      - 'dev/k3-work/astra-web/x86/toolpacks/nt-pe.py'
+      - 'dev/k3-work/astra-web/x86/toolpacks/ntgcc/**'
+      - 'dev/k3-work/astra-web/x86/toolpacks/ntcheck/**'
+permissions:
+  contents: read
+env:
+  RECIPE: dev/k3-work/astra-web/x86/toolpacks
+jobs:
+  kit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            dev/k3-work/astra-web/x86/toolpacks
+            tools/full
+      - name: Repack the verified r1 tool with the static runtime and its sources
+        run: |
+          set -euo pipefail
+          python3 -B "$RECIPE/nt-inputs.py" "$RUNNER_TEMP/in" --sources
+          python3 -B "$RECIPE/ntgcc/package.py" "$RUNNER_TEMP/in" out --sources
+          (cd out && sha256sum -c SHA256SUMS)
+          unzip -q out/LMX-x86-tool-sources-r2.zip -d "$RUNNER_TEMP/recipe"
+          cd "$RUNNER_TEMP/recipe"
+          python3 -B ntgcc/package.py "$RUNNER_TEMP/in" replay
+          cmp replay/gcc472n2.zip "$GITHUB_WORKSPACE/out/gcc472n2.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nt-gcc-candidate
+          path: out/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+  windows:
+    name: Windows Server 2025 smoke test (not NT4 acceptance)
+    needs: kit
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            dev/k3-work/astra-web/x86
+            tools/full
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: nt-gcc-candidate
+          path: input
+      - name: Install the same archive twice outside the checkout and compile with its own gcc.exe
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tools = (Resolve-Path $env:RECIPE).Path
+          $homeDir = Join-Path $env:RUNNER_TEMP NTTest
+          New-Item $homeDir -ItemType Directory | Out-Null
+          $pkg = (Resolve-Path 'input/gcc472n2.zip').Path
+          $digest = (Get-FileHash $pkg -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ((Get-Content input/SHA256SUMS) -notcontains "$digest  gcc472n2.zip") { throw 'GCC digest' }
+          $file = 'LMX-233-r34-windows-nt4-x86-full198.zip'
+          $sha = 'ca98798439a1529cce6cd7a748b14b76938cae6b32638c9760458f5dcc47e45c'
+          $ids = Get-Content tools/full/archives.txt
+          if ($ids.Count -ne 198) { throw 'Inventory' }
+          Set-Location $homeDir
+          curl.exe -q -fsSL --retry 3 --proto '=https' --proto-redir '=https' -o full.zip "https://github.com/$env:GITHUB_REPOSITORY/releases/download/lmx-downloads/$file"
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash full.zip -Algorithm SHA256).Hash -ne $sha) { throw 'Full digest' }
+          [IO.Compression.ZipFile]::ExtractToDirectory("$homeDir\full.zip", "$homeDir\dist")
+          $full = "$homeDir\dist\LMX\abi\full"
+          $actual = Get-ChildItem $full -Filter '*.a' -File | Where-Object Name -ne 'liblmx_full.dll.a'
+          if (Compare-Object $ids $actual.Name -CaseSensitive) { throw 'Unexpected Full libraries' }
+          foreach ($site in @('first', 'other\second')) {
+            $env:GCCROOT = "$homeDir\$site\gcc"
+            $out = "$homeDir\$site\out"
+            New-Item $out -ItemType Directory -Force | Out-Null
+            [IO.Compression.ZipFile]::ExtractToDirectory($pkg, $env:GCCROOT)
+            Push-Location $env:GCCROOT
+            & "$env:SystemRoot\System32\cmd.exe" /d /c "check.cmd $full $out"
+            if ($LASTEXITCODE -ne 0) { throw "GCC test failed in $site" }
+            Pop-Location
+            python -B "$tools\nt-pe.py" $env:GCCROOT $full $out
+            if ($LASTEXITCODE -ne 0) { throw "PE32 audit failed in $site" }
+            Remove-Item -LiteralPath $env:GCCROOT -Recurse
+          }

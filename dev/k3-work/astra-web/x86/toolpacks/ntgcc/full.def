@@ -1,0 +1,2 @@
+EXPORTS
+pthread_create_wrapper = pthread_create_wrapper@4

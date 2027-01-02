@@ -75,4 +75,8 @@ rest.
 helper makes it again on gn234's tool, with step 1's counts (they moved from haiku to helper, opus). haiku writes the programs with a refused text (step 3's judge); finder lists the
 memory that is no LMX record (S4) and the places where a text is refused. Code from step 2 on only over the released 234; `builder.lm2` is mine then.
 
+**On gn234's tool (2 January, helper's listing, read in its raw lines): as on the earlier 234.** The reports of one run: the kernel at start 43 records reached by nothing, after
+APPEND #2 44, at APPEND end 14; translating the 7-line program 43, 44, 43, 44. No growth by a line of text. (The table `unreached-234-20270102.md` first gave 101 and 174: the sums over
+the reports.) The judge's build ends the translation with a segmentation fault after its REST line; the same C unpatched, by TinyCC -g, exits 0: the fault is the judge's.
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

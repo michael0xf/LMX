@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# The first of two halves (lays on the kernel of 233 or later; the refusal under `immutable` is apply_immutable.py):
+# Lays on the kernel of 233 or later. The refusal under `immutable` needs nothing here: the body of `sys.resize` asks its place itself (sys.lm2, with the
+# immutable parts of 234), and both roads refuse (opus, 2 January: no special case by a method's name).
 # `sys.resize(Free\items, 3)` and `sys.reserve(Free\items, 8U)` by a letter (mac-opus, 29 December). An input that takes a node (`@KernelLmx`, `lmx`) is given an
 # Array by the address of its node, as a pointer — as the compiled program passes it and as a written group is already handed. Before, the Array went as a value,
 # which such an input cannot hold (a name: «a place of this TYPE is not interpreted yet»), and a path was computed as an ordinary value. No method is named.

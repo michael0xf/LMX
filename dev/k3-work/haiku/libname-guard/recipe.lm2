@@ -1,0 +1,4 @@
+recipe:
+    program: test
+    product: "lmx.c"
+    checks:

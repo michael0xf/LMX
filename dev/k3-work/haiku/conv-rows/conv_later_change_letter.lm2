@@ -45,6 +45,7 @@ Actor:
             sys.conversions[found][2] := @Other\run
         return: Check\run(x := 7)
 Probe:
+    import: @layout
     ---
     return: int
     run:

@@ -23,6 +23,7 @@ Actor:
     read:
         return: Check\run(x := 7)
 Probe:
+    import: @layout
     ---
     return: int
     run:

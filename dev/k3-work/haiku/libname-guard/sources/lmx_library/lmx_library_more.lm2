@@ -1,0 +1,6 @@
+# lmx_library_more.lm2 (haiku, 2 January 2027): the second .lm2 of the folder lmx_library; with it the folder has no single file of its name (named = 0).
+More:
+    ---
+    return: int
+    run:
+        return: 1

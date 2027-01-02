@@ -224,7 +224,7 @@ def install(abi, work):
         shutil.copyfile(work/source, abi/name)
     checks = abi/'check'
     checks.mkdir(exist_ok=True)
-    run(CC,*CFLAGS,'-static','-s','-I',work/'mpi',HERE/'test-pair.c',abi/'libpnetcdf.a',
+    run(CC,*CFLAGS,'-static','-s','-I',work/'mpi',HERE/'test-pair.c',HERE/'tick.c',abi/'libpnetcdf.a',
         '-Wl,--major-os-version,4,--minor-os-version,0,--major-subsystem-version,4,'
         '--minor-subsystem-version,0,--no-insert-timestamp,--stack,67108864',
         '-o',checks/'test-pair.exe')

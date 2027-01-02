@@ -181,6 +181,6 @@
   "wasmRevision": 6,
   "ntFullOnly": true,
   "build": [
-    "wasm-wasi-node"
+    "windows-nt4-x86"
   ]
 }

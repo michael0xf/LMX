@@ -33,7 +33,8 @@ LINK = ['-static','-s','-Wl,--major-os-version,4,--minor-os-version,0,--major-su
         '--minor-subsystem-version,0,--no-insert-timestamp,--stack,67108864']
 LIBS = ['-l'+lib for lib in ('winpthread atomic ws2_32 crypt32 advapi32 gdi32 user32 dnsapi secur32 '
         'iphlpapi shell32 winmm shlwapi setupapi uuid imm32 ole32 oleaut32 version comdlg32 rpcrt4 cfgmgr32').split()]
-SUPPORT = ['support/clients.o','support/compat.o','support/fatfs.o']
+SUPPORT = ['support/clients.o','support/compat.o','support/fatfs.o','support/tick.o']
+DYNAMIC = ['support/tick.o',IMPLIB]
 STATIC = [*SUPPORT,'-Wl,--start-group',*ARCHIVES,'-Wl,--end-group',*LIBS]
 OS_LIBS = set(('advapi32 comdlg32 gdi32 imm32 kernel32 oleaut32 rpcrt4 shell32 user32 version '
                'winmm ws2_32 msvcrt ole32').split())
@@ -75,7 +76,7 @@ def prepare(stage, tmp):
     for name in ('ff.h','diskio.h'):
         shutil.copyfile(COMPACT/'vendor/fatfs/source'/name,tmp/name)
     shutil.copyfile(COMPACT/'extensions/storage_extra/config/ffconf.h',tmp/'ffconf.h')
-    for src, obj in zip([HERE/'compat.c',FULL/'native/fatfs.c'], SUPPORT[1:]):
+    for src, obj in zip([HERE/'compat.c',FULL/'native/fatfs.c',FULL/'nt/tick.c'], SUPPORT[1:]):
         run(CC, '-std=gnu11','-Os','-march=i686','-I',tmp,'-c',src,'-o',obj)
 
 
@@ -84,11 +85,11 @@ def build_tests(stage, tmp, require_l2):
     shutil.copyfile(HERE/'test.c','check/test.c')
     with zipfile.ZipFile('check/probe.zip','w') as z:
         z.writestr(zipfile.ZipInfo('probe.txt'),b'LMX')
-    for mode, libs in [('static',STATIC), ('dynamic',['-DTEST_DLL',IMPLIB])]:
+    for mode, libs in [('static',STATIC), ('dynamic',['-DTEST_DLL',*DYNAMIC])]:
         run(CC,*TARGET,*LINK,'-Os','check/test.c','-o',f'check/nt-{mode}.exe',*libs)
-    run(CC,*TARGET,*LINK,'-Os','-I',stage/'mpi',FULL/'nt/test-pair.c',IMPLIB,'-o','check/nt-pair-dll.exe')
+    run(CC,*TARGET,*LINK,'-Os','-I',stage/'mpi',FULL/'nt/test-pair.c',*DYNAMIC,'-o','check/nt-pair-dll.exe')
     Path('static.rsp').write_text('\n'.join(LINK+STATIC)+'\n')
-    Path('dynamic.rsp').write_text('\n'.join(LINK+[IMPLIB])+'\n')
+    Path('dynamic.rsp').write_text('\n'.join(LINK+DYNAMIC)+'\n')
     translated = stage/'l2/lmx.c'
     if not require_l2 and not translated.exists():
         return False
@@ -96,7 +97,7 @@ def build_tests(stage, tmp, require_l2):
     run(CC,*TARGET,'-Icheck/l2/include','-include',NT.parent/'abi.h','-include',NT/'files.h',
         '-DSLJIT_CONFIG_AUTO=1','-DSLJIT_SINGLE_THREADED=1','-DMINIZ_NO_ZLIB_APIS',
         '-DMINIZ_NO_ZLIB_COMPATIBLE_NAMES','-std=gnu99','-O0','-c',tmp/'nt-l2.c','-o',tmp/'l2.o')
-    for stem, libs in [('nt-l2',[IMPLIB]),('nt-l2-static',STATIC)]:
+    for stem, libs in [('nt-l2',DYNAMIC),('nt-l2-static',STATIC)]:
         run(CC,*TARGET,*LINK,tmp/'l2.o',*libs,'-o',f'check/l2/{stem}.exe')
         shutil.copyfile('check/l2/lmx.lmx',f'check/l2/{stem}.lmx')
     return True

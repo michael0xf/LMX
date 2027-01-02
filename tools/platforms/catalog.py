@@ -288,7 +288,7 @@ def render(path, text):
         link = 'Скачать LMX Compact для встраивания' if ru else 'Download LMX Compact for embedding'
         full.append(f'{number + 1}. <a id="compact"></a>[{link}](read.html?doc=language&lang={lang}#compact)')
         return text[:block.start()] + '\n'.join(full) + text[block.end():]
-    start, end = '<a id="compact-files"></a>', '<a id="choice"></a>'
+    start, end = '<a id="compact-files"></a>', '<a id="access"></a>'
     compact = [start, '']
     compact.extend(download_list(lang, True))
     sdk_title = 'SDK для встраивания' if ru else 'SDKs for embedding'

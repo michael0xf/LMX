@@ -109,48 +109,16 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 **Embedding LMX.** LMX provides gateways to [C99](LMX_semantics.en.md#c-boundary) and [Python](LMX_semantics.en.md#python-gateway). The same `py.*` gateway works with either an external or an embedded Python interpreter.
 
-<a id="modules"></a>**Modularity.** You can embed the LMX kernel in an application written in any language that can call C functions. The functions that give your application access to the kernel make up the [C API](read.html?doc=c-api&lang=en). Through this interface your application can ask the [built-in installer](read.html?doc=c-api&lang=en#lmx_loader_apply) for a list of available components. It marks the ones you already have. At your request, the installer can install or remove any components you select, one at a time or in groups.
-
-## What does it take to print one label?
-
-The mailroom has a program that reads department numbers and names from a [spreadsheet](operators/document-sheet.en.md) and prints labels for envelopes. A person sorting the mail can read the department name. How will a sorting machine know where to send the envelope?
-
-Let’s print the department number as a [barcode](reading/barcodes.en.md#reading-content) next to the name. Our program already knows how to read the spreadsheet and print labels. All we need from LMX is a way to [turn a number into an image](operators/image-barcode.en.md#purpose-encoding).
-
-We select the LMX barcode module in the [catalogue](read.html?doc=c-api&lang=en#catalog). The C library `libdmtx` draws the image. We can leave the choice of library to the installer because the catalogue lists each module’s **dependencies**, the libraries and other modules it needs to work.
-
-The [installer](read.html?doc=c-api&lang=en#network) checks what’s already on the computer and tells us how much it needs to download. One command downloads, verifies and installs the module along with any missing dependencies. Now we can disconnect from the network and print the whole batch. [Calling a function](read.html?doc=c-api&lang=en#methods) never triggers a download.
-
-Suppose tomorrow we get access to a [MySQL database](operators/db-mysql.en.md) instead of a spreadsheet. We add the MySQL module and change the part of the program that reads the department list. The code that prints the labels stays the same.
-
-If we go back to the spreadsheet, we can remove the MySQL module. The installer also removes the libraries it added solely for that module. It keeps anything we explicitly selected and anything another module still needs.
-
-## From Compact to Full and back
-
-For the mailroom, we can start with [Compact](#compact) and add the barcode module. Compact contains the LMX kernel, [adapters](#embedded) for other languages and a loader that uses the `libcurl` library to download files.
-
-Install every module and application and you get exactly the contents of [Full](index.html?lang=en#downloads) for the same release. That includes [LMX Commander](commander.en.md), a shell where you can manage files, write programs and run them.
-
-You can also start with Full. Remove the extra components one by one and you end up with the same files you would get by unpacking Compact. Your own programs, documents and settings stay intact.
-
-How can we install one library on its own? Each of the [198 C libraries](read.html?doc=c-api&lang=en#catalog) in Full comes in a separate file. The program loads the ones it needs at run time. These are called **dynamic libraries**. We can print our first barcode without installing a C compiler or rebuilding the program.
-
-If you’re building a program and want to include a library’s code in the executable itself, you need a **static copy** of that library. Once you’ve [installed a compiler](verify-downloads.en.md#installer), you can use the loader to download static copies of any of the libraries you’ve installed.
+<a id="modules"></a>**Modularity.** Through the [C API](read.html?doc=c-api&lang=en), your application can ask the [built-in installer](read.html?doc=c-api&lang=en#lmx_loader_apply) for a list of components. On request, it will install or remove any components you select.
 
 <a id="embedded"></a>
 ## LMX Embedded · adapters for 21 languages
 
-We chose a barcode module without ever asking what language the mailroom program was written in. Now let’s see how the program passes data to LMX and gets a result back.
+You can embed the LMX kernel in a program written in any language that can call C functions. The header [`lmx.h`](c-api/lmx.h) declares these functions. An [adapter](#adapters) passes arguments to them and returns results in the form your language expects.
 
-The header file [`lmx.h`](c-api/lmx.h) declares the functions that give the program access to the LMX kernel. For example, to read a document containing department names, [`lmx_read`](read.html?doc=c-api&lang=en#lmx_read) needs the address of the text in memory and its length in bytes. The Russian word for Sales, “Сбыт”, has four letters but takes eight bytes in UTF-8.
-
-The rules for passing arguments and returning results at the machine code level form the [application binary interface (ABI)](read.html?doc=c-api&lang=en#availability). Each language has its own **adapter**. You supply the text as you normally would in that language. The adapter prepares it for the C function.
-
-To embed LMX, download the [software development kit (SDK)](#compact-sdk) for the operating system and processor your program will run on. The kit includes the LMX library, `lmx.h`, the adapters and [examples](#adapters).
+The [software development kit (SDK)](#compact-sdk) includes the LMX library, the header, adapters and examples. Choose the kit for the operating system and processor your program will run on.
 
 ### Where the adapters were tested
-
-The [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api) contains the source code for all the adapters. The table shows which examples ran on each system. It also identifies cases where the check covered only linking the program with the library.
 
 <a id="adapter-tests"></a>
 
@@ -167,9 +135,7 @@ The [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/a
 | FreeDOS x86 | C, C++, MicroPython 1.24.1 |
 
 <a id="adapters"></a>
-### Using LMX in your application
-
-Find the language your program is written in. Each entry links to the adapter source code, setup instructions and a sample program.
+### Setup and examples
 
 - **C** · [lmx.h](c-api/lmx.h) · [Setup](read.html?doc=c-api&lang=en#availability) · [Example](c-api/message.c)
 - **C++** · [lmx.hpp](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/lmx.hpp) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/check.cpp)
@@ -194,11 +160,11 @@ Find the language your program is written in. Each entry links to the adapter so
 - **Fortran** · [lmx.f90](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/lmx.f90) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/example.f90)
 
 <a id="compact"></a>
-## Which build should I download?
+## Compact builds
 
-To choose your own components, download Compact [with a window](#compact-window) or [for the terminal](#compact-terminal). Both use the same LMX library. To [embed LMX in your application](#embedded), choose the [SDK](#compact-sdk). To start with a complete working environment including Commander, choose [Full](index.html?lang=en#downloads).
+[Windowed](#compact-window) · [Terminal](#compact-terminal) · [SDKs for embedding](#compact-sdk) · [Full builds](index.html?lang=en#downloads)
 
-Find your operating system and processor in the appropriate list. Each link shows the download size and the size of the unpacked files. You can review the [test results](#adapter-tests) before downloading and [check the SHA-256 checksum](verify-downloads.en.md#commander) afterwards to make sure the file arrived intact.
+[Adapters](#embedded) · [Test results](#adapter-tests) · [How to verify an archive with SHA-256](verify-downloads.en.md#commander)
 
 <a id="compact-files"></a>
 
@@ -231,11 +197,6 @@ Find your operating system and processor in the appropriate list. Each link show
 - [233-abi1-r34 · macOS arm64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-macos-arm64.zip) (8.06 MB download, 34.70 MB unpacked)
 - [233-abi1-r34 · macOS Intel](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-macos-x86_64.zip) (8.01 MB download, 34.61 MB unpacked)
 - [233-abi1-r34 · Android 11+ arm64 / Android 11+ x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-android.zip) (32.09 MB download, 72.58 MB unpacked)
-
-<a id="choice"></a>
-## Who gets to change the program?
-
-Back in the mailroom, one department now occupies a whole floor. Who will add the room number to the label? Perhaps the person who sorts the mail every day. On that same computer they can [install Commander](verify-downloads.en.md#commander-modules), open the source code, make the change and print a test sheet. Whether to keep the development tools on that computer is up to them.
 
 <a id="access"></a>Industrial equipment running Windows 3.11 is still being serviced today. For millions of students, having a hundred dollars in their pocket is about as rare as a birthday. All these people should be able to write and improve software without expensive subscriptions or the latest hardware, safeguarding their world against the accidental breakdown of advanced technologies.
 

@@ -1,0 +1,2 @@
+im_reserve_pointer	im_reserve_pointer.lm2	Probe\run	212	sys.reserve through a pointer to an immutable Array, translator road; expectation by counting length 2 and items 1, 2 after reserve (LMX_semantics.en.md:1658, 9.3.2)
+im_reserve_pointer_letter	im_reserve_pointer_letter.lm2	-	212	same, letter road, the new launch (migrate.pl without argument, as mac-numbers said)

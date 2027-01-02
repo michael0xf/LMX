@@ -1,6 +1,6 @@
-n1_group_run	n1_group_run.lm2	Probe\run	2	neighbour, translator road
-n1_group_letter	n1_group_letter.lm2	BookDriver\start	2	neighbour, letter road
-n2_elem_run	n2_elem_run.lm2	Probe\run	2	neighbour, translator road
-n2_elem_letter	n2_elem_letter.lm2	BookDriver\start	2	neighbour, letter road
-n3_list_arg_run	n3_list_arg_run.lm2	Probe\run	2	neighbour, translator road
-n3_list_arg_letter	n3_list_arg_letter.lm2	BookDriver\start	2	neighbour, letter road
+n1_group_run	n1_group_run.lm2	Probe\run	2	neighbour 1, the address of a field of a group (LMX_grammar.en.md:108), translator road
+n1_group_letter	n1_group_letter.lm2	-	2	neighbour 1, letter road, AcceptanceLaunch form (opus); exit 139 on in234 (SIGSEGV)
+n2_elem_run	n2_elem_run.lm2	Probe\run	2	neighbour 2, the address of an element of a root Array in a list (LMX_semantics.en.md:2186), translator road
+n2_elem_letter	n2_elem_letter.lm2	-	2	neighbour 2, letter road, AcceptanceLaunch form (opus); PASS on in234
+n3_list_arg_run	n3_list_arg_run.lm2	Probe\run	2	neighbour 3, the list [@A @B] as an argument (LMX_semantics.en.md:2946), translator road
+n3_list_arg_letter	n3_list_arg_letter.lm2	-	2	neighbour 3, letter road, AcceptanceLaunch form (opus); PASS on in234

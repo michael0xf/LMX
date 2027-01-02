@@ -1,0 +1,13 @@
+Bad:
+    code :int 0
+Bench:
+    return: int
+    run:
+        xs :[]int
+        sys.reserve(xs, 16U)
+        i :int 0
+        total :int 0
+        while: i < 10000000
+            total := total + (cast: (int) sys.capacity(xs))
+            i := i + 1
+        return: 0

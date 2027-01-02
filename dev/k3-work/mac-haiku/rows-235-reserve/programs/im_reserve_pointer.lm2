@@ -1,0 +1,13 @@
+# im_reserve_pointer (mac-haiku, 2 January 2027; examples, 235): sys.reserve through a pointer to an immutable Array; reserve changes neither length nor values (LMX_semantics.en.md:1658, 9.3.2; ARRAY_STORAGE.en.md:243). Expectation by counting: length 2 -> 200, items 1 and 2 -> 10 and 2: 212.
+H:
+    immutable:
+        items :[]int [1 2]
+Free:
+    items :[]int [1 2]
+Probe:
+    return: int
+    run:
+        p :@[]int @(H\immutable\items)
+        sys.reserve(p, 8U)
+        return: (cast: (int) length(H\immutable\items)) * 100 + H\immutable\items[0] * 10 + H\immutable\items[1]
+end: Probe

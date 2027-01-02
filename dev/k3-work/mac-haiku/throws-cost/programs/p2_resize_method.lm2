@@ -1,0 +1,27 @@
+Bad:
+    code :int 0
+Bench:
+    Grow:
+        p :@[]int
+        n :size_t
+        return: int
+        run:
+            throws: Bad
+            if: 1 = 0
+                throw: Bad()
+            sys.resize(p, n)
+            return: 0
+    return: int
+    run:
+        xs :[]int
+        sys.reserve(xs, 16U)
+        i :int 0
+        n :size_t 4U
+        while: i < 10000000
+            Grow\run(@xs, n)
+            catch:
+                Bad:
+                    i := i + 0
+            n := 12U - n
+            i := i + 1
+        return: 0

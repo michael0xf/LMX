@@ -150,4 +150,13 @@ records made, 0 taken): the Reader's closed lists 208 243, `Operations` infix li
 608 468 (taken 169 974), `description\fresh` 402 412 (141 688), `Literal` records 75 099 (28 833). A join needs the final records born in the donor, so the mixed makers have to
 be split by their callers (helper: one level up, with bytes).
 
+**fable_pc, 2 January, later: (b) «one text» is withdrawn** (it means printing and reading again, a second graph). A record's place is its place in the GRAPH: in the text's chunk
+in the order the nodes of the whole text close, children in cell order before the parent; so the final record takes its place at closing and what is decided later is written
+into it; spellings, growing tables and TYPE descriptions stay out of the graph's chunk; the tool lays a program of several files once in that order (fifth). (a) stands.
+**Answered: not at the READER's close** (read on hn234): `settle` makes the canonical `:` form as a new Structure two cells longer with two new atoms (`builder.lm2` 3466–3495,
+by what the head names); a literal under a declared TYPE and a folded constant are sized by the TYPE or result; a waiting declaration's record is made when its name arrives
+(from a later text, in that text's chunk). **At the BUILDER's settle it can:** that pass already closes nodes children first in cell order. Proposed: the Reader makes only
+temporaries, the builder makes the final record in its pass (a forward reference by a forwarding word in the temporary record, no table); survivors are copied once, as `Emit`
+does, and `Emit`'s own walk goes. Waits for fable_pc.
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

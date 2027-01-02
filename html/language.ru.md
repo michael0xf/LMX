@@ -13,13 +13,13 @@
 
 [Compact](#compact) и Full — две начальные комплектации LMX. В обеих есть ядро, его граф, [загрузчик модулей](verify-downloads.ru.md#installer) и переводчик. Compact начинает с небольшого набора модулей. Full — полностью загруженный Compact, вместе с оболочкой LMX Commander.
 
-В настольном Compact откройте папку `LMX`, в SDK — `LMX-Embedded`. Для обновления подписанного каталога модулей выполните `./lmx-cli install list --online --yes` в Linux x86-64 или macOS, в Windows x64 используйте PowerShell и `.\lmx-cli.exe install list --online --yes`. [Команды для Android и RISC-V](verify-downloads.ru.md#abi1).
+В настольном Compact откройте папку `LMX`, в SDK — `LMX-Embedded`. Для обновления подписанного каталога модулей выполните `./lmx-cli install list --online --yes` в Linux (x86-64, ARM64) или macOS, в Windows x64 используйте PowerShell и `.\lmx-cli.exe install list --online --yes`. [Команды для Android и RISC-V](verify-downloads.ru.md#abi1).
 
 В **Windows NT x86** подключите `lmx.dll` из Compact к 32-разрядной программе. Заголовки и примеры есть в [репозитории](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Проверьте библиотеку запуском `check.exe`. Для работы с модулями запустите `lmx.exe`. В GDI выберите Check, в Win32 Console выполните `lmx check`. Для установки Commander сначала обновите подписанный список через Update list online или `lmx install list --online --yes`. Встроенный список создан до публикации этих ZIP.
 
 В **FreeDOS** CWSDPMI уже встроен в `LMX.EXE`. Команда `LMX` открывает графическое или текстовое меню загрузчика. Чтобы проверить подпись встроенного каталога, выполните `LMX check`. Команда `LMX install list` покажет доступные модули.
 
-Чтобы запустить [LMX Commander](commander.ru.md), скачайте [полную сборку LMX](index.html?lang=ru#downloads). В Linux x86-64, Windows x64 и macOS можно также [установить Commander из Compact](verify-downloads.ru.md#commander-modules).
+Чтобы запустить [LMX Commander](commander.ru.md), скачайте [полную сборку LMX](index.html?lang=ru#downloads). В Linux (x86-64, ARM64), Windows x64 и macOS можно также [установить Commander из Compact](verify-downloads.ru.md#commander-modules).
 
 Тот же установщик работает и в полной сборке. Он покажет, какие компиляторы Си и версии Python доступны для вашей системы, и с вашего согласия установит выбранную версию. [Как установить GCC в Linux x86-64](verify-downloads.ru.md#compiler).
 
@@ -125,6 +125,7 @@ LMX совмещает выразительность динамических �
 | Система и процессор | Проверенные языки |
 | --- | --- |
 | Linux x86-64 | Все 21 · библиотека и клиенты для glibc |
+| Linux ARM64 | C, Python, Fortran · библиотека и клиенты для glibc |
 | Linux RISC-V 64 musl | C · проверка в эмуляторе QEMU |
 | Windows x64 | 18 из 21 · все, кроме Swift, Free Pascal, Fortran |
 | Windows NT 4.0 SP6a · x86 | C, C++, CPython 2.4.4, Free Pascal, Fortran |
@@ -169,34 +170,37 @@ LMX совмещает выразительность динамических �
 <a id="compact-files"></a>
 
 - <a id="compact-window"></a>**Графические сборки**
-    - [233-r34 · Linux x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-linux-x86_64.zip) (11,25 МБ для скачивания, 46,00 МБ после распаковки)
-    - [233-r34 · Linux RISC-V 64 musl · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-linux-riscv64-musl.zip) (11,77 МБ для скачивания, 45,61 МБ после распаковки)
-    - [233-r34 · Windows x64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-windows-x64.zip) (11,15 МБ для скачивания, 46,16 МБ после распаковки)
+    - [233-r38 · Linux x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-linux-x86_64.zip) (11,26 МБ для скачивания, 46,03 МБ после распаковки)
+    - [233-r38 · Linux ARM64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-linux-arm64-gnu.zip) (11,36 МБ для скачивания, 46,90 МБ после распаковки)
+    - [233-r38 · Linux RISC-V 64 musl · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-linux-riscv64-musl.zip) (11,78 МБ для скачивания, 45,63 МБ после распаковки)
+    - [233-r38 · Windows x64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-windows-x64.zip) (11,16 МБ для скачивания, 46,18 МБ после распаковки)
     - [233-r34 · Windows NT x86 · графика GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-windows-nt4-x86.zip) (11,71 МБ для скачивания, 40,88 МБ после распаковки)
-    - [233-r34 · macOS arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-macos-arm64.zip) (11,52 МБ для скачивания, 47,55 МБ после распаковки)
-    - [233-r34 · macOS Intel · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-macos-x86_64.zip) (11,46 МБ для скачивания, 47,40 МБ после распаковки)
-    - [233-r34 · Android 11+ arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-android.apk) (19,92 МБ для скачивания, 78,67 МБ после распаковки)
-    - [233-r34 · Android 11+ x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-android.apk) (19,92 МБ для скачивания, 78,67 МБ после распаковки)
+    - [233-r38 · macOS arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-macos-arm64.zip) (11,52 МБ для скачивания, 47,58 МБ после распаковки)
+    - [233-r38 · macOS Intel · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-macos-x86_64.zip) (11,47 МБ для скачивания, 47,42 МБ после распаковки)
+    - [233-r38 · Android 11+ arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-android.apk) (19,93 МБ для скачивания, 78,71 МБ после распаковки)
+    - [233-r38 · Android 11+ x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-android.apk) (19,93 МБ для скачивания, 78,71 МБ после распаковки)
     - [233-r36 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r36-freedos-x86.zip) (15,47 МБ для скачивания, 52,13 МБ после распаковки)
 - <a id="compact-terminal"></a>**Терминальные сборки**
-    - [233-r34 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-linux-x86_64.zip) (11,25 МБ для скачивания, 46,00 МБ после распаковки)
-    - [233-r34 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-linux-riscv64-musl.zip) (11,77 МБ для скачивания, 45,61 МБ после распаковки)
-    - [233-r34 · Windows x64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-windows-x64.zip) (11,14 МБ для скачивания, 46,14 МБ после распаковки)
+    - [233-r38 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-linux-x86_64.zip) (11,26 МБ для скачивания, 46,03 МБ после распаковки)
+    - [233-r38 · Linux ARM64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-linux-arm64-gnu.zip) (11,36 МБ для скачивания, 46,89 МБ после распаковки)
+    - [233-r38 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-linux-riscv64-musl.zip) (11,78 МБ для скачивания, 45,63 МБ после распаковки)
+    - [233-r38 · Windows x64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-windows-x64.zip) (11,15 МБ для скачивания, 46,16 МБ после распаковки)
     - [233-r34 · Windows NT x86 · терминал Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-windows-nt4-x86.zip) (11,71 МБ для скачивания, 40,87 МБ после распаковки)
-    - [233-r34 · macOS arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-macos-arm64.zip) (11,52 МБ для скачивания, 47,55 МБ после распаковки)
-    - [233-r34 · macOS Intel · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-macos-x86_64.zip) (11,46 МБ для скачивания, 47,40 МБ после распаковки)
-    - [233-r34 · Android 11+ arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-android-arm64.zip) (11,49 МБ для скачивания, 47,02 МБ после распаковки) · нужна оболочка
-    - [233-r34 · Android 11+ x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-android-x86_64.zip) (11,62 МБ для скачивания, 46,79 МБ после распаковки) · нужна оболочка
+    - [233-r38 · macOS arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-macos-arm64.zip) (11,52 МБ для скачивания, 47,58 МБ после распаковки)
+    - [233-r38 · macOS Intel · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-macos-x86_64.zip) (11,47 МБ для скачивания, 47,42 МБ после распаковки)
+    - [233-r38 · Android 11+ arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-android-arm64.zip) (11,50 МБ для скачивания, 47,05 МБ после распаковки) · нужна оболочка
+    - [233-r38 · Android 11+ x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-android-x86_64.zip) (11,62 МБ для скачивания, 46,82 МБ после распаковки) · нужна оболочка
     - [233-r36 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r36-freedos-x86.zip) (15,46 МБ для скачивания, 52,13 МБ после распаковки)
 
 <a id="compact-sdk"></a>**SDK для встраивания**
 
-- [233-abi1-r34 · Linux x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-linux-x86_64.zip) (7,96 МБ для скачивания, 34,19 МБ после распаковки)
-- [233-abi1-r34 · Linux RISC-V 64 musl](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-linux-riscv64-musl.zip) (7,77 МБ для скачивания, 33,37 МБ после распаковки)
-- [233-abi1-r34 · Windows x64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-windows-x64.zip) (8,00 МБ для скачивания, 34,73 МБ после распаковки)
-- [233-abi1-r34 · macOS arm64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-macos-arm64.zip) (8,06 МБ для скачивания, 34,70 МБ после распаковки)
-- [233-abi1-r34 · macOS Intel](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-macos-x86_64.zip) (8,01 МБ для скачивания, 34,61 МБ после распаковки)
-- [233-abi1-r34 · Android 11+ arm64 / Android 11+ x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-android.zip) (32,09 МБ для скачивания, 72,58 МБ после распаковки)
+- [233-abi1-r38 · Linux x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r38-linux-x86_64.zip) (7,97 МБ для скачивания, 34,24 МБ после распаковки)
+- [233-abi1-r38 · Linux ARM64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r38-linux-arm64-gnu.zip) (7,98 МБ для скачивания, 34,43 МБ после распаковки)
+- [233-abi1-r38 · Linux RISC-V 64 musl](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r38-linux-riscv64-musl.zip) (7,78 МБ для скачивания, 33,42 МБ после распаковки)
+- [233-abi1-r38 · Windows x64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r38-windows-x64.zip) (8,01 МБ для скачивания, 34,78 МБ после распаковки)
+- [233-abi1-r38 · macOS arm64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r38-macos-arm64.zip) (8,08 МБ для скачивания, 34,75 МБ после распаковки)
+- [233-abi1-r38 · macOS Intel](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r38-macos-x86_64.zip) (8,02 МБ для скачивания, 34,65 МБ после распаковки)
+- [233-abi1-r38 · Android 11+ arm64 / Android 11+ x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r38-android.zip) (32,11 МБ для скачивания, 72,65 МБ после распаковки)
 
 <a id="access"></a>В промышленности до сих пор обслуживают оборудование под управлением Windows 3.11. У миллионов студентов сто долларов в кармане бывают примерно так же часто, как день рождения. Все эти люди должны иметь возможность писать и дорабатывать программы без дорогих подписок и новейшего железа, подстраховывая свой мир от случайного разрушения передовых технологий.
 

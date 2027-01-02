@@ -7,10 +7,11 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Скачайте контрольные суммы для выбранной сборки. У списков одинаковое имя `SHA256SUMS`, поэтому сохраните каждый в отдельной папке рядом с соответствующими файлами.
 
-- [Full, Compact и Preview](index.html?lang=ru#downloads) кроме FreeDOS и WASM — [контрольные суммы 233-r34](downloads/233-r34/SHA256SUMS).
+- [Full, Compact и Preview](index.html?lang=ru#downloads) кроме FreeDOS, Windows NT x86 и WASM — [контрольные суммы 233-r38](downloads/233-r38/SHA256SUMS).
 - [FreeDOS](commander-download.ru.md#freedos) — [контрольные суммы 233-r36](downloads/233-r36/SHA256SUMS).
+- [Windows NT x86](commander-download.ru.md#nt4) — [контрольные суммы 233-r34](downloads/233-r34/SHA256SUMS).
 - [WASM для Node.js](commander-download.ru.md#wasm) — [контрольные суммы 233-r35](downloads/233-r35/SHA256SUMS).
-- [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk) — [контрольные суммы 233-abi1-r34](downloads/233-abi1-r34/SHA256SUMS).
+- [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk) — [контрольные суммы 233-abi1-r38](downloads/233-abi1-r38/SHA256SUMS).
 
 В имени SDK пометка `abi1` указывает версию двоичного интерфейса библиотеки.
 
@@ -38,7 +39,7 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
 
-Архив для FreeDOS проверьте до переноса на диск DOS, где длинное имя файла может сократиться. Распакуйте каждый ZIP целиком в отдельный каталог. Полный APK Android 233-r34 после проверки можно перенести на устройство и установить.
+Архив для FreeDOS проверьте до переноса на диск DOS, где длинное имя файла может сократиться. Распакуйте каждый ZIP целиком в отдельный каталог. Полный APK Android 233-r38 после проверки можно перенести на устройство и установить.
 
 [Запуск полной сборки](commander-download.ru.md) · [Выбор компактной сборки](read.html?doc=language&lang=ru#compact)
 
@@ -49,10 +50,10 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 
 В архиве Compact откройте папку `LMX`. В ней находятся библиотека LMX с ядром и загрузчиком модулей и клиенты для выбранной платформы. Заголовки, адаптеры и примеры для встраивания входят в [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk). В нём откройте папку `LMX-Embedded`. Оконный клиент есть в графическом архиве и SDK.
 
-- **Linux x86-64 и macOS arm64 или Intel.** Выполните `./check`, затем `./lmx-cli check`. Для отчёта в окне запустите `./lmx-gui`. В Linux библиотеке нужна glibc, для окна установите Zenity или xmessage. В macOS можно открыть `LMX-Compact.command`.
+- **Linux (x86-64, ARM64) и macOS arm64 или Intel.** Выполните `./check`, затем `./lmx-cli check`. Для отчёта в окне запустите `./lmx-gui`. В Linux библиотеке нужна glibc, для окна установите Zenity или xmessage. В macOS можно открыть `LMX-Compact.command`.
 - **Windows x64.** В PowerShell выполните `.\check.exe`, затем `.\lmx-cli.exe check`. Чтобы увидеть результат в окне, запустите `.\lmx-gui.exe`.
 - **Linux RISC-V 64 с musl.** Выполните `./check` и `./compact/lmx check`. Оба клиента используют одну `liblmx.so` для RV64GC с ABI LP64D. Для окна запустите `./lmx-gui` с установленным Zenity или xmessage. Перед сетевой установкой выполните `./compact/lmx install list --online --yes`.
-- **Android.** Используйте отдельный APK Compact или подписанный файл из SDK `compact/LMX-Compact-233-r34-android.apk`. Для [проверки библиотеки через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) выберите `tests/arm64-v8a/check` или `tests/x86_64/check` и соответствующую библиотеку из `jniLibs/`.
+- **Android.** Используйте отдельный APK Compact или подписанный файл из SDK `compact/LMX-Compact-233-r38-android.apk`. Для [проверки библиотеки через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) выберите `tests/arm64-v8a/check` или `tests/x86_64/check` и соответствующую библиотеку из `jniLibs/`.
 - **Android Compact Terminal.** Выберите ZIP для arm64 или x86-64. [Подготовьте каталог и пути к библиотеке](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md), затем выполните `./lmx check`. Перед сетевой установкой обновите каталог командой `./lmx install list --online --yes`.
 
 [Как подключить библиотеку](c-api.ru.md#availability) · [Примеры по языкам](read.html?doc=language&lang=ru#adapters)
@@ -60,7 +61,7 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 <a id="commander-modules"></a>
 ## Установка Commander из Compact
 
-В Linux x86-64, Windows x64 и macOS откройте `LMX` из Compact или `LMX-Embedded` из SDK и обновите локальную копию подписанного каталога командой `./lmx-cli install list --online --yes`. В PowerShell заменяйте `./lmx-cli` на `.\lmx-cli.exe`. Выберите модуль `lmx` для окна или `lmx-terminal` для терминала. Можно установить оба.
+В Linux (x86-64, ARM64), Windows x64 и macOS откройте `LMX` из Compact или `LMX-Embedded` из SDK и обновите локальную копию подписанного каталога командой `./lmx-cli install list --online --yes`. В PowerShell заменяйте `./lmx-cli` на `.\lmx-cli.exe`. Выберите модуль `lmx` для окна или `lmx-terminal` для терминала. Можно установить оба.
 
 В команде `./lmx-cli install add lmx-terminal VERSION --online` замените `VERSION` версией из обновлённого списка. Проверьте план установки. Для установки повторите команду с `--yes` в конце. Клиент покажет путь к установленной программе. Запустите её отдельно.
 
@@ -71,7 +72,7 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 После обновления каталога следующая команда покажет план загрузки Compact для Windows x64. Добавьте `--yes` в конце команды, чтобы скачать ZIP.
 
 ```sh
-./lmx-cli install add lmx-compact@windows-x86_64 233-r34 --online
+./lmx-cli install add lmx-compact@windows-x86_64 233-r38 --online
 ```
 
 <a id="installer"></a>

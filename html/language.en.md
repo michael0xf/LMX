@@ -13,13 +13,13 @@
 
 [Compact](#compact) and Full are two starting configurations of LMX. Both include the kernel, its graph, the [module loader](verify-downloads.en.md#installer) and the translator. Compact starts with a small set of modules. Full is a fully populated Compact, including the LMX Commander shell.
 
-Open `LMX` in a desktop Compact archive or `LMX-Embedded` in the SDK. Refresh the signed module catalogue with `./lmx-cli install list --online --yes` on Linux x86-64 or macOS. On Windows x64, use `.\lmx-cli.exe install list --online --yes` in PowerShell. [Android and RISC-V commands](verify-downloads.en.md#abi1).
+Open `LMX` in a desktop Compact archive or `LMX-Embedded` in the SDK. Refresh the signed module catalogue with `./lmx-cli install list --online --yes` on Linux (x86-64, ARM64) or macOS. On Windows x64, use `.\lmx-cli.exe install list --online --yes` in PowerShell. [Android and RISC-V commands](verify-downloads.en.md#abi1).
 
 On **Windows NT x86**, load `lmx.dll` from Compact into a 32-bit program. See the [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api) for headers and examples. Run `check.exe` to test the library. Use `lmx.exe` for modules. Select Check in GDI or run `lmx check` in Win32 Console. To install Commander, first refresh the signed list using Update list online or `lmx install list --online --yes`. The embedded list predates these ZIPs.
 
 On **FreeDOS**, `LMX.EXE` includes CWSDPMI. Run `LMX` to open the loader’s graphical or text menu. Use `LMX check` to verify the signature of the built-in catalog and `LMX install list` to list available modules.
 
-To run [LMX Commander](commander.en.md), download the [full LMX build](index.html?lang=en#downloads). On Linux x86-64, Windows x64 and macOS you can also [install Commander from Compact](verify-downloads.en.md#commander-modules).
+To run [LMX Commander](commander.en.md), download the [full LMX build](index.html?lang=en#downloads). On Linux (x86-64, ARM64), Windows x64 and macOS you can also [install Commander from Compact](verify-downloads.en.md#commander-modules).
 
 The same installer runs in the full build. It lists the C compilers and Python versions available for your system and installs your choice after you confirm. [Install GCC on Linux x86-64](verify-downloads.en.md#compiler).
 
@@ -125,6 +125,7 @@ The [software development kit (SDK)](#compact-sdk) includes the LMX library, the
 | System and processor | Languages tested |
 | --- | --- |
 | Linux x86-64 | All 21 · glibc library and clients |
+| Linux ARM64 | C, Python, Fortran · glibc library and clients |
 | Linux RISC-V 64 musl | C · under QEMU |
 | Windows x64 | 18 of 21 · all except Swift, Free Pascal, Fortran |
 | Windows NT 4.0 SP6a · x86 | C, C++, CPython 2.4.4, Free Pascal, Fortran |
@@ -169,34 +170,37 @@ The [software development kit (SDK)](#compact-sdk) includes the LMX library, the
 <a id="compact-files"></a>
 
 - <a id="compact-window"></a>**Graphical builds**
-    - [233-r34 · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-linux-x86_64.zip) (11.25 MB download, 46.00 MB unpacked)
-    - [233-r34 · Linux RISC-V 64 musl · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-linux-riscv64-musl.zip) (11.77 MB download, 45.61 MB unpacked)
-    - [233-r34 · Windows x64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-windows-x64.zip) (11.15 MB download, 46.16 MB unpacked)
+    - [233-r38 · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-linux-x86_64.zip) (11.26 MB download, 46.03 MB unpacked)
+    - [233-r38 · Linux ARM64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-linux-arm64-gnu.zip) (11.36 MB download, 46.90 MB unpacked)
+    - [233-r38 · Linux RISC-V 64 musl · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-linux-riscv64-musl.zip) (11.78 MB download, 45.63 MB unpacked)
+    - [233-r38 · Windows x64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-windows-x64.zip) (11.16 MB download, 46.18 MB unpacked)
     - [233-r34 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-windows-nt4-x86.zip) (11.71 MB download, 40.88 MB unpacked)
-    - [233-r34 · macOS arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-macos-arm64.zip) (11.52 MB download, 47.55 MB unpacked)
-    - [233-r34 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-macos-x86_64.zip) (11.46 MB download, 47.40 MB unpacked)
-    - [233-r34 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-android.apk) (19.92 MB download, 78.67 MB unpacked)
-    - [233-r34 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-android.apk) (19.92 MB download, 78.67 MB unpacked)
+    - [233-r38 · macOS arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-macos-arm64.zip) (11.52 MB download, 47.58 MB unpacked)
+    - [233-r38 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-macos-x86_64.zip) (11.47 MB download, 47.42 MB unpacked)
+    - [233-r38 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-android.apk) (19.93 MB download, 78.71 MB unpacked)
+    - [233-r38 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r38-android.apk) (19.93 MB download, 78.71 MB unpacked)
     - [233-r36 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r36-freedos-x86.zip) (15.47 MB download, 52.13 MB unpacked)
 - <a id="compact-terminal"></a>**Terminal builds**
-    - [233-r34 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-linux-x86_64.zip) (11.25 MB download, 46.00 MB unpacked)
-    - [233-r34 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-linux-riscv64-musl.zip) (11.77 MB download, 45.61 MB unpacked)
-    - [233-r34 · Windows x64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-windows-x64.zip) (11.14 MB download, 46.14 MB unpacked)
+    - [233-r38 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-linux-x86_64.zip) (11.26 MB download, 46.03 MB unpacked)
+    - [233-r38 · Linux ARM64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-linux-arm64-gnu.zip) (11.36 MB download, 46.89 MB unpacked)
+    - [233-r38 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-linux-riscv64-musl.zip) (11.78 MB download, 45.63 MB unpacked)
+    - [233-r38 · Windows x64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-windows-x64.zip) (11.15 MB download, 46.16 MB unpacked)
     - [233-r34 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-windows-nt4-x86.zip) (11.71 MB download, 40.87 MB unpacked)
-    - [233-r34 · macOS arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-macos-arm64.zip) (11.52 MB download, 47.55 MB unpacked)
-    - [233-r34 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-macos-x86_64.zip) (11.46 MB download, 47.40 MB unpacked)
-    - [233-r34 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-android-arm64.zip) (11.49 MB download, 47.02 MB unpacked) · requires a shell
-    - [233-r34 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-android-x86_64.zip) (11.62 MB download, 46.79 MB unpacked) · requires a shell
+    - [233-r38 · macOS arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-macos-arm64.zip) (11.52 MB download, 47.58 MB unpacked)
+    - [233-r38 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-macos-x86_64.zip) (11.47 MB download, 47.42 MB unpacked)
+    - [233-r38 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-android-arm64.zip) (11.50 MB download, 47.05 MB unpacked) · requires a shell
+    - [233-r38 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r38-android-x86_64.zip) (11.62 MB download, 46.82 MB unpacked) · requires a shell
     - [233-r36 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r36-freedos-x86.zip) (15.46 MB download, 52.13 MB unpacked)
 
 <a id="compact-sdk"></a>**SDKs for embedding**
 
-- [233-abi1-r34 · Linux x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-linux-x86_64.zip) (7.96 MB download, 34.19 MB unpacked)
-- [233-abi1-r34 · Linux RISC-V 64 musl](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-linux-riscv64-musl.zip) (7.77 MB download, 33.37 MB unpacked)
-- [233-abi1-r34 · Windows x64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-windows-x64.zip) (8.00 MB download, 34.73 MB unpacked)
-- [233-abi1-r34 · macOS arm64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-macos-arm64.zip) (8.06 MB download, 34.70 MB unpacked)
-- [233-abi1-r34 · macOS Intel](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-macos-x86_64.zip) (8.01 MB download, 34.61 MB unpacked)
-- [233-abi1-r34 · Android 11+ arm64 / Android 11+ x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r34-android.zip) (32.09 MB download, 72.58 MB unpacked)
+- [233-abi1-r38 · Linux x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r38-linux-x86_64.zip) (7.97 MB download, 34.24 MB unpacked)
+- [233-abi1-r38 · Linux ARM64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r38-linux-arm64-gnu.zip) (7.98 MB download, 34.43 MB unpacked)
+- [233-abi1-r38 · Linux RISC-V 64 musl](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r38-linux-riscv64-musl.zip) (7.78 MB download, 33.42 MB unpacked)
+- [233-abi1-r38 · Windows x64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r38-windows-x64.zip) (8.01 MB download, 34.78 MB unpacked)
+- [233-abi1-r38 · macOS arm64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r38-macos-arm64.zip) (8.08 MB download, 34.75 MB unpacked)
+- [233-abi1-r38 · macOS Intel](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r38-macos-x86_64.zip) (8.02 MB download, 34.65 MB unpacked)
+- [233-abi1-r38 · Android 11+ arm64 / Android 11+ x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r38-android.zip) (32.11 MB download, 72.65 MB unpacked)
 
 <a id="access"></a>Industrial equipment running Windows 3.11 is still being serviced today. For millions of students, having a hundred dollars in their pocket is about as rare as a birthday. All these people should be able to write and improve software without expensive subscriptions or the latest hardware, safeguarding their world against the accidental breakdown of advanced technologies.
 

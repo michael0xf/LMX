@@ -19,9 +19,9 @@
 
 Тут мы с агентом впервые заглянули в одну и ту же [книжку](#catalog). Оказалось, что ведомость мы прочитали ещё в начале главы, а приёмную уже нашли. Не хватало штрихкода.
 
-Для начала скачаем [LMX Embedded 233-abi1-r34 для Linux x86-64](read.html?doc=language&lang=ru#compact) (7,96 МБ для скачивания, 34,19 МБ после распаковки). Откроем в комплекте папку `LMX-Embedded` и выполним `./lmx-cli install list --online --yes`. Загрузчик покажет доступные модули.
+Для начала скачаем [LMX Embedded 233-abi1-r38 для Linux x86-64](read.html?doc=language&lang=ru#compact) (7,97 МБ для скачивания, 34,24 МБ после распаковки). Откроем в комплекте папку `LMX-Embedded` и выполним `./lmx-cli install list --online --yes`. Загрузчик покажет доступные модули.
 
-В [полную сборку LMX 233-r34 с окном](index.html?lang=ru#downloads) (74,82 МБ для скачивания, 237,84 МБ после распаковки) для той же системы входят [электронные таблицы](operators/document-sheet.ru.md), [расчёт орбит искусственных спутников](operators/orbit.ru.md) и даже [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы Си и встраиваемый Python в архив не входят. Их по вашему желанию скачает и установит тот же [автоматический установщик](verify-downloads.ru.md#installer).
+В [полную сборку LMX 233-r38 с окном](index.html?lang=ru#downloads) (74,84 МБ для скачивания, 237,91 МБ после распаковки) для той же системы входят [электронные таблицы](operators/document-sheet.ru.md), [расчёт орбит искусственных спутников](operators/orbit.ru.md) и даже [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы Си и встраиваемый Python в архив не входят. Их по вашему желанию скачает и установит тот же [автоматический установщик](verify-downloads.ru.md#installer).
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>
@@ -150,7 +150,7 @@ if (!five) goto error;
 
 Для [примера на C](c-api/example.c) и [примера на Python](c-api/example.py) нужна одна и та же библиотека с функциями из [lmx.h](c-api/lmx.h). Соглашение о том, как программа вызывает эти функции и получает результаты, называется ABI. В этой статье описана версия 1. Для проверки версии служит [`lmx_abi`](#lmx_abi).
 
-Выберите [комплект для своей системы](read.html?doc=language&lang=ru#compact). Для работы с библиотекой из Full возьмите заголовки и примеры из SDK или [репозитория](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Сверьте версию ABI и архитектуру. В комплекты Embedded для macOS arm64, Linux x86-64, Windows x64 и macOS Intel (233-abi1-r34) входят [модуль Free Pascal](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) и [модуль Fortran 2008](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md). Состав конкретного архива смотрите в [списке адаптеров по платформам](read.html?doc=language&lang=ru#embedded). [Как проверить архив](verify-downloads.ru.md#abi1).
+Выберите [комплект для своей системы](read.html?doc=language&lang=ru#compact). Для работы с библиотекой из Full возьмите заголовки и примеры из SDK или [репозитория](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Сверьте версию ABI и архитектуру. В комплекты Embedded для macOS arm64, Linux (x86-64, ARM64), Windows x64 и macOS Intel (233-abi1-r38) входят [модуль Free Pascal](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) и [модуль Fortran 2008](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md). Состав конкретного архива смотрите в [списке адаптеров по платформам](read.html?doc=language&lang=ru#embedded). [Как проверить архив](verify-downloads.ru.md#abi1).
 
 Для счётчика достаточно библиотеки Compact. Примеры с `lmx_message` требуют приложения с обработчиком сообщений, например из [демонстрационной сборки SDK](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/README.md). В Compact без обработчика вызов с корректным сообщением возвращает `NULL` с кодом `LMX_UNAVAILABLE`.
 
@@ -173,7 +173,7 @@ console.log(sqlite.fn());
 
 В `programs/services` есть пример вызова из LMX. Запустите его командой `node abi/full/run.mjs programs/services`. Функция `lmx_call` передаёт имя операции и данные в UTF-8. Ответ можно прочитать через `lmx_result` до следующего вызова. Функция `openHost()` из `abi/full/host/index.mjs` даёт приложению на Node.js доступ к вычислениям в потоках, научным форматам, СУБД и SFTP. Сетевые операции асинхронны. Вызывайте их через `await`. Программа LMX может вызвать только те операции, которые ей предоставило приложение. [Состав и проверка библиотек](commander-download.ru.md#wasm). Примеры есть в `abi/full/README.md`.
 
-В Linux библиотека называется `liblmx.so`, в macOS — `liblmx.dylib`, в Windows — `lmx.dll`. Подключите в C заголовок `#include "lmx.h"` из того же комплекта. В Linux x86-64 для библиотеки нужна glibc. Соберите и запустите пример из папки `LMX-Embedded`. В macOS вместо `$ORIGIN` укажите `@loader_path`.
+В Linux библиотека называется `liblmx.so`, в macOS — `liblmx.dylib`, в Windows — `lmx.dll`. Подключите в C заголовок `#include "lmx.h"` из того же комплекта. В Linux на x86-64 и ARM64 для библиотеки нужна glibc. Соберите и запустите пример из папки `LMX-Embedded`. В macOS вместо `$ORIGIN` укажите `@loader_path`.
 
 ```sh
 cc example.c -L. -Wl,-rpath,'$ORIGIN' -llmx -o example
@@ -729,7 +729,7 @@ with lmx.Context() as c:
 
 Для установки (`"add"`) и удаления (`"remove"`) укажите имя `name` и версию `version`. В `folder` можно передать путь к каталогу с файлами для установки. Если он не нужен, передайте `NULL`. Сначала запросите план с `consent = 0`. После согласия пользователя повторите вызов с `consent = 1`. Загрузчик обращается к сети только при `online = 1` и `consent = 1`. Отсутствие обязательного параметра приводит к отказу. Установка сама по себе не запускает модуль.
 
-Для загрузки варианта другой платформы скопируйте первые два поля строки из списка в `name` и `version`. Например, `lmx_loader_apply("add", "lmx-compact@windows-x86_64", "233-r34", NULL, 1, 0)` покажет план загрузки ZIP для Windows x64 даже в Linux. Для удаления используйте то же имя с тем же обозначением платформы.
+Для загрузки варианта другой платформы скопируйте первые два поля строки из списка в `name` и `version`. Например, `lmx_loader_apply("add", "lmx-compact@windows-x86_64", "233-r38", NULL, 1, 0)` покажет план загрузки ZIP для Windows x64 даже в Linux. Для удаления используйте то же имя с тем же обозначением платформы.
 
 <a id="mix"></a>
 ## Документ Mix

@@ -7,10 +7,11 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Download the checksums for your build. All lists have the same filename, `SHA256SUMS`. Keep each list in a separate folder alongside the files it covers.
 
-- [Full, Compact and Preview](index.html?lang=en#downloads) except FreeDOS and WASM — [233-r34 checksums](downloads/233-r34/SHA256SUMS).
+- [Full, Compact and Preview](index.html?lang=en#downloads) except FreeDOS, Windows NT x86 and WASM — [233-r38 checksums](downloads/233-r38/SHA256SUMS).
 - [FreeDOS](commander-download.en.md#freedos) — [233-r36 checksums](downloads/233-r36/SHA256SUMS).
+- [Windows NT x86](commander-download.en.md#nt4) — [233-r34 checksums](downloads/233-r34/SHA256SUMS).
 - [WASM for Node.js](commander-download.en.md#wasm) — [233-r35 checksums](downloads/233-r35/SHA256SUMS).
-- [LMX Embedded SDK](read.html?doc=language&lang=en#compact-sdk) — [233-abi1-r34 checksums](downloads/233-abi1-r34/SHA256SUMS).
+- [LMX Embedded SDK](read.html?doc=language&lang=en#compact-sdk) — [233-abi1-r38 checksums](downloads/233-abi1-r38/SHA256SUMS).
 
 In SDK filenames, `abi1` identifies the binary interface version.
 
@@ -38,7 +39,7 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
 
-Verify a FreeDOS archive before copying it to a DOS disk, where the filename may be shortened. Extract each ZIP in full into a separate directory. Once you have verified the full Android APK 233-r34, transfer it to the device and install it.
+Verify a FreeDOS archive before copying it to a DOS disk, where the filename may be shortened. Extract each ZIP in full into a separate directory. Once you have verified the full Android APK 233-r38, transfer it to the device and install it.
 
 [Start the full build](commander-download.en.md) · [Choose a compact build](read.html?doc=language&lang=en#compact)
 
@@ -49,10 +50,10 @@ On **Windows NT x86**, load `lmx.dll` from Compact into a 32-bit program. See th
 
 Open `LMX` in the Compact archive to find the LMX library, its kernel and module loader, and the clients for your platform. The [LMX Embedded SDK](read.html?doc=language&lang=en#compact-sdk) includes headers, adapters and examples in `LMX-Embedded`. The graphics archive and SDK include the windowed client.
 
-- **Linux x86-64 and macOS arm64 or Intel.** Run `./check`, then `./lmx-cli check`. Use `./lmx-gui` for a graphical report. On Linux, the library needs glibc and the report window uses Zenity or xmessage. On macOS you can also open `LMX-Compact.command`.
+- **Linux (x86-64, ARM64) and macOS arm64 or Intel.** Run `./check`, then `./lmx-cli check`. Use `./lmx-gui` for a graphical report. On Linux, the library needs glibc and the report window uses Zenity or xmessage. On macOS you can also open `LMX-Compact.command`.
 - **Windows x64.** In PowerShell, run `.\check.exe`, then `.\lmx-cli.exe check`. To see the result in a window, launch `.\lmx-gui.exe`.
 - **Linux RISC-V 64 with musl.** Run `./check` and `./compact/lmx check`. Both clients use the same `liblmx.so` for RV64GC with the LP64D ABI. Run `./lmx-gui` with Zenity or xmessage installed to open the window. Before installing online, run `./compact/lmx install list --online --yes`.
-- **Android.** Use the standalone Compact APK or the signed `compact/LMX-Compact-233-r34-android.apk` from the SDK. To [test the library with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md), use `tests/arm64-v8a/check` or `tests/x86_64/check` and the corresponding library from `jniLibs/`.
+- **Android.** Use the standalone Compact APK or the signed `compact/LMX-Compact-233-r38-android.apk` from the SDK. To [test the library with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md), use `tests/arm64-v8a/check` or `tests/x86_64/check` and the corresponding library from `jniLibs/`.
 - **Android Compact Terminal.** Choose the arm64 or x86-64 ZIP. [Set the directory and library path](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md), then run `./lmx check`. Before installing online, refresh the catalogue with `./lmx install list --online --yes`.
 
 [Using the library](c-api.en.md#availability) · [Examples by language](read.html?doc=language&lang=en#adapters)
@@ -60,7 +61,7 @@ Open `LMX` in the Compact archive to find the LMX library, its kernel and module
 <a id="commander-modules"></a>
 ## Installing Commander from Compact
 
-On Linux x86-64, Windows x64 and macOS, open `LMX` in Compact or `LMX-Embedded` in the SDK and refresh the local copy of the signed catalogue with `./lmx-cli install list --online --yes`. In PowerShell use `.\lmx-cli.exe` in place of `./lmx-cli`. Choose `lmx` for a window or `lmx-terminal` for the terminal. You can install both.
+On Linux (x86-64, ARM64), Windows x64 and macOS, open `LMX` in Compact or `LMX-Embedded` in the SDK and refresh the local copy of the signed catalogue with `./lmx-cli install list --online --yes`. In PowerShell use `.\lmx-cli.exe` in place of `./lmx-cli`. Choose `lmx` for a window or `lmx-terminal` for the terminal. You can install both.
 
 Replace `VERSION` in `./lmx-cli install add lmx-terminal VERSION --online` with the version shown in the refreshed list. Review the plan, then repeat the command with `--yes` at the end to install. The client prints the installed program’s path. Start it separately.
 
@@ -71,7 +72,7 @@ The signed v2 catalogue lists packages for all platforms. Copy the name and vers
 After refreshing the catalogue, preview the Windows x64 Compact ZIP download. Append `--yes` to download the file.
 
 ```sh
-./lmx-cli install add lmx-compact@windows-x86_64 233-r34 --online
+./lmx-cli install add lmx-compact@windows-x86_64 233-r38 --online
 ```
 
 <a id="installer"></a>

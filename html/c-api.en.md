@@ -19,9 +19,9 @@ I’m scratching my head. I need to read a report, find the departments that sen
 
 For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
 
-Let’s start by downloading [LMX Embedded 233-abi1-r34 for Linux x86-64](read.html?doc=language&lang=en#compact) (7.96 MB download, 34.19 MB unpacked). Open the `LMX-Embedded` folder in the kit and run `./lmx-cli install list --online --yes` to see the available modules.
+Let’s start by downloading [LMX Embedded 233-abi1-r38 for Linux x86-64](read.html?doc=language&lang=en#compact) (7.97 MB download, 34.24 MB unpacked). Open the `LMX-Embedded` folder in the kit and run `./lmx-cli install list --online --yes` to see the available modules.
 
-The [full windowed LMX 233-r34 build](index.html?lang=en#downloads) (74.82 MB download, 237.84 MB unpacked) for the same system includes [spreadsheets](operators/document-sheet.en.md), [satellite orbit calculations](operators/orbit.en.md) and even [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). The archive doesn’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
+The [full windowed LMX 233-r38 build](index.html?lang=en#downloads) (74.84 MB download, 237.91 MB unpacked) for the same system includes [spreadsheets](operators/document-sheet.en.md), [satellite orbit calculations](operators/orbit.en.md) and even [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). The archive doesn’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>
@@ -150,7 +150,7 @@ The LMX program determines which actions are available. In the [adapter example]
 
 The [C example](c-api/example.c) and [Python example](c-api/example.py) use the same library with the functions declared in [lmx.h](c-api/lmx.h). The application binary interface (ABI) specifies how a program calls these functions and receives the results. This guide covers version 1. Use [`lmx_abi`](#lmx_abi) to check the version.
 
-Choose a [kit for your system](read.html?doc=language&lang=en#compact). To use the library from Full, get headers and examples from the SDK or the [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Check the ABI version and architecture. The Embedded kits for macOS arm64, Linux x86-64, Windows x64 and Intel Macs (233-abi1-r34) include modules for [Free Pascal](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) and [Fortran 2008](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md). Check [adapter availability by platform](read.html?doc=language&lang=en#embedded) and [verify the archive](verify-downloads.en.md#abi1).
+Choose a [kit for your system](read.html?doc=language&lang=en#compact). To use the library from Full, get headers and examples from the SDK or the [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Check the ABI version and architecture. The Embedded kits for macOS arm64, Linux (x86-64, ARM64), Windows x64 and Intel Macs (233-abi1-r38) include modules for [Free Pascal](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) and [Fortran 2008](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md). Check [adapter availability by platform](read.html?doc=language&lang=en#embedded) and [verify the archive](verify-downloads.en.md#abi1).
 
 The counter only needs the Compact library. The `lmx_message` examples require an application with a message handler, such as the [SDK demo application](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/README.md). In Compact without a handler, a valid message returns `NULL` with the error code `LMX_UNAVAILABLE`.
 
@@ -173,7 +173,7 @@ Each module has its own linear memory. Pointers from this module refer to `sqlit
 
 Run `node abi/full/run.mjs programs/services` for an example in LMX. The `lmx_call` function passes an operation name and UTF-8 data. Read the reply with `lmx_result` before the next call. The `openHost()` function in `abi/full/host/index.mjs` provides Node.js applications with parallel computations, scientific formats, database clients and SFTP. Use `await` for network calls. LMX can only use operations granted by the application. See [library coverage and checks](commander-download.en.md#wasm) and the examples in `abi/full/README.md`.
 
-The library is `liblmx.so` on Linux, `liblmx.dylib` on macOS or `lmx.dll` on Windows. In C, use `#include "lmx.h"` with the header from the same kit. The Linux x86-64 library requires glibc. To build and run the example, open a terminal in the `LMX-Embedded` folder. On macOS, use `@loader_path` in place of `$ORIGIN`.
+The library is `liblmx.so` on Linux, `liblmx.dylib` on macOS or `lmx.dll` on Windows. In C, use `#include "lmx.h"` with the header from the same kit. The Linux libraries for x86-64 and ARM64 require glibc. To build and run the example, open a terminal in the `LMX-Embedded` folder. On macOS, use `@loader_path` in place of `$ORIGIN`.
 
 ```sh
 cc example.c -L. -Wl,-rpath,'$ORIGIN' -llmx -o example
@@ -729,7 +729,7 @@ The `action` argument selects what to do. Pass NUL-terminated UTF-8 strings. For
 
 For installation (`"add"`) and removal (`"remove"`), supply `name` and `version`. Use `folder` for a directory containing installation files, or `NULL` if no directory is needed. First preview the plan with `consent = 0`. Once the user agrees, repeat the call with `consent = 1`. Network access requires both `online = 1` and `consent = 1`. A missing required argument causes failure. Installing a module does not run it.
 
-To download a build for another platform, copy the first two fields of a list entry into `name` and `version`. For example, `lmx_loader_apply("add", "lmx-compact@windows-x86_64", "233-r34", NULL, 1, 0)` previews the Windows x64 ZIP download even on Linux. Use the same name and platform suffix for removal.
+To download a build for another platform, copy the first two fields of a list entry into `name` and `version`. For example, `lmx_loader_apply("add", "lmx-compact@windows-x86_64", "233-r38", NULL, 1, 0)` previews the Windows x64 ZIP download even on Linux. Use the same name and platform suffix for removal.
 
 <a id="mix"></a>
 ## Mix documents

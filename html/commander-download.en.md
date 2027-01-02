@@ -2,29 +2,29 @@
 
 Open two folders side by side, copy a file or invite someone to work on a document with you. Native builds of Commander run LMX files without an external compiler, Python, Node.js or a browser. If your project needs a C compiler or Python, pick an available version and confirm. The [automatic installer in LMX](verify-downloads.en.md#installer) takes care of the rest.
 
-In graphical release 233-r34 for Android, Linux, Windows x64 and Macs with Apple silicon or Intel processors, a normal window defaults to 80 columns. Fullscreen and maximized windows use the entire available width. If fewer than 80 columns fit, the canvas extends to 80 columns or 1.9 times the window width, whichever comes first. Switching focus scrolls smoothly to the selected pane. The ⇄ key moves the keyboard and focus together. The filename at the bottom travels between the icon and the size, showing the end first and then the beginning.
+In graphical release 233-r38 for Android, Linux, Windows x64 and Macs with Apple silicon or Intel processors, a normal window defaults to 80 columns. Fullscreen and maximized windows use the entire available width. If fewer than 80 columns fit, the canvas extends to 80 columns or 1.9 times the window width, whichever comes first. Switching focus scrolls smoothly to the selected pane. The ⇄ key moves the keyboard and focus together. The filename at the bottom travels between the icon and the size, showing the end first and then the beginning.
 
 ## Download and start
 
-Linux x86-64, Windows x64, macOS arm64 and Intel, Android and Linux RISC-V 64 have four editions. **Full** opens Commander in a window and **Full Terminal** opens it in a terminal. [Compact and Compact Terminal](read.html?doc=language&lang=en#compact) provide the language library with the loader, libcurl, their dependencies and adapters. The windowed client displays the library check result. The terminal client exposes loader commands. A separate [LMX Embedded SDK](verify-downloads.en.md#abi1) is available for development.
+Linux (x86-64, ARM64), Windows x64, macOS arm64 and Intel, Android and Linux RISC-V 64 have four editions. **Full** opens Commander in a window and **Full Terminal** opens it in a terminal. [Compact and Compact Terminal](read.html?doc=language&lang=en#compact) provide the language library with the loader, libcurl, their dependencies and adapters. The windowed client displays the library check result. The terminal client exposes loader commands. A separate [LMX Embedded SDK](verify-downloads.en.md#abi1) is available for development.
 
-1. [Choose the full build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. The standard windowed builds for Linux x86-64, Windows x64 and macOS also support the terminal. The separate `LMX-Terminal-*.zip` archive opens Commander in the current terminal without window libraries. For [FreeDOS](#freedos), choose graphics or text mode.
+1. [Choose the full build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. The standard windowed builds for Linux (x86-64, ARM64), Windows x64 and macOS also support the terminal. The separate `LMX-Terminal-*.zip` archive opens Commander in the current terminal without window libraries. For [FreeDOS](#freedos), choose graphics or text mode.
 2. [Verify the ZIP or APK checksum](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.en.md&lang=en#commander). Extract each ZIP in full into a separate writable directory.
-3. On **Linux x86-64, Windows x64 and macOS**, open a terminal in the `LMX` folder. For the windowed macOS build, open a terminal beside `LMX Commander.app`.
+3. On **Linux (x86-64, ARM64), Windows x64 and macOS**, open a terminal in the `LMX` folder. For the windowed macOS build, open a terminal beside `LMX Commander.app`.
 
 **Windowed archive**
 
-- **Linux x86-64 and macOS (arm64 and Intel).** Run `./lmx check`. Use `./lmx` for a window or `./lmx terminal` for the terminal. On macOS you can also open `LMX Commander.app`.
+- **Linux (x86-64, ARM64) and macOS (arm64 and Intel).** Run `./lmx check`. Use `./lmx` for a window or `./lmx terminal` for the terminal. On macOS you can also open `LMX Commander.app`.
 - **Windows x64.** Run `.\lmx.exe check` in PowerShell. Use `.\lmx.exe` for a window or `.\lmx.exe terminal` for the terminal.
 
 **Standalone Terminal archive**
 
-- **Linux x86-64 and macOS (arm64 and Intel).** Run `./lmx check`, then `./lmx`.
+- **Linux (x86-64, ARM64) and macOS (arm64 and Intel).** Run `./lmx check`, then `./lmx`.
 - **Windows x64.** In PowerShell, run `.\lmx.exe check`, then `.\lmx.exe`.
 
 These desktop Terminal archives include the module loader, shared document service, SQLite and clients for MySQL, PostgreSQL and MongoDB.
 
-Full includes the ABI 1 library in `abi/`. Embedding on Linux x86-64 requires glibc. Commander itself uses musl.
+Full includes the ABI 1 library in `abi/`. On Linux x86-64 the library requires glibc and Commander uses musl. On Linux ARM64 both the library and Commander require glibc.
 
 
 The kernel creates the initial graph. LMX files extend it and contain inline `test` declarations. Keep them with the native code. Compact starts with the loader and an initial set of modules. Full also includes LMX Commander, applications and libraries for the target platform. LMX Commander is the language shell.
@@ -41,7 +41,7 @@ Both APKs include LMX files under `assets/core/`. The kernel sources, build reci
 
 **Android and Linux RISC-V**
 
-- **Android graphical app.** Install `LMX-233-r34-android.apk` for Commander or `LMX-Compact-233-r34-android.apk` to check the library and download modules. Both APKs support arm64-v8a and x86_64.
+- **Android graphical app.** Install `LMX-233-r38-android.apk` for Commander or `LMX-Compact-233-r38-android.apk` to check the library and download modules. Both APKs support arm64-v8a and x86_64.
 - **Android Terminal.** Choose one of four ZIPs for Android 11 or later by edition (Full or Compact) and architecture (arm64 or x86-64). Extract it to a folder with write and execute permissions. In the Full `LMX` folder, run `chmod +x lmx_commander`, then `LMX_APP_DIR="$PWD" ./lmx_commander`. The ABI 1 library is in `abi/`. In Compact, the `lmx` client and `liblmx.so` are in the same folder. [Compact commands](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md) · [Test Full with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
 - **Linux RISC-V 64 Terminal.** On RV64GC with the LP64D ABI, run `./lmx_commander` in the `LMX` folder. Commander is statically linked with musl. [QEMU test](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 
@@ -93,7 +93,7 @@ Use `ABI/LIBLMX.A` for embedding on FreeDOS. See the repository for examples.
 
 On **FreeDOS**, `LMX.EXE` includes CWSDPMI. Extract the archive to a writable FAT drive. Keep `LMX.EXE`, `LMX.LMX` and `LMX.DB` together and run `LMX` in that directory. Use short filenames (8.3). In a virtual machine, start with 256 MiB of RAM. The first launch may take several minutes.
 
-For viewing images and drawing, choose the graphical build (VGA 640×480 or VESA 800×600). The terminal build uses 80×25 text mode. Mouse support requires a DOS driver. Both builds support SQLite. Running PostgreSQL, MySQL and MongoDB clients on DOS requires a native port.
+For viewing images and drawing, choose the graphical build (VGA 640×480 or VESA 800×600). The terminal build uses 80×25 text mode. Mouse support requires a DOS driver. Both builds support SQLite. Full includes 198 static libraries, including `liblmx_pq.a` and `libmongoc2.a`. See `ABI/FULL/FILES.TXT` for the short DOS filenames.
 
 On Linux and Windows, `lmx` returns control to your terminal or file manager as soon as it starts the window. Closing the terminal leaves the window open. Set `LMX_KIT_FOREGROUND=1` to wait for the window to close. The `lmx terminal` command and scripts stay attached to the terminal.
 

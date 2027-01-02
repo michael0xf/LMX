@@ -159,4 +159,31 @@ by what the head names); a literal under a declared TYPE and a folded constant a
 temporaries, the builder makes the final record in its pass (a forward reference by a forwarding word in the temporary record, no table); survivors are copied once, as `Emit`
 does, and `Emit`'s own walk goes. Waits for fable_pc.
 
+## The form decided (fable_pc, 2 January, evening): the Reader makes temporaries only, the builder makes each final record once
+
+It is A of `ONE-PASS.md` with the order turned: a node's record is made when the node CLOSES (children first, in cell order), not before its children; the Reader writes nothing
+of the graph. fable_pc: the book's «Из результата разбора построитель создаёт чистый граф» (semantics :62); the temporaries are the builder's ordinary data and go with it; one
+pass, the waiting cells settled in it; `Emit` and the rewriting in place go.
+
+**1. Estimate, the same start profile** (`Emit` 2.35 G: making records 0.66, the walk that meets them 0.52, filling cells 0.46, references 0.28, spellings 0.19, reserving 0.14,
+the rest 0.11). Goes: the walk and its tables (0.52, certain); of filling and references, the look-up from the old record to the new, now one read of a forwarding word in the
+temporary record (part of 0.74, not known, half at most). Stays: making each final record (0.66), the cells written, names bound (once), spellings interned into the graph (0.19).
+Forwarding costs one write a final record and one read a reference (under 0.02 G). **About −0.5 to −0.9 G, not −2**; from 12 653 M the start comes near 11.8 to 12.1 G, and
+11 212 M needs the other places of the profile (making a Structure 0.45, `Names\arena_slot_lookup` 0.80, `type_of` 0.49).
+
+**2. Peak.** The temporaries of one text live to the end of its pass: they are made in the order of reading and walked after, so no level can be given back early. The kernel is
+read in pieces (three modules), each with its own builder arena, so the peak holds one piece's temporaries, as today. Gone from the peak: `Emit`'s met and made arrays and its
+hash in the C heap (not measured). The peak is expected not above today's (about 100 MB, 47 at rest); helper measures both.
+
+**3. Order.** Final records lie in the order of the builder's pass, children first, on both sides (the kernel is cut into the same pieces; today's order after `Emit` changes on
+both sides at once, fifth's check sees it). Appends: a text's items close in the same order whether it came whole or in files; what can differ is a record made for a declaration
+that waited: where its size is known when it is met (a pointer's value, 8 B) the place is taken then and filled later, and the cut does not matter; where it is not, the record is
+made at the end of the pass and the program must be cut alike on both sides (fifth).
+
+**Offered: no join.** After reading, nothing refuses a text, so the builder may put final records straight into a chunk reserved for this text in the owner (as
+`apply_chunked.py` does) and bind names there, once; a want of memory leaves what `Emit` leaves today. The donor and the second insert of every name by the join fall away.
+
+**Judges (fable_pc):** 0 records unreached in the graph's arena (the kernel and every program of the table); after a refusal the owner byte for byte; places N of N; the Reader's
+raw structures become records of the builder's arena (S4); generations and the whole table; start and memory in numbers (helper).
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

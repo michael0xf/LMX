@@ -1,0 +1,86 @@
+# imm_root_swept.lm2 (mac-sonnet, 2 January 2027; mac-opus: the root of 234 sweeps at the end of every turn): an Array made under `immutable:` by interpreted code in the
+# ROOT takes a row of `immutable`; the method that made it counts it while the Array stands, and it leaves after the method returned. A
+# child Thread sends the root the letters and counts by letters the rows of the root's arena: before, while the method stands, and after. Exit: 100 * before + 10 * during
+# + after (232 where the kernel's own rows are 2: one row stands while the method does, and none after)
+SweptKeep:
+    return: int
+    keep:
+        immutable: a :[]int [1 2 3]
+        # counted while the Array stands
+        rows :int ImmRootSwept\count\held()
+        return: rows
+SweptDriver:
+    maker :@ 0
+    turns :int 0
+    before :int 0
+    during :int 0
+    after :int 0
+    begin:
+        who :@
+        connect:
+            SweptDriver\maker := who
+    got:
+        value :int
+        first:
+            SweptDriver\before := value
+        third:
+            SweptDriver\after := value
+        kept:
+            SweptDriver\during := value
+    sys.actor\period := 1
+    if: SweptDriver\maker != 0
+        up :@ SweptDriver\maker
+        SweptDriver\turns += 1
+        if: SweptDriver\turns = 1
+            post:
+                ask:
+                    up\ImmRootSwept\count\held()
+                answer:
+                    SweptDriver\got\first
+        if: SweptDriver\turns = 2
+            post:
+                ask:
+                    up\SweptKeep\keep()
+                answer:
+                    SweptDriver\got\kept
+        if: SweptDriver\turns = 3
+            post:
+                ask:
+                    up\ImmRootSwept\count\held()
+                answer:
+                    SweptDriver\got\third
+        if: SweptDriver\turns = 120
+            told :int SweptDriver\before * 100 + SweptDriver\during * 10 + SweptDriver\after
+            post:
+                ask:
+                    up\ImmRootSwept\finish\report(told)
+            success := 1
+ImmRootSwept:
+    import: @layout
+    count:
+        return: int
+        held:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            sets :@KernelLmx (cast: (@KernelLmx) (roots\marked)@)
+            if: sets = 0
+                return: 0
+            table :@KernelLmx ModifierMarks\sets_word_to_ref_lmx\table(sets ModifierMarks\words\immutable_word)
+            if: table = 0
+                return: 0
+            return: (cast: (int) ((cast: (@size_t) ((cast: (@@) table\storage))[1]))@)
+    finish:
+        value :int
+        report:
+            Stub\code\report(value)
+            success := 1
+    ---
+    return: int
+    run:
+        child :@KernelLmx sys.thread(@SweptDriver)
+        if: child = 0
+            return: 125
+        post:
+            ask:
+                child\begin\connect(Thread\ref_lmx\current())
+        return: 0

@@ -1,3 +1,4 @@
 # name	file	entry	exit	note
 imm_marks_swept	imm_marks_swept.lm2	ImmMarksSwept\run	0	the row of immutable of an Array of a child Thread leaves at the sweep (fable_pc); the file goes into kernel-3/tests/
 imm_M2_method_write_ad_letter	../programs/imm_M2_method_write_ad_letter.lm2	-	126	by a letter: the caller writes the returned address of an immutable Array; refused: the place is immutable
+imm_root_swept	imm_root_swept.lm2	ImmRootSwept\run	232	in the root: 2 rows before, 3 while the Array stands, 2 at the next letter (mac-opus); the file goes into kernel-3/tests/

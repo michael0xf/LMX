@@ -78,7 +78,7 @@ files = change(files, '".lmx-installed"', '"LMXINST.DAT"')
 # non-directory at data/ and data/modules/ including on later launches.
 files = change(files, '#ifdef _WIN32\n    return li_folder(p);',
                '#if defined(_WIN32) || defined(__DJGPP__)\n    return li_folder(p);', 2)
-files = change(files, 'static char *li_app(', '#include "tags.h"\nstatic char *li_app(')
+files = change(files, 'static char *li_receipt(', '#include "tags.h"\nstatic char *li_receipt(')
 files = change(files, 'li_join(dir,root,label)', 'li_dos_module(dir,root,label)')
 (out / "tags.h").write_bytes(Path(__file__).with_name("tags.h").read_bytes())
 start = files.index("#include <sys/wait.h>")

@@ -1,0 +1,9 @@
+gr_asg_form_refused_letter
+gr_decl_26_refused_letter
+gr_decl_32_refused_letter
+gr_decl_form12_refused_letter
+gr_decl_form_refused_letter
+gr_decl_six_back_refused_letter
+gr_decl_six_refused_letter
+gr_res_form_refused_letter
+rs_outside_abort_letter

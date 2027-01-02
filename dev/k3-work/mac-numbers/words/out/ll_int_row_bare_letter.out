@@ -1,0 +1,1 @@
+a call of a post was not made: one index of an Array is one element, and a written list is not one element: a row of a matrix is written `x[i][:] := [...]`

@@ -8,6 +8,7 @@ translator rows of an index of an open axis (`pp_refusal`), all «not written» 
 """
 
 import pathlib
+import sys
 
 here = pathlib.Path(__file__).resolve().parent
 haiku = here.parent.parent / "mac-haiku"
@@ -49,5 +50,9 @@ for part, prefix, note in (("rowstore", "rs_", "a row written by one store (ARRA
             expected = "126" if name.endswith("_letter") else "refused:11"
         (tests / (prefix + name + ".lm2")).write_text((haiku / part / file).read_text())
         rows.append("\t".join([prefix + name, prefix + name + ".lm2", entry, expected, "233, " + note + "; " + noted(prefix + name)]))
+sys.path.insert(0, str(here.parent / "words"))
+from letters import finish
+
+rows = finish(rows, tests)
 (here / "ACCEPTANCE-ROWS.tsv").write_text("\n".join(rows) + "\n")
 print(len(rows), "rows")

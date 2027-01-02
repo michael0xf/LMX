@@ -90,5 +90,11 @@ for parts in cells(haiku / "pathbelow/ROWS.tsv"):
         row("os_" + name, haiku / "pathbelow" / file, entry, expected, "234: @(\\name) on the interpreter road")
 
 rows = ["\t".join(r.split("\t")[:4] + ["234, " + noted(r.split("\t")[0])]) for r in rows]
+# an `import:` with no source is refused by the tool itself, before the letter is sent (opus, 2 January; importrule)
+rows = ["\t".join(r.split("\t")[:3] + ["refused:11 import takes at least one source"] + r.split("\t")[4:]) if r.startswith("sc_import_no_source") else r for r in rows]
+sys.path.insert(0, str(here.parent / "words"))
+from letters import finish
+
+rows = finish(rows, tests)
 (here / "ACCEPTANCE-ROWS.tsv").write_text("\n".join(rows) + "\n")
 print(len(rows), "rows,", len(list(tests.glob("*.lm2"))), "programs")

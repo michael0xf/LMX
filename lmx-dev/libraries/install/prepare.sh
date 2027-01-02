@@ -251,7 +251,7 @@ for file do
                 windows-nt4-x86) platform=windows-i686 ;;
                 freedos-x86) platform=freedos-i386 ;;
                 # The Full suffix distinguishes the ZIP, not the loader target.
-                wasm-wasi-node-full)
+                wasm-wasi-node-full|wasm-wasi-node-host-full)
                     if [ "$name" = lmx-preview ]; then platform=wasm-wasi-node; fi ;;
             esac
             unzip -tqq "$out/apps/$base"

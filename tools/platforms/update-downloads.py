@@ -92,7 +92,7 @@ def measure_all(folder, digests):
         require(subprocess.check_output(['sha256sum', path], text=True).split()[0] == digest,
                 f'Published SHA-256 differs from approval for {name}')
         sizes[name] = measure(path)
-        if name.endswith('-wasm-wasi-node-full.zip'):
+        if name.endswith('-wasm-wasi-node-host-full.zip'):
             wasi = wasi_counts(path)
         path.unlink()
     require(wasi is not None, 'Missing WASI Full kit')

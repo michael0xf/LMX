@@ -16,20 +16,14 @@ EXPAT = HERE.parents[2] / "third_party/lmx_c99_compact/vendor/expat"
 # Exclude them from the reactor rather than importing fake host functions.
 UNLINKED = {
     "libevent_pthreads.a": "Needs libevent_core and pthread support",
-    "libeverest.a": "Needs Mbed TLS crypto",
     "liblmx_cute_sound.a": "Needs an SDL3 audio backend",
     "liblmx_klib_threads.a": "Needs pthread workers",
-    "libmbedx509.a": "Needs Mbed TLS crypto",
-    "libp256m.a": "Needs the PSA driver and Mbed TLS crypto",
-    "libssh2.a": "Needs Mbed TLS and socket services",
 }
 # Identify a translation unit by one of its public definitions. Member
 # numbers can change when the producer adds or reorders source files.
 PARTIAL = {
     "liblmx_kann.a": ("kann_mt", "pthread trainer"),
     "liblmx_klib.a": ("kurl_init", "curl transport"),
-    "liblmx_llhttp.a": ("llhttp_alloc", "application-specific parser callbacks"),
-    "liblmx_storage_fatfs.a": ("f_mount", "physical disk operations"),
 }
 
 
@@ -91,6 +85,7 @@ def build(folder, expat, work):
     flags.write_text("".join(f"-Wl,--export={s}\n" for s in sorted(exports)))
     wasm = work / "libraries.wasm"
     subprocess.run([*cc, "-mexec-model=reactor", "-mexception-handling", "-mllvm", "-wasm-enable-sjlj",
+                    "-Wl,--export-table", "-Wl,--growable-table", "-Wl,--export=fopen", "-Wl,--export=fclose",
                     HERE / "system.c", "@" + str(flags), *(archives[n] for n in linked),
                     "-lm", "-lc", "-lsetjmp", "-lwasi-emulated-mman", "-lwasi-emulated-signal",
                     "-lwasi-emulated-process-clocks", "-o", wasm], check=True)

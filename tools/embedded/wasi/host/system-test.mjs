@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {writeFileSync,readFileSync,realpathSync} from 'node:fs';
+import {join} from 'node:path';
+export function checkSystem(api, dir) {
+  const passed = [];
+  const ok = name => passed.push('lib' + name + '.a');
+  assert.equal(api.basename('/tmp/Ядро/file.lm2'),'file.lm2'); ok('lmx_bundle_gb');
+  assert.equal(api.nextChar('Ядро'),2); ok('lmx_isocline');
+  assert.equal(api.location(),realpathSync(process.execPath)); ok('lmx_extras_whereami');
+  assert([0,1].includes(api.dialogBackend())); ok('lmx_extras_tinyfiledialogs');
+  const input = join(dir, 'sample file');
+  writeFileSync(input, 'Привет');
+  assert.equal(api.readFile(input).toString(),'Привет'); ok('lmx_klib_posix');
+  assert(Math.abs(Number(api.time())/1000-Date.now())<5000); ok('apr-1');
+  assert.equal(api.base64('Ядро'),Buffer.from('Ядро').toString('base64')); ok('aprutil-1');
+  assert.equal(api.surface(0x54acf0),0x54acf0);
+  const wt = Buffer.alloc(44+2048);
+  wt.write('RIFF'); wt.writeUInt32LE(wt.length-8,4); wt.write('WAVEfmt ',8); wt.writeUInt32LE(16,16);
+  wt.writeUInt16LE(1,20); wt.writeUInt16LE(1,22); wt.writeUInt32LE(16000,24); wt.writeUInt32LE(32000,28);
+  wt.writeUInt16LE(2,32); wt.writeUInt16LE(16,34); wt.write('data',36); wt.writeUInt32LE(wt.length-44,40);
+  assert.deepEqual(api.wavInfo(wt),{rate:16000,channels:1,samples:1024}); ok('lmx_cute_sound');
+  assert.equal(api.playPCM(Array(1024).fill(0),16000),1024); ok('SDL3');
+  assert(api.ticks()>0); ok('lmx_graphics_sokol');
+  const scaled = api.scalePCM([0,-2000,2000],0.5);
+  assert(Math.abs(scaled[1]+1000)<=1 && Math.abs(scaled[2]-1000)<=1); ok('lmx_media_miniaudio');
+  assert.equal(api.atomicAdd([35,7]),42); ok('lmx_cute_sync');
+  assert.equal(api.square(-8),64); ok('lmx_sys_tinycthread');
+  assert.deepEqual(api.squares([0,1,2,3,4]),[0,1,4,9,16]); ok('lmx_klib_threads');
+  const cost=api.batchCost([[1,2,3,4],[1,2,3,4]]);
+  assert(Math.abs(cost.serial-cost.parallel) < 0.0001); ok('lmx_kann');
+  assert.equal(api.jit(['*',6,7]),'42'); assert.equal(api.jit(['-',19,32]),'-13'); ok('lmx_sljit');
+  const path = join(dir,'book.xlsx'); api.spreadsheet(path,[1,42,17]);
+  const zipped=readFileSync(path);
+  assert.equal(zipped.readUInt32LE(0),0x04034b50);
+  assert(zipped.includes('xl/worksheets/sheet1.xml')); ok('lmx_xlsxio_write');
+  return passed;
+}

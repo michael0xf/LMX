@@ -1,15 +1,15 @@
-// One isolated WASI instance per caller or worker. No host directories are preopened.
+// One isolated WASI instance per caller or worker. Host directory access is opt-in.
 import { readFile } from 'node:fs/promises';
 import { WASI } from 'node:wasi';
 import { createHash } from 'node:crypto';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const limit = 0x7fffffff;
 
-export async function openLibraries() {
-  const wasi = new WASI({version: 'preview1', args: [], env: {}, preopens: {}, returnOnExit: true});
+export async function openLibraries({preopens = {}} = {}) {
+  const wasi = new WASI({version: 'preview1', args: [fileURLToPath(new URL('./libraries.wasm', import.meta.url))], env: {}, preopens, returnOnExit: true});
   const file = new URL('./libraries.wasm', import.meta.url);
   const code = await readFile(file);
   const info = JSON.parse(await readFile(new URL('./reactor.json', file), 'utf8'));
@@ -141,8 +141,12 @@ async function main(args) {
   if (args.length === 2 && args[0] === '--sql') {
     console.log(JSON.stringify(libs.sql(args[1])));
   } else if (args.length === 1 && args[0] === '--info') {
+    const providers = await readFile(new URL('./providers.json',import.meta.url),'utf8').then(JSON.parse)
+      .catch(error=>{ if(error.code!=='ENOENT') throw error; });
+    const coverage = providers && {wasm:providers.wasm.length, linuxHostAdditional:providers.hostOnly.length,
+      total:providers.archives.length};
     console.log(JSON.stringify({
-      sqlite: libs.sqliteVersion(), zlib: libs.zlibVersion(),
+      coverage, sqlite: libs.sqliteVersion(), zlib: libs.zlibVersion(),
       functions: libs.functions, linked: Object.keys(libs.info.linked).length,
       partial: libs.info.partial, unlinked: libs.info.unlinked
     }, null, 2));

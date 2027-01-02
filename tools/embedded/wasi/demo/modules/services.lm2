@@ -1,0 +1,27 @@
+include: "<lmx_services.h>"
+Services:
+    import: @layout
+    demo:
+        return: int
+        run:
+            if: c.lmx_call("sqlite" "SELECT 6*7 AS answer") < 0
+                return: 1
+            c.puts(c.lmx_result())
+            if: c.lmx_call("parallel" "[2,3,4]") < 0
+                return: 2
+            c.puts(c.lmx_result())
+            if: c.lmx_has("parallelCost") != 0
+                if: c.lmx_call("parallelCost" "[[1,2,3,4],[2,4,6,8]]") < 0
+                    return: 3
+                c.puts(c.lmx_result())
+            if: c.lmx_has("check") != 0
+                if: c.lmx_call("check" "wasm") < 0
+                    return: 4
+                c.puts(c.lmx_result())
+                if: c.lmx_call("check" "host") < 0
+                    return: 5
+                c.puts(c.lmx_result())
+                if: c.lmx_call("check" "science") < 0
+                    return: 6
+                c.puts(c.lmx_result())
+            return: 0

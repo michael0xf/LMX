@@ -7,7 +7,7 @@ import sys
 
 def producer(workflow, name):
     if workflow == 'release-kits':
-        if re.fullmatch(r'LMX-Preview-\d+-r\d+-wasm-wasi-node-full\.zip', name):
+        if re.fullmatch(r'LMX-Preview-\d+-r\d+-wasm-wasi-node-(?:host-)?full\.zip', name):
             return ['bundle (wasm-wasi-node)']
         legacy = re.fullmatch(r'LMX-(?:Compact-)?(?:Terminal-)?\d+-r\d+-(freedos-x86|windows-nt4-x86)\.zip', name)
         if legacy:

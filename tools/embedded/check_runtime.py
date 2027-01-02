@@ -81,6 +81,16 @@ def check_wasi(root):
     require(root / 'lmx.wasm' in modules, 'missing lmx.wasm')
     for path in modules:
         rows = json.loads(subprocess.check_output(['node', '-e', script, path]))
+        relative = path.relative_to(root).as_posix()
+        if relative == 'abi/full/workers/batch.wasm':
+            require(rows == [dict(module='env', name='memory', kind='memory')], 'worker imports')
+            print(f'{relative}: shared memory only')
+            continue
+        if relative == 'programs/services/lmx.wasm':
+            bridge = dict(module='lmx', name='call', kind='function')
+            require(rows.count(bridge) == 1, 'LMX service import')
+            rows.remove(bridge)
+            require(all(item['module'] == 'wasi_snapshot_preview1' for item in rows), relative)
         names = {item['module'] for item in rows}
         require(names <= {'panels', 'wasi_snapshot_preview1'},
                 f'{path}: unexpected imports {sorted(names)}')

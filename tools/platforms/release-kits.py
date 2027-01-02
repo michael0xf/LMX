@@ -25,7 +25,7 @@ def require(ok, label):
 
 
 def select(name):
-    if name.endswith("-wasm-wasi-node-full.zip"):
+    if name.endswith(("-wasm-wasi-node-full.zip", "-wasm-wasi-node-host-full.zip")):
         return "wasm-wasi-node"
     for platform in ("windows-nt4-x86", "freedos-x86"):
         if name.endswith("-" + platform + ".zip"):
@@ -53,7 +53,7 @@ def acquire(target, request, work):
         inputs.append(path)
     for port, pin in request.get("ports", {}).items():
         require(port in previews.PORTS, port)
-        suffix = "-full" if port == "wasm-wasi-node" else ""
+        suffix = "-host-full" if port == "wasm-wasi-node" else ""
         name = "LMX-Preview-" + request["previewVersion"] + "-" + port + suffix + ".zip"
         if select(name) != target:
             continue
@@ -108,10 +108,9 @@ def package(target, src, compact, work, out):
     tree = work / ("full" if full else "compact")
     wasi = target == "wasm-wasi-node"
     if wasi:
-        # The native WASI Tool comes from the verified Node artifact.
-        # Only wasm32 library objects belong in the target ABI directory.
         objects = full_libraries.deliver(tree, target)
-        subprocess.run([sys.executable, "-B", "tools/embedded/wasi/build.py", objects], check=True)
+        linux = full_libraries.deliver(work / "host-input", "linux-x86_64")
+        subprocess.run([sys.executable, "-B", "tools/embedded/wasi/package.py", objects, linux, src], check=True)
     replacements = launcher(src)
     expected = {}
     with ZipFile(src) as old, ZipFile(dest, "x") as new:
@@ -125,11 +124,18 @@ def package(target, src, compact, work, out):
             require(name not in expected and not name.startswith("/") and ".." not in name.split("/"), name)
             if not sdk and name.startswith(abi):
                 # Foreign-language SDK examples are published in Embedded.
-                # WASI has no native Linux host ABI.
+                # Discard any old WASI payload. The optional host lives under abi/full/host.
                 rel = name[len(abi):]
                 if wasi or sdk_source(rel) or rel == "ABI.md":
                     continue
             data = replacements[name] if name in replacements else old.read(item)
+            if wasi and name == "README.md":
+                original = data.decode()
+                start = original.index("WASI работает в один поток.")
+                end = original.index("## Сборка панелей", start)
+                data = (original[:start].replace("В общем ZIP Full три исполняемых модуля. ", "")
+                        + Path("tools/embedded/wasi/KIT.md").read_text() + "\n"
+                        + original[end:].replace("wasi/build.py", "wasi/package.py")).encode()
             if not full and not sdk and name == root + "README.md":
                 cli = ("lmx" if target.startswith("android-") else "compact/lmx"
                        if target == "linux-riscv64-musl" else "lmx-cli.exe"
@@ -162,9 +168,11 @@ def package(target, src, compact, work, out):
             expected[name] = (sha256(data).digest(), new.getinfo(name).external_attr)
         if wasi:
             for leaf in ("lmx.wasm", "lmx.mjs", "lmx.lmx", "lmx.build", "lmx.header", "rebuild.mjs",
-                         "compile.mjs", "system.c", "tag.s", "sys/wait.h"):
+                         "compile.mjs", "system.c", "tag.s", "sys/wait.h", "lmx_services.h"):
                 require(new.getinfo("LMX-Tool/" + leaf).file_size > 0, leaf)
-            for leaf in ("libraries.wasm", "libraries.mjs", "contents.json", "reactor.json"):
+            for leaf in ("libraries.wasm", "libraries.mjs", "contents.json", "reactor.json",
+                         "providers.json", "guest.mjs", "run.mjs", "check-all.mjs", "workers/batch.wasm",
+                         "host/host.json", "host/liblmx_host.so", "host/liblmx_science.so"):
                 require(new.getinfo("abi/full/" + leaf).file_size > 0, leaf)
             require("abi/liblmx.so" not in expected, "Linux host ABI in WASI kit")
         elif not sdk:
@@ -317,6 +325,7 @@ def main():
         legacy(inputs, work, target)
         return outputs(inputs)
     if target == "wasm-wasi-node":
+        require(request["wasmProfile"] == "node-linux-host-v1", "Expected WASI Full profile")
         src, = inputs
         subprocess.run([sys.executable, "-B", "tools/platforms/source-kit.py",
                         work / "full/core", "--full"], check=True)

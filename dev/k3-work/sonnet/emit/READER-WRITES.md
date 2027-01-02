@@ -135,4 +135,8 @@ and after; a text from a kilobyte up: at most 4 bytes live by source byte. (b) T
 (72.1's rule, as for the kernel); no chunk boundaries beside the graph's text; judge: fifth's place check carried to the program (N of N records, a small program, Mix,
 Commander). Texts appended while running need no repeatable places and go as donors.
 
+**Slice 1, fifth's place check (2 January): all places agree**, the own kernel 863 643 records of translation and start, the changed kernel 863 649. Hands (fifth): `builder.lm2`,
+`reader.lm2`, `emit.lm2` and the call in `splice.lm2` are mine; how the tool reads the PROGRAM (`tool.lm2`, as one text) is fifth's. A product with its own text of items carries
+none of the kernel's and reads the program by the ordinary chain, not sealed (fifth).
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

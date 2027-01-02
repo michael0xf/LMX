@@ -1,7 +1,7 @@
-# ed25519 fc981ed54155b09a8af9e213cbf9342b87fa69b7491cb93d2f3e6cc7ac42fd94fe53c2deda13771e8071ecd135e89de7e47a2c42ff315429a85e51eaa7f44506
+# ed25519 f6950f9adacc9979f2cb47430f274314ad48deb25fad4d3431513951a9d2453bd443c74b004fcafea9f863af11901e6dd6402495396bde3ced058732dd2ee408
 catalogue:
     format: 1
-    serial: 37
+    serial: 38
     date: "2027-01-02"
     module:
         name: "toy"
@@ -562,21 +562,6 @@ catalogue:
         name: "lmx"
         version: "233-r34"
         kind: "app"
-        platform: "freedos-i386"
-        needs: "-"
-        bytes: 26808628
-        path: "apps/LMX-233-r34-freedos-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r34-freedos-x86.zip"
-        mirror: "-"
-        sha256: "6b9f9ef48f71f7ebdad7b3b7cc60db24d78a346cddee3247287b9752d659454b"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX/LMX.EXE"
-    module:
-        name: "lmx"
-        version: "233-r34"
-        kind: "app"
         platform: "linux-x86_64-gnu"
         needs: "-"
         bytes: 74819550
@@ -678,21 +663,6 @@ catalogue:
         lmx: 226
         archive: "file"
         entry: "LMX-Compact-233-r34-android.apk"
-    module:
-        name: "lmx-compact"
-        version: "233-r34"
-        kind: "lmx"
-        platform: "freedos-i386"
-        needs: "-"
-        bytes: 15457592
-        path: "apps/LMX-Compact-233-r34-freedos-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-freedos-x86.zip"
-        mirror: "-"
-        sha256: "394731ad2423559c2130940acddc5e3ee610ee6d3c8e8e9b85b1392b1ef60a1c"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "file"
-        entry: "LMX-Compact-233-r34-freedos-x86.zip"
     module:
         name: "lmx-compact"
         version: "233-r34"
@@ -813,21 +783,6 @@ catalogue:
         lmx: 226
         archive: "file"
         entry: "LMX-Compact-Terminal-233-r34-android-x86_64.zip"
-    module:
-        name: "lmx-compact-terminal"
-        version: "233-r34"
-        kind: "lmx"
-        platform: "freedos-i386"
-        needs: "-"
-        bytes: 15454846
-        path: "apps/LMX-Compact-Terminal-233-r34-freedos-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-freedos-x86.zip"
-        mirror: "-"
-        sha256: "e21623527310e109869557e98f4ccc76d36464550890011c2760973b7ca1e042"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "file"
-        entry: "LMX-Compact-Terminal-233-r34-freedos-x86.zip"
     module:
         name: "lmx-compact-terminal"
         version: "233-r34"
@@ -997,21 +952,6 @@ catalogue:
         name: "lmx-terminal"
         version: "233-r34"
         kind: "app"
-        platform: "freedos-i386"
-        needs: "-"
-        bytes: 26802661
-        path: "apps/LMX-Terminal-233-r34-freedos-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-freedos-x86.zip"
-        mirror: "-"
-        sha256: "96d0e3817837ccf89b0055baa199ff7d3ff38e7cb40b5c0d2429abf64ca5893a"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX/LMX.EXE"
-    module:
-        name: "lmx-terminal"
-        version: "233-r34"
-        kind: "app"
         platform: "linux-riscv64-musl"
         needs: "-"
         bytes: 68983374
@@ -1128,3 +1068,63 @@ catalogue:
         lmx: 226
         archive: "file"
         entry: "LMX-Preview-233-r35-wasm-wasi-node-full198.zip"
+    module:
+        name: "lmx"
+        version: "233-r36"
+        kind: "app"
+        platform: "freedos-i386"
+        needs: "-"
+        bytes: 38595768
+        path: "apps/LMX-233-r36-freedos-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r36-freedos-x86.zip"
+        mirror: "-"
+        sha256: "573ae864ff94c9689d325984524df71b14551a83835338e402b8ea54f3a5f2c8"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/LMX.EXE"
+    module:
+        name: "lmx-compact"
+        version: "233-r36"
+        kind: "lmx"
+        platform: "freedos-i386"
+        needs: "-"
+        bytes: 15467561
+        path: "apps/LMX-Compact-233-r36-freedos-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r36-freedos-x86.zip"
+        mirror: "-"
+        sha256: "abcf8a67094f902a3085ea10fa4938f7273458ce9d0bee621933e91d89550e57"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-233-r36-freedos-x86.zip"
+    module:
+        name: "lmx-compact-terminal"
+        version: "233-r36"
+        kind: "lmx"
+        platform: "freedos-i386"
+        needs: "-"
+        bytes: 15464807
+        path: "apps/LMX-Compact-Terminal-233-r36-freedos-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r36-freedos-x86.zip"
+        mirror: "-"
+        sha256: "f9bf769f2160435d7bc6d7dcd4f823fb1840093d716380c4c96eb8c0733ab5fd"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "file"
+        entry: "LMX-Compact-Terminal-233-r36-freedos-x86.zip"
+    module:
+        name: "lmx-terminal"
+        version: "233-r36"
+        kind: "app"
+        platform: "freedos-i386"
+        needs: "-"
+        bytes: 38590531
+        path: "apps/LMX-Terminal-233-r36-freedos-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r36-freedos-x86.zip"
+        mirror: "-"
+        sha256: "82f37b904372827e46034940874d3a7ab916881e15d96a99e7c3d1758458c0c1"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/LMX.EXE"

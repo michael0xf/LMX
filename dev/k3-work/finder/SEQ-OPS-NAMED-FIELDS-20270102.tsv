@@ -1,0 +1,15 @@
+file	line	operation	exact_phrase_short	says_about_named_fields
+html/LMX_semantics.ru.md	766	sequence family: insert, deleteAt, splice, reorder, push (not listed), pop (not listed)	«В семейство последовательностей также входят … replaceRange, splice, append, insert и deleteAt, а также select, omit, reorder и project»	no: the family is sequences
+html/LMX_semantics.ru.md	2760	reorder	«Применить полную проверенную перестановку полей любых типов»	names fields: a full checked permutation of fields of any value types
+html/LMX_semantics.ru.md	2792	splice	«Выполнить то же изменение и вернуть удалённые элементы в новом внешнем контейнере»	no: elements
+html/LMX_semantics.ru.md	2794	insert	«Использовать replaceRange в одной позиции и вернуть ту же цель»	no: replaceRange
+html/LMX_semantics.ru.md	2795	deleteAt	«Использовать replaceRange без вставляемых значений и вернуть ту же цель»	no: replaceRange
+html/LMX_semantics.ru.md	2820	replaceRange / splice	«replaceRange(target, begin, end, values) заменяет [begin,end) и возвращает ту же цель»	no: range of elements
+html/LMX_semantics.ru.md	2822	splice result	«для Structure или []@ — новый []@ исходных ссылок»	no: references of removed elements
+docs/spec/CORE_FUNCTIONS.md	58	reorder(source permutation)	«full checked permutation, any field value types»	names fields (permutation of fields)
+docs/spec/CORE_FUNCTIONS.md	136	splice(target begin end values)	«same replacement; return a fresh shallow snapshot of removed elements»	no
+docs/spec/CORE_FUNCTIONS.md	138	insert(target position values)	«replaceRange at one position»	no
+docs/spec/CORE_FUNCTIONS.md	139	deleteAt(target begin end)	«replaceRange with no inserted values»	no
+docs/spec/CORE_SEQUENCES_REGEX.en.md	323	select, omit, reorder	«Physical indices; selection preserves storage profile; reorder requires a full permutation»	no: physical indices
+docs/spec/CORE_SEQUENCES_REGEX.en.md	332	replaceRange, append, insert, deleteAt	«Explicit mutation, same target descriptor returned»	no: explicit mutation
+html/LMX_semantics.ru.md	(none)	push, pop	not found in html/*.ru.md or docs/spec/*.md	not found

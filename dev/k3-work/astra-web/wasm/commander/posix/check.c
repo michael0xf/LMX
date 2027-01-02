@@ -4,6 +4,14 @@
 #define CHECK(e) do {if(!(e)) {perror(#e);return 1;}}while(0)
 int main(int argc,char **argv) {
     char buf[PATH_MAX];
+    /* The same midnight UTC falls on the previous date in New York. */
+    const time_t winter=1704067200, summer=1719792000;
+    struct tm local;
+    CHECK(localtime_r(&winter,&local) && local.tm_hour==19 && local.tm_mday==31 &&
+          local.tm_mon==11 && local.tm_year==123 && local.tm_gmtoff==-18000);
+    CHECK(localtime_r(&summer,&local) && local.tm_hour==20 && local.tm_mday==30 &&
+          local.tm_mon==5 && local.tm_year==124 && local.tm_gmtoff==-14400);
+    CHECK(gmtime_r(&summer,&local) && local.tm_hour==0 && local.tm_mday==1);
     CHECK(argc==2 && getcwd(buf,sizeof buf) && !strcmp(buf,argv[1]));
     CHECK(!mkdir("left",0700) && !mkdir("right",0700));
     int left=open("left",O_DIRECTORY|O_RDONLY),right=open("right",O_DIRECTORY|O_RDONLY);

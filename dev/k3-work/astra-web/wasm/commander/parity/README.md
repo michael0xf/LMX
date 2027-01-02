@@ -25,4 +25,13 @@ CC=gcc python3 -B "$p/check.py" run "$NATIVE_STAGE" "$WASI_STAGE" \
 
 The [shared terminal suite](../../../../../../docs/com.mtk.map/lmx_commander/native/tests/pty.sh) runs every case registered in `tests/checks.lm2`, including the one-minute roots refresh. Both builds use the same fixtures and `api.jsonl`. It checks file operations, archives, editing, search, navigation, command execution, databases and switching between applications. The driver compares the captured frames, ignoring the modification times of temporary fixture files. The separate simulated audio profile is outside this comparison.
 
-Window scenarios cover menus, applications, history, clipboard operations, the keyboard, the calculator, connections and workspace restoration. They use the same assertions on both platforms. The final saved workspace must match byte for byte after substituting the temporary home directory. An unsupported event or missing snapshot fails the run. Run the standalone window and terminal checks on the published ZIP separately.
+Window scenarios cover menus, applications, history, clipboard operations, the keyboard, the calculator, connections and workspace restoration. They use the same assertions on both platforms. An unsupported event or missing snapshot fails the run. Run the standalone window and terminal checks on the published ZIP separately.
+
+To repeat only the restart and restore scenario on both window test builds, run
+
+```sh
+python3 -B "$p/check.py" state "$NATIVE_STAGE" "$WASI_STAGE" \
+  --native-window "$NATIVE_GUI" --wasm-window "$WASI_GUI" > "$REPORT/state.json"
+```
+
+Both `run` and `state` compare all saved files under `data/` by name and contents. Only the temporary home path in `lastState.lmx` is replaced with `$HOME`. Each built-in application in the window menu must have a corresponding shortcut and import record. The Files and desktop applications entries open directories. The report includes the file and shortcut counts and the length and SHA-256 of the normalized `lastState.lmx`.

@@ -12,11 +12,13 @@
 #include <pwd.h>
 #include <grp.h>
 #include <stdarg.h>
+#include <time.h>
 
 /* Only the spawn patterns used by Commander reach this adapter. The guest
  * prepares the child file actions and environment in the calling thread.
  * The actual child is created by the host at exec, never by cloning Node. */
 #define NC_IMPORT(name) __attribute__((import_module("lmx_posix"),import_name(#name)))
+NC_IMPORT(utc_offset) int nc_utc_offset(time_t);
 NC_IMPORT(sys) int nc_sys(int,int,int,int,int);
 NC_IMPORT(start) int nc_start(const char*, char *const*,char *const*,const char*,int*,int,unsigned);
 NC_IMPORT(metadata) int nc_meta(int,const char*,int,uint64_t*);
@@ -39,6 +41,23 @@ pid_t nc_getpid(void);
 int nc_posix_execv(const char *, char *const[]);
 int nc_posix_execl(const char *, const char *, ...);
 #ifndef NC_IMPLEMENTATION
+/* Preview 1 has no local timezone. Query the host for this file's instant
+ * (including historical DST), leaving stat and the UTC clock unchanged. */
+static inline struct tm *nc_localtime_r(const time_t *stamp, struct tm *local) {
+    int offset=nc_utc_offset(*stamp);
+    time_t adjusted;
+    if (offset==INT_MAX || __builtin_add_overflow(*stamp,offset,&adjusted)) {
+        errno=EOVERFLOW;
+        return NULL;
+    }
+    if (!gmtime_r(&adjusted,local)) return NULL;
+    local->tm_isdst=-1;
+    local->tm_gmtoff=offset;
+    local->tm_zone=NULL;
+    return local;
+}
+#define localtime_r(stamp,local) nc_localtime_r(stamp,local)
+
 /* wasi-libc calls qsort even with a null comparator. The Commander
  * sorts its own directory list after selecting the visible entries. */
 static inline int nc_scandir(const char *path,struct dirent ***rows,

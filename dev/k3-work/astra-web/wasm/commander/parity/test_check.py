@@ -101,6 +101,31 @@ class ParityTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing or additional active'):
             check.compare({'active': 'left'}, {}, 'state')
 
+    def test_saved_workspace(self):
+        apps = ('BROWSE', 'CALC', 'NOTES', 'DESKTOP')
+        with TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            data = root / 'data'
+            for directory in ('app', '.imported'):
+                (data/directory).mkdir(parents=True)
+            for name in ('CALC', 'NOTES'):
+                content = f'application: "{name}"\n'.encode()
+                (data/'app'/f'{name}.link').write_bytes(content)
+                (data/'.imported'/f'{name}.lmx').write_bytes(content)
+            state = data / 'lastState.lmx'
+            state.write_bytes(f'directory("{root}/Left")'.encode())
+            expected = check.workspace(root, apps)
+            self.assertEqual(expected['lastState.lmx'], b'directory("$HOME/Left")')
+            state.write_bytes(f'directory("{root}/Right")'.encode())
+            with self.assertRaisesRegex(ValueError, 'lastState.lmx'):
+                check.compare(expected, check.workspace(root, apps), 'state')
+            for path in (data/'app/NOTES.link', data/'.imported/NOTES.lmx'):
+                original = path.read_bytes()
+                path.write_bytes(b'application: "CALC"\n')
+                with self.assertRaisesRegex(ValueError, 'Applications menu'):
+                    check.workspace(root, apps)
+                path.write_bytes(original)
+
 
 if __name__ == '__main__':
     unittest.main()

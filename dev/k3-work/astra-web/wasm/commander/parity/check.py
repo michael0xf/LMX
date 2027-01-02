@@ -189,8 +189,23 @@ def terminal(tool, executable, path, cases):
     return frames(path)
 
 
-def window(executable, path):
-    for case in GUI:
+def workspace(path, applications):
+    data = path / 'data'
+    files = {p.relative_to(data).as_posix(): p.read_bytes()
+             for p in sorted(data.rglob('*')) if p.is_file()}
+    require(files.get('lastState.lmx'), f'{data}: missing workspace')
+    files['lastState.lmx'] = files['lastState.lmx'].replace(os.fsencode(path), b'$HOME')
+    # Files and desktop applications are menus, not built-in .link targets.
+    expected = sorted(f'application: "{key}"\n'.encode('utf8') for key in applications
+                      if key not in ('BROWSE', 'DESKTOP'))
+    for pattern in ('app/*.link', '.imported/*.lmx'):
+        actual = sorted(files[p.relative_to(data).as_posix()] for p in data.glob(pattern))
+        compare(expected, actual, f'{data}/{pattern} vs Applications menu')
+    return files
+
+
+def window(executable, path, cases, applications):
+    for case in cases:
         if case != 'state':
             checked([sys.executable, '-B', TESTS/f'{case}_sdl.py', executable])
     # Use the same restart/restore assertions and retain the final workspace
@@ -200,28 +215,37 @@ def window(executable, path):
              'import sys; from pathlib import Path; sys.path.insert(0, sys.argv[1]); '
              'from state_sdl import check; check(Path(sys.argv[2]), Path(sys.argv[3]))',
              TESTS, executable, path])
-    return (path/'data/lastState.lmx').read_bytes().replace(os.fsencode(path), b'$HOME')
+    return workspace(path, applications)
 
 
-def run(args):
+def run(args, applications):
     require(__debug__ and not os.environ.get('PYTHONOPTIMIZE'), 'test assertions must be enabled')
-    cases = terminal_cases()
+    cases = terminal_cases() if args.action == 'run' else []
+    gui = GUI if cases else ('state',)
+    report = dict(pty=cases, window=gui)
     with TemporaryDirectory(prefix='lmx-parity-') as work:
         results = {}
-        for mode, scenario in [('terminal', terminal), ('window', window)]:
+        for mode in MODES if cases else ('window',):
             native = getattr(args, 'native_' + mode).resolve(strict=True)
             wasm = getattr(args, 'wasm_' + mode).resolve(strict=True)
             require(not native.samefile(wasm), f'{mode}: supply two independent executables')
             for host, exe in [('native', native), ('wasm', wasm)]:
                 folder = Path(work) / (host + '-' + mode)
-                results[host] = (scenario(args.tool.resolve(strict=True), exe, folder, cases)
-                                 if mode == 'terminal' else scenario(exe, folder))
+                results[host] = (terminal(args.tool.resolve(strict=True), exe, folder, cases)
+                                 if mode == 'terminal' else window(exe, folder, gui, applications))
             if mode == 'terminal':
                 # AppsCheck saves player.txt only in the special CHECK_SILENT build.
                 expected = {f.name for f in (TESTS/'frames').glob('*.txt')} - {'player.txt'}
                 require(expected and expected <= results['native'].keys(), 'missing native PTY frames')
             compare(results['native'], results['wasm'], mode)
-    return dict(pty=cases, window=GUI)
+            if mode == 'terminal':
+                report['frames'] = sorted(results['native'])
+            else:
+                files = results['native']
+                report['workspace'] = dict(files=len(files), links=sum(p.endswith('.link') for p in files),
+                                           bytes=len(files['lastState.lmx']),
+                                           sha256=sha256(files['lastState.lmx']).hexdigest())
+    return report
 
 
 def main():
@@ -230,12 +254,15 @@ def main():
     inv = sub.add_parser('inventory')
     inv.add_argument('stage', type=Path)
     inv.add_argument('window', nargs='?', type=Path, help='if supplied, stage is the terminal directory')
-    for action in ('compare', 'run', 'frames'):
+    for action in ('compare', 'run', 'state', 'frames'):
         cmd = sub.add_parser(action)
         for name in ('native', 'wasm'):
             cmd.add_argument(name, type=Path)
-        if action == 'run':
-            for name in ('tool', 'native-terminal', 'wasm-terminal', 'native-window', 'wasm-window'):
+        if action in ('run', 'state'):
+            names = ['native-window', 'wasm-window']
+            if action == 'run':
+                names.extend(('tool', 'native-terminal', 'wasm-terminal'))
+            for name in names:
                 cmd.add_argument('--' + name, required=True, type=Path)
     args = parser.parse_args()
     if args.action == 'inventory':
@@ -253,8 +280,8 @@ def main():
                     f'{mode}: supply two independent builds')
         compare(native, wasm, 'Commander')
         report = dict(stage=native)
-        if args.action == 'run':
-            report['scenarios'] = run(args)
+        if args.action in ('run', 'state'):
+            report['scenarios'] = run(args, native['window']['applications'])
     report['check'] = args.action
     json.dump(report, sys.stdout, ensure_ascii=False, indent=2)
     print()

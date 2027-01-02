@@ -163,6 +163,10 @@ export function posix(memory,wasi,addon,launcher,program) {
     }
     const lmx_posix={
         sys:guard(sys),
+        utc_offset(seconds) {
+            const minutes=new Date(Number(seconds)*1000).getTimezoneOffset();
+            return Number.isFinite(minutes) ? -60*minutes : 0x7fffffff;
+        },
         workdir:guard((p,n)=>{
             const dir=z(process.cwd());
             if(dir.length>n)fail('ERANGE');

@@ -18,9 +18,9 @@ export async function connect(send) {
     const request = (name, ...args) => new Promise((resolve, reject) => {
         X[name](...args, (error, result) => error ? reject(error) : resolve(result));
     });
-    const [protocols, wmClose, wmName, utf8, clipboard, targets, png, selection] = await Promise.all(
+    const [protocols, wmClose, wmName, utf8, clipboard, targets, png, selection, incr] = await Promise.all(
         ['WM_PROTOCOLS', 'WM_DELETE_WINDOW', '_NET_WM_NAME', 'UTF8_STRING', 'CLIPBOARD',
-         'TARGETS', 'image/png', 'LMX_SELECTION'].map(name => request('InternAtom', false, name)));
+         'TARGETS', 'image/png', 'LMX_SELECTION', 'INCR'].map(name => request('InternAtom', false, name)));
     const w = X.AllocID(), gc = X.AllocID(), cursors = new Map();
     const pointer = mask.ButtonPress | mask.ButtonRelease | mask.PointerMotion;
     let opened = false, codes, clip, pending;
@@ -47,7 +47,9 @@ export async function connect(send) {
             if (type === X.atoms.STRING && clip.type === utf8) data = Buffer.from(clip.data.toString(), 'latin1');
         }
         if (data) {
-            const step = (display.max_request_length - 8) * 4;
+            // ChangeProperty uses a 16-bit length (including its six-word header)
+            // even when the client negotiated BIG-REQUESTS for PutImage.
+            const step = (Math.min(display.max_request_length, 0xffff) - 6) * 4;
             for (let pos = 0; pos < data.length || !pos; pos += step)
                 X.ChangeProperty(pos ? 2 : 0, e.requestor, property, type === targets ? X.atoms.ATOM : type,
                     type === targets ? 32 : 8, data.subarray(pos, pos + step));
@@ -55,13 +57,49 @@ export async function connect(send) {
         const notify = words(31, e.time, e.requestor, e.selection, e.target, data ? property : 0, 0, 0);
         X.SendEvent(e.requestor, false, 0, notify);
     }
-    function paste() {
-        if (clip) return clip.type === utf8 ? clip.data.toString() : null;
+    async function paste() {
+        // SelectionClear may still be queued after another app took ownership.
+        if (await request('GetSelectionOwner', clipboard) === w && clip)
+            return clip.type === utf8 ? clip.data.toString() : null;
         return new Promise(resolve => {
-            const timer = setTimeout(() => { pending = null; resolve(null); }, 1500);
-            pending = text => { clearTimeout(timer); pending = null; resolve(text); };
+            const timer = setTimeout(() => done(null), 1500);
+            function done(text) {
+                clearTimeout(timer);
+                pending = null;
+                resolve(text);
+            }
+            pending = {done, timer, chunks: null, size: 0};
             X.ConvertSelection(w, clipboard, utf8, selection, 0);
         });
+    }
+    // ICCCM incremental transfers. Reading and deleting each property
+    // acknowledges it to the owner, which then writes the next chunk.
+    async function readSelection(job) {
+        const limit = 0x1000000;
+        try {
+            const prop = await request('GetProperty', false, w, selection, 0, 0, limit);
+            if (job !== pending) return;
+            // Acknowledge explicitly so the next PropertyNotify cannot precede
+            // processing of this reply, even if both fit in the same packet.
+            X.DeleteProperty(w, selection);
+            if (prop.bytesAfter) return job.done(null);
+            if (prop.type === incr && !job.chunks) {
+                job.chunks = [];
+            } else if (prop.type !== utf8) {
+                return job.done(null);
+            } else if (!job.chunks) {
+                return job.done(prop.data.toString());
+            } else if (prop.data.length) {
+                job.size += prop.data.length;
+                if (job.size > limit * 4) return job.done(null);
+                job.chunks.push(prop.data);
+            } else {
+                return job.done(Buffer.concat(job.chunks).toString());
+            }
+            job.timer.refresh();
+        } catch {
+            if (job === pending) job.done(null);
+        }
     }
     X.on('event', e => {
         switch (e.type) {
@@ -79,13 +117,15 @@ export async function connect(send) {
         case 12: if (!e.count) send([11]); break;
         case 17: send([12]); break;
         case 22: send([7, e.width, e.height]); break;
+        case 28:
+            if (pending?.chunks && e.wid === w && e.atom === selection && !e.state) readSelection(pending);
+            break;
         case 29: if (e.selection === clipboard) clip = null; break;
         case 30: selectionRequest(e); break;
         case 31:
             if (pending && e.selection === clipboard) {
-                if (!e.property) pending(null);
-                else request('GetProperty', true, w, e.property, utf8, 0, 0x1000000)
-                    .then(prop => pending?.(prop.type === utf8 ? prop.data.toString() : null));
+                if (e.property === selection) readSelection(pending);
+                else pending.done(null);
             }
             break;
         case 33: if (e.message_type === protocols && e.data[0] === wmClose) send([12]); break;
@@ -117,7 +157,7 @@ export async function connect(send) {
         },
         async open(title, width, height) {
             X.CreateWindow(w, root.root, 0, 0, width, height, 0, 0, 1, 0, {
-                backgroundPixel: 0x071a69, eventMask: mask.Exposure | mask.StructureNotify |
+                backgroundPixel: 0x071a69, eventMask: mask.Exposure | mask.StructureNotify | mask.PropertyChange |
                 mask.KeyPress | mask.KeyRelease | mask.FocusChange | mask.LeaveWindow | pointer});
             X.CreateGC(gc, w, {});
             X.ChangeProperty(0, w, protocols, X.atoms.ATOM, 32, words(wmClose));
@@ -147,9 +187,10 @@ export async function connect(send) {
             return true;
         },
         async copy(image, data) {
-            clip = {type: image ? png : utf8, data: Buffer.from(data)};
             X.SetSelectionOwner(w, clipboard, 0);
-            return (await request('GetSelectionOwner', clipboard)) === w;
+            if (await request('GetSelectionOwner', clipboard) !== w) return false;
+            clip = {type: image ? png : utf8, data: Buffer.from(data)};
+            return true;
         },
         paste,
         close() { X.terminate(); }

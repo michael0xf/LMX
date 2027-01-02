@@ -11,4 +11,4 @@ sh "$here/build.sh" "$out"
   "$here/check.c" "$out/posix/port.o" "$here/../../../../cloud-opus-2/wasm/tag.s" \
   -lwasi-emulated-signal -lwasi-emulated-getpid -o "$out/check.wasm"
 cd "$out"
-node --no-addons --no-warnings "$here/check.mjs" "$out/check.wasm"
+TZ=America/New_York node --no-addons --no-warnings "$here/check.mjs" "$out/check.wasm"

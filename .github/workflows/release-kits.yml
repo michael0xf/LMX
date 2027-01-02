@@ -117,6 +117,7 @@ jobs:
             test -f terminal/lmx.wasm && test -f window/lmx.wasm
             test ! -e programs/panels && test ! -e lmx.wasm
             /usr/bin/python3 -B "$port/commander/parity/live.py" "$PWD"
+            LMX_PYTHON=/usr/bin/python3 xvfb-run -a timeout 45 node --no-addons "$port/commander/gui/test_clipboard.mjs" "$PWD"
           else
             node "$port/check-files.mjs" "$PWD"
             node "$port/check-system.mjs" "$PWD"

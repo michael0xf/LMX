@@ -177,7 +177,7 @@ LMX совмещает выразительность динамических �
     - [233-r34 · macOS Intel · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-macos-x86_64.zip) (11,46 МБ для скачивания, 47,40 МБ после распаковки)
     - [233-r34 · Android 11+ arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-android.apk) (19,92 МБ для скачивания, 78,67 МБ после распаковки)
     - [233-r34 · Android 11+ x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-android.apk) (19,92 МБ для скачивания, 78,67 МБ после распаковки)
-    - [233-r34 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-freedos-x86.zip) (15,46 МБ для скачивания, 52,09 МБ после распаковки)
+    - [233-r36 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r36-freedos-x86.zip) (15,47 МБ для скачивания, 52,13 МБ после распаковки)
 - <a id="compact-terminal"></a>**Терминальные сборки**
     - [233-r34 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-linux-x86_64.zip) (11,25 МБ для скачивания, 46,00 МБ после распаковки)
     - [233-r34 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-linux-riscv64-musl.zip) (11,77 МБ для скачивания, 45,61 МБ после распаковки)
@@ -187,7 +187,7 @@ LMX совмещает выразительность динамических �
     - [233-r34 · macOS Intel · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-macos-x86_64.zip) (11,46 МБ для скачивания, 47,40 МБ после распаковки)
     - [233-r34 · Android 11+ arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-android-arm64.zip) (11,49 МБ для скачивания, 47,02 МБ после распаковки) · нужна оболочка
     - [233-r34 · Android 11+ x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-android-x86_64.zip) (11,62 МБ для скачивания, 46,79 МБ после распаковки) · нужна оболочка
-    - [233-r34 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-freedos-x86.zip) (15,45 МБ для скачивания, 52,09 МБ после распаковки)
+    - [233-r36 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r36-freedos-x86.zip) (15,46 МБ для скачивания, 52,13 МБ после распаковки)
 
 <a id="compact-sdk"></a>**SDK для встраивания**
 

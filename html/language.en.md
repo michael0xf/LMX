@@ -177,7 +177,7 @@ The [software development kit (SDK)](#compact-sdk) includes the LMX library, the
     - [233-r34 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-macos-x86_64.zip) (11.46 MB download, 47.40 MB unpacked)
     - [233-r34 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-android.apk) (19.92 MB download, 78.67 MB unpacked)
     - [233-r34 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-android.apk) (19.92 MB download, 78.67 MB unpacked)
-    - [233-r34 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r34-freedos-x86.zip) (15.46 MB download, 52.09 MB unpacked)
+    - [233-r36 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r36-freedos-x86.zip) (15.47 MB download, 52.13 MB unpacked)
 - <a id="compact-terminal"></a>**Terminal builds**
     - [233-r34 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-linux-x86_64.zip) (11.25 MB download, 46.00 MB unpacked)
     - [233-r34 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-linux-riscv64-musl.zip) (11.77 MB download, 45.61 MB unpacked)
@@ -187,7 +187,7 @@ The [software development kit (SDK)](#compact-sdk) includes the LMX library, the
     - [233-r34 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-macos-x86_64.zip) (11.46 MB download, 47.40 MB unpacked)
     - [233-r34 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-android-arm64.zip) (11.49 MB download, 47.02 MB unpacked) · requires a shell
     - [233-r34 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-android-x86_64.zip) (11.62 MB download, 46.79 MB unpacked) · requires a shell
-    - [233-r34 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r34-freedos-x86.zip) (15.45 MB download, 52.09 MB unpacked)
+    - [233-r36 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r36-freedos-x86.zip) (15.46 MB download, 52.13 MB unpacked)
 
 <a id="compact-sdk"></a>**SDKs for embedding**
 

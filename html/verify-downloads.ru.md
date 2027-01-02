@@ -7,7 +7,8 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Скачайте контрольные суммы для выбранной сборки. У списков одинаковое имя `SHA256SUMS`, поэтому сохраните каждый в отдельной папке рядом с соответствующими файлами.
 
-- [Full, Compact и Preview](index.html?lang=ru#downloads) кроме WASM — [контрольные суммы 233-r34](downloads/233-r34/SHA256SUMS).
+- [Full, Compact и Preview](index.html?lang=ru#downloads) кроме FreeDOS и WASM — [контрольные суммы 233-r34](downloads/233-r34/SHA256SUMS).
+- [FreeDOS](commander-download.ru.md#freedos) — [контрольные суммы 233-r36](downloads/233-r36/SHA256SUMS).
 - [WASM для Node.js](commander-download.ru.md#wasm) — [контрольные суммы 233-r35](downloads/233-r35/SHA256SUMS).
 - [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk) — [контрольные суммы 233-abi1-r34](downloads/233-abi1-r34/SHA256SUMS).
 
@@ -97,7 +98,7 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 
 В Windows NT x86 и FreeDOS команда `REBUILD` собирает ядро из `SRC/kernel/`. В Full и Compact архив `SOURCE.ZIP` содержит всю папку `src/` с исходными именами файлов, рецептами сборки и тестами.
 
-**Установка по требованию в Full и Compact 233-r34.** На FreeDOS распакуйте ZIP в корень диска, например в `C:\LMX`. Из папки `LMX` запустите `GET GCC` для установки компилятора или `GET PYTHON` для установки Python. Пакеты загружаются отдельно. Загрузчик проверяет [подписанный каталог](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) и SHA-256 архива. На NT 4.0 он устанавливает MinGW GCC 4.7.2 и CPython 2.4.4, на FreeDOS — DJGPP GCC 9.3.0 и MicroPython 1.24.1. Команда `PYTEST` проверяет работу адаптера на документе LMX. Для ВМ без сети используйте [локальную папку с пакетами](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md). Отдельно доступны [исходники и лицензии](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-x86-tool-sources-r1.zip).
+**Установка по требованию в Full и Compact (FreeDOS 233-r36, Windows NT 233-r34).** На FreeDOS распакуйте ZIP в корень диска, например в `C:\LMX`. Из папки `LMX` запустите `GET GCC` для установки компилятора или `GET PYTHON` для установки Python. Пакеты загружаются отдельно. Загрузчик проверяет [подписанный каталог](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) и SHA-256 архива. На NT 4.0 он устанавливает MinGW GCC 4.7.2 и CPython 2.4.4, на FreeDOS — DJGPP GCC 9.3.0 и MicroPython 1.24.1. Команда `PYTEST` проверяет работу адаптера на документе LMX. Для ВМ без сети используйте [локальную папку с пакетами](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md). Отдельно доступны [исходники и лицензии](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-x86-tool-sources-r1.zip).
 
 В обеих сборках после установки GCC запустите `REBUILD` из `LMX`. В Windows NT достаточно одного запуска. В FreeDOS перезагрузитесь, вернитесь в `LMX` и повторите `REBUILD`. После второй перезагрузки вернитесь в `LMX` и выполните `GCCENV` перед запуском `OUT\LMX`. Пересобранное ядро и его граф находятся в `OUT/`.
 

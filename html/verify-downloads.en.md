@@ -7,7 +7,8 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Download the checksums for your build. All lists have the same filename, `SHA256SUMS`. Keep each list in a separate folder alongside the files it covers.
 
-- [Full, Compact and Preview](index.html?lang=en#downloads) except WASM — [233-r34 checksums](downloads/233-r34/SHA256SUMS).
+- [Full, Compact and Preview](index.html?lang=en#downloads) except FreeDOS and WASM — [233-r34 checksums](downloads/233-r34/SHA256SUMS).
+- [FreeDOS](commander-download.en.md#freedos) — [233-r36 checksums](downloads/233-r36/SHA256SUMS).
 - [WASM for Node.js](commander-download.en.md#wasm) — [233-r35 checksums](downloads/233-r35/SHA256SUMS).
 - [LMX Embedded SDK](read.html?doc=language&lang=en#compact-sdk) — [233-abi1-r34 checksums](downloads/233-abi1-r34/SHA256SUMS).
 
@@ -97,7 +98,7 @@ With user consent, call `lmx_loader_apply("list", NULL, NULL, NULL, 1, 1)` to re
 
 On Windows NT x86 and FreeDOS, `REBUILD` builds the kernel from `SRC/kernel/`. Both Full and Compact include the complete `src/` tree in `SOURCE.ZIP`, with the original filenames, build recipes and tests.
 
-**On-demand installation in Full and Compact 233-r34.** On FreeDOS extract the ZIP at the drive root, for example in `C:\LMX`. Run `GET GCC` or `GET PYTHON` from the `LMX` directory. The loader checks the [signed catalogue](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) and the SHA-256 digest of each separate download. NT 4.0 uses MinGW GCC 4.7.2 and CPython 2.4.4. FreeDOS uses DJGPP GCC 9.3.0 and MicroPython 1.24.1. Run `PYTEST` to check the adapter on an LMX document. In an isolated VM use a [local package folder](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md). The [sources and licences](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-x86-tool-sources-r1.zip) are available separately.
+**On-demand installation in Full and Compact (FreeDOS 233-r36, Windows NT 233-r34).** On FreeDOS extract the ZIP at the drive root, for example in `C:\LMX`. Run `GET GCC` or `GET PYTHON` from the `LMX` directory. The loader checks the [signed catalogue](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) and the SHA-256 digest of each separate download. NT 4.0 uses MinGW GCC 4.7.2 and CPython 2.4.4. FreeDOS uses DJGPP GCC 9.3.0 and MicroPython 1.24.1. Run `PYTEST` to check the adapter on an LMX document. In an isolated VM use a [local package folder](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md). The [sources and licences](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-x86-tool-sources-r1.zip) are available separately.
 
 To rebuild in either edition, install GCC and run `REBUILD` in `LMX`. On Windows NT this takes one run. On FreeDOS, reboot, return to `LMX` and run `REBUILD` again. After the second reboot, return to `LMX` and run `GCCENV` before starting `OUT\LMX`. The rebuilt kernel and graph are in `OUT/`.
 

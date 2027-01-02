@@ -57,12 +57,12 @@
       "tested": [], "linked": ["C", "C++"], "note": "ndk"
     },
     {
-      "name": "FreeDOS x86", "loader": ["freedos-i386"],
+      "name": "FreeDOS x86", "loader": ["freedos-i386"], "freedosCoverage": 198,
       "display": {"window": "VGA/VESA", "terminal": "80×25"},
-      "window": "LMX-233-r34-freedos-x86.zip", "terminal": "LMX-Terminal-233-r34-freedos-x86.zip",
+      "window": "LMX-233-r36-freedos-x86.zip", "terminal": "LMX-Terminal-233-r36-freedos-x86.zip",
       "tested": ["C", "C++", "Python"],
       "python": "MicroPython 1.24.1",
-      "clients": {"window":"LMX-Compact-233-r34-freedos-x86.zip", "terminal":"LMX-Compact-Terminal-233-r34-freedos-x86.zip"}
+      "clients": {"window":"LMX-Compact-233-r36-freedos-x86.zip", "terminal":"LMX-Compact-Terminal-233-r36-freedos-x86.zip"}
     },
     {
       "name": "Linux RISC-V 64 musl", "loader": ["linux-riscv64-musl"],
@@ -97,29 +97,29 @@
   ],
   "sizes": {
     "LMX-233-r34-android.apk": {"size": 71963482, "unpacked": 220619086},
-    "LMX-233-r34-freedos-x86.zip": {"size": 26808628, "unpacked": 84424390},
     "LMX-233-r34-linux-x86_64.zip": {"size": 74819550, "unpacked": 237837418},
     "LMX-233-r34-macos-arm64.zip": {"size": 69996708, "unpacked": 224329368},
     "LMX-233-r34-macos-x86_64.zip": {"size": 70289766, "unpacked": 223968714},
     "LMX-233-r34-windows-nt4-x86-full198.zip": {"size": 62736219, "unpacked": 228315712},
     "LMX-233-r34-windows-x64.zip": {"size": 64133255, "unpacked": 232024939},
+    "LMX-233-r36-freedos-x86.zip": {"size": 38595768, "unpacked": 114972076},
     "LMX-Compact-233-r34-android.apk": {"size": 19916764, "unpacked": 78668440},
-    "LMX-Compact-233-r34-freedos-x86.zip": {"size": 15457592, "unpacked": 52094013},
     "LMX-Compact-233-r34-linux-riscv64-musl.zip": {"size": 11773048, "unpacked": 45605553},
     "LMX-Compact-233-r34-linux-x86_64.zip": {"size": 11253470, "unpacked": 46000971},
     "LMX-Compact-233-r34-macos-arm64.zip": {"size": 11517921, "unpacked": 47552383},
     "LMX-Compact-233-r34-macos-x86_64.zip": {"size": 11464376, "unpacked": 47399584},
     "LMX-Compact-233-r34-windows-nt4-x86.zip": {"size": 11709681, "unpacked": 40878532},
     "LMX-Compact-233-r34-windows-x64.zip": {"size": 11150239, "unpacked": 46156290},
+    "LMX-Compact-233-r36-freedos-x86.zip": {"size": 15467561, "unpacked": 52132396},
     "LMX-Compact-Terminal-233-r34-android-arm64.zip": {"size": 11492642, "unpacked": 47022835},
     "LMX-Compact-Terminal-233-r34-android-x86_64.zip": {"size": 11618543, "unpacked": 46794308},
-    "LMX-Compact-Terminal-233-r34-freedos-x86.zip": {"size": 15454846, "unpacked": 52089909},
     "LMX-Compact-Terminal-233-r34-linux-riscv64-musl.zip": {"size": 11772678, "unpacked": 45605078},
     "LMX-Compact-Terminal-233-r34-linux-x86_64.zip": {"size": 11252995, "unpacked": 46000312},
     "LMX-Compact-Terminal-233-r34-macos-arm64.zip": {"size": 11517283, "unpacked": 47551683},
     "LMX-Compact-Terminal-233-r34-macos-x86_64.zip": {"size": 11463738, "unpacked": 47398884},
     "LMX-Compact-Terminal-233-r34-windows-nt4-x86.zip": {"size": 11706529, "unpacked": 40873441},
     "LMX-Compact-Terminal-233-r34-windows-x64.zip": {"size": 11143146, "unpacked": 46138370},
+    "LMX-Compact-Terminal-233-r36-freedos-x86.zip": {"size": 15464807, "unpacked": 52128292},
     "LMX-Embedded-233-abi1-r34-android.zip": {"size": 32088418, "unpacked": 72576984},
     "LMX-Embedded-233-abi1-r34-linux-riscv64-musl.zip": {"size": 7765696, "unpacked": 33372767},
     "LMX-Embedded-233-abi1-r34-linux-x86_64.zip": {"size": 7958438, "unpacked": 34192069},
@@ -132,12 +132,12 @@
     "LMX-Preview-233-r35-wasm-wasi-node-full198.zip": {"size": 48504123, "unpacked": 175844012},
     "LMX-Terminal-233-r34-android-arm64.zip": {"size": 107808107, "unpacked": 408437240},
     "LMX-Terminal-233-r34-android-x86_64.zip": {"size": 108004964, "unpacked": 397499379},
-    "LMX-Terminal-233-r34-freedos-x86.zip": {"size": 26802661, "unpacked": 84416182},
     "LMX-Terminal-233-r34-linux-riscv64-musl.zip": {"size": 68983374, "unpacked": 238850641},
     "LMX-Terminal-233-r34-linux-x86_64.zip": {"size": 58226735, "unpacked": 192279141},
     "LMX-Terminal-233-r34-macos-arm64.zip": {"size": 58859974, "unpacked": 188213918},
     "LMX-Terminal-233-r34-macos-x86_64.zip": {"size": 59283332, "unpacked": 188209137},
     "LMX-Terminal-233-r34-windows-nt4-x86-full198.zip": {"size": 62715342, "unpacked": 228278155},
-    "LMX-Terminal-233-r34-windows-x64.zip": {"size": 54976211, "unpacked": 203842694}
+    "LMX-Terminal-233-r34-windows-x64.zip": {"size": 54976211, "unpacked": 203842694},
+    "LMX-Terminal-233-r36-freedos-x86.zip": {"size": 38590531, "unpacked": 114963868}
   }
 }

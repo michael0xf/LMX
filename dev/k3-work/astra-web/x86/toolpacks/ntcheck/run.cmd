@@ -1,13 +1,14 @@
 @echo off
 rem Run from the folder containing probe.c on a clean, disconnected NT4 SP6a guest.
-rem Transfer this script with CRLF and probe.c to the same folder.
+rem Keep probe.c, calls.exe and verify.exe beside this script.
 rem Disable the VM network adapter before booting (QEMU -nic none).
 rem Pass absolute local drive paths without spaces. WORK must not already exist.
 rem COMPACT is the unpacked Terminal Compact LMX folder. FULLDIR is its
 rem matching Full kit's abi\full. MIRROR holds signed modules.lmx and tools\.
-rem Example: run.cmd E:\compact\LMX E:\full\LMX\abi\full E:\mirror D:\test 4.7.2-2
+rem Example: run.cmd E:\compact E:\full E:\mirror C:\GCCTEST 4.7.2-2
 rem Keep both sites and logs. Only WORK\passed.txt confirms both runs.
 setlocal
+set RESULT=NUL
 if "%4"=="" goto usage
 if not "%6"=="" goto usage
 set COMPACT=%1
@@ -44,18 +45,31 @@ set COLLECT_GCC=
 set COLLECT_LTO_WRAPPER=
 set GCC_SPECS=
 set SITE=
+set PHASE=client-pair
+if not exist calls.exe goto fail
+if not exist verify.exe goto fail
 set PHASE=inputs
 ver >nul
 if not exist probe.c goto fail
 if not exist %COMPACT%\lmx.exe goto fail
 if not exist %COMPACT%\lmx.dll goto fail
 if not exist %FULLDIR%\static.rsp goto fail
+if not exist %FULLDIR%\lmx_full.dll goto fail
+if not exist %FULLDIR%\check\test.c goto fail
+if not exist %FULLDIR%\check\exports.txt goto fail
+if not exist %FULLDIR%\check\probe.zip goto fail
 if not exist %MIRROR%\modules.lmx goto fail
 if exist %WORK%\NUL goto fail
 md %WORK%
 if errorlevel 1 goto fail
 copy /b probe.c %WORK%\probe.c >nul
 if errorlevel 1 goto fail
+copy /b calls.exe %WORK%\calls.exe >nul
+if errorlevel 1 goto fail
+if not errorlevel 0 goto fail
+copy /b verify.exe %WORK%\verify.exe >nul
+if errorlevel 1 goto fail
+if not errorlevel 0 goto fail
 set SITE=%WORK%\first
 :install
 set PATH=%SYSPATH%
@@ -98,6 +112,7 @@ set PATH=%GCCROOT%\bin;%SYSPATH%
 set DRIVER=%GCCROOT%\bin\gcc.exe
 %DRIVER% --version >compiler.log 2>&1
 if errorlevel 1 goto failed
+if not errorlevel 0 goto failed
 %DRIVER% -print-prog-name=cc1 >paths.txt
 %DRIVER% -print-prog-name=collect2 >>paths.txt
 %DRIVER% -print-prog-name=as >>paths.txt
@@ -118,35 +133,78 @@ type probe.log
 set PHASE=kit-check
 md %OUTPUT%
 if errorlevel 1 goto failed
-cd %GCCROOT%
+cd /d %GCCROOT%
 if errorlevel 1 goto failed
-setlocal
-call %GCCROOT%\check.cmd %FULLDIR% %OUTPUT% >%SITE%\check.log 2>&1
+%COMSPEC% /c %GCCROOT%\check.cmd %FULLDIR% %OUTPUT% >%SITE%\check.log 2>&1
 if errorlevel 1 goto kitfail
 if not errorlevel 0 goto kitfail
-endlocal
+if not exist %OUTPUT%\kit.ok goto kitfail
+%SystemRoot%\system32\find.exe "PASS GCC 4.7.2 EXE DLL SQLite and LMX Full" <%OUTPUT%\kit.ok >nul
+if errorlevel 1 goto kitfail
+if not errorlevel 0 goto kitfail
+set PHASE=library-calls
+copy /b %WORK%\calls.exe %OUTPUT%\calls.exe >nul
+if errorlevel 1 goto failed
+if not errorlevel 0 goto failed
+copy /b %WORK%\verify.exe %OUTPUT%\verify.exe >nul
+if errorlevel 1 goto failed
+if not errorlevel 0 goto failed
+cd /d %OUTPUT%
+if errorlevel 1 goto failed
+if not errorlevel 0 goto failed
+.\verify.exe >%SITE%\calls.log 2>&1
+if errorlevel 1 goto failed
+if not errorlevel 0 goto failed
+%SystemRoot%\system32\find.exe "Full calls 198/198" <%SITE%\calls.log >nul
+if errorlevel 1 goto failed
+if not errorlevel 0 goto failed
+type %SITE%\calls.log
 popd
 type %SITE%\check.log
+set PHASE=site-report
 echo PASS %SITE% >%SITE%\passed.txt
+if not exist %SITE%\passed.txt goto fail
+%SystemRoot%\system32\find.exe "PASS %SITE%" <%SITE%\passed.txt >nul
+if errorlevel 1 goto fail
+if not errorlevel 0 goto fail
 if "%SITE%"=="%WORK%\other\second" goto success
 md %WORK%\other
 if errorlevel 1 goto fail
 set SITE=%WORK%\other\second
 goto install
 :success
+rem Also run every operation on the supplied Full DLL in a separate process tree.
+set PHASE=package-calls
+set PATH=%SYSPATH%
+copy /b %FULLDIR%\lmx_full.dll %WORK%\lmx_full.dll >nul
+if errorlevel 1 goto fail
+if not errorlevel 0 goto fail
+pushd %WORK%
+if errorlevel 1 goto fail
+.\verify.exe >calls.log 2>&1
+if errorlevel 1 goto failed
+if not errorlevel 0 goto failed
+%SystemRoot%\system32\find.exe "Full calls 198/198" <calls.log >nul
+if errorlevel 1 goto failed
+if not errorlevel 0 goto failed
+popd
+set PHASE=final-report
+if not exist %WORK%\first\passed.txt goto fail
+if not exist %WORK%\other\second\passed.txt goto fail
 echo PASS NT4 SP6a two independent installs of GCC %VERSION% >%WORK%\passed.txt
-type %WORK%\passed.txt
-endlocal
-exit /b 0
+if not exist %WORK%\passed.txt goto fail
+set RESULT=%WORK%\passed.txt
+goto finish
 :kitfail
-endlocal
+if exist %SITE%\check.log type %SITE%\check.log
 :failed
 popd
 :fail
 echo FAIL %PHASE% %SITE%
-endlocal
-exit /b 1
+goto finish
 :usage
 echo Usage: run.cmd COMPACT FULLDIR MIRROR NEW_WORK [VERSION]
-endlocal
-exit /b 2
+:finish
+rem NT 4.0 returns the last program's status at EOF and ends SETLOCAL.
+rem On error read NUL, never a report left by an earlier installation.
+%SystemRoot%\system32\find.exe "PASS NT4 SP6a two independent installs of GCC " <%RESULT%

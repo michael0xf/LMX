@@ -1,6 +1,6 @@
 """Inspect GCC and the check.cmd products on either CI host, without loading them.
 
-python3 -B nt-pe.py GCC_ROOT R34/LMX/abi/full CHECK_OUTPUT
+python3 -B nt-pe.py GCC_ROOT FULLDIR CHECK_OUTPUT [--fixture TEST_DIR]
 Set NT4_DLLS to a directory of DLLs from the NT4 guest for a system export check.
 """
 import argparse
@@ -11,8 +11,12 @@ from pathlib import Path
 import struct
 import sys
 
-# Both published r34 Full variants have exactly this DLL and these named exports.
-REFERENCE = 'f1209924d6c59241b96e1197206f5e380ad49516a169f415beb4987cc9866290'
+# NT Full r34, canonical sorted names from DLL SHA-256
+# f1209924d6c59241b96e1197206f5e380ad49516a169f415beb4987cc9866290.
+# Remove only the two imports shown missing by the SP6a guest.
+EXPORT_SHA256 = '85bdf901f6dc4576f0c2f89da9359640ccde50f52978dbf0c183c505811bdd74'
+IMPORT_SHA256 = 'f992536477ea515cfc41d8dc6cef831da4bf66e9d5c0414ff68c7938931f4c2f'
+FORBIDDEN = {('msvcrt.dll', '_strtoi64'), ('msvcrt.dll', '_strtoui64')}
 EXPORTS = 57258
 REVIEWED = Path(__file__).resolve().parents[1] / 'nt/imports.txt'
 PRODUCTS = ('demo.exe', 'demo.dll', 'client.exe', 'sqlite.exe', 'threads.exe', 'lmx_full.dll', 'full.exe', 'static.exe')
@@ -117,14 +121,22 @@ def compare(label, actual, expected):
                                 f'unexpected {sorted(actual-expected)[:8]}')
 
 
-def audit(gcc, full, out):
+def audit(gcc, full, out, fixture=None):
     ref = full / 'lmx_full.dll'
-    require(sha256(ref.read_bytes()).hexdigest() == REFERENCE, f'{ref}: expected r34 Full DLL')
     baseline, expected = pe(ref)
+    require(not baseline & FORBIDDEN, f'{ref}: NT4 lacks {sorted(baseline & FORBIDDEN)}')
+    symbols = ''.join(name + '\n' for name in sorted(expected))
+    bindings = ''.join(f'{dll} {name}\n' for dll, name in sorted(baseline))
+    require(sha256(symbols.encode('ascii')).hexdigest() == EXPORT_SHA256, 'Full ABI differs from r34')
+    require(sha256(bindings.encode('ascii')).hexdigest() == IMPORT_SHA256,
+            'Expected the 718 system imports verified on NT4 SP6a')
     names = (full / 'check/exports.txt').read_text(encoding='ascii').splitlines()
     require(len(expected) == len(names) == EXPORTS, 'expected 57258 r34 exports')
     compare('r34 export list', set(names), expected)
     reviewed = set(baseline)
+    # Compact and the offline verifier use these additional system functions.
+    reviewed.update({('kernel32.dll', 'VerifyVersionInfoW'), ('kernel32.dll', 'GetSystemDirectoryW'),
+                     ('kernel32.dll', 'SetCurrentDirectoryA'), ('msvcrt.dll', '_chsize')})
     for line in REVIEWED.read_text(encoding='ascii').splitlines():
         dll, symbol = line.split()
         reviewed.add((dll.lower(), symbol))
@@ -135,6 +147,7 @@ def audit(gcc, full, out):
 
     def inspect(path, private):
         imports, exports = pe(path)
+        require(not imports & FORBIDDEN, f'{path}: NT4 lacks {sorted(imports & FORBIDDEN)}')
         for dll, symbol in sorted(imports):
             if dll in private:
                 require(symbol in private[dll], f'{path}: unresolved {dll}!{symbol}')
@@ -144,6 +157,14 @@ def audit(gcc, full, out):
         print(f'{path.name}: PE32 NT4, {len(imports)} imports, {len(exports)} exports')
         return imports, exports
 
+    inspect(ref, {})
+    if fixture:
+        _, api = inspect(fixture/'compact/lmx.dll', {})
+        inspect(fixture/'compact/lmx.exe', {'lmx.dll': api})
+        inspect(fixture/'conversions.exe', {})
+        inspect(fixture/'verify.exe', {})
+        bindings, _ = inspect(fixture/'calls.exe', {ref.name: expected})
+        require(any(dll == ref.name for dll, _ in bindings), 'Calls must import the Full DLL')
     tools = sorted(p for p in gcc.rglob('*') if p.suffix.lower() in ('.dll', '.exe'))
     for file in ('bin/gcc.exe', 'bin/as.exe', 'bin/ld.exe', 'libexec/gcc/mingw32/4.7.2/cc1.exe',
                  'libexec/gcc/mingw32/4.7.2/collect2.exe'):
@@ -161,7 +182,7 @@ def audit(gcc, full, out):
         inspect(path, local)
     print(f'GCC: {len(tools)} images, {len(private)} packaged DLLs, all imports resolved')
 
-    require(not ref.samefile(out / ref.name), 'Full output must be separate from r34')
+    require(not ref.samefile(out / ref.name), 'Full output must be separate from the input DLL')
     for name in PRODUCTS:
         path = out / name
         dep = USES_DLL.get(name)
@@ -190,8 +211,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('gcc', 'full', 'out'):
         parser.add_argument(name, type=Path)
+    parser.add_argument('--fixture', type=Path)
     args = parser.parse_args()
     try:
-        audit(args.gcc, args.full, args.out)
+        audit(args.gcc, args.full, args.out, args.fixture)
     except (ValueError, OSError, struct.error) as error:
         sys.exit(str(error))

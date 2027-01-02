@@ -20,6 +20,8 @@ for device, kind, calls in (
     executables.append(exe)
     dump = subprocess.check_output([os.getenv("OBJDUMP", "objdump"), "-p", exe],
                                    text=True, errors="replace", env=dict(os.environ, LC_ALL="C"))
+    if re.search(r"\s_strtou?i64$", dump, re.M):
+        sys.exit(f"{device}: imports a 64-bit conversion unavailable in the NT4 CRT")
     fields = dict(re.findall(r"^(\w+)\s+([0-9a-f]+)\b", dump, re.M))
     for name, value in {"Magic": "010b", "Subsystem": f"{kind:08x}",
                         "MajorOSystemVersion": "4", "MinorOSystemVersion": "0",

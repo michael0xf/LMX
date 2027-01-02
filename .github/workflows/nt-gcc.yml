@@ -6,11 +6,15 @@ on:
     paths:
       - '.github/workflows/nt-gcc.yml'
       - 'dev/k3-work/astra-web/x86/toolpacks/nt-inputs.py'
+      - 'dev/k3-work/astra-web/x86/nt/full/compat.c'
+      - 'tools/full/nt/build.py'
+      - 'tools/full/ntshared/**'
       - 'dev/k3-work/astra-web/x86/toolpacks/nt-pe.py'
       - 'dev/k3-work/astra-web/x86/toolpacks/ntgcc/**'
       - 'dev/k3-work/astra-web/x86/toolpacks/ntcheck/**'
 permissions:
   contents: read
+  actions: read
 env:
   RECIPE: dev/k3-work/astra-web/x86/toolpacks
 jobs:
@@ -44,7 +48,7 @@ jobs:
   fixture:
     needs: kit
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -75,8 +79,33 @@ jobs:
           cp "$testdir/test.pub" "$prefix/modules.v2.pub"
           cp "$testdir/builtin.lmx" "$prefix/modules.v2.lmx"
           bash "$x/nt/compact/build.sh" "$work/host/lmx" "$work/full" "$work/compact"
+          "$x/nt/full/cc.sh" -std=gnu99 -Os -static -s \
+            -Wl,--major-os-version,4,--minor-os-version,0,--major-subsystem-version,4,--minor-subsystem-version,0 \
+            "$RECIPE/ntcheck/conversions.c" "$work/compact/compat.o" -lws2_32 -ladvapi32 -o "$testdir/conversions.exe"
           cp -r "$work/compact/console" "$testdir/compact"
           grep -aqF "$(cat "$testdir/test.pub")" "$testdir/compact/lmx.dll"
+      - name: Fetch the pinned NT library inputs from the main branch
+        working-directory: test-tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH=tools/platforms python3 -B - <<'PY'
+          from pathlib import Path
+          import os
+          import full_libraries
+          full_libraries.deliver(Path(os.environ['RUNNER_TEMP'])/'nt-abi', 'windows-nt4-x86')
+          PY
+      - name: Rebuild Full and prepare the 198 offline guest checks from this revision
+        working-directory: test-tree
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y --no-install-recommends g++-mingw-w64-i686-posix
+          fixture="$GITHUB_WORKSPACE/fixture"
+          mv "$RUNNER_TEMP/nt-abi/abi/full" "$fixture/full"
+          python3 -B tools/full/dual.py windows-nt4-x86 "$fixture/full"
+          python3 -B "$RECIPE/ntcheck/calls.py" "$fixture" "$RUNNER_TEMP/calls"
+          (cd "$fixture" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           path: fixture/
@@ -116,17 +145,22 @@ jobs:
           $pkg = (Resolve-Path 'input/gcc472n2.zip').Path
           $digest = (Get-FileHash $pkg -Algorithm SHA256).Hash.ToLowerInvariant()
           if ((Get-Content input/SHA256SUMS) -notcontains "$digest  gcc472n2.zip") { throw 'GCC digest' }
-          $file = 'LMX-233-r34-windows-nt4-x86-full198.zip'
-          $sha = 'ca98798439a1529cce6cd7a748b14b76938cae6b32638c9760458f5dcc47e45c'
+          python -B "$tools\ntcheck\test_batch.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Batch failure paths' }
+          & "$fixture\conversions.exe"
+          if ($LASTEXITCODE -ne 0) { throw 'CRT conversions' }
+          $full = "$fixture\full"
           $ids = Get-Content tools/full/archives.txt
           if ($ids.Count -ne 198) { throw 'Inventory' }
           Set-Location $homeDir
-          curl.exe -q -fsSL --retry 3 --proto '=https' --proto-redir '=https' -o full.zip "https://github.com/$env:GITHUB_REPOSITORY/releases/download/lmx-downloads/$file"
-          if ($LASTEXITCODE -ne 0 -or (Get-FileHash full.zip -Algorithm SHA256).Hash -ne $sha) { throw 'Full digest' }
-          [IO.Compression.ZipFile]::ExtractToDirectory("$homeDir\full.zip", "$homeDir\dist")
-          $full = "$homeDir\dist\LMX\abi\full"
           $actual = Get-ChildItem $full -Filter '*.a' -File | Where-Object Name -ne 'liblmx_full.dll.a'
           if (Compare-Object $ids $actual.Name -CaseSensitive) { throw 'Unexpected Full libraries' }
+          $original = New-Item "$homeDir\original" -ItemType Directory
+          Copy-Item "$fixture\calls.exe","$fixture\verify.exe","$full\lmx_full.dll" -Destination $original.FullName
+          Push-Location $original.FullName
+          .\verify.exe | Tee-Object -FilePath calls.log
+          if ($LASTEXITCODE -ne 0 -or (Get-Content -Tail 1 calls.log) -cne 'Full calls 198/198') { throw '198 calls failed in the supplied Full DLL' }
+          Pop-Location
           foreach ($site in @('first', 'other\second')) {
             $app = "$homeDir\$site\app"
             $env:GCCROOT = "$app\data\modules\gcc@4.7.2-2"
@@ -147,7 +181,13 @@ jobs:
             & "$env:SystemRoot\System32\cmd.exe" /d /c "check.cmd $full $out"
             if ($LASTEXITCODE -ne 0) { throw "GCC test failed in $site" }
             Pop-Location
-            python -B "$tools\nt-pe.py" $env:GCCROOT $full $out
+            if ((Get-Content -Raw "$out\kit.ok").Trim() -cne 'PASS GCC 4.7.2 EXE DLL SQLite and LMX Full') { throw 'No kit confirmation' }
+            Copy-Item "$fixture\calls.exe","$fixture\verify.exe" -Destination $out
+            Push-Location $out
+            .\verify.exe | Tee-Object -FilePath calls.log
+            if ($LASTEXITCODE -ne 0 -or (Get-Content -Tail 1 calls.log) -cne 'Full calls 198/198') { throw "198 calls failed in $site" }
+            Pop-Location
+            python -B "$tools\nt-pe.py" $env:GCCROOT $full $out --fixture $fixture
             if ($LASTEXITCODE -ne 0) { throw "PE32 audit failed in $site" }
             Remove-Item -LiteralPath $app -Recurse
           }

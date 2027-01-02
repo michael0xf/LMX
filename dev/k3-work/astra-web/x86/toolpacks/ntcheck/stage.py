@@ -55,8 +55,8 @@ def main():
     (args.out/'TEST-ONLY.txt').write_text(
         'OFFLINE NT 4.0 SP6a x86 TEST ONLY. This Compact uses an ephemeral test key.\r\n'
         'Never install this test loader over a production copy. Disable the VM network adapter.\r\n'
-        'From the test folder, with Full r34 in C:\\LMX and D:\\GCCTEST absent, run\r\n'
-        'run.cmd E:\\compact C:\\LMX\\abi\\full E:\\mirror D:\\GCCTEST '+version+'\r\n', encoding='ascii')
+        'From the test folder, with C:\\GCCTEST absent and the fixture on E:, run\r\n'
+        'run.cmd E:\\compact E:\\full E:\\mirror C:\\GCCTEST '+version+'\r\n', encoding='ascii')
 
 
 if __name__ == '__main__':

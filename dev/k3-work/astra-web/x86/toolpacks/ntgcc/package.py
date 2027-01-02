@@ -108,8 +108,10 @@ def main():
     files['nt4/full.rsp'] = response(inventory.read_text('ascii').splitlines())
     for name in ('check.cmd','demo.c','sqlite.c','threads.c','full.def'):
         files[('' if name=='check.cmd' else 'nt4/')+name] = (HERE/name).read_text('ascii').replace('\n','\r\n').encode('ascii')
+    files['README.TXT'] = (f'LMX gcc@windows-i686 {VERSION}\r\nUpstream components:\r\n'.encode('ascii')
+                           + files['README.TXT'])
     files['README.TXT'] += (
-        f'\r\nLMX gcc@windows-i686 {VERSION}. The compiler remains GCC 4.7.2.\r\n'
+        '\r\nThe compiler remains GCC 4.7.2.\r\n'
         'This revision includes MinGW-w64 12 and GCC 14 static runtime files.\r\n'
         'Set GCCROOT to this directory and create an empty output folder.\r\n'
         'From here run check.cmd C:\\LMX\\abi\\full C:\\OUT on NT 4.0 SP6a.\r\n'

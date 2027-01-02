@@ -1,5 +1,6 @@
 @echo off
 setlocal
+set RESULT=NUL
 set LANG=C
 set LC_ALL=C
 if "%GCCROOT%"=="" goto fail
@@ -25,6 +26,7 @@ set FLAGS=-std=gnu99 -march=i686 -Os -D_WIN32_WINNT=0x0400 -DWINVER=0x0400
 set LINK=-static -static-libgcc -s -Wl,--major-os-version,4,--minor-os-version,0,--major-subsystem-version,4,--minor-subsystem-version,0,--no-insert-timestamp,--stack,67108864
 if exist %O%\demo.exe goto fail
 if exist %O%\lmx_full.dll goto fail
+if exist %O%\kit.ok goto fail
 if not exist %F%\support\tick.o goto fail
 cd /d %O%
 if errorlevel 1 goto fail
@@ -84,14 +86,25 @@ if not errorlevel 0 goto fail
 cd /d %O%
 if errorlevel 1 goto fail
 if not errorlevel 0 goto fail
+set STATIC_RESULT=FAIL
+echo Running static.exe
 static.exe
-if errorlevel 1 goto fail
-if not errorlevel 0 goto fail
+if errorlevel 1 goto dynamic
+if not errorlevel 0 goto dynamic
+set STATIC_RESULT=PASS
+:dynamic
+echo static.exe %STATIC_RESULT%
+echo Running full.exe
 full.exe
 if errorlevel 1 goto fail
 if not errorlevel 0 goto fail
-echo PASS GCC 4.7.2 EXE DLL SQLite and LMX Full
-exit /b 0
+if not "%STATIC_RESULT%"=="PASS" goto fail
+echo PASS GCC 4.7.2 EXE DLL SQLite and LMX Full >%O%\kit.ok
+if not exist %O%\kit.ok goto fail
+set RESULT=%O%\kit.ok
+goto finish
 :fail
 echo GCC kit test failed
-exit /b 1
+:finish
+rem NT 4.0 has no batch-only EXIT. FIND returns success only for a fresh report.
+%SystemRoot%\system32\find.exe "PASS GCC 4.7.2 EXE DLL SQLite and LMX Full" <%RESULT%

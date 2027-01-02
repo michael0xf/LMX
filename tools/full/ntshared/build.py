@@ -42,7 +42,7 @@ LATE = {name for functions in APIS.values() for name in functions} | set(
     'GetFileSizeEx SetFilePointerEx GetTickCount64 InitializeCriticalSectionEx '
     'InitializeCriticalSectionAndSpinCount BCryptGenRandom SystemFunction036 InitOnceExecuteOnce '
     'GetLocaleInfoEx getaddrinfo freeaddrinfo getnameinfo WSAPoll GetModuleHandleExW '
-    'FindFirstVolumeW FindNextVolumeW FindVolumeClose'.split())
+    'FindFirstVolumeW FindNextVolumeW FindVolumeClose _strtoi64 _strtoui64'.split())
 
 
 def run(*args):

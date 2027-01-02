@@ -47,6 +47,11 @@ for mode in console gdi; do
     "$cc" $flags -s -Wall -Werror $ui "$here/main.c" client.o liblmx.dll.a -o "$mode/lmx.exe"
     cp lmx.dll "$mode/"
 done
+i686-w64-mingw32-objdump -p check.exe console/lmx.exe gdi/lmx.exe >>symbols
+if grep -Eq '[[:space:]]_strtou?i64[[:space:]]*$' symbols; then
+    echo 'Compact imports a 64-bit conversion unavailable in the NT4 CRT' >&2
+    exit 1
+fi
 if [ -n "${NT4_DLLS:-}" ]; then
     python3 -B "$here/../check-exports.py" "$NT4_DLLS" lmx.dll check.exe console/lmx.exe gdi/lmx.exe
 fi

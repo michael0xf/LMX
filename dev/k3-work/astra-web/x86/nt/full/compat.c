@@ -13,6 +13,55 @@
 #define IAT(name,suffix,fn) __typeof__(&fn) ptr_##name __asm__("__imp__" #name suffix)=fn
 #define CRT(name) IAT(name,"",nt_##name)
 
+/* Some MinGW CRTs alias strtoll/strtoimax to _strtoi64 (likewise for
+   unsigned). NT4's MSVCRT exports neither of the 64-bit entry points.
+   Bind both direct and dllimport calls here, before linking the CRT. */
+static unsigned nt_digit(unsigned char c){
+    if(c>='0' && c<='9') return c-'0';
+    if(c>='A' && c<='Z') return c-'A'+10;
+    if(c>='a' && c<='z') return c-'a'+10;
+    return 36;
+}
+static unsigned long long nt_parse64(const char *s,char **end,int base,int sign){
+    if(end) *end=(char *)s;
+    if(!s || (base && (base<2 || base>36))){errno=EINVAL;return 0;}
+    while(*s==' ' || (*s>='\t' && *s<='\r')) ++s;
+    int neg=*s=='-';
+    if(neg || *s=='+') ++s;
+    if((base==0 || base==16) && *s=='0' && (s[1]=='x' || s[1]=='X') && nt_digit(s[2])<16){
+        base=16;
+        s+=2;
+    }
+    if(!base) base=*s=='0'?8:10;
+    const char *first=s;
+    unsigned long long value=0, limit=sign?(1ULL<<63)-!neg:~0ULL;
+    unsigned long long cutoff=limit/base;
+    unsigned rem=limit%base;
+    int overflow=0;
+    for(unsigned d; (d=nt_digit(*s))<(unsigned)base; ++s){
+        if(value>cutoff || (value==cutoff && d>rem)) overflow=1;
+        else value=value*base+d;
+    }
+    if(end && s!=first) *end=(char *)s;
+    if(overflow){
+        errno=ERANGE;
+        value=limit;
+        if(!sign) return value;
+    }
+    return neg?0ULL-value:value;
+}
+#define NT_CONVERT64(fn,type,sign) \
+type nt_##fn(const char *,char **,int) __asm__("_" #fn); \
+type nt_##fn(const char *s,char **end,int base){return (type)nt_parse64(s,end,base,sign);} \
+CRT(fn)
+NT_CONVERT64(strtoll,long long,1);
+NT_CONVERT64(strtoimax,long long,1);
+NT_CONVERT64(_strtoi64,long long,1);
+NT_CONVERT64(strtoull,unsigned long long,0);
+NT_CONVERT64(strtoumax,unsigned long long,0);
+NT_CONVERT64(_strtoui64,unsigned long long,0);
+#undef NT_CONVERT64
+
 /* Use the system CSP on NT. No pseudo-random fallback. */
 BOOLEAN WINAPI nt_random(void *p,ULONG n) __asm__("_SystemFunction036@8");
 BOOLEAN WINAPI nt_random(void *p,ULONG n) {

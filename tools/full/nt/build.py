@@ -38,6 +38,28 @@ def stage_ssl(work):
     if text.count(gate) != 1 or 'OPENSSL_THREADS_WINNT_LEGACY' not in text:
         raise ValueError('Review the Win32 OpenSSL threading backend')
     arch.write_text(text.replace(gate, '#elif _WIN32_WINNT >= 0x0400'))
+    # NT 4.0's default CSP rejects CRYPT_SILENT. Retry only that error,
+    # keeping the system provider and a verification-only, unnamed context.
+    rng = src/'providers/implementations/rands/seeding/rand_win.c'
+    text = rng.read_text()
+    acquire = """if (CryptAcquireContextW(&hProvider, NULL, NULL, PROV_RSA_FULL,
+                CRYPT_VERIFYCONTEXT | CRYPT_SILENT)
+            != 0) {"""
+    retry = """if (CryptAcquireContextW(&hProvider, NULL, NULL, PROV_RSA_FULL,
+                CRYPT_VERIFYCONTEXT | CRYPT_SILENT)
+            != 0 || (nt4 && GetLastError() == (DWORD)NTE_BAD_FLAGS
+                && CryptAcquireContextW(&hProvider, NULL, NULL, PROV_RSA_FULL,
+                    CRYPT_VERIFYCONTEXT) != 0)) {"""
+    decl = 'HCRYPTPROV hProvider;'
+    done = 'if (entropy_available > 0)'
+    before, _, after = text.partition(acquire)
+    if text.count(acquire) != 1 or before.count(decl) != 1 or after.count(done) != 2:
+        raise ValueError('Review the Win32 OpenSSL entropy providers')
+    # NT platform bit clear, major 4 and minor 0. Fail closed on this OS
+    # instead of continuing to the optional Intel hardware provider.
+    before = before.replace(decl, decl + '\n    const int nt4 = (GetVersion() & 0x8000ffffUL) == 4;')
+    after = after.replace(done, 'if (nt4 || entropy_available > 0)', 1)
+    rng.write_text(before + retry + after)
     for rel in ('bn_conf.h','configuration.h'):
         file = src/'config/mingw64'/rel
         text = file.read_text()

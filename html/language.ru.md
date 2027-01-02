@@ -109,11 +109,11 @@ LMX совмещает выразительность динамических �
 
 **Встраиваемость.** В LMX предусмотрены ворота в [C99](LMX_semantics.ru.md#c-boundary) и [Python](LMX_semantics.ru.md#python-gateway). Через одни и те же ворота `py.*` можно обращаться как к внешнему, так и к встроенному интерпретатору Python.
 
-<a id="modules"></a>**Модульность.** Из Python, в свою очередь, можно вызвать LMX. У ядра LMX есть [C API](read.html?doc=c-api&lang=ru) — программный интерфейс, доступный из любого языка, на котором можно вызывать функции Си. Через этот интерфейс ваша программа может обратиться к [встроенному установщику](read.html?doc=c-api&lang=ru#lmx_loader_apply). Он покажет список доступных компонентов и отметит уже установленные. По вашей команде он установит или удалит любые выбранные компоненты — по одному или сразу несколько.
+<a id="modules"></a>**Модульность.** Ядро LMX можно встроить в приложение на любом языке, из которого можно вызывать функции Си. Набор функций, через которые приложение обращается к ядру, называется [C API](read.html?doc=c-api&lang=ru). Через этот интерфейс ваша программа может обратиться к [встроенному установщику](read.html?doc=c-api&lang=ru#lmx_loader_apply). Он покажет список доступных компонентов и отметит уже установленные. По вашей команде он установит или удалит любые выбранные компоненты — по одному или сразу несколько.
 
 ## Что нужно для одной наклейки
 
-В приёмной сортируют почту. Программа на Python читает из [электронной таблицы](operators/document-sheet.ru.md) номера и названия отделов и печатает наклейки для конвертов. Человеку достаточно прочитать название. А как сортировочная машина узнает, куда отправить конверт?
+В приёмной сортируют почту. Программа читает из [электронной таблицы](operators/document-sheet.ru.md) номера и названия отделов и печатает наклейки для конвертов. Человеку достаточно прочитать название. А как сортировочная машина узнает, куда отправить конверт?
 
 Напечатаем рядом с названием номер отдела в виде [штрихкода](reading/barcodes.ru.md#reading-content). Читать ведомость и печатать наклейки наша программа уже умеет. От LMX ей нужна всего одна операция — [превратить номер в рисунок](operators/image-barcode.ru.md#purpose-encoding).
 
@@ -140,13 +140,13 @@ LMX совмещает выразительность динамических �
 <a id="embedded"></a>
 ## LMX Embedded · адаптеры для 21 языка
 
-Вернёмся к наклейкам. Программа написана на Python, а функция, которой она передаёт номер отдела, объявлена на Си. Как условиться о том, в каком виде передать число и где искать результат?
+Мы выбрали модуль для печати штрихкодов, даже не уточнив, на каком языке написана программа. А теперь посмотрим, как передать из неё данные в LMX и получить результат.
 
-На уровне машинного кода такое соглашение называется [ABI](read.html?doc=c-api&lang=ru#availability). Соблюсти его помогает **адаптер**. Он переводит значения из представления, привычного для вашего языка, в то, которое ожидает библиотека, и обратно.
+Все функции, через которые программа обращается к ядру LMX, объявлены в заголовочном файле [`lmx.h`](c-api/lmx.h). Например, чтобы передать в LMX документ с названиями отделов, функции [`lmx_read`](read.html?doc=c-api&lang=ru#lmx_read) нужно сообщить адрес текста в памяти и его длину в байтах. В названии отдела «Сбыт» четыре буквы, а в кодировке UTF-8 они занимают восемь байтов.
 
-Сравните два коротких примера на [Си](c-api/example.c) и на [Python](c-api/example.py). Оба обращаются к одной и той же библиотеке LMX, читают документ со счётчиком, увеличивают счётчик на единицу и записывают результат.
+Соглашение о том, как на уровне машинного кода передаются аргументы и возвращается результат, называется [ABI](read.html?doc=c-api&lang=ru#availability). Для каждого языка есть свой **адаптер**. Благодаря ему вы можете передать текст привычным для вашего языка способом, а подготовку данных для вызова функции Си поручить адаптеру.
 
-Для встраивания LMX выберите [комплект разработчика (SDK)](#compact-sdk) для той системы и того процессора, на которых будет работать ваша программа. В комплект входят библиотека LMX, описание её функций в файле [`lmx.h`](c-api/lmx.h), адаптеры и [примеры их использования](#adapters).
+Для встраивания LMX скачайте [комплект разработчика (SDK)](#compact-sdk) для системы и процессора, на которых будет работать ваша программа. В комплект входят библиотека LMX, файл `lmx.h`, адаптеры и [примеры их использования](#adapters).
 
 ### Где проверяли адаптеры
 
@@ -173,7 +173,7 @@ LMX совмещает выразительность динамических �
 
 - **C** · [lmx.h](c-api/lmx.h) · [Подключение](read.html?doc=c-api&lang=ru#availability) · [Пример](c-api/message.c)
 - **C++** · [lmx.hpp](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/lmx.hpp) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/check.cpp)
-- **Python** · [пакет lmx](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/lmx/_api.py) · [Подключение](read.html?doc=c-api&lang=ru#python-client) · [Пример](read.html?doc=c-api&lang=ru#messages) · [NT 4.0](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/nt/python24/README.TXT) · [FreeDOS](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/dos/mpy/README.TXT)
+- **Python** · [адаптер lmx](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/lmx/_api.py) · [Подключение](read.html?doc=c-api&lang=ru#python-client) · [Пример](read.html?doc=c-api&lang=ru#messages) · [NT 4.0](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/nt/python24/README.TXT) · [FreeDOS](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/dos/mpy/README.TXT)
 - **C#** · [Context.cs](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/Lmx/Context.cs) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/CSharp/Program.cs)
 - **JavaScript · Node.js** · [index.js](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/index.js) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/test.js)
 - **TypeScript · Node.js** · [index.d.ts](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/index.d.ts) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/test.ts)

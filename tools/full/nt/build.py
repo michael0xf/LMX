@@ -237,7 +237,11 @@ def install(abi, work):
         shutil.copyfile(work/source, abi/name)
     checks = abi/'check'
     checks.mkdir(exist_ok=True)
-    run(CC,*CFLAGS,'-static','-s','-I',work/'mpi',HERE/'test-pair.c',HERE/'tick.c',abi/'libpnetcdf.a',
+    # This standalone client links PnetCDF before Full's support objects exist.
+    # Use only the NT4 CRT conversions, without bringing in socket or UI code.
+    crt = ROOT/'dev/k3-work/astra-web/x86/nt/full/compat.c'
+    run(CC,*CFLAGS,'-static','-s','-I',work/'mpi',HERE/'test-pair.c',HERE/'tick.c',
+        '-DLMX_NT4_NUMBERS_ONLY',crt,abi/'libpnetcdf.a',
         '-Wl,--major-os-version,4,--minor-os-version,0,--major-subsystem-version,4,'
         '--minor-subsystem-version,0,--no-insert-timestamp,--stack,67108864',
         '-o',checks/'test-pair.exe')

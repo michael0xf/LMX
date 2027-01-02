@@ -62,6 +62,8 @@ NT_CONVERT64(strtoumax,unsigned long long,0);
 NT_CONVERT64(_strtoui64,unsigned long long,0);
 #undef NT_CONVERT64
 
+#ifndef LMX_NT4_NUMBERS_ONLY
+
 /* Use the system CSP on NT. No pseudo-random fallback. */
 BOOLEAN WINAPI nt_random(void *p,ULONG n) __asm__("_SystemFunction036@8");
 BOOLEAN WINAPI nt_random(void *p,ULONG n) {
@@ -230,3 +232,4 @@ static int nt__vscprintf(const char *fmt,va_list ap){
 CRT(_vscprintf);
 int nt_count(const char *,va_list) __asm__("__vscprintf");
 int nt_count(const char *fmt,va_list ap){return nt__vscprintf(fmt,ap);}
+#endif /* LMX_NT4_NUMBERS_ONLY */

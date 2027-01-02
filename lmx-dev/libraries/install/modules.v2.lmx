@@ -1,7 +1,7 @@
-# ed25519 04a396fc68110c4fa8c742a887df798beab63bd5d430ae95c03ec3c35c9c2f78d66c3b1518942214310d4f9f02f2e7e46ac467388ad210f1236c9d1ba363c908
+# ed25519 9e925286ea0c59e5fe71ff085fe9686780008db993f40c26b502858fc230c617e867d7cece323646cddcbee87353936dce7d74ed4e19a386ac6c9fc5afbb9f01
 catalogue:
     format: 1
-    serial: 35
+    serial: 36
     date: "2027-01-02"
     module:
         name: "toy"
@@ -639,11 +639,11 @@ catalogue:
         kind: "app"
         platform: "windows-i686"
         needs: "-"
-        bytes: 31439641
-        path: "apps/LMX-233-r34-windows-nt4-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r34-windows-nt4-x86.zip"
+        bytes: 62736219
+        path: "apps/LMX-233-r34-windows-nt4-x86-full198.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r34-windows-nt4-x86-full198.zip"
         mirror: "-"
-        sha256: "416738aad696ae2c7971ec5e78fc5d1510779ece744c493b03073bd1815af74f"
+        sha256: "ca98798439a1529cce6cd7a748b14b76938cae6b32638c9760458f5dcc47e45c"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"
@@ -969,15 +969,15 @@ catalogue:
         kind: "lmx"
         platform: "wasm-wasi-node"
         needs: "-"
-        bytes: 23252709
-        path: "apps/LMX-Preview-233-r34-wasm-wasi-node-portable-full.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-wasm-wasi-node-portable-full.zip"
+        bytes: 35188367
+        path: "apps/LMX-Preview-233-r34-wasm-wasi-node-full198.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-wasm-wasi-node-full198.zip"
         mirror: "-"
-        sha256: "b7dd3af4552758cfb1b0089f4014b504c2cf9495b80cb3aa3108b1dc0c2ecb96"
+        sha256: "43c53a7fdfa4e339fd4262bbbfe8f1d79d633c65ec2fcba0836c97227ed00569"
         license: "MIT + notices"
         lmx: 226
         archive: "file"
-        entry: "LMX-Preview-233-r34-wasm-wasi-node-portable-full.zip"
+        entry: "LMX-Preview-233-r34-wasm-wasi-node-full198.zip"
     module:
         name: "lmx-terminal"
         version: "233-r34"
@@ -1104,11 +1104,11 @@ catalogue:
         kind: "app"
         platform: "windows-i686"
         needs: "-"
-        bytes: 31418764
-        path: "apps/LMX-Terminal-233-r34-windows-nt4-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-windows-nt4-x86.zip"
+        bytes: 62715342
+        path: "apps/LMX-Terminal-233-r34-windows-nt4-x86-full198.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-windows-nt4-x86-full198.zip"
         mirror: "-"
-        sha256: "afe21414dff26ee51ad9ffb04abf62db842e08728858ed7a9964481478b2e0d5"
+        sha256: "36b688887054e4c5971cccf07302841035f95ea6030580cdc66efcf8227d23c9"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"

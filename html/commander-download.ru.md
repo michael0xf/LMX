@@ -47,13 +47,17 @@
 
 Терминальные сборки Commander для Android и RISC-V включают клиенты MySQL, PostgreSQL и MongoDB. В терминале нет воспроизведения звука. В Android вместе с программой сохраните каталог `abi/full/`. Оставьте файлы `.lmx` и `.sqlite` рядом с `lmx_commander`.
 
-**Экспериментальные сборки 233-r34**
+**Экспериментальные сборки**
 
 - **Linux RISC-V 64 musl с графикой.** В папке `LMX` выполните `./lmx`. Нужен сеанс X11 или XWayland. В архив входят загрузчик musl, SDL3, Fontconfig, FreeType и HarfBuzz. Если в системе нет моноширинного шрифта, Commander откроет встроенный DejaVu Sans Mono. Окно X11 проверено под QEMU.
 - **MIR · mir-run · Linux x86-64.** Для терминала и окна есть отдельные архивы. Из папки `LMX-MIR` запустите `./terminal/lmx_commander` или `./window/lmx_commander`. Обе версии запускаются со своим загрузчиком musl. В оба архива входят mir-run и XCB. Устанавливать Bash и glibc для запуска не требуется. Для окна нужен сеанс X11 или XWayland. Клиентские библиотеки X11, SDL3, ALSA и PulseAudio уже в архиве.
-- **WASM · WASI · Node.js.** Для окна и терминала нужен один ZIP. В Commander можно открывать и редактировать файлы UTF-8, создавать каталоги, копировать, переносить, переименовывать и удалять файлы. F1 открывает справку, F9 показывает сведения о файле и CRC32, Shift+F9 выполняет запрос SQLite в памяти. В папке с `commander.mjs` выполните `node commander.mjs` для терминала или `node commander.mjs --gui` для окна. На Linux с X11 или XWayland при глубине цвета 24 бита достаточно Node.js. Клиент X11 входит в ZIP, а шрифт и отрисовка текста встроены в модуль WASM. Для резервного режима `LMX_WASI_WINDOW=tk` нужны Python 3 и Tk. Проверено с Node.js 24 на Linux x86-64.
+- **WASM · WASI · Node.js.** В ZIP 233-r35 входят терминальная и графическая версии [Commander](commander.ru.md). Обе программы собраны из тех же исходников LMX, что и версии для Linux. В `programs/commander/` лежат исходники и рецепты сборки.
 
-<a id="wasm"></a>Панели запускает `lmx.wasm`, программы переводит `LMX-Tool/lmx.wasm`. Команда `node LMX-Tool/lmx.mjs --check` строит граф ядра из `core/src` и сверяет его с поставкой. Для самосборки установите Zig 0.17.1 и выполните `node LMX-Tool/rebuild.mjs`.
+<a id="wasm"></a>Распакуйте ZIP целиком и установите Node.js 24. В папке с `commander.mjs` выполните `node commander.mjs --terminal` для запуска в терминале или `node commander.mjs --gui` для запуска в окне. Можно указать две папки для левой и правой панелей, например `node commander.mjs --gui . /tmp`.
+
+На Linux для окна нужен X11 или XWayland с глубиной цвета 24 бита. Клиент X11 входит в ZIP. Для запуска через Tk установите Python 3 с Tk и задайте `LMX_WASI_WINDOW=tk`. Для встроенной консоли и некоторых операций с файлами нужен Python 3. Для воспроизведения звука нужен один из проигрывателей `paplay`, `aplay` или `ffplay`.
+
+Сценарий `commander.mjs` загружает `terminal/lmx.wasm` или `window/lmx.wasm` в зависимости от режима. Программы переводит `LMX-Tool/lmx.wasm`. Команда `node LMX-Tool/lmx.mjs --check` строит граф ядра из `core/src` и сверяет его с поставкой. Для самосборки переводчика установите Zig 0.17.1 и выполните `node LMX-Tool/rebuild.mjs`.
 
 Выполните `node abi/full/run.mjs programs/services`. Программа на LMX получит 42 из SQLite, вычислит квадраты трёх чисел в потоках WASM и сравнит результаты последовательного и параллельного расчётов KANN. Сам переводчик LMX-Tool работает в одном потоке.
 

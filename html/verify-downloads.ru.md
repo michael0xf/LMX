@@ -7,10 +7,11 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Скачайте контрольные суммы для выбранной сборки. У списков одинаковое имя `SHA256SUMS`, поэтому сохраните каждый в отдельной папке рядом с соответствующими файлами.
 
-- [Full, Compact и Preview](index.html?lang=ru#downloads) для всех платформ — [контрольные суммы 233-r34](downloads/233-r34/SHA256SUMS).
+- [Full, Compact и Preview](index.html?lang=ru#downloads) кроме WASM — [контрольные суммы 233-r34](downloads/233-r34/SHA256SUMS).
+- [WASM для Node.js](commander-download.ru.md#wasm) — [контрольные суммы 233-r35](downloads/233-r35/SHA256SUMS).
 - [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk) — [контрольные суммы 233-abi1-r34](downloads/233-abi1-r34/SHA256SUMS).
 
-У всех пакетов один выпуск **233-r34**. В имени SDK пометка `abi1` указывает версию двоичного интерфейса библиотеки.
+В имени SDK пометка `abi1` указывает версию двоичного интерфейса библиотеки.
 
 Перед распаковкой ZIP или установкой APK проверьте файл целиком.
 

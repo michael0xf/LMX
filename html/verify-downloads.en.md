@@ -7,10 +7,11 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Download the checksums for your build. All lists have the same filename, `SHA256SUMS`. Keep each list in a separate folder alongside the files it covers.
 
-- [Full, Compact and Preview](index.html?lang=en#downloads) for all platforms — [233-r34 checksums](downloads/233-r34/SHA256SUMS).
+- [Full, Compact and Preview](index.html?lang=en#downloads) except WASM — [233-r34 checksums](downloads/233-r34/SHA256SUMS).
+- [WASM for Node.js](commander-download.en.md#wasm) — [233-r35 checksums](downloads/233-r35/SHA256SUMS).
 - [LMX Embedded SDK](read.html?doc=language&lang=en#compact-sdk) — [233-abi1-r34 checksums](downloads/233-abi1-r34/SHA256SUMS).
 
-All packages belong to release **233-r34**. In SDK filenames, `abi1` identifies the binary interface version.
+In SDK filenames, `abi1` identifies the binary interface version.
 
 Verify the entire ZIP or APK before extraction or installation.
 

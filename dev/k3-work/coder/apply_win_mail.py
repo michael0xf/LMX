@@ -36,6 +36,18 @@ swap(r'''                mail_bytes:
                         return: sizeof(c.CRITICAL_SECTION) + 2U * sizeof(c.HANDLE) + 3U * sizeof(int)
 ''')
 
+# the count of those who entered: InterlockedExchangeAdd has no body in TinyCC's headers (there it is `_InterlockedExchangeAdd`, which nobody defines), and its
+# libtcc1 for Windows has no __atomic_fetch_add_4; InterlockedCompareExchange has a body there and is in every Windows
+swap(r'''                    add:
+                        return: (cast: (int) c.InterlockedExchangeAdd((cast: (@c.LONG) word) delta))
+''', r'''                    # a compare-exchange until nobody came between: TinyCC's headers give InterlockedExchangeAdd no body, and InterlockedCompareExchange one
+                    add:
+                        seen :int word@
+                        while: (cast: (int) c.InterlockedCompareExchange((cast: (@c.LONG) word) (cast: (c.LONG) (seen + delta)) (cast: (c.LONG) seen))) != seen
+                            seen := word@
+                        return: seen
+''')
+
 start = s.index(r'''                mail_pair:
                     block :@byte
                     return: int
@@ -48,7 +60,7 @@ new = r'''                mail_pair:
                     block :@byte
                     return: int
                     condition:
-                        events :@c.HANDLE (cast: (@c.HANDLE) (block + sizeof(c.CRITICAL_SECTION)))
+                        events :@@ (cast: (@@) (block + sizeof(c.CRITICAL_SECTION)))
                         events[0] := c.CreateEventA(c.NULL 0 0 c.NULL)
                         return: (cast: (int) (events[0] = 0))
                 mail_native:
@@ -61,7 +73,7 @@ new = r'''                mail_pair:
                             return: 1
                         return: 0
                     destroy:
-                        events :@c.HANDLE (cast: (@c.HANDLE) (block + sizeof(c.CRITICAL_SECTION)))
+                        events :@@ (cast: (@@) (block + sizeof(c.CRITICAL_SECTION)))
                         place :int 0
                         while: place < 2
                             if: events[place] != 0
@@ -83,7 +95,7 @@ new = r'''                mail_pair:
                     one:
                         return: Platform\mail_native\all(block)
                     all:
-                        events :@c.HANDLE (cast: (@c.HANDLE) (block + sizeof(c.CRITICAL_SECTION)))
+                        events :@@ (cast: (@@) (block + sizeof(c.CRITICAL_SECTION)))
                         marks :@int (cast: (@int) (block + sizeof(c.CRITICAL_SECTION) + 2U * sizeof(c.HANDLE)))
                         place :int 0
                         while: place < 2
@@ -100,7 +112,7 @@ new = r'''                mail_pair:
                         now :uint64_t Platform\uint64_t\read()
                         if: now >= until
                             return: 0
-                        events :@c.HANDLE (cast: (@c.HANDLE) (block + sizeof(c.CRITICAL_SECTION)))
+                        events :@@ (cast: (@@) (block + sizeof(c.CRITICAL_SECTION)))
                         marks :@int (cast: (@int) (block + sizeof(c.CRITICAL_SECTION) + 2U * sizeof(c.HANDLE)))
                         place :int 0
                         while: place < 2 && marks[place] != 0
@@ -117,7 +129,7 @@ new = r'''                mail_pair:
                         if: c.ResetEvent(events[place]) = 0
                             return: 1
                         marks[place] := 1
-                        mine :c.HANDLE events[place]
+                        mine :@ events[place]
                         left :uint64_t until - now
                         if: left > 4294967294ULL
                             left := 4294967294ULL
@@ -129,7 +141,7 @@ new = r'''                mail_pair:
                     ---
 '''
 s = s[:start] + new + s[stop:]
-assert "SRWLOCK" not in s and "ConditionVariable" not in s
+assert "SRWLOCK" not in s and "ConditionVariable" not in s and "InterlockedExchangeAdd(" not in s
 if "\r\n" in raw:
     s = s.replace("\n", "\r\n")
 io.open(path, "w", encoding="utf-8", newline="").write(s)

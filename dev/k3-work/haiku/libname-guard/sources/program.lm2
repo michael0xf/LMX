@@ -1,1 +1,6 @@
-Lib\run()
+Probe:
+    ---
+    return: int
+    run:
+        return: lmx_library\Lib\run()
+Probe\run()

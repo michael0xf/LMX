@@ -1,12 +1,8 @@
 # lmx_library.lm2 (haiku, 2 January 2027): the main file of the library that the tool finds by its name (the folder lmx_library; no public.lmx; two .lm2 files,
-# so named = 0 in catalogue.lm2). The program calls Lib\run, which the program itself does not define.
-Lib:
-    ---
-    return: int
-    run:
-        return: Other\value()
-Other:
-    ---
-    return: int
-    value:
-        return: 7
+# so named = 0 in catalogue.lm2). The tool reads this file as the document of the structure lmx_library (kernel/tool.lm2, framed: the file is joined under
+# the line `lmx_library:`), so its groups are indented: Lib is a member of lmx_library, and the program calls lmx_library\Lib\run().
+    Lib:
+        ---
+        return: int
+        run:
+            return: 7

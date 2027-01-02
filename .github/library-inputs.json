@@ -7,7 +7,6 @@
         "linux-arm64",
         "linux-x86_64",
         "macos-arm64",
-        "freedos-x86",
         "wasm-wasi-node"
       ]
     },
@@ -39,6 +38,13 @@
         "windows-nt4-x86",
         "android-arm64",
         "android-x86_64"
+      ]
+    },
+    {
+      "run": 53321641910,
+      "commit": "182638efd4c7ae54e260fa9a8faa277669fc13fb",
+      "targets": [
+        "freedos-x86"
       ]
     }
   ]

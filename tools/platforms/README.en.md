@@ -31,6 +31,10 @@ Once published, update `.github/site-release.json` and wait for download verific
 
 For kernel and Tool changes alone, keep the verified C library builds pinned in `.github/library-inputs.json`. If the libraries change or their artifacts expire, run [Full library inventory](../../.github/workflows/full-inventory.yml) from `main`. Check for a `code-<platform>` artifact for each affected platform and update `run` and the full `commit` SHA in the corresponding `sources` group before `kit-inputs`.
 
+## FreeDOS-only release
+
+Use `[dos-libs] [build-freedos]` for library and application changes. Pin the successful `code-freedos-x86` run in `.github/library-inputs.json`. Run `release-inputs.py kit-inputs --freedos VERSION BASE --write`. Once both Full kits pass the [FAT16 checks](../full/dos/README.md) and Compact runs successfully, use `release-inputs.py platform-publication --freedos VERSION KITS --write`. Each command updates the four FreeDOS ZIPs. After publication, set `freedos` in `.github/site-release.json` and retain the other platform versions.
+
 ## Testing WASM with Node.js 24
 
 [Commander WASI](../../.github/workflows/commander-wasi.yml) builds and tests the translator with a small panel program. The [Full build](../../dev/k3-work/astra-web/wasm/commander/README.md) uses Zig 0.17.1. The `wasm-wasi-node` job in [release-kits](../../.github/workflows/release-kits.yml) builds both shared Commander programs, compares their graphs with Linux and runs them from the extracted kit. It checks the terminal, X11, Tk, clipboard transfers, a Tool rebuild and all 198 libraries.

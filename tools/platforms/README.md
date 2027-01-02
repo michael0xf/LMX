@@ -31,6 +31,10 @@ python3 -B tools/platforms/prepare-release.py --check
 
 Если изменились только ядро и Tool, оставьте проверенные сборки библиотек C в `.github/library-inputs.json`. При изменении библиотек или истечении срока хранения артефактов запустите [Full library inventory](../../.github/workflows/full-inventory.yml) из `main`. Проверьте наличие `code-<платформа>` для каждой обновляемой платформы и запишите номер запуска `run` и полный SHA `commit` в соответствующую группу `sources` до шага `kit-inputs`.
 
+## Отдельный выпуск FreeDOS
+
+Для кода библиотек и приложений используйте пометки `[dos-libs] [build-freedos]`. После успешной сборки укажите запуск `code-freedos-x86` в `.github/library-inputs.json`. Вызовите `release-inputs.py kit-inputs --freedos VERSION BASE --write`. После проверки [обоих Full на FAT16](../full/dos/README.md) и запуска Compact выполните `release-inputs.py platform-publication --freedos VERSION KITS --write`. Каждая команда обновляет четыре ZIP FreeDOS. После публикации задайте `freedos` в `.github/site-release.json`, сохранив номера остальных платформ.
+
 ## Проверка WASM на Node.js 24
 
 [Commander WASI](../../.github/workflows/commander-wasi.yml) собирает и проверяет переводчик на небольшой программе с панелями. Для [сборки Full](../../dev/k3-work/astra-web/wasm/commander/README.md) нужен Zig 0.17.1. Задание `wasm-wasi-node` в [release-kits](../../.github/workflows/release-kits.yml) собирает общий Commander в режимах терминала и окна, сверяет графы с Linux и запускает обе программы после распаковки. Дополнительно проверяются X11, Tk, обмен через буфер, пересборка Tool и вызовы всех 198 библиотек.

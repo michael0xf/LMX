@@ -1,0 +1,21 @@
+# three hundred instances, each apart, the last as the first
+Model:
+    n :int 7
+    m :int 2
+Probe:
+    return: int
+    run:
+        n :size_t 300U
+        xs :[]Model
+        sys.resize(xs n)
+        i :size_t 0U
+        while: i < n
+            xs[i]\n := (cast: (int) i)
+            i += 1U
+        s :int 0
+        i := 0U
+        while: i < n
+            s += xs[i]\n - (cast: (int) i) + xs[i]\m
+            i += 1U
+        return: s / 10 + xs[299]\n - 299 + Model\n
+end: Probe

@@ -1,0 +1,12 @@
+# the scope above has no such name: the next one has it
+LsOut:
+    x :int 4
+    LsIn:
+        return: int
+        read:
+            return: \x
+Ls1:
+    return: int
+    run:
+        return: LsOut\LsIn\read()
+end: Ls1

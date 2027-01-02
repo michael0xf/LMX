@@ -1,0 +1,14 @@
+# the Structures written by the program, as the words of the refusal say: each its own
+Model:
+    flat :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 5
+Probe:
+    return: int
+    run:
+        a :@Model (merge(@Model, ()))
+        b :@Model (merge(@Model, ()))
+        return: a\flat * 10 + b\flat + (cast: (int) (a != b)) * 100
+end: Probe

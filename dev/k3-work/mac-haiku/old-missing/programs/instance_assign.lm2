@@ -1,0 +1,18 @@
+# `xs[0] := Model` writes the fields, those of a nested Structure and of an Array too, into the instance that stands there; nothing is shared after it
+Model:
+    flat :int 3
+    row :[2]int [4 5]
+    detail:
+        n :int 7
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[0]\detail\n := 1
+        xs[0] := Model
+        xs[0]\detail\n := 9
+        xs[0]\row[1] := 6
+        a :int (cast: (int) xs[0]\detail\n)
+        b :int (cast: (int) xs[0]\row[1])
+        return: a * 10 + b + Model\detail\n + Model\row[1]
+end: Probe

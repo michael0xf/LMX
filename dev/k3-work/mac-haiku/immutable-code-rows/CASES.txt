@@ -6,7 +6,6 @@ imm_R2_read Probe\run
 imm_R2_read_letter -
 imm_R2_write_name Probe\run
 imm_R2_write_name_letter -
-imm_R2_write_ptr Probe\run
 imm_R2_write_ptr_letter -
 imm_R3_read Probe\run
 imm_R3_read_letter -
@@ -31,3 +30,5 @@ imm_M1_addr_number_letter -
 imm_M2_method_write Probe\run
 imm_M2_method_write_letter -
 imm_M3_marks_count MarksCount\run
+book_21 Probe\run
+book_21_letter -

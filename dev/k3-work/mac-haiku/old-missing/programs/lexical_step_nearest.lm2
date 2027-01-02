@@ -1,0 +1,13 @@
+# both levels have the name: the nearest
+LsOut:
+    x :int 4
+    LsIn:
+        x :int 7
+        return: int
+        read:
+            return: \x
+Ls2:
+    return: int
+    run:
+        return: LsOut\LsIn\read()
+end: Ls2

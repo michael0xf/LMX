@@ -1,0 +1,27 @@
+# ACCEPTANCE-ROWS.tsv: the 25 rows of mac-opus's package (mac-haiku, 2 January 2027); programs/ beside it. Columns as in OLD-MISSING.tsv.
+# Changed from the OLD run: three letter rows and ca_turns on the AcceptanceDriver/AcceptanceLaunch form (expected values unchanged); instance_nested and instance_grown_nested expect 3 (the book: a place with no source is a new instance, ARRAY/LMX_semantics line 3015; abort was 232's debt); instance_arrays_swap left out (not written yet).
+copier-acceptance	ca_outer_later	programs/ca_outer_later.lm2	Probe\run	41	own: an outer name that stands neither first in its owner nor first in the root: the compiled method reads by position
+copier-acceptance	ca_open_array	programs/ca_open_array.lm2	Probe\run	62	own: a Model with an Array of an open axis: each instance has its own, which grows alone
+copier-acceptance	ca_grown_changed	programs/ca_grown_changed.lm2	Probe\run	76	own: the growth reads the Model as it stands at that growth
+copier-acceptance	ca_many	programs/ca_many.lm2	Probe\run	67	own: three hundred instances, each apart, the last as the first
+copier-acceptance	ca_two_sources	programs/ca_two_sources.lm2	Probe\run	43	own: merge of two sources: a method of the model names an outer Structure, a field is replaced by the name
+copier-acceptance	ca_reference_shared	programs/ca_reference_shared.lm2	Probe\run	94	own: two fields of a Model that refer to one outer Structure lead to one copy of it in an instance, and to another in the next
+copier-acceptance	ca_instance_replaced	programs/ca_instance_replaced.lm2	Probe\run	refused:15 a copy into an element of an Array of Structures held by value	own: an element replaced by an address, and the others as they were; 80 when `xs[1] := @Model` is written (233)
+copier-acceptance	ca_broken_branch	programs/ca_broken_branch.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable	own: a Model that leads to a broken `independent: immutable` branch is refused before anything is made of it (9.3.2)
+copier-acceptance	ca_turns	programs/ca_turns.lm2	-	60	own: sixty turns, three hundred instances each, given back at the end of the turn: no stale name at a reused address
+group-literal	group_in_branch_letter	programs/group_in_branch_letter.lm2	-	23	own: the same by a letter: the branch not taken computes nothing
+group-literal	group_in_cycle_letter	programs/group_in_cycle_letter.lm2	-	43	own: the same by a letter
+group-literal	array_in_branch	programs/array_in_branch.lm2	Probe\run	refused:15 an Array actual that is no named Array	own: an Array literal with a call in a branch not taken
+group-literal	array_in_branch_letter	programs/array_in_branch_letter.lm2	-	23	own: the same by a letter
+instance-own/refusal	instance_nested	programs/instance_nested.lm2	Probe\run	3	Array без источника: каждое место новый экземпляр (LMX_semantics line 3015); было abort в 232
+instance-own/refusal	instance_grown_nested	programs/instance_grown_nested.lm2	Probe\run	3	Array без источника: каждое место новый экземпляр (LMX_semantics line 3015); было abort в 232
+instance-own/refusal	instance_flat_methods	programs/instance_flat_methods.lm2	Probe\run	118	own: a flat Model with methods, with locals and without, stays as it was
+instance-own/refusal	instance_given	programs/instance_given.lm2	Probe\run	133	own: the Structures written by the program, as the words of the refusal say: each its own
+lexical-step	lexical_step_outward	programs/lexical_step_outward.lm2	Ls1\run	4	the scope above has no such name: the next one has it
+lexical-step	lexical_step_nearest	programs/lexical_step_nearest.lm2	Ls2\run	7	both levels have the name: the nearest
+lexical-step	lexical_step_store	programs/lexical_step_store.lm2	Ls3\run	99	a store by the leading backslash, read back by it and by the path from the root
+lexical-step	lexical_step_absent	programs/lexical_step_absent.lm2	Ls4\run	refused:15 A step names no Structure, no declared place	no level has the name: words
+lexical-step	lexical_step_frame	programs/lexical_step_frame.lm2	Ls5\run	41	a local of the same name in the frame is not asked
+structure-assign/copier	instance_assign	programs/instance_assign.lm2	Probe\run	108	own: `xs[0] := Model` writes the fields, those of a nested Structure and of an Array too, into the instance that stands there; nothing is shared after it
+structure-assign/copier	instance_method_between	programs/instance_method_between.lm2	Probe\run	196	own: a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over
+structure-assign/copier	instance_swap	programs/instance_swap.lm2	Probe\run	86	own: two instances changed by one group assignment: the nested fields change places too

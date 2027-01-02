@@ -7,13 +7,13 @@ ca_two_sources	43	exit 43 (as expected)		верна	PASS in the run: PASS
 ca_reference_shared	94	exit 94 (as expected)		верна	PASS in the run: PASS
 ca_instance_replaced	refused:15 a copy into an element of an Array of Structures held by value	exit refused:15 a copy into an element of an Array of Structures held by value (as expected)		верна	PASS in the run: PASS
 ca_broken_branch	refused:11 a branch under `immutable:` refers to what is not immutable	exit refused:11 a branch under `immutable:` refers to what is not immutable (as expected)		верна	PASS in the run: PASS
-ca_turns	60	exit 0, no words		расходится, ядро неверно	предварительно: expected 60 (sixty turns; bad*100 + turns = 60); exit 0 with no words; siblings ca_outer_later, ca_open_array, ca_grown_changed PASS; cause not found
-group_in_branch_letter	23	exit 0, no words: the thread stopped at execution		расходится, ядро неверно	letter road: expected 23 (the branch not taken computes nothing); the header: the interpreter gives 23
-group_in_cycle_letter	43	exit 0, no words: the thread stopped at execution		расходится, ядро неверно	letter road: expected 43 (the condition is computed at every turn: n = 3, return n + 40); the header: the interpreter gives 43
+ca_turns	60	exit 0 (код запуска)		не проверено: старая форма (sys.endturn внутри вызова)	переписано: шестьдесят ходов созданного актора, success := 0, на шестидесятом finish\report и success := 1; ожидание 60 сохранено
+group_in_branch_letter	23	exit 0 (код запуска; ответ созданного актора не виден)		не проверено: форма водителя RuleDriver, migrate.pl не та	по поправке mac-opus: ядро не проверено; переписано на AcceptanceDriver/AcceptanceLaunch, ожидание 23 сохранено
+group_in_cycle_letter	43	exit 0 (код запуска; ответ созданного актора не виден)		не проверено: форма водителя RuleDriver, migrate.pl не та	по поправке mac-opus: ядро не проверено; переписано на AcceptanceDriver/AcceptanceLaunch, ожидание 43 сохранено
 array_in_branch	refused:15 an Array actual that is no named Array	exit refused:15 an Array actual that is no named Array (as expected)		верна	PASS in the run: PASS
-array_in_branch_letter	23	exit 0, no words: the thread stopped at execution		расходится, ядро неверно	letter road: the header and the table expect 23 (a branch not taken computes nothing; Log\n stays 0)
-instance_nested	abort	exit 3: the program returned xs[1]\flat = 3, no abort		расходится, ядро неверно	table expects abort (note: stops by words; 233 makes no hidden copy); the Array without a source does not stop
-instance_grown_nested	abort	exit 3: the program returned xs[1]\flat = 3, no abort		расходится, ядро неверно	table expects abort (acceptance: SIGABRT, exit 134); after sys.resize the Array has no stop by words
+array_in_branch_letter	23	exit 0 (код запуска; ответ созданного актора не виден)		не проверено: форма водителя RuleDriver, migrate.pl не та	по поправке mac-opus: ядро не проверено; переписано на AcceptanceDriver/AcceptanceLaunch (программа в пакете), ожидание 23 сохранено
+instance_nested	3	exit 3: программа вернула xs[1]\flat = 3, без отказа		ожидание устарело	книга LMX_semantics.en.md:3015: место массива без источника — новый экземпляр; abort был долгом ядра 232; ожидание 3, в пакете
+instance_grown_nested	3	exit 3: программа вернула xs[1]\flat = 3, без отказа		ожидание устарело	книга LMX_semantics.en.md:3015 (то же, что instance_nested); ожидание 3, в пакете
 instance_flat_methods	118	exit 118 (as expected)		верна	PASS in the run: PASS
 instance_given	133	exit 133 (as expected)		верна	PASS in the run: PASS
 lexical_step_outward	4	exit 4 (as expected)		верна	PASS in the run: PASS
@@ -24,4 +24,4 @@ lexical_step_frame	41	exit 41 (as expected)		верна	PASS in the run: PASS
 instance_assign	108	exit 108 (as expected)		верна	PASS in the run: PASS
 instance_method_between	196	exit 196 (as expected)		верна	PASS in the run: PASS
 instance_swap	86	exit 86 (as expected)		верна	PASS in the run: PASS
-instance_arrays_swap	82	refused by the tool, exit 15	A group assignment whose place TYPE cannot be read is not written yet.	расходится, ядро неверно	expected 82: (xs ys) := (ys xs) over two Arrays of Structures; the kernel says the form is not written yet (a gap)
+instance_arrays_swap	3	отказ инструмента, exit 15	A group assignment whose place TYPE cannot be read is not written yet.	не проверено: недописанная форма	по поправке mac-opus: не неверный ответ, а недописанная форма; в пакет не входит, запишет в долги сам

@@ -1,0 +1,14 @@
+# the same where sys.resize adds the places
+Model:
+    flat :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 5
+Probe:
+    return: int
+    run:
+        xs :[]Model
+        sys.resize(xs 2)
+        return: xs[1]\flat
+end: Probe

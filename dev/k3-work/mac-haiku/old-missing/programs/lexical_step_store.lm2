@@ -1,0 +1,13 @@
+# a store by the leading backslash, read back by it and by the path from the root
+LsOut:
+    x :int 4
+    LsIn:
+        return: int
+        read:
+            \x := 9
+            return: \x
+Ls3:
+    return: int
+    run:
+        return: LsOut\LsIn\read() * 10 + LsOut\x
+end: Ls3

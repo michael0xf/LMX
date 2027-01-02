@@ -1,0 +1,17 @@
+# an Array of a Model that leads to an `independent: immutable` branch which refers to what is not immutable: the making is refused by the words of merge, not by silence (LMX_semantics 14.3.3, 9.3.2)
+Mutable:
+    n :int 1
+independent:
+    immutable:
+        Branch:
+            k :int 4
+            link :@ @Mutable
+Model:
+    n :int 7
+    to :@ @Branch
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        return: xs[0]\n
+end: Probe

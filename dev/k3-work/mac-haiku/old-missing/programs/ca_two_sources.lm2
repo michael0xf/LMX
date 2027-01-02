@@ -1,0 +1,21 @@
+# merge of two sources: a method of the model names an outer Structure, a field is replaced by the name
+Out:
+    z :int 1
+    k :int 2
+Base:
+    n :int 7
+    bump:
+        return: int
+        run:
+            Out\k += 1
+            return: Out\k
+More:
+    n :int 4
+    extra :int 9
+Probe:
+    return: int
+    run:
+        m :@Base (merge(@Base, @More))
+        x :int m\bump\run()
+        return: x * 10 + m\n + Out\k + Base\n
+end: Probe

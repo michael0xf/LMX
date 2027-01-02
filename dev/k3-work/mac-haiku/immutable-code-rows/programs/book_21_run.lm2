@@ -1,0 +1,18 @@
+# book 21: const: immutable combines both protections; expected 11: the pointer seal keeps const and its immutable target refuses the write seal\tag := 31, so the run exits 11 (9.3.1).
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    return: int
+    get:
+        return: int
+        run:
+            return: cells[2] + link\tag + link\Inner\deep
+    run:
+        const: immutable: seal :@Other @Other
+        seal\tag := 31
+        return: seal\tag + Probe\get\run()
+end: Probe

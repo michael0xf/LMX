@@ -55,13 +55,13 @@ The Android and RISC-V terminal builds of Commander include MySQL, PostgreSQL an
 
 <a id="wasm"></a>The panels run in `lmx.wasm` and the translator runs in `LMX-Tool/lmx.wasm`. Run `node LMX-Tool/lmx.mjs --check` to translate the kernel from `core/src` and compare the graph with the copy in the ZIP. To rebuild the translator, install Zig 0.17.1 and run `node LMX-Tool/rebuild.mjs`.
 
-Run `node abi/full/run.mjs programs/services`. The LMX program gets 42 from SQLite and squares three numbers in parallel WASM workers. The translator itself is single-threaded. The Node.js application selects which programs may run as child processes.
+Run `node abi/full/run.mjs programs/services`. The LMX program gets 42 from SQLite, squares three numbers in WASM workers and compares serial and parallel KANN results. The LMX-Tool translator itself runs in one thread.
 
-A WASM module can process audio in memory. Playback requires access to an audio device. In this kit, Node.js provides that access through optional Linux x86-64 libraries. They also support network database queries and SFTP downloads over SSH. The application chooses which operations to expose to LMX. See `abi/full/README.md` for examples.
+The WASM modules process audio in memory and read and write HDF5, MAT and NetCDF files. PnetCDF uses two local Node.js workers and requires no Open MPI installation. The Node.js application can provide audio output and grant access to specific programs, PostgreSQL, MariaDB, MySQL, MongoDB, Redis and SFTP downloads. See `abi/full/README.md` for examples.
 
-WebAssembly tests cover 164 of 198 libraries directly. The remaining 34 use the Linux x86-64 host. Run `node abi/full/check-all.mjs` to test the portable part. To test the entire set, run `node abi/full/check-all.mjs --host` on Linux x86-64 with Node.js 24 and Open MPI. The tests cover selected functions in each library.
+Run `node abi/full/check-all.mjs` with Node.js 24 to test the whole kit. WebAssembly tests cover 196 of 198 libraries directly. The remaining 2, `libcrypto` and `libssl`, are part of the OpenSSL built into Node.js. The tests exercise selected functions of each library. For example, SDL draws to a memory surface and tinyfiledialogs validates filenames and parses colors.
 
-Some archives need extra host functions to run. WASI includes 169 of 198 static libraries. The `abi/full/libraries.wasm` module links 166, including 2 with partial support. Run `node abi/full/libraries.mjs --info` for details. The inventory for each mode is in `abi/full/providers.json`.
+WASI includes 179 of 198 static libraries. The `abi/full/libraries.wasm` module links 176, including 2 with partial support. Some code ships in separate WASM modules without standalone `.a` files. To locate a library, see `abi/full/providers.json`. Run `node abi/full/libraries.mjs --info` for a summary.
 
 To embed LMX on Linux RISC-V, use `LMX/abi/` from the graphical or terminal build. In MIR, `LMX-Tool` and `abi/liblmx.so` run on the Linux x86-64 host. The library requires glibc. [Choose an adapter](read.html?doc=language&lang=en#embedded).
 

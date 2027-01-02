@@ -7,6 +7,7 @@ in order to text.split('\\n'), then join with '\\n'. Null blob IDs denote missin
 files. Verify both blob IDs before publishing any of the changes.
 """
 import difflib
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -76,11 +77,18 @@ def wasi_counts(path):
         require(linked | unlinked == built and not linked & unlinked and partial <= linked,
                 'Check WASI linked libraries')
         providers = json.loads(archive.read('abi/full/providers.json'))
-        direct, host, extra = (set(providers[k]) for k in ('wasm', 'host', 'hostOnly'))
-        require(direct == linked - partial and extra == host - direct and
-                set(providers['archives']) == direct | host == built | missing,
-                'Check WASI and Linux coverage')
-        return len(built), len(built | missing), len(linked), len(partial), len(direct), len(extra)
+        direct, node = set(providers['wasm']), set(providers['node'])
+        seen = set()
+        for module, record in providers['modules'].items():
+            names = record['archives']
+            require(module.endswith('.wasm') and sha256(archive.read('abi/full/' + module)).hexdigest() == record['sha256']
+                    and len(set(names)) == len(names) and not seen.intersection(names), 'Check ' + module)
+            seen.update(names)
+        require(linked - partial <= direct == seen and not direct & node and
+                node == set(providers['builtins']) == {'libcrypto.a', 'libssl.a'} and
+                set(providers['archives']) == direct | node == built | missing,
+                'Check WebAssembly and Node coverage')
+        return len(built), len(built | missing), len(linked), len(partial), len(direct), len(node)
 
 
 def measure_all(folder, digests):
@@ -97,7 +105,7 @@ def measure_all(folder, digests):
         require(subprocess.check_output(['sha256sum', path], text=True).split()[0] == digest,
                 f'Published SHA-256 differs from approval for {name}')
         sizes[name] = measure(path)
-        if name.endswith('-wasm-wasi-node-host-full.zip'):
+        if name.endswith('-wasm-wasi-node-portable-full.zip'):
             wasi = wasi_counts(path)
         path.unlink()
     require(wasi is not None, 'Missing WASI Full kit')

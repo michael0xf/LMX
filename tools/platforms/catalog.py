@@ -29,7 +29,7 @@ words = {
     # The loader offers Preview ZIPs as intact files.
     'rv64-graphics': ('musl и SDL3 в архиве', 'includes musl and SDL3'),
     'commander-mir': ('musl и библиотеки в архиве', 'bundled musl and libraries'),
-    'commander-wasi': ('общий ZIP · библиотек в WASM — {0}, с Linux x86-64 — {1}', 'shared ZIP · {0} libraries in WASM, {1} with Linux x86-64'),
+    'commander-wasi': ('общий ZIP · проверено библиотек в WASM — {0}, вместе с Node.js — {1}', 'shared ZIP · {0} libraries tested in WASM, {1} including Node.js'),
 }
 
 def check(ok, message):

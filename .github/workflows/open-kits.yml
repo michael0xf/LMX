@@ -17,6 +17,7 @@ jobs:
       matrix:
         include:
           - {target: linux-x86_64, runner: ubuntu-24.04}
+          - {target: linux-arm64-gnu, runner: ubuntu-24.04-arm}
           - {target: windows-x64, runner: windows-2022}
           - {target: macos-arm64, runner: macos-latest}
           - {target: macos-x86_64, runner: macos-15-intel}
@@ -45,7 +46,9 @@ jobs:
             *-x86) pins=.github/platform-publication.json ;;
             *) pins=.github/kit-publication.json ;;
           esac
-          name=$(jq -er --arg t "$TARGET" 'keys | map(select(test("^LMX-[0-9]+-r[0-9]+-" + $t + "[.]zip$"))) |
+          suffix=$TARGET
+          if [[ "$TARGET" == windows-nt4-x86 ]]; then suffix+=-full198; fi
+          name=$(jq -er --arg t "$suffix" 'keys | map(select(test("^LMX-[0-9]+-r[0-9]+-" + $t + "[.]zip$"))) |
             if length == 1 then .[0] else error("expected one Full zip") end' "$pins" | tr -d '\r')
           run=$(jq -er --arg f "$name" '.[$f].run' "$pins" | tr -d '\r')
           hash=$(jq -er --arg f "$name" '.[$f].sha256' "$pins" | tr -d '\r')
@@ -67,7 +70,7 @@ jobs:
             unzip -q "$name" -d kit
           fi
       - name: Launch the graphical build on X11 and switch panels
-        if: matrix.target == 'linux-x86_64' || matrix.target == 'windows-nt4-x86'
+        if: matrix.target == 'linux-x86_64' || matrix.target == 'linux-arm64-gnu' || matrix.target == 'windows-nt4-x86'
         run: |
           set -euo pipefail
           packages=(xvfb xauth xdotool openbox wmctrl x11-utils python3-pil)

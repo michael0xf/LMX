@@ -99,9 +99,9 @@
     "run": 53165429505,
     "sha256": "11c3ab3c330972d3d6539ec4f305c6d51e73db9e35a0d310012c3cdf550ec1e5"
   },
-  "LMX-Preview-233-r34-wasm-wasi-node-host-full.zip": {
-    "run": 53245074838,
-    "sha256": "f68f43ae2101858112887cf8e0a0840eef69c1ecb2c5055ebadd699d3a72f439"
+  "LMX-Preview-233-r34-wasm-wasi-node-portable-full.zip": {
+    "run": 53253546868,
+    "sha256": "b7dd3af4552758cfb1b0089f4014b504c2cf9495b80cb3aa3108b1dc0c2ecb96"
   },
   "LMX-Terminal-233-r34-android-arm64.zip": {
     "run": 53162527700,

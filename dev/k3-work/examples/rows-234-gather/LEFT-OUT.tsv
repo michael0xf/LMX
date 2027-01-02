@@ -1,6 +1,7 @@
 -	texts/letters-234/ACCEPTANCE-ROWS.tsv	no such table
 gr_open_form_refused	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the same program as another row (mac-finder, group B)
 gr_open_form_refused_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the same program as another row (mac-finder, group B)
+im2_const_read_l	mac-haiku/immutable-cases/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: the same, letter road
 field_path_const_of_const	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
 field_path_const_of_const_letter	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
 field_path_const_two_blocks	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
@@ -15,6 +16,38 @@ field_path_const_circle	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
 field_path_const_circle_letter	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
 field_path_const_array_extent	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
 field_path_const_array_extent_letter	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+array_dot_assigned_letter	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the interpreter, by a letter: same expected as the translator row
+array_dot_beside	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the first line gives 33 for s[0]: a[0] = 1 plus the product 32 (the 0 in s[0] is
+array_dot_beside_letter	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the interpreter, by a letter: same expected as the translator row
+array_dot_condition	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the first line gives 3: n += 1 from the if, n += 2 from the lazy side of &&
+array_dot_condition_letter	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the interpreter, by a letter: same expected as the translator row
+array_dot_declared	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the first line gives 33: x is the product 32 and the return is x + 1
+array_dot_declared_letter	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the interpreter, by a letter: same expected as the translator row
+array_dot_inside_letter	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the interpreter, by a letter: same expected as the translator row
+array_dot_loop_condition	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: no integer on the first line; apply.py's note 'A product of two vectors is not w
+array_dot_loop_condition_letter	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the interpreter, by a letter: same expected as the translator row
+array_dot_open	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the first line gives 32: the open lengths are measured as the program runs (3 an
+array_dot_open_letter	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the interpreter, by a letter: same expected as the translator row
+array_dot_open_differ	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: derived, no integer on the first line: x has 3 elements and y has 2, so the open
+array_dot_open_differ_letter	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the interpreter, by a letter: same expected as the translator row
+array_dot_return	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the first line gives 32: the return of the product of two vectors
+array_dot_return_letter	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the interpreter, by a letter: same expected as the translator row
+array_dot_sizes_differ	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: no integer on the first line; written lengths 3 and 2 differ, so apply.py refuse
+array_dot_sizes_differ_letter	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: the interpreter, by a letter: same expected as the translator row
+array_dot_field_letter	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: derived, not run: the interpreter, by a letter: same expected as the translator 
+array_dot_slice_letter	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: derived, not run: the interpreter, by a letter: same expected as the translator 
+array_dot_deref_letter	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: derived, not run: the interpreter, by a letter: same expected as the translator 
+array_dot_double_letter	mac-haiku/array-dot/ROWS.tsv	the note names no place of a book and no count by hand: derived, not run: the interpreter, by a letter: same expected as the translator 
+nr_pointer_local	mac-haiku/named-row/ROWS.tsv	the note names no place of a book and no count by hand: a pointer place takes the address of element 0; p\n reads the Box it points to
+nr_pointer_local_letter	mac-haiku/named-row/ROWS.tsv	the note names no place of a book and no count by hand: letter road, same program with the BookDriver tail: a pointer place takes the ad
+nr_second_level	mac-haiku/named-row/ROWS.tsv	the note names no place of a book and no count by hand: a Structure inside a Structure, read by Xs in row 0, field n
+nr_second_level_letter	mac-haiku/named-row/ROWS.tsv	the note names no place of a book and no count by hand: letter road, same program with the BookDriver tail: a Structure inside a Structu
+nr_method_input	mac-haiku/named-row/ROWS.tsv	the note names no place of a book and no count by hand: the input arg :Xs is passed by position; its element 0 is 5
+nr_method_input_letter	mac-haiku/named-row/ROWS.tsv	the note names no place of a book and no count by hand: letter road, same program with the BookDriver tail: the input arg :Xs is passed 
+nr_reduce_field	mac-haiku/named-row/ROWS.tsv	the note names no place of a book and no count by hand: the shortest form: one field of the top Structure, no Array
+nr_reduce_field_letter	mac-haiku/named-row/ROWS.tsv	the note names no place of a book and no count by hand: letter road, same program with the BookDriver tail: the shortest form: one field
+nr_reduce_struct	mac-haiku/named-row/ROWS.tsv	the note names no place of a book and no count by hand: a Structure element without an index
+nr_reduce_struct_letter	mac-haiku/named-row/ROWS.tsv	the note names no place of a book and no count by hand: letter road, same program with the BookDriver tail: a Structure element without 
 merge_one_source_t	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
 merge_one_source_l	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
 merge_no_source_t	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
@@ -29,41 +62,78 @@ copy_one_source_t	mac-haiku/sources-count/ROWS.tsv	the same program as another r
 copy_one_source_l	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
 import_no_source_t	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
 import_no_source_l	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+mac-haiku-later_refusal_t	mac-haiku/ch13-rows/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: ru 2632: a later refusal does not roll back the earlier effects
+mac-haiku-later_refusal_l	mac-haiku/ch13-rows/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: ru 2632: a later refusal does not roll back the earlier effects (the letter road
 inst_decl_nest	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_decl_nest_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: decl, nest; the same program by the letter road
 inst_decl_arr	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_decl_arr_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: decl, arr; the same program by the letter road
 inst_decl_in	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_decl_in_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: decl, in; the same program by the letter road
 inst_decl_out	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_decl_out_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: decl, out; the same program by the letter road
 inst_decl_meth	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_decl_meth_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: decl, meth; the same program by the letter road
 inst_grow_nest	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_grow_nest_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: grow, nest; the same program by the letter road
 inst_grow_arr	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_grow_arr_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: grow, arr; the same program by the letter road
 inst_grow_in	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_grow_in_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: grow, in; the same program by the letter road
 inst_grow_out	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_grow_out_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: grow, out; the same program by the letter road
 inst_grow_meth	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_grow_meth_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: grow, meth; the same program by the letter road
 inst_regrow_nest	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_regrow_nest_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: regrow, nest; the same program by the letter road
 inst_regrow_arr	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_regrow_arr_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: regrow, arr; the same program by the letter road
 inst_regrow_in	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_regrow_in_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: regrow, in; the same program by the letter road
 inst_regrow_out	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_regrow_out_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: regrow, out; the same program by the letter road
 inst_regrow_meth	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_regrow_meth_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: regrow, meth; the same program by the letter road
 inst_inner_nest	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_inner_nest_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: inner, nest; the same program by the letter road
 inst_inner_arr	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_inner_arr_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: inner, arr; the same program by the letter road
 inst_inner_in	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_inner_in_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: inner, in; the same program by the letter road
 inst_inner_out	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_inner_out_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: inner, out; the same program by the letter road
 inst_inner_meth	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_inner_meth_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: inner, meth; the same program by the letter road
 inst_text_nest	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_text_nest_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: text, nest; the same program by the letter road
 inst_text_arr	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_text_arr_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: text, arr; the same program by the letter road
 inst_text_in	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_text_in_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: text, in; the same program by the letter road
 inst_text_out	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_text_out_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: text, out; the same program by the letter road
 inst_text_meth	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_text_meth_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: text, meth; the same program by the letter road
 inst_listbare_nest	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listbare_nest_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: listbare, nest; the same program by the letter road
 inst_listbare_arr	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listbare_arr_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: listbare, arr; the same program by the letter road
 inst_listbare_in	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listbare_in_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: listbare, in; the same program by the letter road
 inst_listbare_out	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listbare_out_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: listbare, out; the same program by the letter road
 inst_listbare_meth	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listbare_meth_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: listbare, meth; the same program by the letter road
 inst_listptr_nest	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listptr_nest_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: listptr, nest; the same program by the letter road
 inst_listptr_arr	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listptr_arr_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: listptr, arr; the same program by the letter road
 inst_listptr_in	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listptr_in_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: listptr, in; the same program by the letter road
 inst_listptr_out	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listptr_out_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: listptr, out; the same program by the letter road
 inst_listptr_meth	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listptr_meth_letter	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	the note names no place of a book and no count by hand: listptr, meth; the same program by the letter road
 book_22_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_22_letter.lm2
 book_23_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_23_letter.lm2
 book_24_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_24_letter.lm2
@@ -74,34 +144,34 @@ book_86_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_86
 book_87_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_87_letter.lm2
 book_90_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_90_letter.lm2
 book_91_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_91_letter.lm2
-collect_i_merge_100_letter	haiku/collect-every-turn/ROWS-2.tsv	migrate.pl does not carry it over
-collect_c_merge_100_run	haiku/collect-every-turn/ROWS-2.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
-collect_i_control_100_letter	haiku/collect-every-turn/ROWS-2.tsv	migrate.pl does not carry it over
-collect_c_control_100_run	haiku/collect-every-turn/ROWS-2.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
-collect_i_merge_1000_letter	haiku/collect-every-turn/ROWS-2.tsv	migrate.pl does not carry it over
-collect_c_merge_1000_run	haiku/collect-every-turn/ROWS-2.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
-collect_i_control_1000_letter	haiku/collect-every-turn/ROWS-2.tsv	migrate.pl does not carry it over
-collect_c_control_1000_run	haiku/collect-every-turn/ROWS-2.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
-collect_i_merge_10000_letter	haiku/collect-every-turn/ROWS-2.tsv	migrate.pl does not carry it over
-collect_c_merge_10000_run	haiku/collect-every-turn/ROWS-2.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
-collect_i_control_10000_letter	haiku/collect-every-turn/ROWS-2.tsv	migrate.pl does not carry it over
-collect_c_control_10000_run	haiku/collect-every-turn/ROWS-2.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
-collect_i_merge_100_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
-collect_c_merge_100_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
-collect_i_control_100_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
-collect_c_control_100_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
-collect_i_merge_1000_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
-collect_c_merge_1000_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
-collect_i_control_1000_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
-collect_c_control_1000_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
-collect_i_merge_10000_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
-collect_c_merge_10000_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
-collect_i_control_10000_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
-collect_c_control_10000_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
-collect_i_merge_20000_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
-collect_c_merge_20000_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
-collect_i_control_20000_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
-collect_c_control_20000_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+collect_i_merge_100_letter	haiku/collect-every-turn/ROWS-2.tsv	the note names no place of a book and no count by hand: collect-every-turn, interpreted road (haiku, 30 December): merge, 100 turns
+collect_c_merge_100_run	haiku/collect-every-turn/ROWS-2.tsv	the note names no place of a book and no count by hand: collect-every-turn, compiled road (haiku, 30 December): merge, 100 turns
+collect_i_control_100_letter	haiku/collect-every-turn/ROWS-2.tsv	the note names no place of a book and no count by hand: collect-every-turn, interpreted road (haiku, 30 December): control, 100 turns
+collect_c_control_100_run	haiku/collect-every-turn/ROWS-2.tsv	the note names no place of a book and no count by hand: collect-every-turn, compiled road (haiku, 30 December): control, 100 turns
+collect_i_merge_1000_letter	haiku/collect-every-turn/ROWS-2.tsv	the note names no place of a book and no count by hand: collect-every-turn, interpreted road (haiku, 30 December): merge, 1000 turns
+collect_c_merge_1000_run	haiku/collect-every-turn/ROWS-2.tsv	the note names no place of a book and no count by hand: collect-every-turn, compiled road (haiku, 30 December): merge, 1000 turns
+collect_i_control_1000_letter	haiku/collect-every-turn/ROWS-2.tsv	the note names no place of a book and no count by hand: collect-every-turn, interpreted road (haiku, 30 December): control, 1000 turns
+collect_c_control_1000_run	haiku/collect-every-turn/ROWS-2.tsv	the note names no place of a book and no count by hand: collect-every-turn, compiled road (haiku, 30 December): control, 1000 turns
+collect_i_merge_10000_letter	haiku/collect-every-turn/ROWS-2.tsv	the note names no place of a book and no count by hand: collect-every-turn, interpreted road (haiku, 30 December): merge, 10000 turns
+collect_c_merge_10000_run	haiku/collect-every-turn/ROWS-2.tsv	the note names no place of a book and no count by hand: collect-every-turn, compiled road (haiku, 30 December): merge, 10000 turns
+collect_i_control_10000_letter	haiku/collect-every-turn/ROWS-2.tsv	the note names no place of a book and no count by hand: collect-every-turn, interpreted road (haiku, 30 December): control, 10000 turns
+collect_c_control_10000_run	haiku/collect-every-turn/ROWS-2.tsv	the note names no place of a book and no count by hand: collect-every-turn, compiled road (haiku, 30 December): control, 10000 turns
+collect_i_merge_100_letter	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, interpreted road (haiku, 30 December): merge, 100 turns
+collect_c_merge_100_run	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, compiled road (haiku, 30 December): merge, 100 turns
+collect_i_control_100_letter	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, interpreted road (haiku, 30 December): control, 100 turns
+collect_c_control_100_run	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, compiled road (haiku, 30 December): control, 100 turns
+collect_i_merge_1000_letter	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, interpreted road (haiku, 30 December): merge, 1000 turns
+collect_c_merge_1000_run	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, compiled road (haiku, 30 December): merge, 1000 turns
+collect_i_control_1000_letter	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, interpreted road (haiku, 30 December): control, 1000 turns
+collect_c_control_1000_run	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, compiled road (haiku, 30 December): control, 1000 turns
+collect_i_merge_10000_letter	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, interpreted road (haiku, 30 December): merge, 10000 turns
+collect_c_merge_10000_run	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, compiled road (haiku, 30 December): merge, 10000 turns
+collect_i_control_10000_letter	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, interpreted road (haiku, 30 December): control, 10000 turns
+collect_c_control_10000_run	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, compiled road (haiku, 30 December): control, 10000 turns
+collect_i_merge_20000_letter	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, interpreted road (haiku, 30 December): merge, 20000 turns
+collect_c_merge_20000_run	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, compiled road (haiku, 30 December): merge, 20000 turns
+collect_i_control_20000_letter	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, interpreted road (haiku, 30 December): control, 20000 turns
+collect_c_control_20000_run	haiku/collect-every-turn/ROWS-4.tsv	the note names no place of a book and no count by hand: collect-every-turn, compiled road (haiku, 30 December): control, 20000 turns
 rs_step_assign_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
 rs_chain_read_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
 rs_chain_write_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
@@ -122,11 +192,5 @@ gr_asg_form_refused_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth an
 gr_in_form_refused	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
 gr_res_form_refused	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
 gr_res_form_refused_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
-array_dot_declared_letter	mac-haiku/array-dot/ROWS.tsv	the fourth and later row of one rule (three are taken)
-array_dot_inside_letter	mac-haiku/array-dot/ROWS.tsv	the fourth and later row of one rule (three are taken)
-array_dot_open_letter	mac-haiku/array-dot/ROWS.tsv	the fourth and later row of one rule (three are taken)
-array_dot_open_differ_letter	mac-haiku/array-dot/ROWS.tsv	the fourth and later row of one rule (three are taken)
-array_dot_return_letter	mac-haiku/array-dot/ROWS.tsv	the fourth and later row of one rule (three are taken)
-array_dot_double_letter	mac-haiku/array-dot/ROWS.tsv	the fourth and later row of one rule (three are taken)
 book_30_letter	haiku/book-rows/round2/ROWS-round2-20261229.tsv	the fourth and later row of one rule (three are taken)
 book_122_letter	haiku/book-rows/round2/ROWS-round2-20261229.tsv	the fourth and later row of one rule (three are taken)

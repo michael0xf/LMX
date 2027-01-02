@@ -1,9 +1,0 @@
-# copy of dev/k3-work/examples/array-dot/programs/array_dot_sizes_differ.lm2 (array-dot probe): a product of two vectors whose written lengths differ
-# written lengths that differ are refused by words
-Probe:
-    return: int
-    run:
-        throws: copy(@`[*]`\throws)
-        v :[3]int [1 2 3]
-        w :[2]int [4 5]
-        return: v [*] w

@@ -1,9 +1,0 @@
-# nr_reduce_struct.lm2 (mac-haiku, for mac-opus part 1: Xs\row[0]\n variants). Expected: 5. Note: a Structure element without an index
-Box:
-    n :int 5
-Xs:
-    row :Box
-Probe:
-    return: int
-    run:
-        return: Xs\row\n

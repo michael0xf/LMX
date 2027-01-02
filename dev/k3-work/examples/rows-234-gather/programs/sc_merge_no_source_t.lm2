@@ -1,0 +1,6 @@
+# merge_no_source (mac-haiku, 30 December 2026; opus's 234 list via mac-numbers): merge with no source: refused on the translator road. Book: LMX_semantics.en.md:2532 (copy takes one structural source, merge at least two); :2603 (a written group is a Structure, so () is a source).
+Probe:
+    return: int
+    run:
+        m :@ (merge())
+        return: 0

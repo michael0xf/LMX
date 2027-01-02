@@ -1,7 +1,0 @@
-# nr_reduce_field.lm2 (mac-haiku, for mac-opus part 1: Xs\row[0]\n variants). Expected: 5. Note: the shortest form: one field of the top Structure, no Array
-Xs:
-    n :int 5
-Probe:
-    return: int
-    run:
-        return: Xs\n

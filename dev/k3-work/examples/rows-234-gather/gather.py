@@ -6,7 +6,7 @@ import collections, pathlib, re, shutil, subprocess
 
 K = pathlib.Path("dev/k3-work")
 OUT = K / "examples/rows-234-gather"
-TABLE = pathlib.Path("build/texts/b234d.tsv")
+TABLE = pathlib.Path("tools/lmx_dev/acceptance_cases.tsv")
 MIGRATE = pathlib.Path("lmx-dev/review/astra/mail/base233/migrate.pl")
 SOURCES = [
     "texts/letters-234/ACCEPTANCE-ROWS.tsv",      # first: its letters have the new driver
@@ -24,6 +24,8 @@ SOURCES = [
     "haiku/collect-every-turn/ROWS-2.tsv",
     "haiku/collect-every-turn/ROWS-4.tsv",
 ]
+# what a note must name as its ground: a book, a contract with its place, or a count by hand (an arithmetic written out)
+GROUND = re.compile(r"LMX_|ARRAY_STORAGE|ARRAY_EXPRESSIONS|EXPRESSION_|#[a-z][a-z-]+|\bbook\b|html/|docs/spec|§|\bsemantics\b|\bgrammar\b|\bhand\b|by counting|по книге|\b\d+\.\d+(\.\d+)?\b|:\d{3,}|\d\s*[*+=]\s*\d", re.I)
 MACOPUS = re.compile(r"^(field_path_|group_input_|im_|const_receiver$)")
 
 
@@ -76,6 +78,9 @@ for table in SOURCES:
             continue
         if len(re.sub(r"[#\s]", "", note)) < 15:
             left.append((name, table, "no ground for the expectation in the note"))
+            continue
+        if not GROUND.search(note):
+            left.append((name, table, "the note names no place of a book and no count by hand: " + " ".join(note.split())[:80]))
             continue
         src = program(table, file)
         if src is None:

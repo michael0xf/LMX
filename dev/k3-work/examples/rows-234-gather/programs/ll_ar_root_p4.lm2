@@ -1,0 +1,23 @@
+Model:
+    n :int 0
+A:
+    n :int 1
+B:
+    n :int 2
+C:
+    n :int 3
+D:
+    n :int 4
+E:
+    n :int 5
+F:
+    n :int 6
+Z:
+    n :int 0
+
+v :[2][3]@Model [@A @B @C @D @E @F @Z]
+Pick:
+    x :int
+    return: int
+    of:
+        return: x

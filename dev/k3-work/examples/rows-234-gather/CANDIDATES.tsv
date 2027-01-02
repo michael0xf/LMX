@@ -59,6 +59,37 @@ pb_c_later_method_translator	../programs/pb_c_later_method_translator.lm2	Probe\
 pb_c_later_method_letter	../programs/pb_c_later_method_letter.lm2	-	2	233, the address of a path below a pointer; hand: Тот же вывод: 2 (LMX:1555, 1559). Таблица: 2 — сошлось. [pb_c_later_method_translator: return: helper() при helper, объявленном ниже (return 2). LMX §11: метод вызывает соседний метод, объявленный ниже, когда DATA достроена (LMX:1555); в CODE K() вызывает видимое K (LMX:1559). Значение 2. Таблица: 2 — сошлось.]
 pb_c_later_sum_translator	../programs/pb_c_later_sum_translator.lm2	Probe\run	7	233, the address of a path below a pointer; hand: return: later + helper() = 5 + 2 = 7: оба имени видны по LMX:1553, 1555, 1559. Таблица: 7 — сошлось.
 pb_c_later_sum_letter	../programs/pb_c_later_sum_letter.lm2	-	7	233, the address of a path below a pointer; hand: Тот же вывод: 7 (LMX:1553, 1555, 1559). Таблица: 7 — сошлось. [pb_c_later_sum_translator: return: later + helper() = 5 + 2 = 7: оба имени видны по LMX:1553, 1555, 1559. Таблица: 7 — сошлось.]
+ll_ar_root_p1	../programs/ll_ar_root_p1.lm2	-	97	234, hand: DATA: v :[2][3]@Model [@Z×6], затем `v := [@A…@F]` и вызов `Pick\of(...)` на верхнем уровне. Присваивание из полностью определённых значений построитель вычисляет в DATA (LMX §11, строка 1145: «In DATA and CODE the builder computes the fully determined parts of expressions»; присваивание, зависящее от вызова, ждёт исполнения — там же). Вызов Pick\of(...): метод с результатом, описанным в DATA (`return: int`), даёт значение (LMX:984). Плоский источник из шести элементов делят размеры [2][3] (STORAGE:750). Pick = 91 + length(v) = 97 (length — полное число, LMXH:2188). Таблица: 97 — сошлось при этом чтении книги.
+ll_ar_root_p2	../programs/ll_ar_root_p2.lm2	-	97	234, hand: DATA: v :[]@Model [@A…@F] — инициализатор в объявлении, присваивания верхнего уровня нет (поправка mac-finder). Открытая ось из шести элементов (LMX:2857; LMXH:2098); элементы — типизированные указатели (LMX:3011). Вызов Pick\of(...) — как у ll_ar_root_p1 (LMX:984: описанный в DATA результат). Pick = Σ(v[i]\n)·(i+1) + length(v) = 91 + 6 = 97. Таблица: 97 — сошлось.
+ll_ar_root_p3	../programs/ll_ar_root_p3.lm2	-	refused:11	234, hand: [2][3]@Model из пяти указателей: LMXH:2102 «A list of five or seven elements is invalid» → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+ll_ar_root_p4	../programs/ll_ar_root_p4.lm2	-	refused:11	234, hand: [2][3]@Model из семи указателей: LMXH:2102 (семь недопустимо) → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+ll_ar_run_p1	../programs/ll_ar_run_p1.lm2	Probe\run	97	234, hand: CODE: v := [@A…@F] — плоский источник из шести элементов в [2][3] (STORAGE:750). return 1·1+…+6·6 + length(v) = 91 + 6 = 97 (LMXH:2188). Таблица: 97 — сошлось.
+ll_ar_run_p2	../programs/ll_ar_run_p2.lm2	Probe\run	97	234, hand: CODE: открытая ось из шести указателей (LMX:2857); return Σ(v[i]\n)·(i+1) + length(v) = 91 + 6 = 97. Таблица: 97 — сошлось.
+ll_ar_run_p3	../programs/ll_ar_run_p3.lm2	Probe\run	refused:11	234, hand: CODE: [2][3]@Model из пяти указателей: LMXH:2102 → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+ll_ar_run_p4	../programs/ll_ar_run_p4.lm2	Probe\run	refused:11	234, hand: CODE: [2][3]@Model из семи указателей: LMXH:2102 → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+ll_ar_letter_p1	../programs/ll_ar_letter_p1.lm2	-	97	234, hand: Дорога письма для ll_ar_run_p1: BookDriver ставит 97 через put, exit 97 (LMX:2188). Таблица: 97 — сошлось.
+ll_ar_letter_p2	../programs/ll_ar_letter_p2.lm2	-	97	234, hand: Тот же вывод: 97. Таблица: 97 — сошлось.
+ll_ar_letter_p3	../programs/ll_ar_letter_p3.lm2	-	126	234, hand: Правило: LMXH:2102 — «A list of five or seven elements is invalid» для [2][3]: пять элементов. Число известно при подготовке → отказ при отправке, put не вызван, 126 (по аналогии с decl_count; прогоном не проверено). Соглашение дороги писем: 126 — отказ при отправке, 0 — поток остановлен при исполнении. Таблица: 126 — сошлось.
+ll_ar_letter_p4	../programs/ll_ar_letter_p4.lm2	-	126	234, hand: Правило: LMXH:2102 — семь элементов в [2][3] недопустимо. Отказ при отправке, 126 (по аналогии; прогоном не проверено). Соглашение дороги писем: 126 — отказ при отправке, 0 — поток остановлен при исполнении. Таблица: 126 — сошлось.
+ll_ptr_row_bare_letter	../programs/ll_ptr_row_bare_letter.lm2	-	126	234, hand: Правило: SLICES:109 (одиночный индекс — плоский элемент) и STORAGE:748: три указателя не соответствуют одному элементу. Форма известна при подготовке → отказ при отправке, 126 (по аналогии; прогоном не проверено). Соглашение дороги писем: 126 — отказ при отправке, 0 — поток остановлен при исполнении. Таблица: 126 — сошлось.
+ll_int_row_bare_translator	../programs/ll_int_row_bare_translator.lm2	Probe\run	refused:11	234, hand: m :[][3]int; `m[1] := [7 8 9]`: то же правило (SLICES:109): одиночный индекс даёт плоский элемент, три значения ему не соответствуют → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось. Сравните rr_int_write: там m[1][:] — явная строка, значение 789.
+ll_int_row_bare_letter	../programs/ll_int_row_bare_letter.lm2	-	126	234, hand: Правило: SLICES:109 и STORAGE:748, как у ll_ptr_row_bare_letter (int): отказ при отправке, 126 (по аналогии; прогоном не проверено). Соглашение дороги писем: 126 — отказ при отправке, 0 — поток остановлен при исполнении. Таблица: 126 — сошлось.
+sc_merge_one_source_t	../programs/sc_merge_one_source_t.lm2	Probe\run	refused:11	234, hand: merge(@S) — один источник. LMX §20: «merge accepts at least two» (LMX:3161) → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+sc_merge_one_source_l	../programs/sc_merge_one_source_l.lm2	-	126	234, hand: Правило: LMX:3161 — «merge accepts at least two». Число источников известно при подготовке → отказ при отправке, put не вызван, 126 (по аналогии с decl_count; прогоном не проверено). Соглашение дороги писем: 126 — отказ при отправке, 0 — поток остановлен при исполнении. Таблица: 126 — сошлось.
+sc_merge_no_source_t	../programs/sc_merge_no_source_t.lm2	Probe\run	refused:11	234, hand: merge() — ноль источников: LMX §20 «merge accepts at least two» (LMX:3161) → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+sc_merge_no_source_l	../programs/sc_merge_no_source_l.lm2	-	126	234, hand: Правило: LMX:3161 — «merge accepts at least two»; ноль источников → отказ при отправке, put не вызван, 126 (по аналогии; прогоном не проверено). Соглашение дороги писем: 126 — отказ при отправке, 0 — поток остановлен при исполнении. Таблица: 126 — сошлось.
+sc_merge_empty_group_t	../programs/sc_merge_empty_group_t.lm2	Probe\run	7	234, hand: merge(@S ()): два источника — S и пустая группа. Пустая группа — присутствующее значение (LMX:350), значит источников два и merge допустим (LMX:3161). Слияние сохраняет поля S: n = 7 (§20 «deep merge»; пустой источник ничего не добавляет). return m\n = 7. Таблица: 7 — сошлось. Комментарий в шапке программы ссылается на LMX_semantics.en.md:2532; верная строка — 3161.
+sc_merge_empty_group_l	../programs/sc_merge_empty_group_l.lm2	-	7	234, hand: Тот же вывод: 7 (result := 7; LMX:350, 3161). Таблица: 7 — сошлось. [sc_merge_empty_group_t: merge(@S ()): два источника — S и пустая группа. Пустая группа — присутствующее значение (LMX:350), значит источников два и merge допустим (LMX:3161). Слияние сохраняет поля S: n = 7 (§20 «deep merge»; пустой источник ничего не добавляет). return m\n = 7. Таблица: 7 — сошлось. Комментарий в шапке программы ссылается на LMX_semantics.en.md:2532; верная строка — 3161.]
+sc_copy_no_source_t	../programs/sc_copy_no_source_t.lm2	Probe\run	refused:11	234, hand: copy() — ноль источников: LMX §20 «copy accepts one structural source» (LMX:3161) → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+sc_copy_no_source_l	../programs/sc_copy_no_source_l.lm2	-	126	234, hand: Правило: LMX:3161 — «copy accepts one structural source»; ноль источников → отказ при отправке, 126 (по аналогии; прогоном не проверено). Соглашение дороги писем: 126 — отказ при отправке, 0 — поток остановлен при исполнении. Таблица: 126 — сошлось.
+sc_copy_two_sources_t	../programs/sc_copy_two_sources_t.lm2	Probe\run	refused:11	234, hand: copy(@S @T) — два источника: LMX §20 «copy accepts one structural source» (LMX:3161) → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+sc_copy_two_sources_l	../programs/sc_copy_two_sources_l.lm2	-	126	234, hand: Правило: LMX:3161 — «copy accepts one structural source»; два источника → отказ при отправке, 126 (по аналогии; прогоном не проверено). Соглашение дороги писем: 126 — отказ при отправке, 0 — поток остановлен при исполнении. Таблица: 126 — сошлось.
+sc_copy_one_source_t	../programs/sc_copy_one_source_t.lm2	Probe\run	7	234, hand: copy(@S) — один источник принимается (LMX:3161). Копируется адрес, записанный в слоте (LMX:3181), поэтому c\n = S.n = 7. Таблица: 7 — сошлось.
+sc_copy_one_source_l	../programs/sc_copy_one_source_l.lm2	-	7	234, hand: Тот же вывод: 7 (LMX:3161, 3181). Таблица: 7 — сошлось. [sc_copy_one_source_t: copy(@S) — один источник принимается (LMX:3161). Копируется адрес, записанный в слоте (LMX:3181), поэтому c\n = S.n = 7. Таблица: 7 — сошлось.]
+sc_import_no_source_t	../programs/sc_import_no_source_t.lm2	Probe\run	refused:11	234, hand: import без источника: LMX §20 «import accepts at least one» (LMX:3161) → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+sc_import_no_source_l	../programs/sc_import_no_source_l.lm2	-	126	234, hand: Правило: LMX:3161 — «import accepts at least one»; ноль источников → отказ при отправке, 126 (по аналогии; прогоном не проверено). Соглашение дороги писем: 126 — отказ при отправке, 0 — поток остановлен при исполнении. Таблица: 126 — сошлось.
+os_c_pointer_translator	../programs/os_c_pointer_translator.lm2	Probe\run	5	234, hand: DATA: c :@int @(\b), b :int 5 объявлен ниже; return c@. Статический адрес с целью, объявленной ниже, достигается явным путём (LMX §9, строка 692: «Such a target is reached by an explicit path, as in @(\cell)»); c@ = b = 5. Таблица: 5 — сошлось.
+os_c_pointer_letter	../programs/os_c_pointer_letter.lm2	-	5	234, hand: Тот же вывод: 5 (result := 5; LMX:692). Таблица: 5 — сошлось. [os_c_pointer_translator: DATA: c :@int @(\b), b :int 5 объявлен ниже; return c@. Статический адрес с целью, объявленной ниже, достигается явным путём (LMX §9, строка 692: «Such a target is reached by an explicit path, as in @(\cell)»); c@ = b = 5. Таблица: 5 — сошлось.]
 im2_pp_inc_imm_t	../programs/im2_pp_inc_imm_t.lm2	Probe\run	refused	a write into an immutable value through p@ ++ (book 1679; 2478 for prefix and suffix changes)
 im2_pp_inc_imm_l	../programs/im2_pp_inc_imm_l.lm2	-	refused	a write into an immutable value through p@ ++ (book 1679; 2478 for prefix and suffix changes)
 im2_pp_inc_free_t	../programs/im2_pp_inc_free_t.lm2	Probe\run	4	p@ ++ on a free value writes once, as before (book 2478; im_write_free)
@@ -76,28 +107,11 @@ im2_input_free_l	../programs/im2_input_free_l.lm2	-	8	a method writes through it
 im2_elem_free_t	../programs/im2_elem_free_t.lm2	Probe\run	9	a write through a pointer to an element of an ordinary Array (book 2186, 1679): 9
 im2_elem_free_l	../programs/im2_elem_free_l.lm2	-	9	a write through a pointer to an element of an ordinary Array (book 2186, 1679): 9
 im2_const_read_t	../programs/im2_const_read_t.lm2	Probe\run	-	book silent: the read of a const number through its address; the answer is recorded
-im2_const_read_l	../programs/im2_const_read_l.lm2	-	-	the same, letter road
 array_dot_assigned	../programs/array_dot_assigned.lm2	Probe\run	32	the first line gives 32: 1*4 + 2*5 + 3*6 assigned to x
-array_dot_assigned_letter	../programs/array_dot_assigned_letter.lm2	-	32	the interpreter, by a letter: same expected as the translator row
-array_dot_beside	../programs/array_dot_beside.lm2	Probe\run	33	the first line gives 33 for s[0]: a[0] = 1 plus the product 32 (the 0 in s[0] is an index)
-array_dot_beside_letter	../programs/array_dot_beside_letter.lm2	-	33	the interpreter, by a letter: same expected as the translator row
-array_dot_condition	../programs/array_dot_condition.lm2	Probe\run	3	the first line gives 3: n += 1 from the if, n += 2 from the lazy side of &&
-array_dot_condition_letter	../programs/array_dot_condition_letter.lm2	-	3	the interpreter, by a letter: same expected as the translator row
-array_dot_declared	../programs/array_dot_declared.lm2	Probe\run	33	the first line gives 33: x is the product 32 and the return is x + 1
 array_dot_inside	../programs/array_dot_inside.lm2	Probe\run	63	the first line gives 63: 32 * 2 - 1
-array_dot_loop_condition	../programs/array_dot_loop_condition.lm2	Probe\run	refused:15	no integer on the first line; apply.py's note 'A product of two vectors is not written in this place yet.' (array_form): a form not written
-array_dot_loop_condition_letter	../programs/array_dot_loop_condition_letter.lm2	-	refused:15	the interpreter, by a letter: same expected as the translator row
-array_dot_open	../programs/array_dot_open.lm2	Probe\run	32	the first line gives 32: the open lengths are measured as the program runs (3 and 3)
-array_dot_open_differ	../programs/array_dot_open_differ.lm2	Probe\run	abort	derived, no integer on the first line: x has 3 elements and y has 2, so the open product fails as the program runs: abort (as open_operand_short_traversed)
-array_dot_return	../programs/array_dot_return.lm2	Probe\run	32	the first line gives 32: the return of the product of two vectors
-array_dot_sizes_differ	../programs/array_dot_sizes_differ.lm2	Probe\run	refused:11 the sizes of the axes of the matrix product do not agree	no integer on the first line; written lengths 3 and 2 differ, so apply.py refuses by words (the refuse call of the lifted road)
-array_dot_sizes_differ_letter	../programs/array_dot_sizes_differ_letter.lm2	-	refused:11 the sizes of the axes of the matrix product do not agree	the interpreter, by a letter: same expected as the translator row
 array_dot_field	../programs/array_dot_field.lm2	Probe\run	32	derived, not run: Box\v [*] w is a dot of two rank-1 int Arrays (apply.py element and lifted, ARRAY_EXPRESSIONS :183): 1*4 + 2*5 + 3*6. Not sure the walker types a plain group field as an Array operand of [*]; only a pointer field is proven (array_deref_operand_field, 95).
-array_dot_field_letter	../programs/array_dot_field_letter.lm2	-	32	derived, not run: the interpreter, by a letter: same expected as the translator row. A plain group field as an operand of [*] is not seen on this road; the pointer field is (array_deref_operand_field_letter, 95).
 array_dot_slice	../programs/array_dot_slice.lm2	Probe\run	14	derived, not run: v[0:2] is [1 2] (the end is not taken, as a[0:2] in slice_operand); its count is written, so the open road (Arrays routine, 15) is not taken. Not sure element() reads a slice's extent: 1*4 + 2*5 = 14.
-array_dot_slice_letter	../programs/array_dot_slice_letter.lm2	-	14	derived, not run: the interpreter, by a letter: same expected as the translator row. Slices as operands of the signs and of [*] are a row on this road (slice_operand_letter).
 array_dot_deref	../programs/array_dot_deref.lm2	Probe\run	32	derived, not run: u :@[3]int is a pointer to a vector of a written length, so u@ is a rank-1 Array of three (sized pointers: array_deref_operand_product, array_deref_operand_matrix_vector). The open u :@[]int is refused by 15 (array_deref_operand_open) and is not used: 1*4 + 2*5 + 3*6 = 32.
-array_dot_deref_letter	../programs/array_dot_deref_letter.lm2	-	32	derived, not run: the interpreter, by a letter: same expected as the translator row. A sized pointer input of Array type is an operand on this road (array_deref_operand_input_letter).
 array_dot_double	../programs/array_dot_double.lm2	Probe\run	7	derived, not run: double is a system TYPE (fx_array uses []double), so the dot is a number of TYPE double (apply.py element, system_name): 0.5*4.0 + 1.5*2.0 + 2.0*1.0 = 7.0. The check x != 7.0 is used, with no cast, since a double into an int place is refused (idx6c_double_tr). Not sure the translator writes the double sum as a local.
 nr_read	../programs/nr_read.lm2	Probe\run	5	docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes)
 nr_read_letter	../programs/nr_read_letter.lm2	-	5	letter road, same program with the BookDriver tail: docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes)
@@ -107,22 +121,12 @@ nr_read_second	../programs/nr_read_second.lm2	Probe\run	5	docs/spec/LMX_semantic
 nr_read_second_letter	../programs/nr_read_second_letter.lm2	-	5	letter road, same program with the BookDriver tail: docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes); element 1
 nr_write	../programs/nr_write.lm2	Probe\run	7	the store to element 0 changes that element alone (docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes))
 nr_write_letter	../programs/nr_write_letter.lm2	-	7	letter road, same program with the BookDriver tail: the store to element 0 changes that element alone (docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes))
-nr_pointer_local	../programs/nr_pointer_local.lm2	Probe\run	5	a pointer place takes the address of element 0; p\n reads the Box it points to
-nr_pointer_local_letter	../programs/nr_pointer_local_letter.lm2	-	5	letter road, same program with the BookDriver tail: a pointer place takes the address of element 0; p\n reads the Box it points to
 nr_ptr_array	../programs/nr_ptr_array.lm2	Probe\run	5	an Array of pointers: its elements are the pointed Boxes, nothing is made (docs/spec/LMX_semantics.en.md:3022)
 nr_ptr_array_letter	../programs/nr_ptr_array_letter.lm2	-	5	letter road, same program with the BookDriver tail: an Array of pointers: its elements are the pointed Boxes, nothing is made (docs/spec/LMX_semantics.en.md:3022)
 nr_open_init	../programs/nr_open_init.lm2	Probe\run	5	an open Array with an initializer gives two new instances (docs/spec/LMX_semantics.en.md:3020)
 nr_open_init_letter	../programs/nr_open_init_letter.lm2	-	5	letter road, same program with the BookDriver tail: an open Array with an initializer gives two new instances (docs/spec/LMX_semantics.en.md:3020)
 nr_open_empty	../programs/nr_open_empty.lm2	Probe\run	-	an open Array with no initializer: the book has no row for it; the answer is recorded
 nr_open_empty_letter	../programs/nr_open_empty_letter.lm2	-	-	letter road, same program with the BookDriver tail: an open Array with no initializer: the book has no row for it; the answer is recorded
-nr_second_level	../programs/nr_second_level.lm2	Probe\run	5	a Structure inside a Structure, read by Xs in row 0, field n
-nr_second_level_letter	../programs/nr_second_level_letter.lm2	-	5	letter road, same program with the BookDriver tail: a Structure inside a Structure, read by Xs in row 0, field n
-nr_method_input	../programs/nr_method_input.lm2	Probe\run	5	the input arg :Xs is passed by position; its element 0 is 5
-nr_method_input_letter	../programs/nr_method_input_letter.lm2	-	5	letter road, same program with the BookDriver tail: the input arg :Xs is passed by position; its element 0 is 5
-nr_reduce_field	../programs/nr_reduce_field.lm2	Probe\run	5	the shortest form: one field of the top Structure, no Array
-nr_reduce_field_letter	../programs/nr_reduce_field_letter.lm2	-	5	letter road, same program with the BookDriver tail: the shortest form: one field of the top Structure, no Array
-nr_reduce_struct	../programs/nr_reduce_struct.lm2	Probe\run	5	a Structure element without an index
-nr_reduce_struct_letter	../programs/nr_reduce_struct_letter.lm2	-	5	letter road, same program with the BookDriver tail: a Structure element without an index
 nr_reduce_int	../programs/nr_reduce_int.lm2	Probe\run	4	an open int Array with an initializer gives element 0 = 4 (docs/spec/LMX_semantics.en.md 12.1.1, arr :[]T [values])
 nr_reduce_int_letter	../programs/nr_reduce_int_letter.lm2	-	4	letter road, same program with the BookDriver tail: an open int Array with an initializer gives element 0 = 4 (docs/spec/LMX_semantics.en.md 12.1.1, arr :[]T [values])
 mac-haiku-descriptor_length_write_t	../programs/mac-haiku-descriptor_length_write_t.lm2	Probe\run	2	book 13.4, line 2389: the write and the read of the same actual length field
@@ -133,43 +137,6 @@ mac-haiku-exp_name_kept_whole_t	../programs/mac-haiku-exp_name_kept_whole_t.lm2	
 mac-haiku-exp_name_kept_whole_l	../programs/mac-haiku-exp_name_kept_whole_l.lm2	-	20	book 13.1, lines 2283 and 2347: the occurrence index of S\(i)field with i = 1 (the letter road)
 mac-haiku-group_assign_t	../programs/mac-haiku-group_assign_t.lm2	Probe\run	341	ru 2494: (a b c) := (c d a), all right-hand values before the first write
 mac-haiku-group_assign_l	../programs/mac-haiku-group_assign_l.lm2	-	341	ru 2494: (a b c) := (c d a), all right-hand values before the first write (the letter road)
-mac-haiku-later_refusal_t	../programs/mac-haiku-later_refusal_t.lm2	Probe\run	117	ru 2632: a later refusal does not roll back the earlier effects
-mac-haiku-later_refusal_l	../programs/mac-haiku-later_refusal_l.lm2	-	117	ru 2632: a later refusal does not roll back the earlier effects (the letter road)
-inst_decl_nest_letter	../programs/inst_decl_nest_letter.lm2	-	100	decl, nest; the same program by the letter road
-inst_decl_arr_letter	../programs/inst_decl_arr_letter.lm2	-	100	decl, arr; the same program by the letter road
-inst_decl_in_letter	../programs/inst_decl_in_letter.lm2	-	100	decl, in; the same program by the letter road
-inst_decl_out_letter	../programs/inst_decl_out_letter.lm2	-	100	decl, out; the same program by the letter road
-inst_decl_meth_letter	../programs/inst_decl_meth_letter.lm2	-	100	decl, meth; the same program by the letter road
-inst_grow_nest_letter	../programs/inst_grow_nest_letter.lm2	-	100	grow, nest; the same program by the letter road
-inst_grow_arr_letter	../programs/inst_grow_arr_letter.lm2	-	100	grow, arr; the same program by the letter road
-inst_grow_in_letter	../programs/inst_grow_in_letter.lm2	-	100	grow, in; the same program by the letter road
-inst_grow_out_letter	../programs/inst_grow_out_letter.lm2	-	100	grow, out; the same program by the letter road
-inst_grow_meth_letter	../programs/inst_grow_meth_letter.lm2	-	100	grow, meth; the same program by the letter road
-inst_regrow_nest_letter	../programs/inst_regrow_nest_letter.lm2	-	100	regrow, nest; the same program by the letter road
-inst_regrow_arr_letter	../programs/inst_regrow_arr_letter.lm2	-	100	regrow, arr; the same program by the letter road
-inst_regrow_in_letter	../programs/inst_regrow_in_letter.lm2	-	100	regrow, in; the same program by the letter road
-inst_regrow_out_letter	../programs/inst_regrow_out_letter.lm2	-	100	regrow, out; the same program by the letter road
-inst_regrow_meth_letter	../programs/inst_regrow_meth_letter.lm2	-	100	regrow, meth; the same program by the letter road
-inst_inner_nest_letter	../programs/inst_inner_nest_letter.lm2	-	100	inner, nest; the same program by the letter road
-inst_inner_arr_letter	../programs/inst_inner_arr_letter.lm2	-	100	inner, arr; the same program by the letter road
-inst_inner_in_letter	../programs/inst_inner_in_letter.lm2	-	100	inner, in; the same program by the letter road
-inst_inner_out_letter	../programs/inst_inner_out_letter.lm2	-	100	inner, out; the same program by the letter road
-inst_inner_meth_letter	../programs/inst_inner_meth_letter.lm2	-	100	inner, meth; the same program by the letter road
-inst_text_nest_letter	../programs/inst_text_nest_letter.lm2	-	100	text, nest; the same program by the letter road
-inst_text_arr_letter	../programs/inst_text_arr_letter.lm2	-	100	text, arr; the same program by the letter road
-inst_text_in_letter	../programs/inst_text_in_letter.lm2	-	100	text, in; the same program by the letter road
-inst_text_out_letter	../programs/inst_text_out_letter.lm2	-	100	text, out; the same program by the letter road
-inst_text_meth_letter	../programs/inst_text_meth_letter.lm2	-	100	text, meth; the same program by the letter road
-inst_listbare_nest_letter	../programs/inst_listbare_nest_letter.lm2	-	100	listbare, nest; the same program by the letter road
-inst_listbare_arr_letter	../programs/inst_listbare_arr_letter.lm2	-	100	listbare, arr; the same program by the letter road
-inst_listbare_in_letter	../programs/inst_listbare_in_letter.lm2	-	100	listbare, in; the same program by the letter road
-inst_listbare_out_letter	../programs/inst_listbare_out_letter.lm2	-	100	listbare, out; the same program by the letter road
-inst_listbare_meth_letter	../programs/inst_listbare_meth_letter.lm2	-	100	listbare, meth; the same program by the letter road
-inst_listptr_nest_letter	../programs/inst_listptr_nest_letter.lm2	-	100	listptr, nest; the same program by the letter road
-inst_listptr_arr_letter	../programs/inst_listptr_arr_letter.lm2	-	100	listptr, arr; the same program by the letter road
-inst_listptr_in_letter	../programs/inst_listptr_in_letter.lm2	-	100	listptr, in; the same program by the letter road
-inst_listptr_out_letter	../programs/inst_listptr_out_letter.lm2	-	100	listptr, out; the same program by the letter road
-inst_listptr_meth_letter	../programs/inst_listptr_meth_letter.lm2	-	100	listptr, meth; the same program by the letter road
 book_20_run	../programs/book_20_run.lm2	Probe\run	11	book 20: For a pointer, const prevents pointer replacement; expected 11: const refuses the write lock := @Other, a replacement of the const pointer lock, so the run exits 11 (9.3.1).
 book_20_letter	../programs/book_20_letter.lm2	-	126	letter twin of book 20: the interpreter's words of a refusal are in run.out # book 20: For a pointer, const prevents pointer replacement; expected 11: const refuses the write lock := @Other, a replacement of the const pointer lock, so the run exits 11 (9.3.1).
 book_21_run	../programs/book_21_run.lm2	Probe\run	11	book 21: const: immutable combines both protections; expected 11: the pointer seal keeps const and its immutable target refuses the write seal\tag := 31, so the run exits 11 (9.3.1).
